@@ -15,7 +15,8 @@ The static site in [`landing/`](landing/) is the **single source of truth**:
 - `/` (`landing/index.html`) — Overview, measured proof bar, 5 planes, interactive flow, Nightwatch, engineering log, primitives, and FAQ
 - `/architecture/` (`landing/architecture/index.html`) — System topology SVG, six core bets, durability & state ownership, wire ports, failure playbook, and candid boundaries
 - `/systems/` (`landing/systems/index.html`) — Filterable 13-repository directory, language distribution, and subsystem deep dives
-- `/benchmarks/` (`landing/benchmarks/index.html`) — Measured throughput & latency matrix, `kind-strata` soak/failover results, 150k-target chaos budgets, and standalone `nzip` R&D ablations
+- `/capabilities/` (`landing/capabilities/index.html`) — Feature-level inventory of the five core planes: MonoFS monorepo/tracing/CI, Guardian image builds/intents, Doctor SLOs/probers/delivery, LB-Edge L4 routing, and Agent's two modes
+- `/benchmarks/` (`landing/benchmarks/index.html`) — Measured throughput & latency matrix, `kind-strata` soak/failover results, 150k-target chaos budgets, and reproducible in-process Go micro-benchmarks with verified scale budgets
 - `/security/` (`landing/security/index.html`) — Pre-WAL privacy funnel, `tlsx` SPIFFE mTLS, ChaCha20/AES-256-GCM encryption, compiled RBAC, SSRF `netguard`, and hash-chained ledgers
 
 The contact form posts to a Pages Function (`functions/api/contact.js`) that

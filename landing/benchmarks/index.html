@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmark Lab — Strata</title>
-<meta name="description" content="Measured performance across Strata: 15.1k read &amp; 56.3k metadata ops/s on MonoFS, 14.3k ops/s LB-Edge TCP proxy, 43.8k rec/s Doctor OTLP ingest, 150k-target chaos budgets, and standalone nzip R&amp;D codec benchmarks.">
+<meta name="description" content="Measured performance across Strata: 15.1k read &amp; 56.3k metadata ops/s on MonoFS, 14.3k ops/s LB-Edge TCP proxy, 43.8k rec/s Doctor OTLP ingest, 150k-target chaos budgets, plus reproducible Go micro-benchmarks and verified scale budgets.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Strata">
 <meta property="og:url" content="https://stratasre.com/benchmarks/">
 <meta property="og:title" content="Benchmark Lab — Strata">
-<meta property="og:description" content="Measured throughput and latency matrices, 2.18M-op soak results, 150k-target chaos budgets, and standalone nzip R&amp;D codec benchmarks.">
+<meta property="og:description" content="Measured throughput and latency matrices, 2.18M-op soak results, 150k-target chaos budgets, and reproducible in-process Go micro-benchmarks.">
 <meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Benchmark Lab — Strata">
@@ -25,16 +25,16 @@
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=2026-11-23a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-11-24a">
+<link rel="stylesheet" href="/assets/style.css?v=2026-11-29c">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Strata Benchmark Lab — Measured Throughput, Latency & Saturation Numbers",
-  "description": "Measured performance results across MonoFS, KVS, LB-Edge, Doctor, Agent, 150k-target federation chaos suites, and standalone nzip R&D codec benchmarks.",
+  "description": "Measured performance results across MonoFS, KVS, LB-Edge, Doctor, Agent, 150k-target federation chaos suites, and reproducible in-process Go micro-benchmarks.",
   "url": "https://stratasre.com/benchmarks/",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-11-29",
   "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
   "publisher": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" }
 }
@@ -61,6 +61,7 @@
       <a href="/">Overview</a>
       <a href="/architecture/">Architecture</a>
       <a href="/systems/">Systems</a>
+      <a href="/capabilities/">Capabilities</a>
       <a href="/benchmarks/" aria-current="page">Benchmarks</a>
       <a href="/security/">Security</a>
       <a href="/#about">About</a>
@@ -94,7 +95,7 @@
       </nav>
       <p class="eyebrow"><span class="pulse-dot"></span> Measured performance lab</p>
       <h1>Measured throughput,<br><span class="grad">latency &amp; saturation.</span></h1>
-      <p class="subhero-lead">Direct numbers from in-cluster <code>monofs-loadgen</code> and <code>doctor-loadgen</code> runs on a 3-node Kubernetes cluster (32-vCPU host), gated <code>DOCTOR_LOADTEST=1</code> 150k-target chaos suites, plus standalone <code>nzip</code> R&amp;D codec benchmarks.</p>
+      <p class="subhero-lead">Direct numbers from in-cluster <code>monofs-loadgen</code> and <code>doctor-loadgen</code> runs on a 3-node Kubernetes cluster (32-vCPU host), gated <code>DOCTOR_LOADTEST=1</code> 150k-target chaos suites, plus reproducible in-process <code>go test -bench</code> micro-benchmarks.</p>
 
       <div class="subhero-stats">
         <div class="subhero-stat">
@@ -123,7 +124,7 @@
         <a href="#throughput" class="is-active">Subsystem Summary</a>
         <a href="#matrix">Cluster Matrix</a>
         <a href="#federation">150k Chaos</a>
-        <a href="#nzip">nzip (R&amp;D)</a>
+        <a href="#micro">Micro-benchmarks</a>
         <a href="#hotspots">Ceilings &amp; Limits</a>
       </nav>
     </div>
@@ -406,51 +407,93 @@
     </div>
   </section>
 
-  <!-- NZIP BENCHMARKS & ABLATION -->
-  <section class="section" id="nzip">
+  <!-- SUBSYSTEM MICRO-BENCHMARKS -->
+  <section class="section" id="micro">
     <div class="wrap">
       <div class="section-head split">
         <div>
-          <p class="eyebrow reveal">Standalone R&amp;D · nzip codec (not yet integrated into Strata)</p>
-          <h2 class="reveal">Standalone codec R&amp;D<br><span class="dim">vs standard compressors.</span></h2>
+          <p class="eyebrow reveal">Go micro-benchmarks · in-process · linux/amd64</p>
+          <h2 class="reveal">Subsystem hot paths<br><span class="dim">measured in&#8209;process.</span></h2>
         </div>
-        <p class="section-lead reveal">Experimental standalone deterministic codec — <strong>not yet wired into Doctor or MonoFS runtime</strong> (<code>stream.Writer</code>/<code>stream.Reader</code> is the planned integration seam). Measured compressing raw uncompressed OTel/JSON spans (7.4 MB holdout, 20,000 spans with ~25% irreducible hex IDs) at <strong>13.2 MB/s</strong> across 32 threads (<strong>0.99 MB/s/core</strong> encode, <strong>0.94 MB/s/core</strong> decode at H=32 in <code>go test -bench ./codec</code> on i9-13900KF).</p>
+        <p class="section-lead reveal">Package-level <code>go test -bench</code> runs on an i9-13900KF (32 threads, Go 1.26.4): median of three 1-second samples per benchmark. These isolate allocator, hashing, WAL and merge costs with no network or Kubernetes noise, so they are <strong>not comparable</strong> to the cluster loadgen numbers above.</p>
       </div>
 
       <div class="table-wrap reveal" style="margin-bottom: 24px;">
         <table class="spec-table">
           <thead>
             <tr>
-              <th><code>go test -bench ./codec</code> (1 MiB Raw OTel/JSON Spans)</th>
-              <th style="text-align: right;">Compress (1 Core)</th>
-              <th style="text-align: right;">Decompress (1 Core)</th>
-              <th>Profile / Notes</th>
+              <th>Package · benchmark</th>
+              <th>What it measures</th>
+              <th style="text-align: right;">ns/op</th>
+              <th style="text-align: right;">Derived ops/s</th>
+              <th style="text-align: right;">Allocs/op</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong><code>H=16</code> (GRU + Context + Arithmetic Coder)</strong></td>
-              <td class="num">1.53 MB/s</td>
-              <td class="num">1.50 MB/s</td>
-              <td>Fastest neural profile for homogeneous OTel schemas</td>
+            <tr class="is-highlight">
+              <td><strong>MonoFS</strong> <code>BenchmarkPartitionForAWS50k</code></td>
+              <td>Compiled AWS account/region RBAC lookup, 50k bindings</td>
+              <td class="num">118 ns</td><td class="num">8.50 M/s</td><td class="num">1 · 23 B</td>
             </tr>
             <tr class="is-highlight">
-              <td><strong><code>H=32</code> (Default Balanced Neural Profile)</strong></td>
-              <td class="num">0.99 MB/s</td>
-              <td class="num">0.94 MB/s</td>
-              <td><strong>13.2 MB/s</strong> parallel across 32 threads on 7.4 MB holdout</td>
+              <td><strong>MonoFS</strong> <code>BenchmarkGetNode</code></td>
+              <td>HRW consistent-hash node pick, 3-node ring</td>
+              <td class="num">137 ns</td><td class="num">7.30 M/s</td><td class="num">2 · 69 B</td>
             </tr>
             <tr>
-              <td><strong><code>H=64</code> (Archival Neural Profile)</strong></td>
-              <td class="num">0.54 MB/s</td>
-              <td class="num">0.52 MB/s</td>
-              <td>Higher hidden capacity for mixed/diverse attribute sets</td>
+              <td><strong>Packager</strong> <code>BenchmarkPathIndexGetLargeDir</code></td>
+              <td>Path-index lookup in a large directory</td>
+              <td class="num">166 ns</td><td class="num">6.02 M/s</td><td class="num">1 · 31 B</td>
             </tr>
             <tr>
-              <td><strong><code>MatchOnly</code> (No GRU)</strong></td>
-              <td class="num">3.16 MB/s</td>
-              <td class="num">—</td>
-              <td>Match model + arithmetic coder baseline on 1 MiB OTel JSON</td>
+              <td><strong>MonoFS</strong> <code>BenchmarkPutAttr</code></td>
+              <td>Metadata attribute write to the FUSE overlay cache</td>
+              <td class="num">2.28 µs</td><td class="num">439 k/s</td><td class="num">22 · 1.4 KB</td>
+            </tr>
+            <tr>
+              <td><strong>MonoFS</strong> <code>BenchmarkGetAttr</code></td>
+              <td>Metadata attribute read from the overlay cache</td>
+              <td class="num">2.64 µs</td><td class="num">378 k/s</td><td class="num">20 · 984 B</td>
+            </tr>
+            <tr>
+              <td><strong>MonoFS</strong> <code>BenchmarkPutDir</code></td>
+              <td>Directory entry write</td>
+              <td class="num">3.68 µs</td><td class="num">272 k/s</td><td class="num">22 · 2.1 KB</td>
+            </tr>
+            <tr>
+              <td><strong>MonoFS</strong> <code>BenchmarkGetDir</code></td>
+              <td>Directory entry read</td>
+              <td class="num">6.86 µs</td><td class="num">146 k/s</td><td class="num">36 · 2.8 KB</td>
+            </tr>
+            <tr>
+              <td><strong>Guardian</strong> <code>BenchmarkWriteIntentState</code></td>
+              <td>One intent-state transition in a 1,000-intent partition (O(1) store write)</td>
+              <td class="num">10.98 µs</td><td class="num">91 k/s</td><td class="num">71 · 7.3 KB</td>
+            </tr>
+            <tr class="is-highlight">
+              <td><strong>Doctor</strong> <code>BenchmarkLogBatchLogAppendParallel</code></td>
+              <td>Parallel WAL append, 100 records per batch</td>
+              <td class="num">183 µs</td><td class="num">548 k rec/s</td><td class="num">113 · 46 KB</td>
+            </tr>
+            <tr>
+              <td><strong>Doctor</strong> <code>BenchmarkLogBatchLogAppend</code></td>
+              <td>Single-writer WAL append with fsync, 1,000 records</td>
+              <td class="num">2.44 ms</td><td class="num">410 k rec/s</td><td class="num">1,015 · 518 KB</td>
+            </tr>
+            <tr>
+              <td><strong>Doctor</strong> <code>BenchmarkRouterFanout256Backends</code></td>
+              <td>Plan and fan out one query to 256 backends</td>
+              <td class="num">2.29 ms</td><td class="num">436 plans/s</td><td class="num">593 · 3.9 MB</td>
+            </tr>
+            <tr>
+              <td><strong>Doctor</strong> <code>BenchmarkMergeLogsNoOverlap</code></td>
+              <td>Merge 10,000 non-overlapping log streams</td>
+              <td class="num">10.9 ms</td><td class="num">92 merges/s</td><td class="num">80,200 · 20 MB</td>
+            </tr>
+            <tr>
+              <td><strong>Doctor</strong> <code>BenchmarkMergePrometheusSeriesOverlap</code></td>
+              <td>Merge 1.32 M overlapping Prometheus series</td>
+              <td class="num">109 ms</td><td class="num">9.2 merges/s</td><td class="num">1.32 M · 138 MB</td>
             </tr>
           </tbody>
         </table>
@@ -459,68 +502,73 @@
       <div class="two-col" style="margin-bottom: 24px;">
         <div class="bench-card reveal">
           <div class="bench-card-head">
-            <h3>7.4 MB OTel/JSON Holdout (Smaller is Better)</h3>
-            <span>20,000 spans · nzip H=32, blocks</span>
+            <h3>In-Process Op Throughput</h3>
+            <span>ops/s, single goroutine · higher is better</span>
           </div>
           <div class="bench-bars">
             <div class="bench-bar-row is-winner">
-              <span class="bench-bar-label">nzip H=32 (blocks)</span>
-              <div class="bench-track"><div class="bench-fill" style="--w: 77.3%;"></div></div>
-              <span class="bench-val">611,579 B · 0.66 bpb</span>
-            </div>
-            <div class="bench-bar-row">
-              <span class="bench-bar-label">bzip2 -9</span>
-              <div class="bench-track"><div class="bench-fill" style="--w: 81.2%;"></div></div>
-              <span class="bench-val">642,858 B · 0.69 bpb</span>
-            </div>
-            <div class="bench-bar-row">
-              <span class="bench-bar-label">zstd -19 --long</span>
-              <div class="bench-track"><div class="bench-fill" style="--w: 84.3%;"></div></div>
-              <span class="bench-val">667,324 B · 0.72 bpb</span>
-            </div>
-            <div class="bench-bar-row">
-              <span class="bench-bar-label">xz -9e</span>
-              <div class="bench-track"><div class="bench-fill" style="--w: 84.7%;"></div></div>
-              <span class="bench-val">670,440 B · 0.72 bpb</span>
-            </div>
-            <div class="bench-bar-row is-baseline">
-              <span class="bench-bar-label">gzip -9</span>
+              <span class="bench-bar-label">AWS authz lookup (50k bindings)</span>
               <div class="bench-track"><div class="bench-fill" style="--w: 100%;"></div></div>
-              <span class="bench-val">791,211 B · 0.85 bpb</span>
+              <span class="bench-val">8.50 M/s</span>
+            </div>
+            <div class="bench-bar-row is-winner">
+              <span class="bench-bar-label">HRW GetNode</span>
+              <div class="bench-track"><div class="bench-fill" style="--w: 85.9%;"></div></div>
+              <span class="bench-val">7.30 M/s</span>
+            </div>
+            <div class="bench-bar-row">
+              <span class="bench-bar-label">Packager PathIndex.Get</span>
+              <div class="bench-track"><div class="bench-fill" style="--w: 70.9%;"></div></div>
+              <span class="bench-val">6.02 M/s</span>
+            </div>
+            <div class="bench-bar-row">
+              <span class="bench-bar-label">Cache PutAttr</span>
+              <div class="bench-track"><div class="bench-fill" style="--w: 5.2%;"></div></div>
+              <span class="bench-val">439 k/s</span>
+            </div>
+            <div class="bench-bar-row">
+              <span class="bench-bar-label">Cache GetAttr</span>
+              <div class="bench-track"><div class="bench-fill" style="--w: 4.5%;"></div></div>
+              <span class="bench-val">378 k/s</span>
+            </div>
+            <div class="bench-bar-row">
+              <span class="bench-bar-label">Cache PutDir</span>
+              <div class="bench-track"><div class="bench-fill" style="--w: 3.2%;"></div></div>
+              <span class="bench-val">272 k/s</span>
+            </div>
+            <div class="bench-bar-row">
+              <span class="bench-bar-label">Cache GetDir</span>
+              <div class="bench-track"><div class="bench-fill" style="--w: 1.7%;"></div></div>
+              <span class="bench-val">146 k/s</span>
+            </div>
+            <div class="bench-bar-row">
+              <span class="bench-bar-label">Guardian WriteIntentState</span>
+              <div class="bench-track"><div class="bench-fill" style="--w: 1.1%;"></div></div>
+              <span class="bench-val">91 k/s</span>
             </div>
           </div>
         </div>
 
         <div class="bench-card reveal">
           <div class="bench-card-head">
-            <h3>20 Generated Images (2.79 MB, Auto Stride)</h3>
-            <span>nzip auto-selects row delta / Paeth predictor</span>
+            <h3>Doctor WAL Record Throughput</h3>
+            <span>records/s · single process, fsync enabled</span>
           </div>
           <div class="bench-bars">
             <div class="bench-bar-row is-winner">
-              <span class="bench-bar-label">nzip (image profile)</span>
-              <div class="bench-track"><div class="bench-fill" style="--w: 70.4%;"></div></div>
-              <span class="bench-val">1,683,407 B · 0.603</span>
+              <span class="bench-bar-label">Parallel append, 100/batch</span>
+              <div class="bench-track"><div class="bench-fill" style="--w: 100%;"></div></div>
+              <span class="bench-val">548 k rec/s</span>
             </div>
             <div class="bench-bar-row">
-              <span class="bench-bar-label">xz -9e</span>
-              <div class="bench-track"><div class="bench-fill" style="--w: 85.3%;"></div></div>
-              <span class="bench-val">2,039,208 B · 0.731</span>
-            </div>
-            <div class="bench-bar-row">
-              <span class="bench-bar-label">bzip2 -9</span>
-              <div class="bench-track"><div class="bench-fill" style="--w: 86.4%;"></div></div>
-              <span class="bench-val">2,065,021 B · 0.740</span>
-            </div>
-            <div class="bench-bar-row">
-              <span class="bench-bar-label">gzip -9</span>
-              <div class="bench-track"><div class="bench-fill" style="--w: 99.3%;"></div></div>
-              <span class="bench-val">2,374,956 B · 0.851</span>
+              <span class="bench-bar-label">Single writer, 1,000/batch</span>
+              <div class="bench-track"><div class="bench-fill" style="--w: 74.8%;"></div></div>
+              <span class="bench-val">410 k rec/s</span>
             </div>
             <div class="bench-bar-row is-baseline">
-              <span class="bench-bar-label">zstd -19</span>
-              <div class="bench-track"><div class="bench-fill" style="--w: 100%;"></div></div>
-              <span class="bench-val">2,391,291 B · 0.857</span>
+              <span class="bench-bar-label">Single writer, 100/batch</span>
+              <div class="bench-track"><div class="bench-fill" style="--w: 11.6%;"></div></div>
+              <span class="bench-val">63 k rec/s</span>
             </div>
           </div>
         </div>
@@ -531,63 +579,67 @@
           <table class="spec-table">
             <thead>
               <tr>
-                <th>1 MB Slice Predictor Ablation</th>
-                <th style="text-align: right;">Bytes</th>
-                <th style="text-align: right;">Bits/Byte</th>
+                <th>Budget suite (re-run 2026-11-29)</th>
+                <th>Scale</th>
+                <th style="text-align: right;">Measured</th>
+                <th style="text-align: right;">Enforced</th>
               </tr>
             </thead>
             <tbody>
               <tr class="is-highlight">
-                <td><strong>full (gru + match + table + run)</strong></td>
-                <td class="num">84,850</td><td class="num">0.679</td>
+                <td><code>TestFederationPlanner150kBudget</code></td>
+                <td>150,000 targets</td>
+                <td class="num">build 849 ms · p99 13 µs</td>
+                <td class="num">&lt; 5 s · &lt; 5 ms</td>
               </tr>
               <tr>
-                <td><code>gru + match + run</code></td>
-                <td class="num">86,542</td><td class="num">0.692</td>
+                <td><code>TestMonoFSSnapshotStore300ShardsBudget</code></td>
+                <td>300 shards × 500 targets</td>
+                <td class="num">save 736 ms · load 77 ms</td>
+                <td class="num">load &lt; 10 s</td>
+              </tr>
+              <tr class="is-highlight">
+                <td><code>TestPartitionForAWS50kLookupBudget</code></td>
+                <td>50k bindings × 1M lookups</td>
+                <td class="num">145 ms · 145 ns/lookup</td>
+                <td class="num">&lt; 2 s</td>
               </tr>
               <tr>
-                <td><code>gru + table + run</code></td>
-                <td class="num">89,628</td><td class="num">0.717</td>
+                <td><code>TestCompile50kCatalogBindings</code></td>
+                <td>50k catalog bindings</td>
+                <td class="num">75 ms</td>
+                <td class="num">—</td>
               </tr>
               <tr>
-                <td><strong>gzip -9 (reference)</strong></td>
-                <td class="num">97,673</td><td class="num">0.781</td>
+                <td><code>TestFederationFanoutChaos</code></td>
+                <td>100 queries × 32 targets</td>
+                <td class="num">4.03 s · max active 50</td>
+                <td class="num">&lt; 15 s · ≤ 64</td>
               </tr>
               <tr>
-                <td><code>match + table + run</code> (no GRU)</td>
-                <td class="num">97,788</td><td class="num">0.782</td>
-              </tr>
-              <tr>
-                <td><code>gru only</code></td>
-                <td class="num">112,409</td><td class="num">0.899</td>
-              </tr>
-              <tr>
-                <td><code>match only</code></td>
-                <td class="num">158,233</td><td class="num">1.266</td>
-              </tr>
-              <tr>
-                <td><code>table only</code> (order-2)</td>
-                <td class="num">180,284</td><td class="num">1.442</td>
-              </tr>
-              <tr>
-                <td><code>run only</code></td>
-                <td class="num">538,355</td><td class="num">4.307</td>
+                <td><code>TestFederationTokenBundle50k</code></td>
+                <td>50k tokens × 256 shards</td>
+                <td class="num">16 ms write</td>
+                <td class="num">zero leaked</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <article class="spec-card reveal" data-accent="violet">
-          <span class="spec-kicker">1 GB enwik9 &amp; Small-Batch Numbers</span>
-          <h3>Out-of-domain &amp; streaming results</h3>
-          <p>On the 1 GB Hutter Prize corpus (<code>enwik9</code>, trained on a 32 MB <code>enwik8</code> prefix), <code>nzip (H=32)</code> finished in <strong>2m 41s</strong> at 2.1 GB RSS (6.2 MB/s):</p>
+          <span class="spec-kicker">Merge &amp; Fanout Costs · Doctor</span>
+          <h3>Where query work is actually spent</h3>
+          <p>The proxy benchmarks isolate the two costs that dominate federated reads on a single node:</p>
           <ul class="spec-list">
-            <li><strong>nzip:</strong> <code>249,465,417 B</code> (0.2495) — smaller than <code>bzip2 -9</code> (254.0 MB) and <code>gzip -9</code> (322.6 MB).</li>
-            <li><strong>Reference gap:</strong> <code>xz -9e</code> reaches 211.8 MB and the 2026 Hutter record <code>fx2-cmix-T</code> reaches 100.4 MB (2.48×) because natural-language prose rewards order 4–8 contexts.</li>
-            <li><strong>Small telemetry batches:</strong> <code>session</code> mode packs 64×2 KB batches into <strong>7.2 KB</strong> (vs 18.2 KB independent blocks); an 8 KiB dictionary compresses a 50 KB stream to <strong>4.0%</strong>; a 137 KB gradient BMP packs to <strong>87 bytes</strong>.</li>
+            <li><strong>Fanout, 256 backends:</strong> 2.29 ms per plan in-process, so the HTTP/gRPC round trips — not the router — set the wall-clock floor.</li>
+            <li><strong>Log merge, 10k streams, no overlap:</strong> 10.9 ms and 20 MB allocated; all streams are touched once.</li>
+            <li><strong>Metric merge, 1.32 M overlapping series:</strong> 109 ms and 138 MB allocated — the largest in-process cost measured, and the reason singleflight dedup matters on broad queries.</li>
+            <li><strong>150k-catalog planner:</strong> build 849 ms, heap 628 MB, steady-state plan p99 13 µs, so catalog size does not dominate per-query latency.</li>
           </ul>
         </article>
       </div>
+
+      <p class="fine-print reveal">Reproduce with Go 1.26.4 on linux/amd64: <code>cd monofs &amp;&amp; go test -run '^$' -bench 'Benchmark(GetNode|PutDir|GetDir|PutAttr|GetAttr|PartitionForAWS50k)' -benchmem ./internal/sharding ./internal/cache ./pkg/authz/policy</code>; <code>cd doctor &amp;&amp; go test -run '^$' -bench 'Benchmark(LogBatchLogAppend|LogBatchLogAppendParallel|RouterFanout256Backends|MergeLogsNoOverlap|MergePrometheusSeriesOverlap)' -benchmem ./internal/wal ./internal/proxy</code>; <code>cd guardian &amp;&amp; go test -run '^$' -bench BenchmarkWriteIntentState ./internal/orchestrator/dispatcher</code>; <code>cd packager &amp;&amp; go test -run '^$' -bench BenchmarkPathIndex .</code>. Budget suites: prefix <code>MONOFS_LOADTEST=1</code> or <code>DOCTOR_LOADTEST=1</code> and run the named test. Values will move with CPU, page cache and disk; treat them as orders of magnitude, not hardware-independent constants.</p>
     </div>
   </section>
 
@@ -629,7 +681,7 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 13 public repositories · 5 connected planes · 734 test files.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 13 public repositories · 5 connected planes · 742 test files.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
@@ -637,6 +689,7 @@
         <a href="/">Overview</a>
         <a href="/architecture/">Architecture</a>
         <a href="/systems/">13 Repositories</a>
+        <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
         <a href="/security/">Security &amp; Privacy</a>
         <a href="/#quickstart">Local Bootstrap</a>
@@ -662,7 +715,7 @@
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-23">last updated 23 Nov 2026</time></span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-29">last updated 29 Nov 2026</time></span>
     <span class="footer-status"><i></i> Built in public · 13 repos · @radryc</span>
   </div>
 </footer>

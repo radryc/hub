@@ -22,8 +22,10 @@ landing/
 │   └── index.html        # topology SVG, 6 bets, state matrix, ports, failures
 ├── systems/
 │   └── index.html        # filterable 13-repo directory + subsystem deep dives
+├── capabilities/
+│   └── index.html        # 5 core planes: capability matrix + deep feature cards
 ├── benchmarks/
-│   └── index.html        # measured throughput, latency matrix, 150k chaos, nzip R&D
+│   └── index.html        # measured throughput, latency matrix, 150k chaos, Go micro-benchmarks
 ├── security/
 │   └── index.html        # pre-WAL privacy, SPIFFE mTLS, AEAD, RBAC, audits
 ├── 404.html              # on-brand not-found page

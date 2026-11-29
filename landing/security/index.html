@@ -25,7 +25,7 @@
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=2026-11-23a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-11-24a">
+<link rel="stylesheet" href="/assets/style.css?v=2026-11-29c">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -34,7 +34,7 @@
   "headline": "Strata Security, Privacy & Production Hardening Architecture",
   "description": "Pre-WAL privacy funnel, tlsx SPIFFE mTLS, ChaCha20/AES-256-GCM encryption at rest, compiled access policy, SSRF netguard, and audit trails.",
   "url": "https://stratasre.com/security/",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-11-29",
   "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
   "publisher": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" }
 }
@@ -61,6 +61,7 @@
       <a href="/">Overview</a>
       <a href="/architecture/">Architecture</a>
       <a href="/systems/">Systems</a>
+      <a href="/capabilities/">Capabilities</a>
       <a href="/benchmarks/">Benchmarks</a>
       <a href="/security/" aria-current="page">Security</a>
       <a href="/#about">About</a>
@@ -93,8 +94,8 @@
         <a href="/">Overview</a><span aria-hidden="true">/</span><span>Security</span>
       </nav>
       <p class="eyebrow"><span class="pulse-dot"></span> Defense in depth · strata/docs/hardening.md</p>
-      <h1>Privacy before disk.<br><span class="grad">SPIFFE mTLS everywhere.</span></h1>
-      <p class="subhero-lead">Strata enforces fail-closed security contracts across all five planes: pre-WAL PII/PCI HMAC tokenization, hot-reloading SPIFFE mTLS, ChaCha20-Poly1305 &amp; AES-256-GCM envelope encryption, compiled RBAC, SSRF fail-closed DNS checks, and tamper-evident audit chains.</p>
+      <h1>Privacy before disk.<br><span class="grad">SPIFFE mTLS on every plane.</span></h1>
+      <p class="subhero-lead">Strata ships fail-closed security contracts across all five planes: pre-WAL PII/PCI HMAC tokenization, hot-reloading SPIFFE mTLS, ChaCha20-Poly1305 &amp; AES-256-GCM envelope encryption, compiled RBAC, SSRF fail-closed DNS checks, and tamper-evident audit chains. Transport security is opt-in: <code>STRATA_TLS_MODE=off</code> is the default, and <code>required</code> enforces mTLS everywhere.</p>
 
       <div class="subhero-stats">
         <div class="subhero-stat">
@@ -103,7 +104,7 @@
         </div>
         <div class="subhero-stat">
           <b>SPIFFE</b>
-          <span>mtime hot-reload mTLS across 6 planes</span>
+          <span>mtime hot-reload mTLS across 6 services</span>
         </div>
         <div class="subhero-stat">
           <b>AEAD</b>
@@ -229,6 +230,7 @@
           </ul>
         </article>
       </div>
+      <p class="fine-print reveal">Boundary: <code>STRATA_TLS_MODE</code> defaults to <code>off</code>. mTLS is available on every plane but enforced only in <code>required</code> mode; <code>optional</code> exists for migration and does not require a client certificate. Read <a href="/security/#checklist">the hardening guidance</a> before exposing any listener.</p>
     </div>
   </section>
 
@@ -419,7 +421,7 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 13 public repositories · 5 connected planes · 734 test files.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 13 public repositories · 5 connected planes · 742 test files.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
@@ -427,6 +429,7 @@
         <a href="/">Overview</a>
         <a href="/architecture/">Architecture</a>
         <a href="/systems/">13 Repositories</a>
+        <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
         <a href="/security/">Security &amp; Privacy</a>
         <a href="/#quickstart">Local Bootstrap</a>
@@ -452,7 +455,7 @@
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-23">last updated 23 Nov 2026</time></span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-29">last updated 29 Nov 2026</time></span>
     <span class="footer-status"><i></i> Built in public · 13 repos · @radryc</span>
   </div>
 </footer>

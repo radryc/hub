@@ -18,7 +18,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://stratasre.com/">
 <meta property="og:title" content="Strata — open-source infrastructure engineered from scratch">
-<meta property="og:description" content="13 public repos · 5 connected planes · 734 test files. Distributed FUSE monorepo, zero-DB CAS deploy control plane, 150k-target OTLP federation, federated SQL, and ChaCha20 indexed archives.">
+<meta property="og:description" content="13 public repos · 5 connected planes · 742 test files. Distributed FUSE monorepo, zero-DB CAS deploy control plane, 150k-target OTLP federation, federated SQL, and ChaCha20 indexed archives.">
 <meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=2026-11-23a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-11-24a">
+<link rel="stylesheet" href="/assets/style.css?v=2026-11-29c">
 <noscript><style>.reveal{opacity:1;transform:none}.hero-title .word{opacity:1;transform:none}.ticker-track{animation:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -62,7 +62,7 @@
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-11-29",
       "inLanguage": "en"
     },
     {
@@ -84,7 +84,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-11-29",
       "author": { "@id": "https://stratasre.com/#person" },
       "maintainer": { "@id": "https://stratasre.com/#person" },
       "keywords": "open source infrastructure, SRE platform, MonoFS, Guardian, Doctor, LB-Edge, Agent, Nightwatch, sqlagregator, kvs, packager, tlsx, OTLP, GCP, AWS, on-prem Kubernetes"
@@ -109,7 +109,7 @@
           "name": "What is Strata?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Strata is an open-source, self-hosted infrastructure platform spanning 13 public repositories (734 test files). Five engines — MonoFS, Guardian, Doctor, LB-Edge, and Agent — share one storage and control fabric so source code, desired state, traffic, telemetry, and assistance keep the same context."
+            "text": "Strata is an open-source, self-hosted infrastructure platform spanning 13 public repositories (742 test files). Five engines — MonoFS, Guardian, Doctor, LB-Edge, and Agent — share one storage and control fabric so source code, desired state, traffic, telemetry, and assistance keep the same context."
           }
         },
         {
@@ -227,6 +227,7 @@
       <a href="/" aria-current="page">Overview</a>
       <a href="/architecture/">Architecture</a>
       <a href="/systems/">Systems</a>
+      <a href="/capabilities/">Capabilities</a>
       <a href="/benchmarks/">Benchmarks</a>
       <a href="/security/">Security</a>
       <a href="#about">About</a>
@@ -275,7 +276,7 @@
         </div>
         <ul class="hero-meta reveal" aria-label="Measured codebase metrics">
           <li><b>5</b> connected planes</li>
-          <li><b>734</b> test files</li>
+          <li><b>742</b> test files</li>
           <li><b>56.3k</b> meta ops/s</li>
           <li><b>150k</b> target federation</li>
         </ul>
@@ -288,7 +289,7 @@
             <article class="stratum" data-tone="violet" style="--d:0">
               <header><span class="stratum-plane">Assist · Python / TS</span><span class="stratum-live">shadow + gated</span></header>
               <div class="stratum-main"><span class="stratum-name">Agent</span><span class="stratum-chip">confirm=true</span></div>
-              <p>50+ tools · Otto &amp; Steve · hash-chained Nightwatch ledger</p>
+              <p>53 tools · Otto &amp; Steve · hash-chained Nightwatch ledger</p>
               <div class="stratum-meter"><i style="--w:78%"></i></div>
             </article>
             <article class="stratum" data-tone="blue" style="--d:1">
@@ -338,7 +339,7 @@
           <span class="metric-sub">MonoFS · Guardian · Doctor · LB · Agent</span>
         </div>
         <div class="metric-cell">
-          <span class="metric-val">734</span>
+          <span class="metric-val">742</span>
           <span class="metric-label">Test files</span>
           <span class="metric-sub">unit · race · chaos · fuzz suites</span>
         </div>
@@ -372,13 +373,13 @@
       <div class="answer-card reveal">
         <div class="answer-head">
           <p class="eyebrow"><span class="pulse-dot"></span> The short answer</p>
-          <span class="answer-date">Last updated <time datetime="2026-11-23">23 Nov 2026</time></span>
+          <span class="answer-date">Last updated <time datetime="2026-11-29">29 Nov 2026</time></span>
         </div>
         <h2 id="answer-title">What is Strata?</h2>
         <p class="answer-lead"><strong>Strata is an open-source, self-hosted infrastructure platform written primarily in Go across 13 public repositories.</strong> Five core engines — <strong>MonoFS</strong>, <strong>Guardian</strong>, <strong>Doctor</strong>, <strong>LB-Edge</strong>, and <strong>Agent</strong> — share one storage and control fabric backed by custom primitives for versioned Raft state (KVS), ChaCha20 archives (Packager), federated SQL (sqlagregator), and SPIFFE mTLS (tlsx).</p>
         <dl class="answer-facts">
           <div><dt>License</dt><dd>Apache-2.0</dd></div>
-          <div><dt>Codebase</dt><dd>13 public repos · 734 test files</dd></div>
+          <div><dt>Codebase</dt><dd>13 public repos · 742 test files</dd></div>
           <div><dt>Targets</dt><dd>GCP · AWS · on-prem Kubernetes · Docker · local server</dd></div>
           <div><dt>Bootstrap</dt><dd><code>./scripts/bootstrap.sh up</code></dd></div>
         </dl>
@@ -417,7 +418,7 @@
         <a class="portal-card reveal" data-accent="green" href="/systems/">
           <div class="portal-top">
             <span class="portal-kicker">02 · 13 Repositories &amp; Systems</span>
-            <span class="portal-stat">13 Repos · 734 Test Suites</span>
+            <span class="portal-stat">13 Repos · 742 Test Files</span>
           </div>
           <h3>Every engine, library, and byte layout</h3>
           <p>Filterable catalog of all 13 public repositories with exact language splits and deep dives into MonoFS, Guardian's state machine, <code>sqlagregator</code>, <code>kvs</code>, <code>packager</code>, and <code>cfg</code>.</p>
@@ -434,12 +435,12 @@
             <span class="portal-kicker">03 · Measured Benchmarks</span>
             <span class="portal-stat">56.3k Meta · 2.18M Soak Ops</span>
           </div>
-          <h3>Measured throughput, latency &amp; compression lab</h3>
-          <p>Direct <code>monofs-loadgen</code> cluster matrices, Doctor 43.8k rec/s OTLP ingest curves, 150k-target chaos budgets, and standalone <code>nzip</code> R&amp;D ablations.</p>
+          <h3>Measured throughput, latency &amp; hot-path costs</h3>
+          <p>Direct <code>monofs-loadgen</code> cluster matrices, Doctor 43.8k rec/s OTLP ingest curves, 150k-target chaos budgets, and reproducible in-process <code>go test -bench</code> hot-path ablations.</p>
           <ul class="portal-bullets">
-            <li>MonoFS 15,123 read/s · 56,329 meta/s · KVS list_dir p95 0.27 ms</li>
-            <li>LB-Edge 14,270 ops/s @ p99 11.46 ms · Doctor 1,888 RPS @ p95 54 ms</li>
-            <li>2.18M-op overnight soak @ 1,004 ops/s · 0.004% peak CPU</li>
+            <li>MonoFS 15,123 read/s · 56,329 meta/s · HRW <code>GetNode</code> 137 ns/op</li>
+            <li>Doctor WAL 548k rec/s parallel · 150k-catalog build 849 ms · p99 13 µs</li>
+            <li>2.18M-op / 3-min soak @ 12,135 ops/s · 0.004 cores/s CPU</li>
           </ul>
           <span class="portal-cta">Inspect Benchmark Lab <span aria-hidden="true">→</span></span>
         </a>
@@ -568,11 +569,11 @@
         <li class="layer-row reveal" data-accent="violet">
           <div class="layer-index"><span>01</span><small>Assist</small></div>
           <div class="layer-copy">
-            <div class="layer-title"><h3>Agent</h3><span class="layer-tag">Python / TS · 19 test suites</span></div>
+            <div class="layer-title"><h3>Agent</h3><span class="layer-tag">Python / TS · 19 test files</span></div>
             <p class="layer-tagline">Platform-aware SRE &amp; coding personas behind per-call confirmation gates.</p>
-            <p>FastAPI + React workspace exposing 50+ live tools across Guardian, Doctor, MonoFS, LB-Edge, and Nightwatch. Persona routing separates <strong>Otto</strong> (SRE diagnostics &amp; reconciled rollouts) from <strong>Steve</strong> (workspace-confined code diffs in the MonoFS overlay, blocked from mutating infrastructure). Every mutating action requires <code>confirm=true</code> bound to session state, and Nightwatch runs alongside as a shadow-mode observer.</p>
+            <p>FastAPI + React workspace exposing 53 live tools across Guardian, Doctor, MonoFS, LB-Edge, and Nightwatch. Persona routing separates <strong>Otto</strong> (SRE diagnostics &amp; reconciled rollouts) from <strong>Steve</strong> (workspace-confined code diffs in the MonoFS overlay, blocked from mutating infrastructure). Every mutating action requires <code>confirm=true</code> bound to session state, and Nightwatch runs alongside as a shadow-mode observer.</p>
             <ul class="layer-chips">
-              <li>Local Gemma / External / Hybrid</li><li>50+ Guardian/Doctor/MonoFS tools</li><li>confirm=true mutation gate</li><li>Nightwatch shadow ledger</li><li>SQLite sessions + OTLP self-telemetry</li>
+              <li>Local Gemma / External / Hybrid</li><li>53 Guardian/Doctor/MonoFS tools</li><li>confirm=true mutation gate</li><li>Nightwatch shadow ledger</li><li>SQLite sessions + OTLP self-telemetry</li>
             </ul>
             <div class="layer-links">
               <a class="layer-link" href="/systems/#agent">Subsystem deep dive <span aria-hidden="true">→</span></a>
@@ -592,7 +593,7 @@
         <li class="layer-row reveal" data-accent="blue">
           <div class="layer-index"><span>02</span><small>Traffic</small></div>
           <div class="layer-copy">
-            <div class="layer-title"><h3>LB-Edge</h3><span class="layer-tag">Go · 8 test suites</span></div>
+            <div class="layer-title"><h3>LB-Edge</h3><span class="layer-tag">Go · 8 test files</span></div>
             <p class="layer-tagline">Stateless L4 registry and TCP proxy that tracks Kubernetes Endpoints every 2 seconds.</p>
             <p>Four Go binaries (<code>registry</code>, <code>proxy</code>, <code>k8s-agent</code>, <code>edge</code>) with zero database in the loop. Services announce external port pins via <code>guardian.intent/*</code> annotations; multi-port Services match the exact port backing the pin; removed backends drain active TCP connections to zero; 3 consecutive dial failures trip a passive circuit breaker. Tested at 14,270 ops/s (<code>c=64</code>, p99 11.46 ms).</p>
             <ul class="layer-chips">
@@ -615,7 +616,7 @@
         <li class="layer-row reveal" data-accent="amber">
           <div class="layer-index"><span>03</span><small>Observe</small></div>
           <div class="layer-copy">
-            <div class="layer-title"><h3>Doctor</h3><span class="layer-tag">Go / TS · 192 test suites</span></div>
+            <div class="layer-title"><h3>Doctor</h3><span class="layer-tag">Go / TS · 196 test files</span></div>
             <p class="layer-tagline">Pre-WAL privacy OTLP backend, Sentinel alerting, federated SQL, and 150k-target federation.</p>
             <p>Ingests OTLP gRPC (<code>:4317</code>, 256 MB cap) and HTTP (<code>:4318</code>), scrubs secrets and HMAC-tokenizes PII/PCI before records touch per-signal <code>fsync</code> WAL buffers, then writes to MonoFS logengine (Parquet + Bluge). Exposes native APIs, PromQL, LogQL, TraceQL, DuckDB SQL (<code>POST /v1/sql/query</code>), Sentinel rule evaluation, and scoped multi-account federation over AWS &amp; GCP read APIs.</p>
             <ul class="layer-chips">
@@ -638,7 +639,7 @@
         <li class="layer-row reveal" data-accent="cyan">
           <div class="layer-index"><span>04</span><small>Deploy</small></div>
           <div class="layer-copy">
-            <div class="layer-title"><h3>Guardian</h3><span class="layer-tag">Go / TS · 223 test suites</span></div>
+            <div class="layer-title"><h3>Guardian</h3><span class="layer-tag">Go / TS · 224 test files</span></div>
             <p class="layer-tagline">Zero-DB intent compiler and DAG reconciler with pull-based CAS lease pushers.</p>
             <p><code>guardiand</code> compiles <code>Partition</code> and <code>Intent</code> DAGs, resolves <code>${intent.X.outputs.KEY}</code>, detects drift, and writes <code>CHECK</code>/<code>DIFF</code>/<code>APPLY</code> tasks into MonoFS queues. Native pushers for <strong>GCP</strong> (OpenTofu + Cloud Asset Inventory), <strong>AWS</strong> (CDK + CloudFormation), <strong>on-prem Kubernetes</strong>, <strong>Docker</strong>, and <strong>local server</strong> claim tasks on 5-minute CAS leases — no inbound deployment socket required.</p>
             <ul class="layer-chips">
@@ -661,7 +662,7 @@
         <li class="layer-row reveal" data-accent="green">
           <div class="layer-index"><span>05</span><small>Store</small></div>
           <div class="layer-copy">
-            <div class="layer-title"><h3>MonoFS</h3><span class="layer-tag">Go / C / TS · 247 test suites</span></div>
+            <div class="layer-title"><h3>MonoFS</h3><span class="layer-tag">Go / C / TS · 250 test files</span></div>
             <p class="layer-tagline">HRW-sharded virtual monorepo, OCI registry, Zoekt search, and telemetry logengine.</p>
             <p>Separates metadata (<code>Pebble</code> on <code>monofs-server</code>), encrypted object content (<code>ChaCha20-Poly1305</code> <code>packager</code> archives via <code>monofs-fetcher</code>), and coordination (<code>monofs-router</code>). Clients compute weighted Rendezvous hashing locally to read directly from storage nodes (<code>56.3k meta ops/s</code>, <code>15.1k read ops/s</code>) via FUSE or <code>--headless</code> NutsDB overlay, while hosting Guardian namespaces, <code>sqlagregator</code>, Bazel cache, and Doctor Parquet+Bluge chunks.</p>
             <ul class="layer-chips">
@@ -913,7 +914,7 @@
           </div>
         </li>
       </ol>
-      <p class="changelog-foot reveal">Inspect every repository and commit in <a href="/systems/">the 17-repo directory</a> or on <a href="https://github.com/radryc" target="_blank" rel="noopener">github.com/radryc</a>.</p>
+      <p class="changelog-foot reveal">Inspect every repository and commit in <a href="/systems/">the 13-repo directory</a> or on <a href="https://github.com/radryc" target="_blank" rel="noopener">github.com/radryc</a>.</p>
     </div>
   </section>
 
@@ -1012,7 +1013,7 @@
 <span class="tok-cmd">curl</span> -s http://agent:8090/api/health
 <span class="tok-cmd">curl</span> -s http://nightwatch:8091/healthz
 
-<span class="tok-comment"># Otto routes 50+ live cluster tools behind confirm=true; Steve stays workspace-only</span>
+<span class="tok-comment"># Otto routes 53 live cluster tools behind confirm=true; Steve stays workspace-only</span>
 <span class="tok-comment"># Nightwatch polls Doctor Sentinel every 30s and logs to a hash-chained SQLite ledger</span></code></pre>
           </div>
 
@@ -1075,7 +1076,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
         <div class="compare-row" role="row">
           <span role="cell">Assistance</span>
           <span role="cell">Copy-pasting redacted dashboards into a generic LLM tab</span>
-          <span role="cell"><strong>Agent</strong> — 50+ live tools, <code>confirm=true</code> mutation gates, workspace-confined Steve diffs, shadow Nightwatch receipts</span>
+          <span role="cell"><strong>Agent</strong> — 53 live tools, <code>confirm=true</code> mutation gates, workspace-confined Steve diffs, shadow Nightwatch receipts</span>
         </div>
         <div class="compare-row" role="row">
           <span role="cell">Truth &amp; ACLs</span>
@@ -1146,7 +1147,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
       <div class="faq-grid">
         <article class="faq-item reveal">
           <h3>What is Strata?</h3>
-          <p>Strata is an open-source, self-hosted infrastructure platform spanning 13 public repositories (734 test files). Five engines — MonoFS, Guardian, Doctor, LB-Edge, and Agent — share one storage and control fabric so source code, desired state, traffic, telemetry, and assistance keep the same context.</p>
+          <p>Strata is an open-source, self-hosted infrastructure platform spanning 13 public repositories (742 test files). Five engines — MonoFS, Guardian, Doctor, LB-Edge, and Agent — share one storage and control fabric so source code, desired state, traffic, telemetry, and assistance keep the same context.</p>
         </article>
         <article class="faq-item reveal">
           <h3>What are the five engines in Strata?</h3>
@@ -1193,7 +1194,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
           <p>Strata is pre-1.0 and maintained by one developer (<a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>). FUSE is a practical POSIX subset, LB-Edge is L4 TCP only, failed applies record rollback metadata rather than reversing automatically, and you own upgrades and on-call.</p>
         </article>
       </div>
-      <p class="faq-foot reveal">Want deeper detail? Explore <a href="/architecture/">Architecture</a>, <a href="/systems/">13 Systems</a>, <a href="/benchmarks/">Benchmarks</a>, or <a href="/security/">Security</a>.</p>
+      <p class="faq-foot reveal">Want deeper detail? Explore <a href="/architecture/">Architecture</a>, <a href="/systems/">13 Systems</a>, <a href="/capabilities/">Product Capabilities</a>, <a href="/benchmarks/">Benchmarks</a>, or <a href="/security/">Security</a>.</p>
     </div>
   </section>
 
@@ -1228,6 +1229,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
         <div class="cta-actions reveal">
           <a class="btn btn-primary" href="https://github.com/radryc/strata" target="_blank" rel="noopener">Star &amp; Browse on GitHub <span class="btn-arrow" aria-hidden="true">↗</span></a>
           <a class="btn btn-ghost" href="/benchmarks/">Benchmark Lab <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/capabilities/">Product Capabilities <span class="btn-arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="/systems/">All 13 Repositories <span class="btn-arrow" aria-hidden="true">→</span></a>
         </div>
         <p class="cta-small reveal">stratasre.com · <a href="mailto:radryc@sretoolhub.com">radryc@sretoolhub.com</a> · Apache-2.0</p>
@@ -1279,7 +1281,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://www.linkedin.com/in/radek-ryckowski/" target="_blank" rel="noopener">Radosław Ryckowski</a> (<a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>). 13 public repositories · 5 connected planes · 734 test files.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://www.linkedin.com/in/radek-ryckowski/" target="_blank" rel="noopener">Radosław Ryckowski</a> (<a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>). 13 public repositories · 5 connected planes · 742 test files.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
@@ -1287,6 +1289,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
         <a href="/">Overview</a>
         <a href="/architecture/">Architecture</a>
         <a href="/systems/">13 Repositories</a>
+        <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
         <a href="/security/">Security &amp; Privacy</a>
         <a href="#quickstart">Local Bootstrap</a>
@@ -1312,7 +1315,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-23">last updated 23 Nov 2026</time></span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-29">last updated 29 Nov 2026</time></span>
     <span class="footer-status"><i></i> Built in public · 13 repos · @radryc</span>
   </div>
 </footer>

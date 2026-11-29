@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Product Capabilities — Strata</title>
+<meta name="description" content="Feature-level inventory of the five Strata core planes: MonoFS monorepo + tracing backend + Bazel workers, Guardian image builds + intents, Doctor automated SLOs + probers + custom alert delivery, LB-Edge L4 routing, and Agent's two modes.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="radryc">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<link rel="canonical" href="https://stratasre.com/capabilities/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Strata">
+<meta property="og:url" content="https://stratasre.com/capabilities/">
+<meta property="og:title" content="Core Product Capabilities — Strata">
+<meta property="og:description" content="What each Strata core plane actually ships: monorepo + tracing in MonoFS, image builds + intents in Guardian, SLOs/probers/delivery in Doctor, L4 routing in LB-Edge, and two modes in Agent.">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Core Product Capabilities — Strata">
+<meta name="twitter:description" content="5 core planes, one capability surface: MonoFS tracing backend, Guardian image builds, Doctor SLOs + probers, LB-Edge L4 routing, Agent's two modes.">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/theme.js?v=2026-11-23a"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2026-11-29c">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Strata Core Product Capabilities — Feature Inventory Across Five Planes",
+  "description": "Feature-level inventory of the five Strata core planes: MonoFS, Guardian, Doctor, LB-Edge, and Agent.",
+  "url": "https://stratasre.com/capabilities/",
+  "dateModified": "2026-11-29",
+  "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
+  "publisher": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Strata home">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6Z"/>
+        <path d="m3.6 7 8.4 4.7L20.4 7M12 11.7v9.7"/>
+      </svg>
+      <span class="brand-word">STRATA</span>
+      <span class="brand-sub">/ OSS</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/">Overview</a>
+      <a href="/architecture/">Architecture</a>
+      <a href="/systems/">Systems</a>
+      <a href="/capabilities/" aria-current="page">Capabilities</a>
+      <a href="/benchmarks/">Benchmarks</a>
+      <a href="/security/">Security</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+        <svg class="theme-icon theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+        </svg>
+        <svg class="theme-icon theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
+        </svg>
+      </button>
+      <a class="btn btn-ghost btn-sm nav-github" href="https://github.com/radryc/strata" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="subhero" id="top">
+    <div class="hero-aurora" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Overview</a><span aria-hidden="true">/</span><span>Capabilities</span>
+      </nav>
+      <p class="eyebrow"><span class="pulse-dot"></span> Core-plane capability inventory</p>
+      <h1>What each core product<br><span class="grad">actually ships.</span></h1>
+      <p class="subhero-lead">Five core planes — store, deploy, observe, traffic, and assist — described by capability rather than intent. Every card ends with the boundary that makes the claim falsifiable.</p>
+
+      <div class="subhero-stats">
+        <div class="subhero-stat">
+          <b>5</b>
+          <span>Core products</span>
+        </div>
+        <div class="subhero-stat">
+          <b>5</b>
+          <span>Connected planes</span>
+        </div>
+        <div class="subhero-stat">
+          <b>5</b>
+          <span>Guardian pushers</span>
+        </div>
+        <div class="subhero-stat">
+          <b>53</b>
+          <span>Agent tools</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="subnav-wrap">
+    <div class="wrap">
+      <nav class="subnav" aria-label="Capability sections">
+        <a href="#matrix" class="is-active">Matrix</a>
+        <a href="#monofs">MonoFS</a>
+        <a href="#guardian">Guardian</a>
+        <a href="#doctor">Doctor</a>
+        <a href="#lb-edge">LB-Edge</a>
+        <a href="#agent">Agent</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- CAPABILITY MATRIX -->
+  <section class="section" id="matrix">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">Core-plane inventory</p>
+          <h2 class="reveal">Five planes.<br><span class="dim">One surface.</span></h2>
+        </div>
+        <p class="section-lead reveal">Each row names the primary deliverable, what runs without an operator, what it exposes for diagnosis, and the control that constrains it. Deep dives below add the concrete commands and formats.</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Core capability</th>
+              <th>Automation</th>
+              <th>Observability</th>
+              <th>Governance &amp; interfaces</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-highlight">
+              <td><strong>MonoFS</strong><br><span class="repo-loc">Store</span></td>
+              <td>Virtual monorepo, telemetry backend &amp; AI-ready interfaces</td>
+              <td>Workspace push/PR, auto-refresh, auto-push, CI &amp; Bazel workers</td>
+              <td>Logs, metrics and traces queryable with SQL and fast search</td>
+              <td>OIDC + OWNERS/CODEOWNERS, partition-scoped authz, hash-chained audit WAL</td>
+            </tr>
+            <tr class="is-highlight">
+              <td><strong>Guardian</strong><br><span class="repo-loc">Deploy</span></td>
+              <td>Intent/asset DAG control plane</td>
+              <td>Image build → push → stamp, reconcile loops, rollout/rollback</td>
+              <td>Asset/partition health, drift states, Probe assets, audit trail</td>
+              <td>Five pushers, compiled policy, immutable archive</td>
+            </tr>
+            <tr class="is-highlight">
+              <td><strong>Doctor</strong><br><span class="repo-loc">Observe</span></td>
+              <td>OTLP backend + SLO/alert engine</td>
+              <td>Auto-SLO discovery, burn-rate rules, retrying delivery outbox</td>
+              <td>PromQL/LogQL/TraceQL/SQL, dashboards, incidents, postmortems</td>
+              <td>Pre-WAL HMAC tokenization, per-partition routing and quotas</td>
+            </tr>
+            <tr class="is-highlight">
+              <td><strong>LB-Edge</strong><br><span class="repo-loc">Traffic</span></td>
+              <td>L4 registry + TCP proxy</td>
+              <td>2s snapshot sync, port allocation, breaker + drain</td>
+              <td>Prometheus metrics, service dashboard, backend health</td>
+              <td>Bearer token, annotation-driven intent, PROXY v1</td>
+            </tr>
+            <tr class="is-highlight">
+              <td><strong>Agent</strong><br><span class="repo-loc">Assist</span></td>
+              <td>Otto + Steve assistant</td>
+              <td>Persona routing, triage/crew flows, Nightwatch polling</td>
+              <td>OTLP traces, evidence ledger, incident correlation</td>
+              <td><code>confirm=true</code> approval, shadow-only Nightwatch, OIDC scopes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONOFS -->
+  <section class="section" id="monofs">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">01 · MonoFS · Store plane</p>
+          <h2 class="reveal">One workspace for code,<br><span class="dim">telemetry &amp; builds.</span></h2>
+        </div>
+        <p class="section-lead reveal">MonoFS gives teams one place to work across repositories, keep observability data close to the code, and run dependency and build tooling without bolting on separate systems. It is also built to be read by AI: assistants get scoped access to code, search, and telemetry — with the same partition boundaries, approval paths, and audit trail as their human operators.</p>
+      </div>
+
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="green">
+          <span class="spec-kicker">Monorepo &amp; repo lifecycle</span>
+          <h3>One workspace, many repositories</h3>
+          <p>Work across every repository from one tree instead of cloning, syncing, and switching between checkouts.</p>
+          <ul class="spec-list">
+            <li><strong>Bring code in:</strong> connect Git or HTTP sources, or let Guardian register a partition and its repositories automatically. Files and metadata become part of the same workspace.</li>
+            <li><strong>Work normally:</strong> browse, search, read, edit, and diff files as a local filesystem — or run headless in a container or CI job without host kernel changes.</li>
+            <li><strong>Ship changes:</strong> stage and commit per repository, then push the set as pull or merge requests with reviewers.</li>
+            <li><strong>Fail safely:</strong> if one repository in a multi-repository push fails, the failed commits are reverted cleanly instead of being left partial or force-pushed.</li>
+            <li><strong>Stay current:</strong> upstream changes can refresh automatically, and committed work can auto-push without a manual step.</li>
+            <li><strong>Pick the access path:</strong> mounted filesystem for developers, headless session for automation, native kernel client for kernel-level access.</li>
+            <li><strong>AI-ready:</strong> assistants can search repositories, read files, and query telemetry through scoped interfaces; partition boundaries and approval paths apply to them exactly as they do to people, and generated changes arrive as normal reviewable commits.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="green">
+          <span class="spec-kicker">Telemetry, dependencies &amp; builds</span>
+          <h3>Observability and build tooling in the same place</h3>
+          <p>Store and query telemetry next to the code, understand how Go modules depend on each other, and run Bazel and CI work without a separate build stack.</p>
+          <ul class="spec-list">
+            <li><strong>Tracing backend:</strong> accept logs, metrics, and traces from services and keep them queryable alongside the repositories they describe.</li>
+            <li><strong>Query it:</strong> SQL over logs, metrics, and traces, trace lookup from the CLI, and search across large volumes — enough context for deep analysis without exporting data to another system.</li>
+            <li><strong>Analytics with boundaries:</strong> reads are filtered by the caller’s partition scope, so assistants and analysts can dig deep without widening access.</li>
+            <li><strong>Control retention:</strong> each partition keeps data for as long as its policy allows, then expires it automatically.</li>
+            <li><strong>Understand dependencies:</strong> discover Go module imports, produce a lockfile, and flag dependency cycles before they break a build.</li>
+            <li><strong>Run Bazel at scale:</strong> a shared remote cache speeds up builds, and CI workers execute Bazel and other pipeline jobs and report results.</li>
+            <li><strong>Generate build files:</strong> produce Bazel workspace and BUILD files for repositories that are migrating.</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="fine-print reveal">Boundary: the mounted client needs FUSE support on the host; the headless session is the fallback where it is unavailable. The Bazel cache is a separate component and is not part of the default local stack. The registry listener has no application authentication by default, so read <a href="/security/">the security page</a> before exposing it. Repo map: <a href="/systems/#monofs">MonoFS</a> · numbers: <a href="/benchmarks/#throughput">throughput</a>.</p>
+    </div>
+  </section>
+
+  <!-- GUARDIAN -->
+  <section class="section" id="guardian">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">02 · Guardian · Deploy plane</p>
+          <h2 class="reveal">Build images,<br><span class="dim">then apply intents.</span></h2>
+        </div>
+        <p class="section-lead reveal">Guardian turns source into tagged images, then keeps the running system matched to the desired state across five providers.</p>
+      </div>
+
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="cyan">
+          <span class="spec-kicker">Image builds</span>
+          <h3>From image definition to a stamped tag</h3>
+          <p>Describe the image once, then build, push, and promote it with tags that always carry the same version, commit, and build time.</p>
+          <ul class="spec-list">
+            <li><strong>Declare:</strong> describe the repository, Dockerfile, build context, build arguments, target, platforms, and dependencies once, in the repo or beside the deployment.</li>
+            <li><strong>Build:</strong> build locally or in the cluster, stream the logs, and verify the image exists before deploying it.</li>
+            <li><strong>Promote:</strong> build, push, stamp, then release; stamping updates the image reference the service actually deploys.</li>
+            <li><strong>No drift:</strong> every command uses the same build, push, and stamp logic, so tags and arguments cannot diverge.</li>
+            <li><strong>Fail closed:</strong> an unresolvable tag is an error, never a silent <code>latest</code> fallback; registry login uses the platform’s normal credentials.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="cyan">
+          <span class="spec-kicker">Intents &amp; reconciliation</span>
+          <h3>Typed assets with drift and rollback</h3>
+          <p>Describe the desired state in YAML; Guardian works out the dependency order, applies it under a lease, and archives every change.</p>
+          <ul class="spec-list">
+            <li><strong>Asset catalog:</strong> Compute, ImageBuild, CDKStack, SQLDatabase, Volume, Config, Network, Secret, LoadBalancer, TraefikRoute, ObjectStore, Observability, Probe, K8sResource.</li>
+            <li><strong>Safe changes:</strong> standard intents check the target before applying; observed intents report AWS state without ever mutating it.</li>
+            <li><strong>Pushers:</strong> GCP (OpenTofu + Cloud Asset Inventory), AWS (CDK/CloudFormation), Kubernetes, Docker, and the in-process local driver.</li>
+            <li><strong>Forge:</strong> discovers workloads, authors partition manifests and assets, validates offline, and submits through MonoFS as a reviewed PR; it never writes Guardian state.</li>
+            <li><strong>GitOps:</strong> <code>.guardian/config.yaml</code> plus <code>guardianctl repo add/sync/notify</code>; virtual sets and sticky exclusions survive manifest reconciles.</li>
+            <li><strong>Secrets &amp; probes:</strong> provider-agnostic <code>compute.secretMounts</code> resolve to K8s Secrets, GCP Secret Manager, or AWS task secrets; <code>Probe</code> assets feed Doctor’s SLO engine.</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="fine-print reveal">Boundary: Guardian has no database of its own — partitions, intents, queues, state, and archives live in MonoFS. <code>image build</code> resolves build args in file order, not as a DAG. AWS observed intents are report-only. Rollout revisions preserve the pushed manifest for retry, but rollback is an explicit operator action. Repo map: <a href="/systems/#guardian">Guardian</a> · controls: <a href="/security/">RBAC &amp; mTLS</a>.</p>
+    </div>
+  </section>
+
+  <!-- DOCTOR -->
+  <section class="section" id="doctor">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">03 · Doctor · Observe plane</p>
+          <h2 class="reveal">Automated SLOs,<br><span class="dim">probers &amp; delivery.</span></h2>
+        </div>
+        <p class="section-lead reveal">Doctor turns telemetry into objectives, objectives into burn-rate alerts, and alerts into notifications through a receiver system you can extend without forking.</p>
+      </div>
+
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="amber">
+          <span class="spec-kicker">Automated SLOs &amp; synthetic probers</span>
+          <h3>Objectives from probes and RED metrics</h3>
+          <p>Define an objective and Doctor keeps score, warns before the error budget is gone, and routes burn alerts through the same silences, receivers, and incidents as any other alert.</p>
+          <ul class="spec-list">
+            <li><strong>Four SLI kinds:</strong> <code>probe_availability</code>, <code>http_errors</code>, <code>http_latency</code>, and <code>custom_ratio</code> with user-supplied good and valid expressions.</li>
+            <li><strong>Defaults:</strong> 99% objective over 28 days; fast burn 1h / 14.4× / 2m → critical, slow burn 6h / 6× / 15m → warning, each with keep-firing.</li>
+            <li><strong>States:</strong> <code>healthy</code>, <code>fast_burn</code>, <code>slow_burn</code>, <code>exhausted</code>, <code>no_data</code>, <code>paused</code>, <code>error</code>; missing data never counts as a failure.</li>
+            <li><strong>Auto-discovery:</strong> probe results and request metrics become SLO suggestions; explicit probes can create availability SLOs automatically, and dismissed suggestions stay dismissed.</li>
+            <li><strong>Probers:</strong> Guardian probes — HTTP, TCP, DNS, TLS, gRPC, or a synthetic journey — surface with pass/fail/stale status, duration, failure reason, and links to the matching logs and traces.</li>
+            <li><strong>Management:</strong> define and edit SLOs from the UI, the <code>doctor-slo</code> CLI, or the API, with separate read and write permissions.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="amber">
+          <span class="spec-kicker">Custom alert delivery</span>
+          <h3>Receivers as pluggable transport adapters</h3>
+          <p>Alerts and incidents share one delivery queue, and each channel receives a message shaped for its own format.</p>
+          <ul class="spec-list">
+            <li><strong>Reliable delivery:</strong> every alert is normalized, fingerprinted, deduplicated, routed, and retried from an outbox until the channel accepts it.</li>
+            <li><strong>Eight built-ins:</strong> generic webhook, Slack, Microsoft Teams, Zoom Team Chat, GoAlert, PagerDuty Events v2, Android webhook, and FCB (<code>fcm-bridge</code> / FCM topic).</li>
+            <li><strong>Add a channel:</strong> implement a small transport interface and register it, or point the generic webhook at your service — no fork required.</li>
+            <li><strong>Generic webhook:</strong> raw alert JSON for alerts, incident objects for incidents, optional per-kind body templates, HMAC signing, and URLs resolved from environment variables.</li>
+            <li><strong>Per-partition routing:</strong> alert labels override the partition receiver, which overrides the global default.</li>
+            <li><strong>Incidents:</strong> alert sets become incidents with ack/mitigate/resolve states and agent-assisted postmortems; Grafana reads alerts through the Alertmanager v2 subset.</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="fine-print reveal">Boundary: delivery is at-least-once, not exactly-once. Alertmanager-managed silences are read-only through Doctor. <code>delivery: native</code> means CloudWatch SNS or Alertmanager owns delivery and Sentinel only imports and presents the alert. Private or loopback webhook targets are rejected unless explicitly allowed. Repo map: <a href="/systems/#doctor">Doctor</a> · numbers: <a href="/benchmarks/#throughput">query &amp; ingest</a>.</p>
+    </div>
+  </section>
+
+  <!-- LB EDGE -->
+  <section class="section" id="lb-edge">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">04 · LB-Edge · Traffic plane</p>
+          <h2 class="reveal">L4 registry,<br><span class="dim">TCP proxy, zero state.</span></h2>
+        </div>
+        <p class="section-lead reveal">A decoupled control plane publishes service intent; the proxy opens listeners on demand and balances connections without a database or a full service-mesh control plane.</p>
+      </div>
+
+      <article class="spec-card reveal" data-accent="blue">
+        <span class="spec-kicker">Registry · proxy · Kubernetes agent</span>
+        <h3>Intent-driven TCP load balancing</h3>
+        <ul class="spec-list">
+          <li><strong>Registry:</strong> producers register services and external ports; consumers read a snapshot, a health endpoint, and a dashboard. Ports are allocated from a configured range unless pinned.</li>
+          <li><strong>Proxy:</strong> syncs the snapshot every 2 seconds, opens and closes listeners by external port, and round-robins across healthy backends.</li>
+          <li><strong>Resilience:</strong> three consecutive dial failures trip a passive breaker; draining backends stop receiving new connections and are removed at zero active connections.</li>
+          <li><strong>Kubernetes intent:</strong> <code>lb k8s-agent</code> watches Endpoints and honors <code>guardian.intent/expose</code>, <code>account</code>, <code>service-name</code>, and <code>external-port</code>, matching multi-port Services to the correct Endpoints port.</li>
+          <li><strong>Transports:</strong> optional PROXY protocol v1, static <code>LB_BOOTSTRAP</code> routes for existing systems, and Prometheus metrics on <code>:9090</code> (standalone) or <code>:19090</code> (edge).</li>
+        </ul>
+        <p style="margin-top: 14px; color: var(--faint); font-size: 11.5px; line-height: 1.55;">Boundary: <code>lb-edge</code> auth is not fail-closed by default; set <code>LB_REGISTRY_TOKEN</code> or <code>-auth-token</code>. State is a pull snapshot, not a streaming xDS control plane, so convergence is bounded by the sync interval. Repo map: <a href="/systems/#lb-edge">LB-Edge</a> · numbers: <a href="/benchmarks/#throughput">14.3k ops/s</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- AGENT -->
+  <section class="section" id="agent">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">05 · Agent · Assist plane</p>
+          <h2 class="reveal">Two modes:<br><span class="dim">interactive and shadow.</span></h2>
+        </div>
+        <p class="section-lead reveal">The same image runs an approval-gated assistant for operators and a read-only Nightwatch worker that investigates alerts without an action executor.</p>
+      </div>
+
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="violet">
+          <span class="spec-kicker">Mode 1 · Interactive</span>
+          <h3>Otto for operations, Steve for code</h3>
+          <p>Persona routing decides who answers; both share the tool loop, the approval gate, and the MonoFS workspace.</p>
+          <ul class="spec-list">
+            <li><strong>Otto (SRE):</strong> drives the shared 53-tool catalog across Guardian, Doctor, MonoFS, and LB-Edge; infrastructure mutations require <code>confirm=true</code>.</li>
+            <li><strong>Steve (software):</strong> confined to the MonoFS overlay workspace — search, read, write, diff, commit and push — and blocked from mutating infrastructure.</li>
+            <li><strong>Routing:</strong> explicit <code>@otto</code> and <code>@steve</code>, keyword votes, sticky follow-up handling, and a local-model classifier.</li>
+            <li><strong>Flows:</strong> <code>triage</code> (TelemetryHound + TopologyAuditor → Otto verdict), <code>crew_collab</code> (triage + SoftwareSteve), and <code>code_fix</code> (Steve only).</li>
+            <li><strong>Approval gate:</strong> a mutation raises an approval request and nothing executes until a human approves it; the tool then re-runs with explicit confirmation.</li>
+            <li><strong>LLM modes:</strong> <code>local</code> (default in-cluster llama.cpp), <code>external</code> (OpenAI-compatible provider), and <code>hybrid</code> (local-first with escalation); Steve can use OpenCode.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="violet">
+          <span class="spec-kicker">Mode 2 · Nightwatch shadow</span>
+          <h3>Investigate and recommend, never execute</h3>
+          <p>A separate FastAPI app in its own partition polls Sentinel, correlates incidents, and records evidence in an append-only ledger.</p>
+          <ul class="spec-list">
+            <li><strong>Deployment:</strong> a separate worker from the same image, running in its own partition.</li>
+            <li><strong>Loop:</strong> polls Sentinel every 30 seconds (configurable), correlates related alerts in a configurable window, and collects evidence.</li>
+            <li><strong>Output:</strong> findings, observability improvements, and recommendations written to a hash-chained SQLite ledger with configurable retention.</li>
+            <li><strong>Escalation:</strong> confidence and time thresholds can hand a case to a human or create a proposal session, but there is no action executor.</li>
+            <li><strong>Visibility:</strong> the interactive backend proxies Nightwatch reads only and forwards the signed-in user’s Doctor partition scope as <code>X-Nightwatch-Partition-Access</code>.</li>
+            <li><strong>Auth:</strong> OIDC authorization code + PKCE, device flow, and a machine identity fallback, shared across Guardian, Doctor, MonoFS, and Nightwatch.</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="fine-print reveal">Boundary: Nightwatch is forced into shadow mode; it has no action executor. Pending approvals are process-local and not persisted across restarts. Terminal mode (<code>AGENT_TERMINAL_ENABLED=true</code>) is an interactive shell and is not approval-gated, so treat the backend as a trusted deployment boundary. Repo map: <a href="/systems/#agent">Agent</a> · controls: <a href="/security/">OIDC &amp; approval</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="next">
+    <div class="wrap">
+      <div class="cta-actions reveal" style="justify-content: flex-start;">
+        <a class="btn btn-primary" href="/systems/">Inspect the repository map <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/benchmarks/">Read the measured numbers <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/security/">Review the security model <span class="btn-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Strata home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6Z"/>
+          <path d="m3.6 7 8.4 4.7L20.4 7M12 11.7v9.7"/>
+        </svg>
+        <span class="brand-word">STRATA</span>
+        <span class="brand-sub">/ OSS</span>
+      </a>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 13 public repositories · 5 connected planes · 742 test files.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <div>
+        <span class="footer-head">Hub Pages</span>
+        <a href="/">Overview</a>
+        <a href="/architecture/">Architecture</a>
+        <a href="/systems/">13 Repositories</a>
+        <a href="/capabilities/">Capabilities</a>
+        <a href="/benchmarks/">Benchmark Lab</a>
+        <a href="/security/">Security &amp; Privacy</a>
+        <a href="/#quickstart">Local Bootstrap</a>
+      </div>
+      <div>
+        <span class="footer-head">Core Planes</span>
+        <a href="https://github.com/radryc/strata" target="_blank" rel="noopener">Strata Umbrella</a>
+        <a href="https://github.com/radryc/monofs" target="_blank" rel="noopener">MonoFS</a>
+        <a href="https://github.com/radryc/guardian" target="_blank" rel="noopener">Guardian</a>
+        <a href="https://github.com/radryc/doctor" target="_blank" rel="noopener">Doctor</a>
+        <a href="https://github.com/radryc/lb" target="_blank" rel="noopener">LB-Edge</a>
+        <a href="https://github.com/radryc/agent" target="_blank" rel="noopener">Agent</a>
+      </div>
+      <div>
+        <span class="footer-head">Primitives &amp; Tools</span>
+        <a href="https://github.com/radryc/sqlagregator" target="_blank" rel="noopener">sqlagregator</a>
+        <a href="https://github.com/radryc/cfg" target="_blank" rel="noopener">cfg</a>
+        <a href="https://github.com/radryc/kvs" target="_blank" rel="noopener">kvs (Raft KV)</a>
+        <a href="https://github.com/radryc/packager" target="_blank" rel="noopener">packager</a>
+        <a href="https://github.com/radryc/tlsx" target="_blank" rel="noopener">tlsx (SPIFFE mTLS)</a>
+        <a href="https://github.com/radryc?tab=repositories" target="_blank" rel="noopener">all public repos ↗</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-29">last updated 29 Nov 2026</time></span>
+    <span class="footer-status"><i></i> Built in public · 13 repos · @radryc</span>
+  </div>
+</footer>
+
+<script src="/assets/app.js?v=2026-11-24a" defer></script>
+</body>
+</html>

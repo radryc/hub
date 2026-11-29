@@ -152,6 +152,8 @@ code, pre { font-family: var(--mono); }
   background: var(--strata-hover);
   color: var(--ink);
   font-size: .86em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; }
@@ -504,6 +506,9 @@ h2 {
 }
 
 .section-head.split .section-lead { margin-bottom: 4px; }
+
+/* The micro-benchmark heading is long; keep it to two lines beside the lead. */
+#micro .section-head h2 { font-size: clamp(32px, 3.6vw, 52px); }
 
 .section-lead {
   max-width: 640px;
@@ -3377,6 +3382,13 @@ html[data-theme="daylight"] .tok-str { color: #34d399; }
   .answer-facts div:nth-child(n+3) { padding-top: 18px; }
   .layer-row { grid-template-columns: 76px minmax(0, 1fr); gap: 30px; }
   .layer-art { display: none; }
+}
+
+@media (max-width: 1120px) and (min-width: 901px) {
+  .nav-inner { gap: 12px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 8px 7px; font-size: 12px; }
+  .nav-github { display: none; }
 }
 
 @media (max-width: 900px) {

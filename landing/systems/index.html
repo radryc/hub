@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>13 Repositories &amp; Systems — Strata</title>
-<meta name="description" content="Explore all 13 public Apache-2.0 Strata repositories (734 test suites) across Go, TypeScript, Python, Protobuf, and C — plus byte layouts and state machines.">
+<meta name="description" content="Explore all 13 public Apache-2.0 Strata repositories (742 test files) across Go, TypeScript, Python, Protobuf, and C — plus byte layouts and state machines.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
@@ -18,14 +18,14 @@
 <meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="13 Repositories &amp; Systems — Strata">
-<meta name="twitter:description" content="13 public Apache-2.0 repositories and 734 test suites across 5 connected planes built by @radryc.">
+<meta name="twitter:description" content="13 public Apache-2.0 repositories and 742 test files across 5 connected planes built by @radryc.">
 <meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=2026-11-23a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-11-24a">
+<link rel="stylesheet" href="/assets/style.css?v=2026-11-29c">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -34,7 +34,7 @@
   "headline": "Strata 13 Public Repositories & Subsystem Deep Dives",
   "description": "Codebase inventory, language breakdown, state machines, and binary layouts across all 13 public Strata repositories.",
   "url": "https://stratasre.com/systems/",
-  "dateModified": "2026-11-23",
+  "dateModified": "2026-11-29",
   "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
   "publisher": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" }
 }
@@ -61,6 +61,7 @@
       <a href="/">Overview</a>
       <a href="/architecture/">Architecture</a>
       <a href="/systems/" aria-current="page">Systems</a>
+      <a href="/capabilities/">Capabilities</a>
       <a href="/benchmarks/">Benchmarks</a>
       <a href="/security/">Security</a>
       <a href="/#about">About</a>
@@ -94,7 +95,7 @@
       </nav>
       <p class="eyebrow"><span class="pulse-dot"></span> 13 public engineering repositories + hub</p>
       <h1>Every repo, engine,<br><span class="grad">and byte layout.</span></h1>
-      <p class="subhero-lead">Strata spans 13 public Apache-2.0 repositories written in Go, TypeScript, Python, Protobuf, and C across 5 connected planes and 734 test suites.</p>
+      <p class="subhero-lead">Strata spans 13 public Apache-2.0 repositories written in Go, TypeScript, Python, Protobuf, and C across 5 connected planes and 742 test files.</p>
 
       <div class="subhero-stats">
         <div class="subhero-stat">
@@ -102,8 +103,8 @@
           <span>Public Apache-2.0 repos</span>
         </div>
         <div class="subhero-stat">
-          <b>734</b>
-          <span>Test suites (unit · race · chaos)</span>
+          <b>742</b>
+          <span>Test files (unit · race · chaos)</span>
         </div>
         <div class="subhero-stat">
           <b>5</b>
@@ -179,7 +180,7 @@
           <p class="repo-desc">HRW-sharded virtual monorepo (FUSE &amp; headless NutsDB overlay), Pebble metastore, Zoekt search, OCI v2 registry, Bazel AC/CAS, CI pipeline workers, and Parquet+Bluge telemetry logengine.</p>
           <div class="repo-meta"><span>Go</span><span>C</span><span>Protobuf</span><span>TS</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">247 test suites</span>
+            <span class="repo-loc">250 test files</span>
             <a class="repo-link" href="https://github.com/radryc/monofs" target="_blank" rel="noopener">monofs ↗</a>
           </div>
         </article>
@@ -189,7 +190,7 @@
           <p class="repo-desc">Zero-DB declarative control plane compiling partition/intent/asset DAGs into CAS queues, reconciled by pull-based GCP (OpenTofu), AWS (CDK), K8s, Docker, and local pushers.</p>
           <div class="repo-meta"><span>Go</span><span>TypeScript</span><span>CAS DAG</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">223 test suites</span>
+            <span class="repo-loc">224 test files</span>
             <a class="repo-link" href="https://github.com/radryc/guardian" target="_blank" rel="noopener">guardian ↗</a>
           </div>
         </article>
@@ -199,17 +200,17 @@
           <p class="repo-desc">Pre-WAL privacy OTLP backend, PromQL/LogQL/TraceQL/SQL query surface, Sentinel alert engine, leader-leased recording rules, and 50k-pusher / 150k-target federation controller.</p>
           <div class="repo-meta"><span>Go</span><span>TypeScript</span><span>OTLP</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">192 test suites</span>
+            <span class="repo-loc">196 test files</span>
             <a class="repo-link" href="https://github.com/radryc/doctor" target="_blank" rel="noopener">doctor ↗</a>
           </div>
         </article>
 
         <article class="repo-card reveal" data-filter-item="core">
           <div class="repo-head"><span class="repo-name">agent</span><span class="repo-cat">Core · Assist</span></div>
-          <p class="repo-desc">FastAPI + React platform assistant with Otto (SRE diagnostics + <code>confirm=true</code> mutations), Steve (MonoFS overlay diffs), 50+ tools, and Nightwatch shadow-mode SQLite ledger.</p>
+          <p class="repo-desc">FastAPI + React platform assistant with Otto (SRE diagnostics + <code>confirm=true</code> mutations), Steve (MonoFS overlay diffs), 53 tools, and Nightwatch shadow-mode SQLite ledger.</p>
           <div class="repo-meta"><span>Python</span><span>TypeScript</span><span>FastAPI</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">19 test suites</span>
+            <span class="repo-loc">19 test files</span>
             <a class="repo-link" href="https://github.com/radryc/agent" target="_blank" rel="noopener">agent ↗</a>
           </div>
         </article>
@@ -219,7 +220,7 @@
           <p class="repo-desc">Stateless L4 registry (<code>:15051</code>), TCP proxy (2s snapshot sync, passive 3-dial breaker, zero-conn drain), Kubernetes Endpoints agent with multi-port matching, and PROXY protocol v1.</p>
           <div class="repo-meta"><span>Go</span><span>Protobuf</span><span>L4 TCP</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">8 test suites</span>
+            <span class="repo-loc">8 test files</span>
             <a class="repo-link" href="https://github.com/radryc/lb" target="_blank" rel="noopener">lb ↗</a>
           </div>
         </article>
@@ -231,7 +232,7 @@
           <p class="repo-desc">Raft-replicated versioned KV store with optimistic concurrency, batch revisions, prefix-indexed <code>ListDir</code>, watch streams, hot/archive offload, and fail-closed audit logging.</p>
           <div class="repo-meta"><span>Go</span><span>Protobuf</span><span>Raft</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">9 test suites</span>
+            <span class="repo-loc">9 test files</span>
             <a class="repo-link" href="https://github.com/radryc/kvs" target="_blank" rel="noopener">kvs ↗</a>
           </div>
         </article>
@@ -241,7 +242,7 @@
           <p class="repo-desc">WORM Indexed-Tail archives (zstd + per-file nonce ChaCha20-Poly1305) with O(1) 2-request S3/GCS random access, <code>PathIndex</code> prefix dedup (5× RAM savings), and <code>PKGRv2</code> envelopes.</p>
           <div class="repo-meta"><span>Go</span><span>S3 · GCS · Local</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">8 test suites</span>
+            <span class="repo-loc">8 test files</span>
             <a class="repo-link" href="https://github.com/radryc/packager" target="_blank" rel="noopener">packager ↗</a>
           </div>
         </article>
@@ -251,7 +252,7 @@
           <p class="repo-desc">Two-tier versioned config store keeping the newest 5 SHAs in Raft KVS and compacting cold revisions into encrypted <code>packager</code> archives while retaining lightweight manifests.</p>
           <div class="repo-meta"><span>Go</span><span>KVS + Packager</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">1 test suite</span>
+            <span class="repo-loc">1 test file</span>
             <a class="repo-link" href="https://github.com/radryc/cfg" target="_blank" rel="noopener">cfg ↗</a>
           </div>
         </article>
@@ -262,7 +263,7 @@
           <p class="repo-desc">Two-phase federated SQL planner, endpoint selector with coverage-gap validation, pure-Go hash merge, and native drivers for DuckDB, ClickHouse, BigQuery, Omni, and Logs Insights.</p>
           <div class="repo-meta"><span>Go</span><span>6 sub-modules</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">14 test suites</span>
+            <span class="repo-loc">14 test files</span>
             <a class="repo-link" href="https://github.com/radryc/sqlagregator" target="_blank" rel="noopener">sqlagregator ↗</a>
           </div>
         </article>
@@ -272,7 +273,7 @@
           <p class="repo-desc">TypeScript CDK project deploying MonoFS (Router, Server, Fetcher), Guardian, ALB/NLB networking, Cognito SSO, and ECS Fargate observed pushers cleanly to AWS.</p>
           <div class="repo-meta"><span>TypeScript</span><span>CDK · ECS · ALB</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">10 test suites</span>
+            <span class="repo-loc">10 test files</span>
             <a class="repo-link" href="https://github.com/radryc/aws" target="_blank" rel="noopener">aws ↗</a>
           </div>
         </article>
@@ -293,7 +294,7 @@
           <p class="repo-desc">Hot-reloading TLS/mTLS toolkit shared by MonoFS, Guardian, Doctor, LB-Edge, and KVS: mtime leaf rotation without restarts, <code>VerifyPeerSPIFFE</code> URI SAN checks, and <code>tlsx</code> CLI.</p>
           <div class="repo-meta"><span>Go</span><span>SPIFFE mTLS</span></div>
           <div class="repo-foot">
-            <span class="repo-loc">3 test suites</span>
+            <span class="repo-loc">3 test files</span>
             <a class="repo-link" href="https://github.com/radryc/tlsx" target="_blank" rel="noopener">tlsx ↗</a>
           </div>
         </article>
@@ -316,7 +317,7 @@
     <div class="wrap">
       <div class="section-head split">
         <div>
-          <p class="eyebrow reveal">01 · MonoFS (247 test suites)</p>
+          <p class="eyebrow reveal">01 · MonoFS (250 test files)</p>
           <h2 class="reveal">Virtual monorepo &amp;<br><span class="dim">storage fabric.</span></h2>
         </div>
         <p class="section-lead reveal">Separates metadata (<code>monofs-server</code> Pebble DB), content (<code>monofs-fetcher</code> + Packager S3/GCS), and coordination (<code>monofs-router</code>) while embedding KVS, Zoekt, OCI v2, Bazel cache, and Doctor's logengine.</p>
@@ -348,7 +349,7 @@
     <div class="wrap">
       <div class="section-head split">
         <div>
-          <p class="eyebrow reveal">02 · Guardian (223 test suites)</p>
+          <p class="eyebrow reveal">02 · Guardian (224 test files)</p>
           <h2 class="reveal">Zero-DB intent<br><span class="dim">control plane.</span></h2>
         </div>
         <p class="section-lead reveal">Compiles YAML <code>Partition</code> and <code>Intent</code> manifests into dependency DAGs, detects drift, and dispatches tasks through CAS lease files with no inbound worker sockets.</p>
@@ -381,7 +382,7 @@
     <div class="wrap">
       <div class="section-head split">
         <div>
-          <p class="eyebrow reveal">03 · Doctor (192 test suites)</p>
+          <p class="eyebrow reveal">03 · Doctor (196 test files)</p>
           <h2 class="reveal">Privacy funnel &amp;<br><span class="dim">unified query API.</span></h2>
         </div>
         <p class="section-lead reveal">Ingests OTLP traces, logs, and metrics through a pre-WAL sanitization funnel into MonoFS logengine, paired with Sentinel alerting and 150k-target multi-cloud federation.</p>
@@ -405,12 +406,12 @@
     <div class="wrap">
       <div class="two-col">
         <article class="spec-card reveal" data-accent="violet">
-          <span class="spec-kicker">04 · Agent &amp; Nightwatch (19 test suites)</span>
+          <span class="spec-kicker">04 · Agent &amp; Nightwatch (19 test files)</span>
           <h3>Dual-persona tool loop &amp; shadow triage</h3>
-          <p>Routes turns between <strong>Otto</strong> (50+ live tools across Guardian/Doctor/MonoFS/LB-Edge behind <code>confirm=true</code>) and <strong>Steve</strong> (workspace-only diffs in MonoFS overlay, blocked from mutating infrastructure). Nightwatch runs read-only on <code>:8091</code>, polling Sentinel every 30s into an append-only hash-chained SQLite ledger.</p>
+          <p>Routes turns between <strong>Otto</strong> (53 live tools across Guardian/Doctor/MonoFS/LB-Edge behind <code>confirm=true</code>) and <strong>Steve</strong> (workspace-only diffs in MonoFS overlay, blocked from mutating infrastructure). Nightwatch runs read-only on <code>:8091</code>, polling Sentinel every 30s into an append-only hash-chained SQLite ledger.</p>
         </article>
         <article class="spec-card reveal" data-accent="blue" id="lb-edge">
-          <span class="spec-kicker">05 · LB-Edge (8 test suites)</span>
+          <span class="spec-kicker">05 · LB-Edge (8 test files)</span>
           <h3>Zero-DB L4 TCP routing &amp; passive breakers</h3>
           <p>Watches Kubernetes Endpoints annotations (<code>guardian.intent/expose</code>, <code>external-port</code>) via <code>k8s-agent</code>, selecting matching Service ports on multi-port Pods. The TCP proxy syncs <code>:18081/services</code> every 2s, trips a passive breaker after 3 dial failures, and drains removed backends cleanly to zero connections.</p>
         </article>
@@ -423,7 +424,7 @@
     <div class="wrap">
       <div class="section-head split">
         <div>
-          <p class="eyebrow reveal">06 · sqlagregator (14 test suites)</p>
+          <p class="eyebrow reveal">06 · sqlagregator (14 test files)</p>
           <h2 class="reveal">Two-phase<br><span class="dim">federated SQL.</span></h2>
         </div>
         <p class="section-lead reveal">A zero-driver core library (pulling only <code>yaml.v3</code>) with separate Go modules for each cloud dialect and pure-Go hash aggregation in the coordinator.</p>
@@ -457,13 +458,13 @@
 
       <div class="three-col">
         <article class="spec-card reveal" data-accent="green">
-          <span class="spec-kicker">kvs (9 test suites)</span>
+          <span class="spec-kicker">kvs (9 test files)</span>
           <h3>Raft versioned KV</h3>
           <p>Optimistic CAS, batch revisions, prefix-indexed <code>ListDir</code> (p95 <strong>0.27–0.72 ms</strong>), watches, hot/archive retention, and JSONL audit trails.</p>
         </article>
 
         <article class="spec-card reveal" data-accent="green">
-          <span class="spec-kicker">packager (8 test suites)</span>
+          <span class="spec-kicker">packager (8 test files)</span>
           <h3>Indexed-Tail O(1) archives</h3>
           <p>Retrieves any file from S3/GCS in 2–3 byte-range calls without scanning; <code>PathIndex</code> shrinks 100K file indexes from ~6.2 MB to ~1.2 MB; auto-skips zstd on 20+ pre-compressed formats.</p>
           <div class="byte-layout" aria-label="Packager Indexed-Tail binary layout">
@@ -474,7 +475,7 @@
         </article>
 
         <article class="spec-card reveal" data-accent="green">
-          <span class="spec-kicker">cfg (1 test suite)</span>
+          <span class="spec-kicker">cfg (1 test file)</span>
           <h3>Two-tier versioned config</h3>
           <p>Keeps newest 5 revisions hot in Raft KVS (<code>/cfg/&lt;app&gt;/current</code>) and compacts excess versions into encrypted <code>packager</code> cold archives while keeping directory manifests online.</p>
         </article>
@@ -491,7 +492,7 @@
       </div>
       <div class="two-col">
         <article class="spec-card reveal" data-accent="blue">
-          <span class="spec-kicker">tlsx (3 test suites) + compiled RBAC</span>
+          <span class="spec-kicker">tlsx (3 test files) + compiled RBAC</span>
           <h3>Zero-restart SPIFFE mTLS &amp; compiled ACLs</h3>
           <p><code>tlsx</code> reads <code>STRATA_TLS_*</code> across Go gRPC servers and Agent's Python backend, re-reading leaf certs on mtime changes and verifying SPIFFE URI SAN allowlists. Guardian compiles RBAC partition/log/trace/SQL/MonoFS grants from <code>base.yaml</code> into one runtime bundle.</p>
         </article>
@@ -501,6 +502,7 @@
           <p><code>k8s-top</code> exports Guardian-tagged pod/container OTLP metrics; <code>aws</code> deploys MonoFS + Guardian onto ECS Fargate via TypeScript CDK; <code>strata</code> provides single-command kind bootstrap and application onboarding workflows.</p>
         </article>
       </div>
+      <p class="fine-print reveal">This page maps the code and byte layouts. For the capability-level inventory behind each repository — MonoFS tracing/dependency/Bazel, Guardian image builds, Doctor SLOs and delivery, Agent’s two modes — read <a href="/capabilities/">Product Capabilities</a>.</p>
     </div>
   </section>
 </main>
@@ -516,7 +518,7 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 13 public repositories · 5 connected planes · 734 test files.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 13 public repositories · 5 connected planes · 742 test files.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
@@ -524,6 +526,7 @@
         <a href="/">Overview</a>
         <a href="/architecture/">Architecture</a>
         <a href="/systems/">13 Repositories</a>
+        <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
         <a href="/security/">Security &amp; Privacy</a>
         <a href="/#quickstart">Local Bootstrap</a>
@@ -549,7 +552,7 @@
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-23">last updated 23 Nov 2026</time></span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-29">last updated 29 Nov 2026</time></span>
     <span class="footer-status"><i></i> Built in public · 13 repos · @radryc</span>
   </div>
 </footer>
