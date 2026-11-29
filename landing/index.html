@@ -33,7 +33,7 @@
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/theme.js?v=2026-11-23a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-11-29c">
+<link rel="stylesheet" href="/assets/style.css?v=2026-11-29d">
 <noscript><style>.reveal{opacity:1;transform:none}.hero-title .word{opacity:1;transform:none}.ticker-track{animation:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -106,50 +106,58 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is Strata?",
+          "name": "What problem does Strata solve?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Strata is an open-source, self-hosted infrastructure platform spanning 13 public repositories (742 test files). Five engines — MonoFS, Guardian, Doctor, LB-Edge, and Agent — share one storage and control fabric so source code, desired state, traffic, telemetry, and assistance keep the same context."
+            "text": "Strata solves state fragmentation across infrastructure workflows. Instead of splitting source, deployment state, traffic policy, telemetry, and incident tooling across disconnected systems, it keeps them on one shared storage and control fabric so diagnosis and rollout decisions use the same ground truth."
           }
         },
         {
           "@type": "Question",
-          "name": "What are the five engines in Strata?",
+          "name": "How is Strata different from a typical stitched stack?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MonoFS is the source and storage fabric. Guardian is the zero-DB deployment control plane. Doctor is the privacy-first observability plane. LB-Edge is the L4 traffic plane. Agent is the approval-gated assistance plane. Nightwatch is a shadow-mode SRE capability inside Agent, not a sixth engine."
+            "text": "Typical stacks stitch separate tools with glue scripts and eventually drift between systems of record. Strata keeps deploy intent, runtime traffic state, telemetry evidence, and assistant context on one fabric, reducing handoff loss and making incident response traceable end-to-end."
           }
         },
         {
           "@type": "Question",
-          "name": "Does Strata use an external database for deployments?",
+          "name": "Why does Strata use five engines instead of one monolith?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Guardian uses MonoFS and embedded Raft KVS as a filesystem-as-database control plane. Partitions, intents, 5-minute task claim leases, and deployment archives are versioned CAS files, with no inbound deployment socket to pusher workers."
+            "text": "Each engine owns one hard boundary: storage (MonoFS), deployment intent (Guardian), telemetry (Doctor), traffic routing (LB-Edge), and assistance (Agent). They share contracts and state, so teams get isolation between concerns without paying the integration tax of unrelated products."
           }
         },
         {
           "@type": "Question",
-          "name": "Does Strata replace Prometheus and Grafana?",
+          "name": "Does Strata replace Prometheus, Grafana, and cloud tooling?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Strata replaces the fragmented storage and glue layer, not the interfaces. Doctor ingests OTLP and exposes Prometheus, Loki, Tempo, and federated DuckDB SQL APIs so existing Grafana dashboards keep working with per-user OAuth token pass-through."
+            "text": "Strata replaces the glue layer and fragmented state, not familiar interfaces. Doctor still exposes Prometheus, Loki, Tempo, and SQL query surfaces, while Guardian integrates native GCP, AWS, Kubernetes, Docker, and local workflows."
           }
         },
         {
           "@type": "Question",
-          "name": "How does Strata scale observability across multi-cloud fleets?",
+          "name": "Why a zero-DB deployment control plane?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Doctor includes a scoped federation controller tested against 50,000 pushers and 150,000 account-region targets, using 500-target SHA-256 catalog shards, atomic pointer hot-swaps, 256 AES-256-GCM token shards, and explicit HTTP 422 rejection for unscoped broad queries."
+            "text": "Guardian stores partition state, intents, leases, and deployment archives as versioned CAS files backed by MonoFS and Raft KVS. That removes a separate SQL dependency, avoids hidden control-plane drift, and keeps rollout evidence in the same durability model as source and assets."
           }
         },
         {
           "@type": "Question",
-          "name": "How does sqlagregator federate SQL across clouds?",
+          "name": "How does Strata control observability blast radius at multi-cloud scale?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "sqlagregator runs two-phase AST rewrites over Go's database/sql driver using sqlparser and CockroachDB's parser. Queries scatter across registered AWS, GCP, and PostgreSQL engines, push down partial GROUP BY / HAVING aggregates, merge globally, and resolve tenant RBAC + OAuth tokens end-to-end."
+            "text": "Doctor uses scoped federation catalogs and rejects unscoped broad queries with explicit HTTP 422 responses. Catalog sharding, atomic pointer swaps, and token partitioning are designed to keep large fleets queryable without turning one request into an accidental cross-account fan-out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is sqlagregator different from a simple SQL proxy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "sqlagregator performs two-phase AST planning so aggregates and filters can be pushed down to remote engines and merged globally. It is designed for federated correctness with tenant RBAC and OAuth context preserved end-to-end, not just forwarding SQL strings."
           }
         },
         {
@@ -162,10 +170,10 @@
         },
         {
           "@type": "Question",
-          "name": "Does Strata work with GCP, AWS, and on-prem Kubernetes?",
+          "name": "Will Strata lock us into one cloud or runtime?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Guardian ships native pushers for GCP (OpenTofu + Cloud Asset Inventory), AWS (TypeScript CDK + CloudFormation/CloudWatch), on-prem Kubernetes, Docker, and a local server using the same partition and intent model."
+            "text": "No. Guardian ships native pushers for GCP (OpenTofu + Cloud Asset Inventory), AWS (TypeScript CDK + CloudFormation/CloudWatch), on-prem Kubernetes, Docker, and a local server using the same partition and intent model."
           }
         },
         {
@@ -178,10 +186,18 @@
         },
         {
           "@type": "Question",
-          "name": "How do I install and run Strata locally?",
+          "name": "How can I see Strata in action?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Clone https://github.com/radryc/strata.git and run ./scripts/bootstrap.sh up with Docker BuildKit, kind, kubectl, Go 1.26+, and OpenSSL installed. The script clones sibling repos, builds the engines, deploys Authentik SSO, and boots the full local stack."
+            "text": "For a local demo, clone https://github.com/radryc/strata.git and run ./scripts/bootstrap.sh up with Docker BuildKit, kind, kubectl, Go 1.26+, and OpenSSL installed. This bootstraps a full local stack for exploration and validation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run Strata in production?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the platform-specific rollout paths (Kubernetes, AWS, or GCP) with Guardian as the deployment control plane, not the one-command local bootstrap path. Start from the production guide at https://github.com/radryc/hub/blob/main/PRODUCTION.md and apply the checklist before exposing workloads."
           }
         },
         {
@@ -1129,7 +1145,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
         <a class="btn btn-ghost" href="/architecture/">Read Architecture Deep Dive <span class="btn-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-quiet" href="#faq">Technical FAQ <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="quickstart-alt reveal">Existing K8s cluster: <code>./scripts/bootstrap.sh k8s --build --push</code> · AWS ECS/CDK: <code>./scripts/bootstrap.sh aws --with-pusher -y</code> · GCP: <code>guardianctl gcp setup</code></p>
+      <p class="quickstart-alt reveal">Existing K8s cluster: <code>./scripts/bootstrap.sh k8s --build --push</code> · AWS ECS/CDK: <code>./scripts/bootstrap.sh aws --with-pusher -y</code> · GCP workloads: add <code>guardian-pusher-gcp</code> to an existing control plane</p>
     </div>
   </section>
 
@@ -1141,49 +1157,57 @@ srv := grpc.NewServer(grpc.Creds(creds))
           <p class="eyebrow reveal">Engineering Q&amp;A</p>
           <h2 class="reveal" id="faq-title">The hard questions<br><span class="dim">engineers ask first.</span></h2>
         </div>
-        <p class="section-lead reveal">Concise, verifiable answers linked directly to the deep-dive pages and source repositories.</p>
+        <p class="section-lead reveal">Problem-first answers focused on trade-offs, failure modes, and why Strata differs from stitched-tool stacks.</p>
       </div>
 
       <div class="faq-grid">
         <article class="faq-item reveal">
-          <h3>What is Strata?</h3>
-          <p>Strata is an open-source, self-hosted infrastructure platform spanning 13 public repositories (742 test files). Five engines — MonoFS, Guardian, Doctor, LB-Edge, and Agent — share one storage and control fabric so source code, desired state, traffic, telemetry, and assistance keep the same context.</p>
+          <h3>What problem does Strata solve?</h3>
+          <p>Strata solves state fragmentation across infrastructure workflows. Instead of splitting source, deployment state, traffic policy, telemetry, and incident tooling across disconnected systems, it keeps them on one shared fabric so diagnosis and rollout decisions use the same ground truth.</p>
         </article>
         <article class="faq-item reveal">
-          <h3>What are the five engines in Strata?</h3>
-          <p><strong>MonoFS</strong> is the source and storage fabric. <strong>Guardian</strong> is the zero-DB deployment control plane. <strong>Doctor</strong> is the privacy-first observability plane. <strong>LB-Edge</strong> is the L4 traffic plane. <strong>Agent</strong> is the approval-gated assistance plane. Nightwatch is a shadow-mode SRE capability inside Agent, not a sixth engine.</p>
+          <h3>How is Strata different from a typical stitched stack?</h3>
+          <p>Typical stacks stitch separate tools with glue scripts and eventually drift between systems of record. Strata keeps deploy intent, runtime traffic state, telemetry evidence, and assistant context on one fabric, reducing handoff loss and making incident response traceable end-to-end.</p>
         </article>
         <article class="faq-item reveal">
-          <h3>Does Strata use an external database for deployments?</h3>
-          <p>No. Guardian uses MonoFS and embedded Raft KVS as a filesystem-as-database control plane. Partitions, intents, 5-minute task claim leases, and deployment archives are versioned CAS files, with no inbound deployment socket to pusher workers.</p>
+          <h3>Why does Strata use five engines instead of one monolith?</h3>
+          <p>Each engine owns one hard boundary: storage (<strong>MonoFS</strong>), deployment intent (<strong>Guardian</strong>), telemetry (<strong>Doctor</strong>), traffic routing (<strong>LB-Edge</strong>), and assistance (<strong>Agent</strong>). They share contracts and state, so teams get isolation between concerns without paying the integration tax of unrelated products.</p>
         </article>
         <article class="faq-item reveal">
-          <h3>Does Strata replace Prometheus and Grafana?</h3>
-          <p>Strata replaces the fragmented storage and glue layer, not the interfaces. Doctor ingests OTLP and exposes Prometheus, Loki, Tempo, and federated DuckDB SQL APIs so existing Grafana dashboards keep working with per-user OAuth token pass-through.</p>
+          <h3>Does Strata replace Prometheus, Grafana, and cloud tooling?</h3>
+          <p>Strata replaces the glue layer and fragmented state, not familiar interfaces. Doctor still exposes Prometheus, Loki, Tempo, and SQL query surfaces, while Guardian integrates native GCP, AWS, Kubernetes, Docker, and local workflows.</p>
         </article>
         <article class="faq-item reveal">
-          <h3>How does Strata scale observability across multi-cloud fleets?</h3>
-          <p>Doctor includes a scoped federation controller tested against 50,000 pushers and 150,000 account-region targets, using 500-target SHA-256 catalog shards, atomic pointer hot-swaps, 256 AES-256-GCM token shards, and explicit HTTP 422 rejection for unscoped broad queries.</p>
+          <h3>Why a zero-DB deployment control plane?</h3>
+          <p>Guardian stores partition state, intents, leases, and deployment archives as versioned CAS files backed by MonoFS and Raft KVS. That removes a separate SQL dependency, avoids hidden control-plane drift, and keeps rollout evidence in the same durability model as source and assets.</p>
         </article>
         <article class="faq-item reveal">
-          <h3>How does sqlagregator federate SQL across clouds?</h3>
-          <p><code>sqlagregator</code> runs two-phase AST rewrites over Go's <code>database/sql</code> driver using <code>sqlparser</code> and CockroachDB's parser. Queries scatter across registered AWS, GCP, and PostgreSQL engines, push down partial <code>GROUP BY</code> / <code>HAVING</code> aggregates, merge globally, and resolve tenant RBAC + OAuth tokens end-to-end.</p>
+          <h3>How does Strata control observability blast radius at multi-cloud scale?</h3>
+          <p>Doctor uses scoped federation catalogs and rejects unscoped broad queries with explicit HTTP 422 responses. Catalog sharding, atomic pointer swaps, and token partitioning are designed to keep large fleets queryable without turning one request into an accidental cross-account fan-out.</p>
+        </article>
+        <article class="faq-item reveal">
+          <h3>How is <code>sqlagregator</code> different from a simple SQL proxy?</h3>
+          <p><code>sqlagregator</code> performs two-phase AST planning so aggregates and filters can be pushed down to remote engines and merged globally. It is designed for federated correctness with tenant RBAC and OAuth context preserved end-to-end, not just forwarding SQL strings.</p>
         </article>
         <article class="faq-item reveal">
           <h3>How does Strata keep telemetry private?</h3>
           <p>Doctor runs a one-way privacy funnel before records touch the write-ahead log or storage. Secret keys, bearer tokens, and JWTs are redacted; identity, PII, and Luhn-validated PCI fields are replaced with per-tenant deterministic HMAC-SHA256 tokens.</p>
         </article>
         <article class="faq-item reveal">
-          <h3>Does Strata work with GCP, AWS, and on-prem Kubernetes?</h3>
-          <p>Yes. Guardian ships native pushers for GCP (OpenTofu + Cloud Asset Inventory), AWS (TypeScript CDK + CloudFormation/CloudWatch), on-prem Kubernetes, Docker, and a local server using the same partition and intent model.</p>
+          <h3>Will Strata lock us into one cloud or runtime?</h3>
+          <p>No. Guardian ships native pushers for GCP (OpenTofu + Cloud Asset Inventory), AWS (TypeScript CDK + CloudFormation/CloudWatch), on-prem Kubernetes, Docker, and a local server using the same partition and intent model.</p>
         </article>
         <article class="faq-item reveal">
           <h3>What is Nightwatch?</h3>
           <p>Nightwatch is a shadow-mode SRE capability inside Agent. It polls Sentinel alerts every 30 seconds, gathers read-only Doctor and Guardian evidence into a hash-chained SQLite ledger, and escalates low-confidence or cross-partition causes without mutating infrastructure.</p>
         </article>
         <article class="faq-item reveal">
-          <h3>How do I install and run Strata locally?</h3>
-          <p>Clone <a href="https://github.com/radryc/strata" target="_blank" rel="noopener">github.com/radryc/strata</a> and run <code>./scripts/bootstrap.sh up</code> with Docker BuildKit, kind, kubectl, Go 1.26+, and OpenSSL installed. The script clones sibling repos, builds the engines, deploys Authentik SSO, and boots the full local stack.</p>
+          <h3>How can I see Strata in action?</h3>
+          <p>For a local demo, clone <a href="https://github.com/radryc/strata" target="_blank" rel="noopener">github.com/radryc/strata</a> and run <code>./scripts/bootstrap.sh up</code> with Docker BuildKit, kind, kubectl, Go 1.26+, and OpenSSL installed. This bootstraps a full local stack for exploration and validation.</p>
+        </article>
+        <article class="faq-item reveal">
+          <h3>How do I run Strata in production?</h3>
+          <p>Use the platform-specific rollout paths (Kubernetes, AWS, or GCP) with Guardian as the deployment control plane, not the one-command local bootstrap path. Follow the production guide: <a href="https://github.com/radryc/hub/blob/main/PRODUCTION.md" target="_blank" rel="noopener">PRODUCTION.md</a>.</p>
         </article>
         <article class="faq-item reveal">
           <h3>Is Strata free and self-hosted?</h3>

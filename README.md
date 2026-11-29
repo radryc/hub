@@ -44,6 +44,10 @@ hugo server -D
 
 Open http://localhost:1313 in your browser.
 
+## Production Deployment
+
+For production rollout guidance (and how it differs from local demo bootstrap), see [`PRODUCTION.md`](PRODUCTION.md).
+
 ## Build
 
 ```bash
