@@ -119,7 +119,7 @@ def build_og() -> Image.Image:
     f_sub = ImageFont.truetype(str(REG), 24)
     d.text(
         (80, 352),
-        "13 Public Repos · 5 Connected Planes · 734 Test Files · Go / TS / Python / C",
+        "14 Public Repos · 5 Connected Planes · 748 Test Files · Go / TS / Python / C",
         font=f_sub,
         fill=MUTED,
     )

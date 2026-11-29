@@ -21,7 +21,7 @@ landing/
 ├── architecture/
 │   └── index.html        # topology SVG, 6 bets, state matrix, ports, failures
 ├── systems/
-│   └── index.html        # filterable 13-repo directory + subsystem deep dives
+│   └── index.html        # filterable 14-repo directory + subsystem deep dives
 ├── capabilities/
 │   └── index.html        # 5 core planes: capability matrix + deep feature cards
 ├── benchmarks/

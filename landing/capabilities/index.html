@@ -15,11 +15,11 @@
 <meta property="og:url" content="https://stratasre.com/capabilities/">
 <meta property="og:title" content="Core Product Capabilities — Strata">
 <meta property="og:description" content="What each Strata core plane actually ships: monorepo + tracing in MonoFS, image builds + intents in Guardian, SLOs/probers/delivery in Doctor, L4 routing in LB-Edge, and two modes in Agent.">
-<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Core Product Capabilities — Strata">
 <meta name="twitter:description" content="5 core planes, one capability surface: MonoFS tracing backend, Guardian image builds, Doctor SLOs + probers, LB-Edge L4 routing, Agent's two modes.">
-<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -170,7 +170,7 @@
             </tr>
             <tr class="is-highlight">
               <td><strong>Doctor</strong><br><span class="repo-loc">Observe</span></td>
-              <td>OTLP backend + SLO/alert engine</td>
+              <td>OTLP backend + SLO/alert engine + prefetch cache</td>
               <td>Auto-SLO discovery, burn-rate rules, retrying delivery outbox</td>
               <td>PromQL/LogQL/TraceQL/SQL, dashboards, incidents, postmortems</td>
               <td>Pre-WAL HMAC tokenization, per-partition routing and quotas</td>
@@ -325,9 +325,19 @@
             <li><strong>Incidents:</strong> alert sets become incidents with ack/mitigate/resolve states and agent-assisted postmortems; Grafana reads alerts through the Alertmanager v2 subset.</li>
           </ul>
         </article>
+        <article class="spec-card reveal" data-accent="amber" style="grid-column: 1 / -1;">
+          <span class="spec-kicker">Predictive query cache · prefetcher</span>
+          <h3>Warm the next query before it arrives</h3>
+          <p>Doctor’s query path can run behind <code>prefetcher</code>, a standalone Go library plus Python planner that learns from query audit logs and pre-populates metric caches ahead of demand.</p>
+          <ul class="spec-list">
+            <li><strong>Two brains:</strong> a zero-token Go habit engine ranks candidates from time-of-day, day-of-week, month-boundary, and next-click transitions; the optional Event LLM only picks from observed template IDs.</li>
+            <li><strong>Closed loop:</strong> a drift watcher compares rolling precision and saved vs. wasted latency, then throttles, recovers, or pauses prefetching under backend backpressure.</li>
+            <li><strong>Tiered cache:</strong> byte-bounded in-memory LRU L1 plus a zero-dependency RESP2 Valkey/Redis L2 that fails open on network errors.</li>
+          </ul>
+        </article>
       </div>
 
-      <p class="fine-print reveal">Boundary: delivery is at-least-once, not exactly-once. Alertmanager-managed silences are read-only through Doctor. <code>delivery: native</code> means CloudWatch SNS or Alertmanager owns delivery and Sentinel only imports and presents the alert. Private or loopback webhook targets are rejected unless explicitly allowed. Repo map: <a href="/systems/#doctor">Doctor</a> · numbers: <a href="/benchmarks/#throughput">query &amp; ingest</a>.</p>
+      <p class="fine-print reveal">Boundary: delivery is at-least-once, not exactly-once. Alertmanager-managed silences are read-only through Doctor. <code>delivery: native</code> means CloudWatch SNS or Alertmanager owns delivery and Sentinel only imports and presents the alert. Private or loopback webhook targets are rejected unless explicitly allowed. Repo map: <a href="/systems/#doctor">Doctor</a> · <a href="/systems/#prefetcher">prefetcher</a> · numbers: <a href="/benchmarks/#throughput">query &amp; ingest</a>.</p>
     </div>
   </section>
 
@@ -424,14 +434,14 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 13 public repositories · 5 connected planes · 742 test files.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 14 public repositories · 5 connected planes · 748 test files.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
         <span class="footer-head">Hub Pages</span>
         <a href="/">Overview</a>
         <a href="/architecture/">Architecture</a>
-        <a href="/systems/">13 Repositories</a>
+        <a href="/systems/">14 Repositories</a>
         <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
         <a href="/security/">Security &amp; Privacy</a>
@@ -452,6 +462,7 @@
         <a href="https://github.com/radryc/cfg" target="_blank" rel="noopener">cfg</a>
         <a href="https://github.com/radryc/kvs" target="_blank" rel="noopener">kvs (Raft KV)</a>
         <a href="https://github.com/radryc/packager" target="_blank" rel="noopener">packager</a>
+        <a href="https://github.com/radryc/prefetcher" target="_blank" rel="noopener">prefetcher (predictive cache)</a>
         <a href="https://github.com/radryc/tlsx" target="_blank" rel="noopener">tlsx (SPIFFE mTLS)</a>
         <a href="https://github.com/radryc?tab=repositories" target="_blank" rel="noopener">all public repos ↗</a>
       </div>
@@ -459,7 +470,7 @@
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-29">last updated 29 Nov 2026</time></span>
-    <span class="footer-status"><i></i> Built in public · 13 repos · @radryc</span>
+    <span class="footer-status"><i></i> Built in public · 14 repos · @radryc</span>
   </div>
 </footer>
 

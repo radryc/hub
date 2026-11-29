@@ -15,11 +15,11 @@
 <meta property="og:url" content="https://stratasre.com/architecture/">
 <meta property="og:title" content="Architecture — Strata Infrastructure Stack">
 <meta property="og:description" content="How MonoFS, Guardian, Doctor, LB-Edge, and Agent compose into a single storage-backed control plane with zero external deployment databases.">
-<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Architecture — Strata Infrastructure Stack">
 <meta name="twitter:description" content="Topology, state ownership, wire ports, and 10 failure-mode playbooks across Strata's five planes.">
-<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -281,7 +281,7 @@
         </svg>
         <figcaption class="arch-caption">
           <span>Every plane shares MonoFS namespaces and tlsx SPIFFE identities; Guardian pushers hold no open deployment server port.</span>
-          <span>Source: strata/docs · monofs/docs · guardian/docs · doctor/docs</span>
+          <span>Source: strata/docs · monofs/docs · guardian/docs · doctor/docs · prefetcher/README</span>
         </figcaption>
       </figure>
     </div>
@@ -326,6 +326,7 @@
             <li>Privacy runs during OTLP flattening <em>before</em> WAL append: secret keys/bearer/JWTs become <code>[REDACTED]</code>; identity/PCI fields become HMAC <code>tok_&lt;16 hex&gt;</code>.</li>
             <li>Independent per-signal <code>fsync</code> WAL buffers return <code>429 / ResourceExhausted</code> cleanly on backpressure.</li>
             <li>One query service serves native JSON, Prometheus, Loki, Tempo, DuckDB SQL, and leader-leased recording rules (30s CAS lease).</li>
+            <li><code>prefetcher</code> learns time-of-day and next-click habits from query audit logs, pre-warms L1/L2 caches, and pauses itself when rolling precision drifts or the backend pushes back.</li>
           </ul>
         </article>
 
@@ -426,6 +427,12 @@
               <td>MonoFS <code>/doctor/v1/federation/</code></td>
               <td>500-target SHA-256 shards + 256 token shards</td>
               <td>AES-256-GCM encrypted tokens; <code>atomic.Pointer</code> swap; CAS under 90s leader lease</td>
+            </tr>
+            <tr>
+              <td><strong>Predictive cache &amp; model weights</strong></td>
+              <td>Doctor query path / <code>prefetcher</code></td>
+              <td>LRU L1 memory + Valkey RESP2 L2; versioned <code>MemoryStateStore</code> / <code>DiskStateStore</code></td>
+              <td>Best-effort cache fails open to normal queries; model snapshots survive restarts and roll back to prior versions</td>
             </tr>
             <tr>
               <td><strong>Agent &amp; Nightwatch ledgers</strong></td>
@@ -596,7 +603,7 @@
       </div>
 
       <div class="cta-actions reveal" style="margin-top: 40px; justify-content: flex-start;">
-        <a class="btn btn-primary" href="/systems/">Explore All 13 Repositories <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="/systems/">Explore All 14 Repositories <span class="btn-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/benchmarks/">Inspect Benchmark Numbers <span class="btn-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/security/">Read Security Hardening <span class="btn-arrow" aria-hidden="true">→</span></a>
       </div>
@@ -615,14 +622,14 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 13 public repositories · 5 connected planes · 742 test files.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 14 public repositories · 5 connected planes · 748 test files.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
         <span class="footer-head">Hub Pages</span>
         <a href="/">Overview</a>
         <a href="/architecture/">Architecture</a>
-        <a href="/systems/">13 Repositories</a>
+        <a href="/systems/">14 Repositories</a>
         <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
         <a href="/security/">Security &amp; Privacy</a>
@@ -643,6 +650,7 @@
         <a href="https://github.com/radryc/cfg" target="_blank" rel="noopener">cfg</a>
         <a href="https://github.com/radryc/kvs" target="_blank" rel="noopener">kvs (Raft KV)</a>
         <a href="https://github.com/radryc/packager" target="_blank" rel="noopener">packager</a>
+        <a href="https://github.com/radryc/prefetcher" target="_blank" rel="noopener">prefetcher (predictive cache)</a>
         <a href="https://github.com/radryc/tlsx" target="_blank" rel="noopener">tlsx (SPIFFE mTLS)</a>
         <a href="https://github.com/radryc?tab=repositories" target="_blank" rel="noopener">all public repos ↗</a>
       </div>
@@ -650,7 +658,7 @@
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-29">last updated 29 Nov 2026</time></span>
-    <span class="footer-status"><i></i> Built in public · 13 repos · @radryc</span>
+    <span class="footer-status"><i></i> Built in public · 14 repos · @radryc</span>
   </div>
 </footer>
 

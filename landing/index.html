@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strata — open-source infrastructure stack engineered from scratch</title>
-<meta name="description" content="Open-source SRE &amp; infrastructure platform across 13 public Apache-2.0 repositories. Five connected planes (MonoFS, Guardian, Doctor, LB-Edge, Agent) plus Raft KVS, ChaCha20 archives, two-phase federated SQL, and 150k-target federation.">
+<meta name="description" content="Open-source SRE &amp; infrastructure platform across 14 public Apache-2.0 repositories. Five connected planes (MonoFS, Guardian, Doctor, LB-Edge, Agent) plus Raft KVS, ChaCha20 archives, two-phase federated SQL, a self-learning predictive query cache, and 150k-target federation.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
-<meta name="keywords" content="Strata, SRE platform, distributed systems, MonoFS, Guardian, Doctor, LB-Edge, Agent, Nightwatch, sqlagregator, kvs, packager, tlsx, OTLP, Kubernetes, GCP, AWS, Apache-2.0">
+<meta name="keywords" content="Strata, SRE platform, distributed systems, MonoFS, Guardian, Doctor, LB-Edge, Agent, Nightwatch, sqlagregator, kvs, packager, prefetcher, tlsx, OTLP, Kubernetes, GCP, AWS, Apache-2.0">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
 <link rel="canonical" href="https://stratasre.com/">
@@ -18,16 +18,16 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://stratasre.com/">
 <meta property="og:title" content="Strata — open-source infrastructure engineered from scratch">
-<meta property="og:description" content="13 public repos · 5 connected planes · 742 test files. Distributed FUSE monorepo, zero-DB CAS deploy control plane, 150k-target OTLP federation, federated SQL, and ChaCha20 indexed archives.">
-<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
+<meta property="og:description" content="14 public repos · 5 connected planes · 748 test files. Distributed FUSE monorepo, zero-DB CAS deploy control plane, 150k-target OTLP federation, federated SQL, a predictive query cache, and ChaCha20 indexed archives.">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Strata — Infrastructure engineered from scratch across 13 public Apache-2.0 repositories.">
+<meta property="og:image:alt" content="Strata — Infrastructure engineered from scratch across 14 public Apache-2.0 repositories.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Strata — open-source infrastructure engineered from scratch">
-<meta name="twitter:description" content="13 public Apache-2.0 repos · 5 connected planes · 15.1k read / 56.3k meta ops/s · 43.8k rec/s OTLP ingest · 150k federated targets.">
-<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
-<meta name="twitter:image:alt" content="Strata — Infrastructure engineered from scratch across 13 public Apache-2.0 repositories.">
+<meta name="twitter:description" content="14 public Apache-2.0 repos · 5 connected planes · predictive query cache · 15.1k read / 56.3k meta ops/s · 43.8k rec/s OTLP ingest · 150k federated targets.">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
+<meta name="twitter:image:alt" content="Strata — Infrastructure engineered from scratch across 14 public Apache-2.0 repositories.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,12 +53,12 @@
       "@id": "https://stratasre.com/#webpage",
       "url": "https://stratasre.com/",
       "name": "Strata — open-source infrastructure stack engineered from scratch",
-      "description": "Open-source infrastructure platform across 13 public Apache-2.0 repositories: MonoFS, Guardian, Doctor, LB-Edge, Agent, sqlagregator, kvs, packager, cfg, tlsx, aws, k8s-top, and strata.",
+      "description": "Open-source infrastructure platform across 14 public Apache-2.0 repositories: MonoFS, Guardian, Doctor, LB-Edge, Agent, sqlagregator, kvs, packager, cfg, prefetcher, tlsx, aws, k8s-top, and strata.",
       "isPartOf": { "@id": "https://stratasre.com/#website" },
       "about": { "@id": "https://stratasre.com/#software" },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://stratasre.com/assets/og.png?v=2026-11-23a",
+        "url": "https://stratasre.com/assets/og.png?v=2026-11-29e",
         "width": 1200,
         "height": 630
       },
@@ -70,7 +70,7 @@
       "@id": "https://stratasre.com/#software",
       "name": "Strata",
       "alternateName": "Strata Platform",
-      "description": "Strata is an open-source, self-hosted infrastructure platform spanning 13 public repositories and 5 connected planes. MonoFS, Guardian, Doctor, LB-Edge, and Agent share one storage and control fabric with native support for GCP, AWS, and on-prem Kubernetes.",
+      "description": "Strata is an open-source, self-hosted infrastructure platform spanning 14 public repositories and 5 connected planes. MonoFS, Guardian, Doctor, LB-Edge, and Agent share one storage and control fabric with native support for GCP, AWS, and on-prem Kubernetes, plus a self-learning prefetcher for predictive query caching.",
       "url": "https://stratasre.com/",
       "codeRepository": "https://github.com/radryc/strata",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -275,7 +275,7 @@
     <div class="hero-blob" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow reveal"><span class="pulse-dot"></span> Open source · Apache-2.0 · 13 public repos · 5 connected planes by @radryc</p>
+        <p class="eyebrow reveal"><span class="pulse-dot"></span> Open source · Apache-2.0 · 14 public repos · 5 connected planes by @radryc</p>
         <h1 class="hero-title">
           <span class="sr-only">Strata: </span>
           <span class="line"><span class="word">Infrastructure</span></span>
@@ -284,7 +284,7 @@
         <svg class="title-scribble" viewBox="0 0 320 22" fill="none" aria-hidden="true">
           <path d="M3 14C64 3 124 20 184 9c38-6 76-4 133 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <p class="hero-lead reveal">Five connected planes — <strong>MonoFS</strong>, <strong>Guardian</strong>, <strong>Doctor</strong>, <strong>LB-Edge</strong>, and <strong>Agent</strong> — built on custom primitives: Raft KVS, ChaCha20 Indexed-Tail archives, two-phase federated SQL, 150k-target telemetry federation, and SPIFFE mTLS. Native on <strong>GCP</strong>, <strong>AWS</strong>, and <strong>on-prem Kubernetes</strong>.</p>
+        <p class="hero-lead reveal">Five connected planes — <strong>MonoFS</strong>, <strong>Guardian</strong>, <strong>Doctor</strong>, <strong>LB-Edge</strong>, and <strong>Agent</strong> — built on custom primitives: Raft KVS, ChaCha20 Indexed-Tail archives, two-phase federated SQL, 150k-target telemetry federation, a self-learning predictive query cache, and SPIFFE mTLS. Native on <strong>GCP</strong>, <strong>AWS</strong>, and <strong>on-prem Kubernetes</strong>.</p>
         <div class="hero-actions reveal">
           <a class="btn btn-primary" href="/architecture/">Explore Architecture <span class="btn-arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="/benchmarks/">See Benchmarks <span class="btn-arrow" aria-hidden="true">→</span></a>
@@ -292,7 +292,7 @@
         </div>
         <ul class="hero-meta reveal" aria-label="Measured codebase metrics">
           <li><b>5</b> connected planes</li>
-          <li><b>742</b> test files</li>
+          <li><b>748</b> test files</li>
           <li><b>56.3k</b> meta ops/s</li>
           <li><b>150k</b> target federation</li>
         </ul>
@@ -355,7 +355,7 @@
           <span class="metric-sub">MonoFS · Guardian · Doctor · LB · Agent</span>
         </div>
         <div class="metric-cell">
-          <span class="metric-val">742</span>
+          <span class="metric-val">748</span>
           <span class="metric-label">Test files</span>
           <span class="metric-sub">unit · race · chaos · fuzz suites</span>
         </div>
@@ -375,7 +375,7 @@
           <span class="metric-sub">81% peak RAM · 150k targets</span>
         </div>
         <div class="metric-cell">
-          <span class="metric-val">13</span>
+          <span class="metric-val">14</span>
           <span class="metric-label">Public Apache-2.0 repos</span>
           <span class="metric-sub">zero SaaS · built by @radryc</span>
         </div>
@@ -392,10 +392,10 @@
           <span class="answer-date">Last updated <time datetime="2026-11-29">29 Nov 2026</time></span>
         </div>
         <h2 id="answer-title">What is Strata?</h2>
-        <p class="answer-lead"><strong>Strata is an open-source, self-hosted infrastructure platform written primarily in Go across 13 public repositories.</strong> Five core engines — <strong>MonoFS</strong>, <strong>Guardian</strong>, <strong>Doctor</strong>, <strong>LB-Edge</strong>, and <strong>Agent</strong> — share one storage and control fabric backed by custom primitives for versioned Raft state (KVS), ChaCha20 archives (Packager), federated SQL (sqlagregator), and SPIFFE mTLS (tlsx).</p>
+        <p class="answer-lead"><strong>Strata is an open-source, self-hosted infrastructure platform written primarily in Go across 14 public repositories.</strong> Five core engines — <strong>MonoFS</strong>, <strong>Guardian</strong>, <strong>Doctor</strong>, <strong>LB-Edge</strong>, and <strong>Agent</strong> — share one storage and control fabric backed by custom primitives for versioned Raft state (KVS), ChaCha20 archives (Packager), federated SQL (sqlagregator), predictive query caching (prefetcher), and SPIFFE mTLS (tlsx).</p>
         <dl class="answer-facts">
           <div><dt>License</dt><dd>Apache-2.0</dd></div>
-          <div><dt>Codebase</dt><dd>13 public repos · 742 test files</dd></div>
+          <div><dt>Codebase</dt><dd>14 public repos · 748 test files</dd></div>
           <div><dt>Targets</dt><dd>GCP · AWS · on-prem Kubernetes · Docker · local server</dd></div>
           <div><dt>Bootstrap</dt><dd><code>./scripts/bootstrap.sh up</code></dd></div>
         </dl>
@@ -433,17 +433,17 @@
 
         <a class="portal-card reveal" data-accent="green" href="/systems/">
           <div class="portal-top">
-            <span class="portal-kicker">02 · 13 Repositories &amp; Systems</span>
-            <span class="portal-stat">13 Repos · 742 Test Files</span>
+            <span class="portal-kicker">02 · 14 Repositories &amp; Systems</span>
+            <span class="portal-stat">14 Repos · 748 Test Files</span>
           </div>
           <h3>Every engine, library, and byte layout</h3>
-          <p>Filterable catalog of all 13 public repositories with exact language splits and deep dives into MonoFS, Guardian's state machine, <code>sqlagregator</code>, <code>kvs</code>, <code>packager</code>, and <code>cfg</code>.</p>
+          <p>Filterable catalog of all 14 public repositories with exact language splits and deep dives into MonoFS, Guardian's state machine, <code>sqlagregator</code>, <code>kvs</code>, <code>packager</code>, <code>cfg</code>, and <code>prefetcher</code>.</p>
           <ul class="portal-bullets">
             <li>84.6% Go · 10.4% TypeScript · 4.1% Python · Protobuf &amp; C</li>
             <li>Indexed-Tail ChaCha20 archives with 2-request O(1) S3/GCS reads</li>
-            <li>Two-phase AST SQL federation · Raft KVS · SPIFFE mTLS (<code>tlsx</code>)</li>
+            <li>Two-phase AST SQL federation · Raft KVS · predictive cache · SPIFFE mTLS (<code>tlsx</code>)</li>
           </ul>
-          <span class="portal-cta">Browse All 13 Repositories <span aria-hidden="true">→</span></span>
+          <span class="portal-cta">Browse All 14 Repositories <span aria-hidden="true">→</span></span>
         </a>
 
         <a class="portal-card reveal" data-accent="amber" href="/benchmarks/">
@@ -488,6 +488,7 @@
       <span>Zero-DB CAS Lease Queues</span><i></i>
       <span>Raft Versioned KVS</span><i></i>
       <span>Two-Phase Federated SQL</span><i></i>
+      <span>Predictive Query Cache</span><i></i>
       <span>150k-Target Catalog</span><i></i>
       <span>Packager O(1) S3/GCS Reads</span><i></i>
       <span>Pre-WAL HMAC PII/PCI</span><i></i>
@@ -500,6 +501,7 @@
       <span>Zero-DB CAS Lease Queues</span><i></i>
       <span>Raft Versioned KVS</span><i></i>
       <span>Two-Phase Federated SQL</span><i></i>
+      <span>Predictive Query Cache</span><i></i>
       <span>150k-Target Catalog</span><i></i>
       <span>Packager O(1) S3/GCS Reads</span><i></i>
       <span>Pre-WAL HMAC PII/PCI</span><i></i>
@@ -890,10 +892,17 @@
           <p class="eyebrow reveal">Engineering log</p>
           <h2 class="reveal">Recent systems work<br><span class="dim">across the stack.</span></h2>
         </div>
-        <p class="section-lead reveal">Shipped directly across the 13 public repositories in November 2026 — verified from commit logs, benchmark runs, and architectural docs.</p>
+        <p class="section-lead reveal">Shipped directly across the 14 public repositories in November 2026 — verified from commit logs, benchmark runs, and architectural docs.</p>
       </div>
 
       <ol class="changelog-list">
+        <li class="change reveal">
+          <div class="change-date"><time datetime="2026-11-29">29 Nov 2026</time><span>prefetcher · Doctor</span></div>
+          <div class="change-body">
+            <h3>Self-learning two-brain predictive query cache for metric and SQL workloads.</h3>
+            <p>Split the prediction loop into a zero-token Go habit engine (time-of-day, Markov next-click, exponential recency decay) and a closed-menu Python Event LLM that only selects observed template IDs. Added a drift watcher with <code>HEALTHY → DRIFT_THROTTLED → SHADOW_RECOVERY → PAUSED_BACKPRESSURE</code> states, byte-bounded LRU L1 plus a zero-dependency Valkey RESP2 L2, and prefetch hit-rate, saved-latency, and backpressure metrics consumed by Doctor.</p>
+          </div>
+        </li>
         <li class="change reveal">
           <div class="change-date"><time datetime="2026-11-21">21 Nov 2026</time><span>sqlagregator · MonoFS</span></div>
           <div class="change-body">
@@ -930,7 +939,7 @@
           </div>
         </li>
       </ol>
-      <p class="changelog-foot reveal">Inspect every repository and commit in <a href="/systems/">the 13-repo directory</a> or on <a href="https://github.com/radryc" target="_blank" rel="noopener">github.com/radryc</a>.</p>
+      <p class="changelog-foot reveal">Inspect every repository and commit in <a href="/systems/">the 14-repo directory</a> or on <a href="https://github.com/radryc" target="_blank" rel="noopener">github.com/radryc</a>.</p>
     </div>
   </section>
 
@@ -943,6 +952,7 @@
         <p class="section-lead reveal">No opaque agent black boxes or proprietary telemetry wire formats. Standard OTLP, OCI, SQL, YAML intents, CLI codecs, and SPIFFE mTLS contracts you can script directly.</p>
         <ul class="check-list reveal">
           <li>OTLP gRPC/HTTP + PromQL, LogQL, TraceQL &amp; DuckDB SQL</li>
+          <li>Prefetch predictions from audit logs with no external LLM or SaaS dependency</li>
           <li>Headless MonoFS session socket works without <code>/dev/fuse</code></li>
           <li>Uniform <code>STRATA_TLS_*</code> mTLS contract across Go &amp; Python</li>
         </ul>
@@ -1087,7 +1097,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
         <div class="compare-row" role="row">
           <span role="cell">Telemetry</span>
           <span role="cell">Separate Prom + Loki + Tempo clusters, raw PII in logs, brittle federation</span>
-          <span role="cell"><strong>Doctor</strong> — pre-WAL HMAC/PCI redaction, Parquet+Bluge chunks, <code>sqlagregator</code> federated SQL, and 150k-target cloud federation</span>
+          <span role="cell"><strong>Doctor</strong> — pre-WAL HMAC/PCI redaction, Parquet+Bluge chunks, <code>sqlagregator</code> federated SQL, <code>prefetcher</code> predictive cache, and 150k-target cloud federation</span>
         </div>
         <div class="compare-row" role="row">
           <span role="cell">Assistance</span>
@@ -1214,11 +1224,15 @@ srv := grpc.NewServer(grpc.Creds(creds))
           <p>Yes. Strata is licensed under Apache-2.0 with no hosted tier, seat pricing, or usage meter. Every component runs in your own kind cluster, Kubernetes environment, or cloud account.</p>
         </article>
         <article class="faq-item reveal">
+          <h3>How does prefetcher avoid wasting work on bad predictions?</h3>
+          <p><code>prefetcher</code> runs a closed loop instead of prefetching blindly. A zero-token Go habit engine ranks likely queries from time-of-day, recency, and next-click patterns; a Python Event LLM can only choose from observed template IDs; and a drift watcher compares rolling precision against saved versus wasted latency to throttle, recover, or pause prefetching under backend backpressure. Every tier fails open, so a cache miss or Valkey outage simply falls back to a normal query.</p>
+        </article>
+        <article class="faq-item reveal">
           <h3>What are the honest boundaries today?</h3>
           <p>Strata is pre-1.0 and maintained by one developer (<a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>). FUSE is a practical POSIX subset, LB-Edge is L4 TCP only, failed applies record rollback metadata rather than reversing automatically, and you own upgrades and on-call.</p>
         </article>
       </div>
-      <p class="faq-foot reveal">Want deeper detail? Explore <a href="/architecture/">Architecture</a>, <a href="/systems/">13 Systems</a>, <a href="/capabilities/">Product Capabilities</a>, <a href="/benchmarks/">Benchmarks</a>, or <a href="/security/">Security</a>.</p>
+      <p class="faq-foot reveal">Want deeper detail? Explore <a href="/architecture/">Architecture</a>, <a href="/systems/">14 Systems</a>, <a href="/capabilities/">Product Capabilities</a>, <a href="/benchmarks/">Benchmarks</a>, or <a href="/security/">Security</a>.</p>
     </div>
   </section>
 
@@ -1249,12 +1263,12 @@ srv := grpc.NewServer(grpc.Creds(creds))
       <div class="cta-inner">
         <p class="eyebrow reveal">Open source · Built in public</p>
         <h2 class="reveal">Read the code.<br><span class="grad">Get in touch.</span></h2>
-        <p class="reveal">Open-source Go, TypeScript, Python, and C across 13 public Apache-2.0 repositories. Clone it, benchmark it, or reach out directly about Strata, distributed storage, or SRE systems engineering.</p>
+        <p class="reveal">Open-source Go, TypeScript, Python, and C across 14 public Apache-2.0 repositories. Clone it, benchmark it, or reach out directly about Strata, distributed storage, or SRE systems engineering.</p>
         <div class="cta-actions reveal">
           <a class="btn btn-primary" href="https://github.com/radryc/strata" target="_blank" rel="noopener">Star &amp; Browse on GitHub <span class="btn-arrow" aria-hidden="true">↗</span></a>
           <a class="btn btn-ghost" href="/benchmarks/">Benchmark Lab <span class="btn-arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="/capabilities/">Product Capabilities <span class="btn-arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="/systems/">All 13 Repositories <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/systems/">All 14 Repositories <span class="btn-arrow" aria-hidden="true">→</span></a>
         </div>
         <p class="cta-small reveal">stratasre.com · <a href="mailto:radryc@sretoolhub.com">radryc@sretoolhub.com</a> · Apache-2.0</p>
       </div>
@@ -1305,14 +1319,14 @@ srv := grpc.NewServer(grpc.Creds(creds))
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://www.linkedin.com/in/radek-ryckowski/" target="_blank" rel="noopener">Radosław Ryckowski</a> (<a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>). 13 public repositories · 5 connected planes · 742 test files.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://www.linkedin.com/in/radek-ryckowski/" target="_blank" rel="noopener">Radosław Ryckowski</a> (<a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>). 14 public repositories · 5 connected planes · 748 test files.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
         <span class="footer-head">Hub Pages</span>
         <a href="/">Overview</a>
         <a href="/architecture/">Architecture</a>
-        <a href="/systems/">13 Repositories</a>
+        <a href="/systems/">14 Repositories</a>
         <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
         <a href="/security/">Security &amp; Privacy</a>
@@ -1333,6 +1347,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
         <a href="https://github.com/radryc/cfg" target="_blank" rel="noopener">cfg</a>
         <a href="https://github.com/radryc/kvs" target="_blank" rel="noopener">kvs (Raft KV)</a>
         <a href="https://github.com/radryc/packager" target="_blank" rel="noopener">packager</a>
+        <a href="https://github.com/radryc/prefetcher" target="_blank" rel="noopener">prefetcher (predictive cache)</a>
         <a href="https://github.com/radryc/tlsx" target="_blank" rel="noopener">tlsx (SPIFFE mTLS)</a>
         <a href="https://github.com/radryc?tab=repositories" target="_blank" rel="noopener">all public repos ↗</a>
       </div>
@@ -1340,7 +1355,7 @@ srv := grpc.NewServer(grpc.Creds(creds))
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-29">last updated 29 Nov 2026</time></span>
-    <span class="footer-status"><i></i> Built in public · 13 repos · @radryc</span>
+    <span class="footer-status"><i></i> Built in public · 14 repos · @radryc</span>
   </div>
 </footer>
 

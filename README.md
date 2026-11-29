@@ -4,17 +4,17 @@
 > the umbrella repository — the front door, component map, and bootstrap notes
 > for the whole project.
 
-Engineering hub for the Strata open-source infrastructure platform — 13
+Engineering hub for the Strata open-source infrastructure platform — 14
 public repositories and 5 connected planes built and maintained in the open by `@radryc`. Covers
 MonoFS, Guardian, Doctor, LB-Edge, Agent (including shadow-mode Nightwatch),
-`sqlagregator`, `kvs`, `packager`, `cfg`, `tlsx`, `aws`, and `k8s-top`, with native support for GCP, AWS, and on-prem
+`sqlagregator`, `prefetcher`, `kvs`, `packager`, `cfg`, `tlsx`, `aws`, and `k8s-top`, with native support for GCP, AWS, and on-prem
 Kubernetes.
 
 The static site in [`landing/`](landing/) is the **single source of truth**:
 
 - `/` (`landing/index.html`) — Overview, measured proof bar, 5 planes, interactive flow, Nightwatch, engineering log, primitives, and FAQ
 - `/architecture/` (`landing/architecture/index.html`) — System topology SVG, six core bets, durability & state ownership, wire ports, failure playbook, and candid boundaries
-- `/systems/` (`landing/systems/index.html`) — Filterable 13-repository directory, language distribution, and subsystem deep dives
+- `/systems/` (`landing/systems/index.html`) — Filterable 14-repository directory, language distribution, and subsystem deep dives (including the `prefetcher` predictive query cache)
 - `/capabilities/` (`landing/capabilities/index.html`) — Feature-level inventory of the five core planes: MonoFS monorepo/tracing/CI, Guardian image builds/intents, Doctor SLOs/probers/delivery, LB-Edge L4 routing, and Agent's two modes
 - `/benchmarks/` (`landing/benchmarks/index.html`) — Measured throughput & latency matrix, `kind-strata` soak/failover results, 150k-target chaos budgets, and reproducible in-process Go micro-benchmarks with verified scale budgets
 - `/security/` (`landing/security/index.html`) — Pre-WAL privacy funnel, `tlsx` SPIFFE mTLS, ChaCha20/AES-256-GCM encryption, compiled RBAC, SSRF `netguard`, and hash-chained ledgers

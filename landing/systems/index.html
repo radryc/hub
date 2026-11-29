@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>13 Repositories &amp; Systems — Strata</title>
-<meta name="description" content="Explore all 13 public Apache-2.0 Strata repositories (742 test files) across Go, TypeScript, Python, Protobuf, and C — plus byte layouts and state machines.">
+<title>14 Repositories &amp; Systems — Strata</title>
+<meta name="description" content="Explore all 14 public Apache-2.0 Strata repositories (748 test files) across Go, TypeScript, Python, Protobuf, and C — plus byte layouts, state machines, and a two-brain predictive query cache.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
@@ -13,13 +13,13 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Strata">
 <meta property="og:url" content="https://stratasre.com/systems/">
-<meta property="og:title" content="13 Repositories &amp; Systems — Strata">
-<meta property="og:description" content="Filterable directory of all 13 public engineering repos plus deep dives into MonoFS, Guardian, Doctor, LB-Edge, Agent, sqlagregator, kvs, packager, cfg, and tlsx.">
-<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
+<meta property="og:title" content="14 Repositories &amp; Systems — Strata">
+<meta property="og:description" content="Filterable directory of all 14 public engineering repos plus deep dives into MonoFS, Guardian, Doctor, LB-Edge, Agent, sqlagregator, prefetcher, kvs, packager, cfg, and tlsx.">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="13 Repositories &amp; Systems — Strata">
-<meta name="twitter:description" content="13 public Apache-2.0 repositories and 742 test files across 5 connected planes built by @radryc.">
-<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-23a">
+<meta name="twitter:title" content="14 Repositories &amp; Systems — Strata">
+<meta name="twitter:description" content="14 public Apache-2.0 repositories and 748 test files across 5 connected planes built by @radryc.">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,8 +31,8 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Strata 13 Public Repositories & Subsystem Deep Dives",
-  "description": "Codebase inventory, language breakdown, state machines, and binary layouts across all 13 public Strata repositories.",
+  "headline": "Strata 14 Public Repositories & Subsystem Deep Dives",
+  "description": "Codebase inventory, language breakdown, state machines, binary layouts, and a predictive query cache across all 14 public Strata repositories.",
   "url": "https://stratasre.com/systems/",
   "dateModified": "2026-11-29",
   "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
@@ -93,17 +93,17 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Overview</a><span aria-hidden="true">/</span><span>Systems</span>
       </nav>
-      <p class="eyebrow"><span class="pulse-dot"></span> 13 public engineering repositories + hub</p>
+      <p class="eyebrow"><span class="pulse-dot"></span> 14 public engineering repositories + hub</p>
       <h1>Every repo, engine,<br><span class="grad">and byte layout.</span></h1>
-      <p class="subhero-lead">Strata spans 13 public Apache-2.0 repositories written in Go, TypeScript, Python, Protobuf, and C across 5 connected planes and 742 test files.</p>
+      <p class="subhero-lead">Strata spans 14 public Apache-2.0 repositories written in Go, TypeScript, Python, Protobuf, and C across 5 connected planes and 748 test files.</p>
 
       <div class="subhero-stats">
         <div class="subhero-stat">
-          <b>13</b>
+          <b>14</b>
           <span>Public Apache-2.0 repos</span>
         </div>
         <div class="subhero-stat">
-          <b>742</b>
+          <b>748</b>
           <span>Test files (unit · race · chaos)</span>
         </div>
         <div class="subhero-stat">
@@ -121,13 +121,14 @@
   <div class="subnav-wrap">
     <div class="wrap">
       <nav class="subnav" aria-label="Systems sections">
-        <a href="#repos" class="is-active">13 Repos</a>
+        <a href="#repos" class="is-active">14 Repos</a>
         <a href="#monofs">MonoFS</a>
         <a href="#guardian">Guardian</a>
         <a href="#doctor">Doctor</a>
         <a href="#agent">Agent</a>
         <a href="#lb-edge">LB-Edge</a>
         <a href="#sqlagregator">sqlagregator</a>
+        <a href="#prefetcher">Prefetcher</a>
         <a href="#storage-primitives">KVS · Packager · cfg</a>
         <a href="#platform-ops">tlsx · Cloud · Bootstrap</a>
       </nav>
@@ -140,9 +141,9 @@
       <div class="section-head split">
         <div>
           <p class="eyebrow reveal">Codebase inventory</p>
-          <h2 class="reveal">13 Public Repositories.<br><span class="dim">Filter by layer.</span></h2>
+          <h2 class="reveal">14 Public Repositories.<br><span class="dim">Filter by layer.</span></h2>
         </div>
-        <p class="section-lead reveal">Filter by plane or storage/federation role across all 13 public repositories.</p>
+        <p class="section-lead reveal">Filter by plane, runtime, or storage/federation role across all 14 public repositories.</p>
       </div>
 
       <div class="lang-breakdown reveal">
@@ -159,18 +160,19 @@
         <div class="lang-legend">
           <span><i style="background: var(--accent);"></i>Go · Core &amp; storage planes</span>
           <span><i style="background: #22d3ee;"></i>TypeScript / TSX · UIs &amp; AWS CDK</span>
-          <span><i style="background: var(--violet);"></i>Python · Agent &amp; Nightwatch</span>
+          <span><i style="background: var(--violet);"></i>Python · Agent, Nightwatch &amp; prefetcher</span>
           <span><i style="background: var(--green);"></i>Protobuf &amp; C · Wire &amp; FUSE</span>
         </div>
       </div>
 
       <div class="filter-bar reveal" data-filter-group>
-        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All · 13</button>
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All · 14</button>
         <button class="filter-btn" type="button" data-filter="core" aria-pressed="false">Core Planes · 5</button>
         <button class="filter-btn" type="button" data-filter="storage" aria-pressed="false">Storage &amp; Archives · 3</button>
         <button class="filter-btn" type="button" data-filter="federation" aria-pressed="false">Federation &amp; Cloud · 3</button>
+        <button class="filter-btn" type="button" data-filter="runtime" aria-pressed="false">Runtime &amp; Predictive Cache · 1</button>
         <button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Security &amp; Bootstrap · 2</button>
-        <span class="filter-count" data-filter-count>Showing 13 of 13 repositories</span>
+        <span class="filter-count" data-filter-count>Showing 14 of 14 repositories</span>
       </div>
 
       <div class="repo-grid">
@@ -285,6 +287,17 @@
           <div class="repo-foot">
             <span class="repo-loc">Stateless</span>
             <a class="repo-link" href="https://github.com/radryc/k8s-top" target="_blank" rel="noopener">k8s-top ↗</a>
+          </div>
+        </article>
+
+        <!-- Runtime & Predictive Cache 1 -->
+        <article class="repo-card reveal" data-filter-item="runtime">
+          <div class="repo-head"><span class="repo-name">prefetcher</span><span class="repo-cat">Runtime · Query Cache</span></div>
+          <p class="repo-desc">Zero-dependency two-brain predictive query cache: a Go habit engine (time-of-day, Markov next-click, recency decay) plus a closed-menu Python Event LLM, drift watcher, and byte-bounded L1 + Valkey RESP2 L2 tiers.</p>
+          <div class="repo-meta"><span>Go</span><span>Python</span><span>Valkey</span></div>
+          <div class="repo-foot">
+            <span class="repo-loc">6 test files</span>
+            <a class="repo-link" href="https://github.com/radryc/prefetcher" target="_blank" rel="noopener">prefetcher ↗</a>
           </div>
         </article>
 
@@ -448,11 +461,44 @@
     </div>
   </section>
 
+  <!-- PREFETCHER -->
+  <section class="section" id="prefetcher">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">07 · prefetcher (6 test files)</p>
+          <h2 class="reveal">Predictive cache.<br><span class="dim">Two brains, one loop.</span></h2>
+        </div>
+        <p class="section-lead reveal">A standalone Go library plus a lightweight Python planner that learns query habits, pre-warms metric caches ahead of demand, and throttles itself when predictions drift.</p>
+      </div>
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="cyan">
+          <span class="spec-kicker">Brain 1 · Habit engine · $0 token cost</span>
+          <h3>Time-of-day, Markov transitions &amp; recency decay</h3>
+          <p>Learns from query audit logs: hour/day-of-week patterns, month-boundary spikes, 1st-order next-click transitions, and exponential recency weighting, then ranks candidates by <code>P(needed) × avg_duration_ms</code>.</p>
+          <ul class="spec-list">
+            <li>Pure Go with zero external dependencies; safe for any PromQL, SQL, ClickHouse, DuckDB, or analytics proxy.</li>
+            <li>Versioned model state via <code>MemoryStateStore</code> or <code>DiskStateStore</code> so learned weights survive restarts and can be rolled back.</li>
+          </ul>
+        </article>
+        <article class="spec-card reveal" data-accent="cyan">
+          <span class="spec-kicker">Brain 2 · Event LLM &amp; closed loop</span>
+          <h3>Closed-menu grounding with drift-aware throttling</h3>
+          <p>Wakes on alerts, deployments, and drift events, then chooses only from observed template IDs — never inventing broken or unbounded queries. A drift watcher drives <code>HEALTHY → DRIFT_THROTTLED → SHADOW_RECOVERY</code> plus <code>PAUSED_BACKPRESSURE</code>.</p>
+          <ul class="spec-list">
+            <li>Tiered cache: byte-bounded in-memory LRU L1 plus a zero-dependency RESP2 Valkey/Redis L2 that fails open on network errors.</li>
+            <li>Tracks rolling precision and saved vs. wasted latency, feeding Doctor prefetch hit-rate, drift-state, and backpressure metrics.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- KVS, PACKAGER, CFG -->
   <section class="section" id="storage-primitives">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow reveal">07 · Reusable Go storage crates</p>
+        <p class="eyebrow reveal">08 · Reusable Go storage crates</p>
         <h2 class="reveal">KVS, Packager &amp; cfg.</h2>
       </div>
 
@@ -487,7 +533,7 @@
   <section class="section" id="platform-ops">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow reveal">08 · PKI, RBAC &amp; Cloud Tooling</p>
+        <p class="eyebrow reveal">09 · PKI, RBAC &amp; Cloud Tooling</p>
         <h2 class="reveal">tlsx, k8s-top, aws &amp; bootstrap.</h2>
       </div>
       <div class="two-col">
@@ -518,14 +564,14 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 13 public repositories · 5 connected planes · 742 test files.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 14 public repositories · 5 connected planes · 748 test files.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
         <span class="footer-head">Hub Pages</span>
         <a href="/">Overview</a>
         <a href="/architecture/">Architecture</a>
-        <a href="/systems/">13 Repositories</a>
+        <a href="/systems/">14 Repositories</a>
         <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
         <a href="/security/">Security &amp; Privacy</a>
@@ -546,6 +592,7 @@
         <a href="https://github.com/radryc/cfg" target="_blank" rel="noopener">cfg</a>
         <a href="https://github.com/radryc/kvs" target="_blank" rel="noopener">kvs (Raft KV)</a>
         <a href="https://github.com/radryc/packager" target="_blank" rel="noopener">packager</a>
+        <a href="https://github.com/radryc/prefetcher" target="_blank" rel="noopener">prefetcher (predictive cache)</a>
         <a href="https://github.com/radryc/tlsx" target="_blank" rel="noopener">tlsx (SPIFFE mTLS)</a>
         <a href="https://github.com/radryc?tab=repositories" target="_blank" rel="noopener">all public repos ↗</a>
       </div>
@@ -553,7 +600,7 @@
   </div>
   <div class="wrap footer-bottom">
     <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-29">last updated 29 Nov 2026</time></span>
-    <span class="footer-status"><i></i> Built in public · 13 repos · @radryc</span>
+    <span class="footer-status"><i></i> Built in public · 14 repos · @radryc</span>
   </div>
 </footer>
 
