@@ -105,7 +105,7 @@ The script regenerates the test counts in `landing/` from
 `landing/coverage/data.json` and then runs
 `npx wrangler pages deploy landing --project-name stratasre`. The first run
 opens a browser to authenticate; later runs reuse the session. Preview branches
-can be deployed with `./scripts/publish.sh --branch <name>`.
+can be deployed with `PAGES_BRANCH=<name> ./scripts/publish.sh`.
 
 For Hugo-based hosts (IONOS Deploy Now, GitHub Pages), build the wrapper:
 

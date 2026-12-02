@@ -9,4 +9,9 @@ cd "$(dirname "$0")/.."
 
 python3 scripts/sync_test_counts.py
 
-exec npx --yes wrangler pages deploy landing --project-name stratasre "$@"
+# Cloudflare Pages uses the branch name to decide production vs preview.
+# Production is "main"; override with PAGES_BRANCH for a preview deploy.
+exec npx --yes wrangler pages deploy landing \
+  --project-name stratasre \
+  --branch "${PAGES_BRANCH:-main}" \
+  "$@"
