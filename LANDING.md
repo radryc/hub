@@ -98,11 +98,14 @@ Do **not** edit `content/` or add a Hugo theme. Edit `landing/`.
 
 ```bash
 cd hub
-npx wrangler pages deploy landing --project-name stratasre
+./scripts/publish.sh
 ```
 
-The first run opens a browser to authenticate. Later runs reuse the session.
-Preview branches can be deployed with `--branch <name>`.
+The script regenerates the test counts in `landing/` from
+`landing/coverage/data.json` and then runs
+`npx wrangler pages deploy landing --project-name stratasre`. The first run
+opens a browser to authenticate; later runs reuse the session. Preview branches
+can be deployed with `./scripts/publish.sh --branch <name>`.
 
 For Hugo-based hosts (IONOS Deploy Now, GitHub Pages), build the wrapper:
 
