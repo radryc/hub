@@ -24,6 +24,9 @@ jobs:
           hugo-version: ${{ env.HUGO_VERSION }}
           extended: true
 
+      - name: Sync published test counts
+        run: python3 scripts/sync_test_counts.py
+
       - name: Build
         run: hugo --minify
 

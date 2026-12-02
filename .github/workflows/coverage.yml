@@ -176,15 +176,18 @@ jobs:
             --commit "${GITHUB_SHA::12}" \
             --source "github-actions/nightly"
 
+      - name: Sync published test counts
+        run: python3 scripts/sync_test_counts.py
+
       - name: Commit snapshot
         run: |
-          if git diff --quiet -- landing/coverage/data.json; then
+          if git diff --quiet -- landing/coverage/data.json landing/*.html landing/*/index.html; then
             echo "coverage snapshot unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add landing/coverage/data.json
+          git add landing/coverage/data.json landing/*.html landing/*/index.html
           git commit -m "chore(coverage): refresh snapshot"
           git push
 

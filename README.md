@@ -43,6 +43,12 @@ does not run on every request: the page shows the snapshot timestamp and source
 commit. See `../docs/testing/tier-a-coverage-plan.md` for the gate mechanics and
 the "live vs snapshot" tradeoff.
 
+The "N tests" figures in the landing pages are generated from the same snapshot
+by `scripts/sync_test_counts.py`, which the `coverage` workflow runs before
+committing and the `strata-build` workflow runs before `hugo` so a published
+page never shows a stale count. Run it locally with
+`python3 scripts/sync_test_counts.py` (or `--check` to fail on drift).
+
 ## Quick Start
 
 Preview the static site directly from `landing/` so root-relative `/assets/*` and subpage routes resolve cleanly:
