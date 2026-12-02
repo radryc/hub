@@ -18,6 +18,7 @@ The static site in [`landing/`](landing/) is the **single source of truth**:
 - `/capabilities/` (`landing/capabilities/index.html`) — Feature-level inventory of the five core planes: MonoFS monorepo/tracing/CI, Guardian image builds/intents, Doctor SLOs/probers/delivery, LB-Edge L4 routing, and Agent's two modes
 - `/benchmarks/` (`landing/benchmarks/index.html`) — Measured throughput & latency matrix, `kind-strata` soak/failover results, 150k-target chaos budgets, and reproducible in-process Go micro-benchmarks with verified scale budgets
 - `/security/` (`landing/security/index.html`) — Pre-WAL privacy funnel, `tlsx` SPIFFE mTLS, ChaCha20/AES-256-GCM encryption, compiled RBAC, SSRF `netguard`, and hash-chained ledgers
+- `/coverage/` (`landing/coverage/index.html`) — Tier A coverage gate (90%), diff coverage gate (90%), per-module and per-package results, and the exact exclusion list
 
 The contact form posts to a Pages Function (`functions/api/contact.js`) that
 proxies to the private `stratasre-contact` Worker and sends through Cloudflare
@@ -26,6 +27,21 @@ Email Sending. Configuration and deploy order are documented in
 
 Hugo is kept only as a build wrapper for hosts that expect a Hugo project; it
 copies `landing/` into `public/` verbatim.
+
+## Coverage dashboard
+
+`/coverage/` is a static page that reads `landing/coverage/data.json`. The
+snapshot is built by `scripts/coverage_report.py` from the same Go
+`coverpkg=./...` and Python `coverage.py` profiles that gate each repository.
+The policy (Tier A packages, exclusions, thresholds) lives in
+`scripts/coverage_policy.json`; the per-repository gate is
+`scripts/tier_a_gate.py`.
+
+The nightly `coverage` workflow checks out the public repositories, runs their
+test suites, commits a fresh snapshot, and lets Cloudflare Pages redeploy. It
+does not run on every request: the page shows the snapshot timestamp and source
+commit. See `../docs/testing/tier-a-coverage-plan.md` for the gate mechanics and
+the "live vs snapshot" tradeoff.
 
 ## Quick Start
 

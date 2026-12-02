@@ -1,0 +1,2841 @@
+{
+  "schema": 1,
+  "generated_at": "2026-11-30T07:59:22Z",
+  "commit": "5ae38ea",
+  "source": "local snapshot (2026-11-30)",
+  "policy": {
+    "tier_a_min": 90,
+    "tier_b_min": 75,
+    "diff_min": 90,
+    "note": "Tier A is the request/security/data path. Generated protobuf, cmd/*, provider adapters, FUSE, UI, and terminal exec are excluded from the unit gate and covered by integration jobs."
+  },
+  "totals": {
+    "tier_a": {
+      "statements": 77807,
+      "covered": 51278,
+      "pct": 65.9
+    },
+    "tier_b": {
+      "statements": 22125,
+      "covered": 12804,
+      "pct": 57.9
+    },
+    "logic": {
+      "statements": 99932,
+      "covered": 64082,
+      "pct": 64.1
+    },
+    "raw": {
+      "statements": 156596,
+      "covered": 81070,
+      "pct": 51.8
+    },
+    "tests": {
+      "count": 5400,
+      "modules": 14
+    }
+  },
+  "modules": [
+    {
+      "name": "monofs",
+      "title": "MonoFS",
+      "repo": "https://github.com/radryc/monofs",
+      "language": "Go",
+      "tests": 1901,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/monofs/internal/router",
+          "tier": "A",
+          "statements": 8867,
+          "covered": 4827,
+          "pct": 54.4,
+          "missed": 4040,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/storage/logengine",
+          "tier": "A",
+          "statements": 4259,
+          "covered": 2811,
+          "pct": 66.0,
+          "missed": 1448,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/server",
+          "tier": "A",
+          "statements": 3661,
+          "covered": 2250,
+          "pct": 61.5,
+          "missed": 1411,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/storage/blob",
+          "tier": "A",
+          "statements": 2094,
+          "covered": 1180,
+          "pct": 56.4,
+          "missed": 914,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/pkg/authz/policy",
+          "tier": "A",
+          "statements": 1347,
+          "covered": 1024,
+          "pct": 76.0,
+          "missed": 323,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/router/pipeline",
+          "tier": "A",
+          "statements": 1047,
+          "covered": 809,
+          "pct": 77.3,
+          "missed": 238,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/pkg/authz",
+          "tier": "A",
+          "statements": 1035,
+          "covered": 804,
+          "pct": 77.7,
+          "missed": 231,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/storage/workspacestore",
+          "tier": "A",
+          "statements": 447,
+          "covered": 316,
+          "pct": 70.7,
+          "missed": 131,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/router/workspacepr",
+          "tier": "A",
+          "statements": 237,
+          "covered": 120,
+          "pct": 50.6,
+          "missed": 117,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/workspacebundle",
+          "tier": "A",
+          "statements": 133,
+          "covered": 20,
+          "pct": 15.0,
+          "missed": 113,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/router/guardian",
+          "tier": "A",
+          "statements": 574,
+          "covered": 499,
+          "pct": 86.9,
+          "missed": 75,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/storage/blob/layout",
+          "tier": "A",
+          "statements": 402,
+          "covered": 333,
+          "pct": 82.8,
+          "missed": 69,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/sharding",
+          "tier": "A",
+          "statements": 124,
+          "covered": 84,
+          "pct": 67.7,
+          "missed": 40,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/cache",
+          "tier": "A",
+          "statements": 88,
+          "covered": 60,
+          "pct": 68.2,
+          "missed": 28,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/router/workspacepolicy",
+          "tier": "A",
+          "statements": 92,
+          "covered": 68,
+          "pct": 73.9,
+          "missed": 24,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/router/mergerequest",
+          "tier": "A",
+          "statements": 87,
+          "covered": 71,
+          "pct": 81.6,
+          "missed": 16,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/client",
+          "tier": "B",
+          "statements": 1559,
+          "covered": 278,
+          "pct": 17.8,
+          "missed": 1281,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/search",
+          "tier": "B",
+          "statements": 858,
+          "covered": 414,
+          "pct": 48.3,
+          "missed": 444,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/nativeproto",
+          "tier": "B",
+          "statements": 405,
+          "covered": 39,
+          "pct": 9.6,
+          "missed": 366,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/telemetry",
+          "tier": "B",
+          "statements": 183,
+          "covered": 32,
+          "pct": 17.5,
+          "missed": 151,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/pkg/audit",
+          "tier": "B",
+          "statements": 351,
+          "covered": 203,
+          "pct": 57.8,
+          "missed": 148,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/sqlfederation",
+          "tier": "B",
+          "statements": 454,
+          "covered": 311,
+          "pct": 68.5,
+          "missed": 143,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/worker",
+          "tier": "B",
+          "statements": 246,
+          "covered": 109,
+          "pct": 44.3,
+          "missed": 137,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/pkg/repowatch",
+          "tier": "B",
+          "statements": 195,
+          "covered": 101,
+          "pct": 51.8,
+          "missed": 94,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/pkg/display",
+          "tier": "B",
+          "statements": 236,
+          "covered": 166,
+          "pct": 70.3,
+          "missed": 70,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/bazel/cache",
+          "tier": "B",
+          "statements": 254,
+          "covered": 185,
+          "pct": 72.8,
+          "missed": 69,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/worker/executor",
+          "tier": "B",
+          "statements": 169,
+          "covered": 111,
+          "pct": 65.7,
+          "missed": 58,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/telemetrycrypto",
+          "tier": "B",
+          "statements": 266,
+          "covered": 212,
+          "pct": 79.7,
+          "missed": 54,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/transport",
+          "tier": "B",
+          "statements": 105,
+          "covered": 55,
+          "pct": 52.4,
+          "missed": 50,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/storage",
+          "tier": "B",
+          "statements": 47,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 47,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/tools/monofs-native-build",
+          "tier": "B",
+          "statements": 36,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 36,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/bazel/gazelle",
+          "tier": "B",
+          "statements": 176,
+          "covered": 142,
+          "pct": 80.7,
+          "missed": 34,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/bazel/migration",
+          "tier": "B",
+          "statements": 129,
+          "covered": 97,
+          "pct": 75.2,
+          "missed": 32,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/storage/logquery",
+          "tier": "B",
+          "statements": 125,
+          "covered": 97,
+          "pct": 77.6,
+          "missed": 28,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/storage/spanengine",
+          "tier": "B",
+          "statements": 127,
+          "covered": 108,
+          "pct": 85.0,
+          "missed": 19,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/pkg/grpcx",
+          "tier": "B",
+          "statements": 19,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 19,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/bazel/deps",
+          "tier": "B",
+          "statements": 244,
+          "covered": 227,
+          "pct": 93.0,
+          "missed": 17,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/diagnostics",
+          "tier": "B",
+          "statements": 36,
+          "covered": 21,
+          "pct": 58.3,
+          "missed": 15,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/bazel",
+          "tier": "B",
+          "statements": 161,
+          "covered": 151,
+          "pct": 93.8,
+          "missed": 10,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/storage/file",
+          "tier": "B",
+          "statements": 102,
+          "covered": 94,
+          "pct": 92.2,
+          "missed": 8,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/metastore",
+          "tier": "B",
+          "statements": 129,
+          "covered": 122,
+          "pct": 94.6,
+          "missed": 7,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/workspaceledger",
+          "tier": "B",
+          "statements": 107,
+          "covered": 103,
+          "pct": 96.3,
+          "missed": 4,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/gittoken",
+          "tier": "B",
+          "statements": 41,
+          "covered": 38,
+          "pct": 92.7,
+          "missed": 3,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/monopath",
+          "tier": "B",
+          "statements": 32,
+          "covered": 31,
+          "pct": 96.9,
+          "missed": 1,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/monofs/internal/fsstat",
+          "tier": "B",
+          "statements": 7,
+          "covered": 7,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        }
+      ],
+      "tier_a": {
+        "statements": 24494,
+        "covered": 15276,
+        "pct": 62.4
+      },
+      "tier_b": {
+        "statements": 6799,
+        "covered": 3454,
+        "pct": 50.8
+      },
+      "logic": {
+        "statements": 31293,
+        "covered": 18730,
+        "pct": 59.9
+      },
+      "raw": {
+        "statements": 56978,
+        "covered": 24216,
+        "pct": 42.5
+      },
+      "excluded": {
+        "statements": 25685,
+        "reasons": {
+          "cmd": 5772,
+          "generated": 8276,
+          "provider": 10162,
+          "excluded": 1475
+        }
+      },
+      "status": "fail"
+    },
+    {
+      "name": "guardian",
+      "title": "Guardian",
+      "repo": "https://github.com/radryc/guardian",
+      "language": "Go",
+      "tests": 1557,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/guardian/internal/pusher/probes",
+          "tier": "A",
+          "statements": 1679,
+          "covered": 1078,
+          "pct": 64.2,
+          "missed": 601,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/orchestrator/reconciler",
+          "tier": "A",
+          "statements": 1039,
+          "covered": 743,
+          "pct": 71.5,
+          "missed": 296,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/orchestrator/dispatcher",
+          "tier": "A",
+          "statements": 745,
+          "covered": 496,
+          "pct": 66.6,
+          "missed": 249,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/registry",
+          "tier": "A",
+          "statements": 563,
+          "covered": 352,
+          "pct": 62.5,
+          "missed": 211,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/pusher/runtime",
+          "tier": "A",
+          "statements": 721,
+          "covered": 564,
+          "pct": 78.2,
+          "missed": 157,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/domain/state",
+          "tier": "A",
+          "statements": 331,
+          "covered": 192,
+          "pct": 58.0,
+          "missed": 139,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/domain/assets",
+          "tier": "A",
+          "statements": 629,
+          "covered": 503,
+          "pct": 80.0,
+          "missed": 126,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/orchestrator/results",
+          "tier": "A",
+          "statements": 535,
+          "covered": 413,
+          "pct": 77.2,
+          "missed": 122,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/orchestrator/common",
+          "tier": "A",
+          "statements": 212,
+          "covered": 94,
+          "pct": 44.3,
+          "missed": 118,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/plan",
+          "tier": "A",
+          "statements": 92,
+          "covered": 17,
+          "pct": 18.5,
+          "missed": 75,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/sets",
+          "tier": "A",
+          "statements": 320,
+          "covered": 255,
+          "pct": 79.7,
+          "missed": 65,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/store/fs",
+          "tier": "A",
+          "statements": 208,
+          "covered": 158,
+          "pct": 76.0,
+          "missed": 50,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/policy",
+          "tier": "A",
+          "statements": 101,
+          "covered": 75,
+          "pct": 74.3,
+          "missed": 26,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/validate",
+          "tier": "A",
+          "statements": 93,
+          "covered": 69,
+          "pct": 74.2,
+          "missed": 24,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/orchestrator/watcher",
+          "tier": "A",
+          "statements": 43,
+          "covered": 33,
+          "pct": 76.7,
+          "missed": 10,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/domain/task",
+          "tier": "A",
+          "statements": 37,
+          "covered": 34,
+          "pct": 91.9,
+          "missed": 3,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/versioning/digest",
+          "tier": "A",
+          "statements": 10,
+          "covered": 8,
+          "pct": 80.0,
+          "missed": 2,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/versioning/revisions",
+          "tier": "A",
+          "statements": 30,
+          "covered": 29,
+          "pct": 96.7,
+          "missed": 1,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/domain/asset",
+          "tier": "A",
+          "statements": 11,
+          "covered": 11,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/domain/partition",
+          "tier": "A",
+          "statements": 3,
+          "covered": 3,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/domain/release",
+          "tier": "A",
+          "statements": 25,
+          "covered": 25,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/bootstrap",
+          "tier": "B",
+          "statements": 1067,
+          "covered": 455,
+          "pct": 42.6,
+          "missed": 612,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/awssetup",
+          "tier": "B",
+          "statements": 685,
+          "covered": 199,
+          "pct": 29.1,
+          "missed": 486,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/observed",
+          "tier": "B",
+          "statements": 1046,
+          "covered": 663,
+          "pct": 63.4,
+          "missed": 383,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/awsobserve",
+          "tier": "B",
+          "statements": 407,
+          "covered": 136,
+          "pct": 33.4,
+          "missed": 271,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/pusher/driverutil",
+          "tier": "B",
+          "statements": 519,
+          "covered": 278,
+          "pct": 53.6,
+          "missed": 241,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/api",
+          "tier": "B",
+          "statements": 424,
+          "covered": 205,
+          "pct": 48.3,
+          "missed": 219,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/author",
+          "tier": "B",
+          "statements": 414,
+          "covered": 217,
+          "pct": 52.4,
+          "missed": 197,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/access",
+          "tier": "B",
+          "statements": 489,
+          "covered": 337,
+          "pct": 68.9,
+          "missed": 152,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/cdkgen",
+          "tier": "B",
+          "statements": 798,
+          "covered": 677,
+          "pct": 84.8,
+          "missed": 121,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/awsgen",
+          "tier": "B",
+          "statements": 360,
+          "covered": 247,
+          "pct": 68.6,
+          "missed": 113,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/telemetry",
+          "tier": "B",
+          "statements": 165,
+          "covered": 52,
+          "pct": 31.5,
+          "missed": 113,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/historyquery",
+          "tier": "B",
+          "statements": 420,
+          "covered": 323,
+          "pct": 76.9,
+          "missed": 97,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/store/storetest",
+          "tier": "B",
+          "statements": 94,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 94,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/auditanchor",
+          "tier": "B",
+          "statements": 238,
+          "covered": 150,
+          "pct": 63.0,
+          "missed": 88,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/bundle",
+          "tier": "B",
+          "statements": 280,
+          "covered": 193,
+          "pct": 68.9,
+          "missed": 87,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/observedgen",
+          "tier": "B",
+          "statements": 311,
+          "covered": 225,
+          "pct": 72.3,
+          "missed": 86,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/onboard",
+          "tier": "B",
+          "statements": 203,
+          "covered": 124,
+          "pct": 61.1,
+          "missed": 79,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/publish",
+          "tier": "B",
+          "statements": 288,
+          "covered": 214,
+          "pct": 74.3,
+          "missed": 74,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/cdktemplate",
+          "tier": "B",
+          "statements": 315,
+          "covered": 245,
+          "pct": 77.8,
+          "missed": 70,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/compiler/validator",
+          "tier": "B",
+          "statements": 163,
+          "covered": 93,
+          "pct": 57.1,
+          "missed": 70,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/repoconfig",
+          "tier": "B",
+          "statements": 91,
+          "covered": 22,
+          "pct": 24.2,
+          "missed": 69,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/cli/command",
+          "tier": "B",
+          "statements": 164,
+          "covered": 96,
+          "pct": 58.5,
+          "missed": 68,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/display",
+          "tier": "B",
+          "statements": 172,
+          "covered": 106,
+          "pct": 61.6,
+          "missed": 66,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/compiler/planner",
+          "tier": "B",
+          "statements": 212,
+          "covered": 147,
+          "pct": 69.3,
+          "missed": 65,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/paths",
+          "tier": "B",
+          "statements": 166,
+          "covered": 105,
+          "pct": 63.3,
+          "missed": 61,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/unmanaged",
+          "tier": "B",
+          "statements": 237,
+          "covered": 176,
+          "pct": 74.3,
+          "missed": 61,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/discover",
+          "tier": "B",
+          "statements": 293,
+          "covered": 237,
+          "pct": 80.9,
+          "missed": 56,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/repoimport",
+          "tier": "B",
+          "statements": 272,
+          "covered": 218,
+          "pct": 80.1,
+          "missed": 54,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/pusher/secrets",
+          "tier": "B",
+          "statements": 77,
+          "covered": 30,
+          "pct": 39.0,
+          "missed": 47,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/tools/devscan",
+          "tier": "B",
+          "statements": 44,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 44,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/alerting",
+          "tier": "B",
+          "statements": 186,
+          "covered": 143,
+          "pct": 76.9,
+          "missed": 43,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/tmpdl",
+          "tier": "B",
+          "statements": 35,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 35,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/compiler/values",
+          "tier": "B",
+          "statements": 97,
+          "covered": 63,
+          "pct": 64.9,
+          "missed": 34,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/store/memory",
+          "tier": "B",
+          "statements": 215,
+          "covered": 183,
+          "pct": 85.1,
+          "missed": 32,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/compliance",
+          "tier": "B",
+          "statements": 125,
+          "covered": 94,
+          "pct": 75.2,
+          "missed": 31,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/cli/output",
+          "tier": "B",
+          "statements": 29,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 29,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/tmpqread",
+          "tier": "B",
+          "statements": 29,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 29,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/tools/awscheck",
+          "tier": "B",
+          "statements": 28,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 28,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/buildinfo",
+          "tier": "B",
+          "statements": 27,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 27,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/clitoken",
+          "tier": "B",
+          "statements": 26,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 26,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/repoinit",
+          "tier": "B",
+          "statements": 116,
+          "covered": 91,
+          "pct": 78.4,
+          "missed": 25,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/observability",
+          "tier": "B",
+          "statements": 69,
+          "covered": 44,
+          "pct": 63.8,
+          "missed": 25,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/tlsxutil",
+          "tier": "B",
+          "statements": 97,
+          "covered": 72,
+          "pct": 74.2,
+          "missed": 25,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/config",
+          "tier": "B",
+          "statements": 21,
+          "covered": 4,
+          "pct": 19.0,
+          "missed": 17,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/notify",
+          "tier": "B",
+          "statements": 54,
+          "covered": 38,
+          "pct": 70.4,
+          "missed": 16,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/adopt",
+          "tier": "B",
+          "statements": 59,
+          "covered": 44,
+          "pct": 74.6,
+          "missed": 15,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/display",
+          "tier": "B",
+          "statements": 57,
+          "covered": 44,
+          "pct": 77.2,
+          "missed": 13,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/metrics",
+          "tier": "B",
+          "statements": 79,
+          "covered": 67,
+          "pct": 84.8,
+          "missed": 12,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/workspacepub",
+          "tier": "B",
+          "statements": 67,
+          "covered": 55,
+          "pct": 82.1,
+          "missed": 12,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/compiler/resolver",
+          "tier": "B",
+          "statements": 69,
+          "covered": 61,
+          "pct": 88.4,
+          "missed": 8,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/compiler/manifest",
+          "tier": "B",
+          "statements": 18,
+          "covered": 12,
+          "pct": 66.7,
+          "missed": 6,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/onboarding",
+          "tier": "B",
+          "statements": 68,
+          "covered": 62,
+          "pct": 91.2,
+          "missed": 6,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/quota",
+          "tier": "B",
+          "statements": 59,
+          "covered": 54,
+          "pct": 91.5,
+          "missed": 5,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/clock",
+          "tier": "B",
+          "statements": 4,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 4,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/workspace",
+          "tier": "B",
+          "statements": 35,
+          "covered": 31,
+          "pct": 88.6,
+          "missed": 4,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/compiler/dag",
+          "tier": "B",
+          "statements": 41,
+          "covered": 39,
+          "pct": 95.1,
+          "missed": 2,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/dashboardgen",
+          "tier": "B",
+          "statements": 48,
+          "covered": 46,
+          "pct": 95.8,
+          "missed": 2,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/schema",
+          "tier": "B",
+          "statements": 27,
+          "covered": 25,
+          "pct": 92.6,
+          "missed": 2,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/diagnostic",
+          "tier": "B",
+          "statements": 22,
+          "covered": 21,
+          "pct": 95.5,
+          "missed": 1,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/forge/ui",
+          "tier": "B",
+          "statements": 9,
+          "covered": 8,
+          "pct": 88.9,
+          "missed": 1,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/keyedmutex",
+          "tier": "B",
+          "statements": 9,
+          "covered": 9,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/pusher/registry",
+          "tier": "B",
+          "statements": 13,
+          "covered": 13,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        }
+      ],
+      "tier_a": {
+        "statements": 7427,
+        "covered": 5152,
+        "pct": 69.4
+      },
+      "tier_b": {
+        "statements": 12252,
+        "covered": 7493,
+        "pct": 61.2
+      },
+      "logic": {
+        "statements": 19679,
+        "covered": 12645,
+        "pct": 64.3
+      },
+      "raw": {
+        "statements": 45639,
+        "covered": 23272,
+        "pct": 51.0
+      },
+      "excluded": {
+        "statements": 25960,
+        "reasons": {
+          "cmd": 8620,
+          "provider": 17340
+        }
+      },
+      "status": "fail"
+    },
+    {
+      "name": "doctor",
+      "title": "Doctor",
+      "repo": "https://github.com/radryc/doctor",
+      "language": "Go",
+      "tests": 1003,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/doctor/internal/query",
+          "tier": "A",
+          "statements": 7984,
+          "covered": 5260,
+          "pct": 65.9,
+          "missed": 2724,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/alerting",
+          "tier": "A",
+          "statements": 4723,
+          "covered": 3150,
+          "pct": 66.7,
+          "missed": 1573,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/federation",
+          "tier": "A",
+          "statements": 3255,
+          "covered": 2050,
+          "pct": 63.0,
+          "missed": 1205,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/proxy",
+          "tier": "A",
+          "statements": 3522,
+          "covered": 2383,
+          "pct": 67.7,
+          "missed": 1139,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/incident",
+          "tier": "A",
+          "statements": 1558,
+          "covered": 700,
+          "pct": 44.9,
+          "missed": 858,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/ingest",
+          "tier": "A",
+          "statements": 1092,
+          "covered": 557,
+          "pct": 51.0,
+          "missed": 535,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/quota",
+          "tier": "A",
+          "statements": 1204,
+          "covered": 775,
+          "pct": 64.4,
+          "missed": 429,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/ruler",
+          "tier": "A",
+          "statements": 1020,
+          "covered": 707,
+          "pct": 69.3,
+          "missed": 313,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/wal",
+          "tier": "A",
+          "statements": 423,
+          "covered": 267,
+          "pct": 63.1,
+          "missed": 156,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/access",
+          "tier": "A",
+          "statements": 446,
+          "covered": 331,
+          "pct": 74.2,
+          "missed": 115,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/proxy/translate",
+          "tier": "A",
+          "statements": 389,
+          "covered": 309,
+          "pct": 79.4,
+          "missed": 80,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/otlp",
+          "tier": "A",
+          "statements": 332,
+          "covered": 266,
+          "pct": 80.1,
+          "missed": 66,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/auth",
+          "tier": "A",
+          "statements": 183,
+          "covered": 143,
+          "pct": 78.1,
+          "missed": 40,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/identity",
+          "tier": "A",
+          "statements": 30,
+          "covered": 18,
+          "pct": 60.0,
+          "missed": 12,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/privacy",
+          "tier": "A",
+          "statements": 170,
+          "covered": 158,
+          "pct": 92.9,
+          "missed": 12,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/netguard",
+          "tier": "A",
+          "statements": 62,
+          "covered": 53,
+          "pct": 85.5,
+          "missed": 9,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/delivery",
+          "tier": "B",
+          "statements": 433,
+          "covered": 161,
+          "pct": 37.2,
+          "missed": 272,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/tempo",
+          "tier": "B",
+          "statements": 226,
+          "covered": 155,
+          "pct": 68.6,
+          "missed": 71,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/dashboards",
+          "tier": "B",
+          "statements": 153,
+          "covered": 103,
+          "pct": 67.3,
+          "missed": 50,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/tlsconfig",
+          "tier": "B",
+          "statements": 93,
+          "covered": 44,
+          "pct": 47.3,
+          "missed": 49,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/auditlog",
+          "tier": "B",
+          "statements": 109,
+          "covered": 66,
+          "pct": 60.6,
+          "missed": 43,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/config",
+          "tier": "B",
+          "statements": 113,
+          "covered": 74,
+          "pct": 65.5,
+          "missed": 39,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/telemetry",
+          "tier": "B",
+          "statements": 159,
+          "covered": 128,
+          "pct": 80.5,
+          "missed": 31,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/tracecontext",
+          "tier": "B",
+          "statements": 75,
+          "covered": 44,
+          "pct": 58.7,
+          "missed": 31,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/buildinfo",
+          "tier": "B",
+          "statements": 27,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 27,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/display",
+          "tier": "B",
+          "statements": 96,
+          "covered": 91,
+          "pct": 94.8,
+          "missed": 5,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/store",
+          "tier": "B",
+          "statements": 16,
+          "covered": 15,
+          "pct": 93.8,
+          "missed": 1,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/telemetrylabels",
+          "tier": "B",
+          "statements": 46,
+          "covered": 45,
+          "pct": 97.8,
+          "missed": 1,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/doctor/internal/segment",
+          "tier": "B",
+          "statements": 3,
+          "covered": 3,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        }
+      ],
+      "tier_a": {
+        "statements": 26393,
+        "covered": 17127,
+        "pct": 64.9
+      },
+      "tier_b": {
+        "statements": 1549,
+        "covered": 929,
+        "pct": 60.0
+      },
+      "logic": {
+        "statements": 27942,
+        "covered": 18056,
+        "pct": 64.6
+      },
+      "raw": {
+        "statements": 30533,
+        "covered": 18486,
+        "pct": 60.5
+      },
+      "excluded": {
+        "statements": 2591,
+        "reasons": {
+          "cmd": 1526,
+          "provider": 1065
+        }
+      },
+      "status": "fail"
+    },
+    {
+      "name": "lb",
+      "title": "LB-Edge",
+      "repo": "https://github.com/radryc/lb",
+      "language": "Go",
+      "tests": 83,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/rydzu/ainfra/lb/pkg/proxy",
+          "tier": "A",
+          "statements": 255,
+          "covered": 92,
+          "pct": 36.1,
+          "missed": 163,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/rydzu/ainfra/lb/pkg/k8sagent",
+          "tier": "A",
+          "statements": 159,
+          "covered": 83,
+          "pct": 52.2,
+          "missed": 76,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/rydzu/ainfra/lb/pkg/registry",
+          "tier": "A",
+          "statements": 273,
+          "covered": 229,
+          "pct": 83.9,
+          "missed": 44,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/rydzu/ainfra/lb/internal/tlsutil",
+          "tier": "A",
+          "statements": 43,
+          "covered": 29,
+          "pct": 67.4,
+          "missed": 14,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/rydzu/ainfra/lb/internal/telemetry",
+          "tier": "B",
+          "statements": 106,
+          "covered": 100,
+          "pct": 94.3,
+          "missed": 6,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/rydzu/ainfra/lb/pkg/telemetry",
+          "tier": "B",
+          "statements": 16,
+          "covered": 13,
+          "pct": 81.2,
+          "missed": 3,
+          "status": "fail"
+        }
+      ],
+      "tier_a": {
+        "statements": 730,
+        "covered": 433,
+        "pct": 59.3
+      },
+      "tier_b": {
+        "statements": 122,
+        "covered": 113,
+        "pct": 92.6
+      },
+      "logic": {
+        "statements": 852,
+        "covered": 546,
+        "pct": 64.1
+      },
+      "raw": {
+        "statements": 1396,
+        "covered": 558,
+        "pct": 40.0
+      },
+      "excluded": {
+        "statements": 544,
+        "reasons": {
+          "cmd": 323,
+          "generated": 221
+        }
+      },
+      "status": "fail"
+    },
+    {
+      "name": "kvs",
+      "title": "KVS",
+      "repo": "https://github.com/radryc/kvs",
+      "language": "Go",
+      "tests": 58,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/kvs/internal/store/local",
+          "tier": "A",
+          "statements": 703,
+          "covered": 402,
+          "pct": 57.2,
+          "missed": 301,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/kvs/internal/service/grpcapi",
+          "tier": "A",
+          "statements": 433,
+          "covered": 266,
+          "pct": 61.4,
+          "missed": 167,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/kvs/pkg/raftstore",
+          "tier": "A",
+          "statements": 467,
+          "covered": 332,
+          "pct": 71.1,
+          "missed": 135,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/kvs/pkg/grpcserver",
+          "tier": "A",
+          "statements": 18,
+          "covered": 11,
+          "pct": 61.1,
+          "missed": 7,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/kvs/internal/versioning/revisions",
+          "tier": "A",
+          "statements": 7,
+          "covered": 6,
+          "pct": 85.7,
+          "missed": 1,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/kvs/internal/versioning/digest",
+          "tier": "A",
+          "statements": 2,
+          "covered": 2,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/kvs/pkg/localstore",
+          "tier": "B",
+          "statements": 24,
+          "covered": 24,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        }
+      ],
+      "tier_a": {
+        "statements": 1630,
+        "covered": 1019,
+        "pct": 62.5
+      },
+      "tier_b": {
+        "statements": 24,
+        "covered": 24,
+        "pct": 100.0
+      },
+      "logic": {
+        "statements": 1654,
+        "covered": 1043,
+        "pct": 63.1
+      },
+      "raw": {
+        "statements": 2410,
+        "covered": 1043,
+        "pct": 43.3
+      },
+      "excluded": {
+        "statements": 756,
+        "reasons": {
+          "generated": 756
+        }
+      },
+      "status": "fail"
+    },
+    {
+      "name": "sqlagregator",
+      "title": "sqlagregator",
+      "repo": "https://github.com/radryc/sqlagregator",
+      "language": "Go",
+      "tests": 221,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/sqlagregator/internal/sql",
+          "tier": "A",
+          "statements": 536,
+          "covered": 454,
+          "pct": 84.7,
+          "missed": 82,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/sqlagregator/internal/merge",
+          "tier": "A",
+          "statements": 478,
+          "covered": 421,
+          "pct": 88.1,
+          "missed": 57,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/sqlagregator/internal/dialect",
+          "tier": "A",
+          "statements": 574,
+          "covered": 520,
+          "pct": 90.6,
+          "missed": 54,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/sqlagregator/internal/plan",
+          "tier": "A",
+          "statements": 366,
+          "covered": 335,
+          "pct": 91.5,
+          "missed": 31,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/sqlagregator/internal/value",
+          "tier": "A",
+          "statements": 300,
+          "covered": 274,
+          "pct": 91.3,
+          "missed": 26,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/sqlagregator/internal/execute",
+          "tier": "A",
+          "statements": 149,
+          "covered": 137,
+          "pct": 91.9,
+          "missed": 12,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/sqlagregator/internal/selector",
+          "tier": "A",
+          "statements": 200,
+          "covered": 189,
+          "pct": 94.5,
+          "missed": 11,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/sqlagregator/internal/rewrite",
+          "tier": "A",
+          "statements": 167,
+          "covered": 158,
+          "pct": 94.6,
+          "missed": 9,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/sqlagregator/internal/catalog",
+          "tier": "A",
+          "statements": 129,
+          "covered": 123,
+          "pct": 95.3,
+          "missed": 6,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/sqlagregator/internal/ast",
+          "tier": "A",
+          "statements": 83,
+          "covered": 78,
+          "pct": 94.0,
+          "missed": 5,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/sqlagregator/pkg/sqlag",
+          "tier": "B",
+          "statements": 36,
+          "covered": 8,
+          "pct": 22.2,
+          "missed": 28,
+          "status": "fail"
+        }
+      ],
+      "tier_a": {
+        "statements": 2982,
+        "covered": 2689,
+        "pct": 90.2
+      },
+      "tier_b": {
+        "statements": 36,
+        "covered": 8,
+        "pct": 22.2
+      },
+      "logic": {
+        "statements": 3018,
+        "covered": 2697,
+        "pct": 89.4
+      },
+      "raw": {
+        "statements": 3018,
+        "covered": 2697,
+        "pct": 89.4
+      },
+      "excluded": {
+        "statements": 0,
+        "reasons": {}
+      },
+      "status": "pass"
+    },
+    {
+      "name": "cfg",
+      "title": "cfg",
+      "repo": "https://github.com/radryc/cfg",
+      "language": "Go",
+      "tests": 32,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/cfg",
+          "tier": "A",
+          "statements": 492,
+          "covered": 375,
+          "pct": 76.2,
+          "missed": 117,
+          "status": "fail"
+        }
+      ],
+      "tier_a": {
+        "statements": 492,
+        "covered": 375,
+        "pct": 76.2
+      },
+      "tier_b": {
+        "statements": 0,
+        "covered": 0,
+        "pct": 0.0
+      },
+      "logic": {
+        "statements": 492,
+        "covered": 375,
+        "pct": 76.2
+      },
+      "raw": {
+        "statements": 492,
+        "covered": 375,
+        "pct": 76.2
+      },
+      "excluded": {
+        "statements": 0,
+        "reasons": {}
+      },
+      "status": "fail"
+    },
+    {
+      "name": "k8s-top",
+      "title": "k8s-top",
+      "repo": "https://github.com/radryc/k8s-top",
+      "language": "Go",
+      "tests": 39,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/k8s-top/internal/telemetry",
+          "tier": "A",
+          "statements": 106,
+          "covered": 100,
+          "pct": 94.3,
+          "missed": 6,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/k8s-top/internal/scrape",
+          "tier": "A",
+          "statements": 67,
+          "covered": 62,
+          "pct": 92.5,
+          "missed": 5,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/k8s-top/internal/config",
+          "tier": "A",
+          "statements": 33,
+          "covered": 32,
+          "pct": 97.0,
+          "missed": 1,
+          "status": "pass"
+        }
+      ],
+      "tier_a": {
+        "statements": 206,
+        "covered": 194,
+        "pct": 94.2
+      },
+      "tier_b": {
+        "statements": 0,
+        "covered": 0,
+        "pct": 0.0
+      },
+      "logic": {
+        "statements": 206,
+        "covered": 194,
+        "pct": 94.2
+      },
+      "raw": {
+        "statements": 354,
+        "covered": 269,
+        "pct": 76.0
+      },
+      "excluded": {
+        "statements": 148,
+        "reasons": {
+          "cmd": 148
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "name": "compressor",
+      "title": "compressor",
+      "repo": "https://github.com/radryc/compressor",
+      "language": "Go",
+      "tests": 60,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/compressor/stream",
+          "tier": "A",
+          "statements": 780,
+          "covered": 465,
+          "pct": 59.6,
+          "missed": 315,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/compressor/codec",
+          "tier": "A",
+          "statements": 771,
+          "covered": 687,
+          "pct": 89.1,
+          "missed": 84,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/compressor/store/fs",
+          "tier": "A",
+          "statements": 114,
+          "covered": 88,
+          "pct": 77.2,
+          "missed": 26,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/compressor/model",
+          "tier": "A",
+          "statements": 121,
+          "covered": 104,
+          "pct": 86.0,
+          "missed": 17,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/compressor/internal/train",
+          "tier": "A",
+          "statements": 211,
+          "covered": 195,
+          "pct": 92.4,
+          "missed": 16,
+          "status": "pass"
+        },
+        {
+          "package": "github.com/radryc/compressor/drift",
+          "tier": "A",
+          "statements": 56,
+          "covered": 52,
+          "pct": 92.9,
+          "missed": 4,
+          "status": "pass"
+        }
+      ],
+      "tier_a": {
+        "statements": 2053,
+        "covered": 1591,
+        "pct": 77.5
+      },
+      "tier_b": {
+        "statements": 0,
+        "covered": 0,
+        "pct": 0.0
+      },
+      "logic": {
+        "statements": 2053,
+        "covered": 1591,
+        "pct": 77.5
+      },
+      "raw": {
+        "statements": 2581,
+        "covered": 1817,
+        "pct": 70.4
+      },
+      "excluded": {
+        "statements": 528,
+        "reasons": {
+          "cmd": 528
+        }
+      },
+      "status": "fail"
+    },
+    {
+      "name": "packager",
+      "title": "packager",
+      "repo": "https://github.com/radryc/packager",
+      "language": "Go",
+      "tests": 76,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/packager/pipeline",
+          "tier": "A",
+          "statements": 254,
+          "covered": 189,
+          "pct": 74.4,
+          "missed": 65,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/packager/storage",
+          "tier": "A",
+          "statements": 115,
+          "covered": 55,
+          "pct": 47.8,
+          "missed": 60,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/packager",
+          "tier": "A",
+          "statements": 211,
+          "covered": 193,
+          "pct": 91.5,
+          "missed": 18,
+          "status": "pass"
+        }
+      ],
+      "tier_a": {
+        "statements": 580,
+        "covered": 437,
+        "pct": 75.3
+      },
+      "tier_b": {
+        "statements": 0,
+        "covered": 0,
+        "pct": 0.0
+      },
+      "logic": {
+        "statements": 580,
+        "covered": 437,
+        "pct": 75.3
+      },
+      "raw": {
+        "statements": 580,
+        "covered": 437,
+        "pct": 75.3
+      },
+      "excluded": {
+        "statements": 0,
+        "reasons": {}
+      },
+      "status": "fail"
+    },
+    {
+      "name": "prefetcher",
+      "title": "prefetcher",
+      "repo": "https://github.com/radryc/prefetcher",
+      "language": "Go",
+      "tests": 5,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/prefetcher",
+          "tier": "A",
+          "statements": 837,
+          "covered": 661,
+          "pct": 79.0,
+          "missed": 176,
+          "status": "fail"
+        }
+      ],
+      "tier_a": {
+        "statements": 837,
+        "covered": 661,
+        "pct": 79.0
+      },
+      "tier_b": {
+        "statements": 0,
+        "covered": 0,
+        "pct": 0.0
+      },
+      "logic": {
+        "statements": 837,
+        "covered": 661,
+        "pct": 79.0
+      },
+      "raw": {
+        "statements": 837,
+        "covered": 661,
+        "pct": 79.0
+      },
+      "excluded": {
+        "statements": 0,
+        "reasons": {}
+      },
+      "status": "fail"
+    },
+    {
+      "name": "sse",
+      "title": "sse",
+      "repo": "https://github.com/radryc/sse",
+      "language": "Go",
+      "tests": 49,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/sse",
+          "tier": "A",
+          "statements": 810,
+          "covered": 658,
+          "pct": 81.2,
+          "missed": 152,
+          "status": "fail"
+        }
+      ],
+      "tier_a": {
+        "statements": 810,
+        "covered": 658,
+        "pct": 81.2
+      },
+      "tier_b": {
+        "statements": 0,
+        "covered": 0,
+        "pct": 0.0
+      },
+      "logic": {
+        "statements": 810,
+        "covered": 658,
+        "pct": 81.2
+      },
+      "raw": {
+        "statements": 810,
+        "covered": 658,
+        "pct": 81.2
+      },
+      "excluded": {
+        "statements": 0,
+        "reasons": {}
+      },
+      "status": "fail"
+    },
+    {
+      "name": "tlsx",
+      "title": "tlsx",
+      "repo": "https://github.com/radryc/tlsx",
+      "language": "Go",
+      "tests": 19,
+      "available": true,
+      "packages": [
+        {
+          "package": "github.com/radryc/tlsx/pki",
+          "tier": "A",
+          "statements": 237,
+          "covered": 176,
+          "pct": 74.3,
+          "missed": 61,
+          "status": "fail"
+        },
+        {
+          "package": "github.com/radryc/tlsx",
+          "tier": "A",
+          "statements": 138,
+          "covered": 116,
+          "pct": 84.1,
+          "missed": 22,
+          "status": "fail"
+        }
+      ],
+      "tier_a": {
+        "statements": 375,
+        "covered": 292,
+        "pct": 77.9
+      },
+      "tier_b": {
+        "statements": 0,
+        "covered": 0,
+        "pct": 0.0
+      },
+      "logic": {
+        "statements": 375,
+        "covered": 292,
+        "pct": 77.9
+      },
+      "raw": {
+        "statements": 548,
+        "covered": 375,
+        "pct": 68.4
+      },
+      "excluded": {
+        "statements": 173,
+        "reasons": {
+          "cmd": 173
+        }
+      },
+      "status": "fail"
+    },
+    {
+      "name": "agent",
+      "title": "Agent + Nightwatch",
+      "repo": "https://github.com/radryc/agent",
+      "language": "Python",
+      "tests": 297,
+      "available": true,
+      "packages": [
+        {
+          "package": "backend/app/agent/tools.py",
+          "tier": "A",
+          "statements": 1709,
+          "covered": 589,
+          "pct": 34.5,
+          "missed": 1120,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/sre_flow.py",
+          "tier": "A",
+          "statements": 798,
+          "covered": 422,
+          "pct": 52.9,
+          "missed": 376,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/rca_engine.py",
+          "tier": "A",
+          "statements": 1082,
+          "covered": 806,
+          "pct": 74.5,
+          "missed": 276,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/graph_validation.py",
+          "tier": "A",
+          "statements": 375,
+          "covered": 146,
+          "pct": 38.9,
+          "missed": 229,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/loop.py",
+          "tier": "A",
+          "statements": 362,
+          "covered": 196,
+          "pct": 54.1,
+          "missed": 166,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/nightwatch/investigator.py",
+          "tier": "A",
+          "statements": 415,
+          "covered": 267,
+          "pct": 64.3,
+          "missed": 148,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/workspace.py",
+          "tier": "A",
+          "statements": 333,
+          "covered": 194,
+          "pct": 58.3,
+          "missed": 139,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/llm/client.py",
+          "tier": "A",
+          "statements": 294,
+          "covered": 171,
+          "pct": 58.2,
+          "missed": 123,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/session.py",
+          "tier": "A",
+          "statements": 176,
+          "covered": 60,
+          "pct": 34.1,
+          "missed": 116,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/reports.py",
+          "tier": "A",
+          "statements": 343,
+          "covered": 231,
+          "pct": 67.3,
+          "missed": 112,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/auth/oidc.py",
+          "tier": "A",
+          "statements": 436,
+          "covered": 336,
+          "pct": 77.1,
+          "missed": 100,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/opencode.py",
+          "tier": "A",
+          "statements": 111,
+          "covered": 20,
+          "pct": 18.0,
+          "missed": 91,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/nightwatch/worker.py",
+          "tier": "A",
+          "statements": 230,
+          "covered": 165,
+          "pct": 71.7,
+          "missed": 65,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/nightwatch/api.py",
+          "tier": "A",
+          "statements": 165,
+          "covered": 103,
+          "pct": 62.4,
+          "missed": 62,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/personas.py",
+          "tier": "A",
+          "statements": 122,
+          "covered": 69,
+          "pct": 56.6,
+          "missed": 53,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/nightwatch/main.py",
+          "tier": "A",
+          "statements": 53,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 53,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/nightwatch/store.py",
+          "tier": "A",
+          "statements": 322,
+          "covered": 282,
+          "pct": 87.6,
+          "missed": 40,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/telemetry/otel.py",
+          "tier": "A",
+          "statements": 73,
+          "covered": 38,
+          "pct": 52.1,
+          "missed": 35,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/nightwatch_bridge.py",
+          "tier": "A",
+          "statements": 87,
+          "covered": 61,
+          "pct": 70.1,
+          "missed": 26,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/router.py",
+          "tier": "A",
+          "statements": 79,
+          "covered": 57,
+          "pct": 72.2,
+          "missed": 22,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/agent/specialists.py",
+          "tier": "A",
+          "statements": 140,
+          "covered": 118,
+          "pct": 84.3,
+          "missed": 22,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/auth/api_auth.py",
+          "tier": "A",
+          "statements": 80,
+          "covered": 71,
+          "pct": 88.8,
+          "missed": 9,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/nightwatch/guardian.py",
+          "tier": "A",
+          "statements": 86,
+          "covered": 78,
+          "pct": 90.7,
+          "missed": 8,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/nightwatch/doctor.py",
+          "tier": "A",
+          "statements": 115,
+          "covered": 108,
+          "pct": 93.9,
+          "missed": 7,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/nightwatch/sentinel.py",
+          "tier": "A",
+          "statements": 59,
+          "covered": 53,
+          "pct": 89.8,
+          "missed": 6,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/security/tls.py",
+          "tier": "A",
+          "statements": 148,
+          "covered": 142,
+          "pct": 95.9,
+          "missed": 6,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/agent/golden_signals.py",
+          "tier": "A",
+          "statements": 66,
+          "covered": 62,
+          "pct": 93.9,
+          "missed": 4,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/agent/guardrails.py",
+          "tier": "A",
+          "statements": 88,
+          "covered": 84,
+          "pct": 95.5,
+          "missed": 4,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/nightwatch/llm.py",
+          "tier": "A",
+          "statements": 70,
+          "covered": 66,
+          "pct": 94.3,
+          "missed": 4,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/auth/sso_cookie.py",
+          "tier": "A",
+          "statements": 23,
+          "covered": 22,
+          "pct": 95.7,
+          "missed": 1,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/llm/grammar.py",
+          "tier": "A",
+          "statements": 19,
+          "covered": 18,
+          "pct": 94.7,
+          "missed": 1,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/agent/contracts.py",
+          "tier": "A",
+          "statements": 156,
+          "covered": 156,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/llm/presets.py",
+          "tier": "A",
+          "statements": 18,
+          "covered": 18,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/nightwatch/actions.py",
+          "tier": "A",
+          "statements": 9,
+          "covered": 9,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/nightwatch/models.py",
+          "tier": "A",
+          "statements": 118,
+          "covered": 118,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/nightwatch/state.py",
+          "tier": "A",
+          "statements": 12,
+          "covered": 12,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/telemetry/metrics.py",
+          "tier": "A",
+          "statements": 26,
+          "covered": 26,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/api/nightwatch.py",
+          "tier": "B",
+          "statements": 180,
+          "covered": 44,
+          "pct": 24.4,
+          "missed": 136,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/api/chat.py",
+          "tier": "B",
+          "statements": 202,
+          "covered": 95,
+          "pct": 47.0,
+          "missed": 107,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/audit.py",
+          "tier": "B",
+          "statements": 113,
+          "covered": 39,
+          "pct": 34.5,
+          "missed": 74,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/image/gemini_client.py",
+          "tier": "B",
+          "statements": 39,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 39,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/api/health.py",
+          "tier": "B",
+          "statements": 65,
+          "covered": 28,
+          "pct": 43.1,
+          "missed": 37,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/api/guardian.py",
+          "tier": "B",
+          "statements": 52,
+          "covered": 19,
+          "pct": 36.5,
+          "missed": 33,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/api/agent.py",
+          "tier": "B",
+          "statements": 39,
+          "covered": 16,
+          "pct": 41.0,
+          "missed": 23,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/main.py",
+          "tier": "B",
+          "statements": 73,
+          "covered": 53,
+          "pct": 72.6,
+          "missed": 20,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/config.py",
+          "tier": "B",
+          "statements": 151,
+          "covered": 132,
+          "pct": 87.4,
+          "missed": 19,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/api/auth.py",
+          "tier": "B",
+          "statements": 58,
+          "covered": 42,
+          "pct": 72.4,
+          "missed": 16,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/api/proposal.py",
+          "tier": "B",
+          "statements": 70,
+          "covered": 54,
+          "pct": 77.1,
+          "missed": 16,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/api/sessions.py",
+          "tier": "B",
+          "statements": 30,
+          "covered": 17,
+          "pct": 56.7,
+          "missed": 13,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/api/media.py",
+          "tier": "B",
+          "statements": 19,
+          "covered": 9,
+          "pct": 47.4,
+          "missed": 10,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/api/settings.py",
+          "tier": "B",
+          "statements": 124,
+          "covered": 118,
+          "pct": 95.2,
+          "missed": 6,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/prefetch/event_llm.py",
+          "tier": "B",
+          "statements": 53,
+          "covered": 47,
+          "pct": 88.7,
+          "missed": 6,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/server.py",
+          "tier": "B",
+          "statements": 34,
+          "covered": 30,
+          "pct": 88.2,
+          "missed": 4,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/image/__init__.py",
+          "tier": "B",
+          "statements": 1,
+          "covered": 0,
+          "pct": 0.0,
+          "missed": 1,
+          "status": "fail"
+        },
+        {
+          "package": "backend/app/models/schemas.py",
+          "tier": "B",
+          "statements": 38,
+          "covered": 38,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        },
+        {
+          "package": "backend/app/prefetch/__init__.py",
+          "tier": "B",
+          "statements": 2,
+          "covered": 2,
+          "pct": 100.0,
+          "missed": 0,
+          "status": "pass"
+        }
+      ],
+      "tier_a": {
+        "statements": 8798,
+        "covered": 5374,
+        "pct": 61.1
+      },
+      "tier_b": {
+        "statements": 1343,
+        "covered": 783,
+        "pct": 58.3
+      },
+      "logic": {
+        "statements": 10141,
+        "covered": 6157,
+        "pct": 60.7
+      },
+      "raw": {
+        "statements": 10420,
+        "covered": 6206,
+        "pct": 59.6
+      },
+      "excluded": {
+        "statements": 279,
+        "reasons": {
+          "excluded": 279
+        }
+      },
+      "status": "fail"
+    }
+  ],
+  "missing": []
+}

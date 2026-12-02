@@ -1,0 +1,208 @@
+name: coverage
+
+# Nightly snapshot for the /coverage/ page. Per-PR Tier A and diff-coverage
+# gates live in each repository; this workflow only aggregates main-branch data.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coverage-snapshot
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: go/${{ matrix.module }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { module: monofs, repo: radryc/monofs }
+          - { module: guardian, repo: radryc/guardian }
+          - { module: doctor, repo: radryc/doctor }
+          - { module: lb, repo: radryc/lb }
+          - { module: kvs, repo: radryc/kvs }
+          - { module: sqlagregator, repo: radryc/sqlagregator }
+          - { module: cfg, repo: radryc/cfg }
+          - { module: k8s-top, repo: radryc/k8s-top }
+          - { module: compressor, repo: radryc/compressor }
+          - { module: packager, repo: radryc/packager }
+          - { module: prefetcher, repo: radryc/prefetcher }
+          - { module: sse, repo: radryc/sse }
+          - { module: tlsx, repo: radryc/tlsx }
+    steps:
+      - name: Checkout ${{ matrix.repo }}
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          path: src
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: src/go.mod
+          check-latest: true
+
+      - name: Test with coverage
+        working-directory: src
+        continue-on-error: true
+        run: |
+          set +e
+          go test ./... -json -coverpkg=./... -covermode=atomic -coverprofile=coverage.out -count=1 > test.json
+          status=$?
+          if [ -s coverage.out ]; then cp coverage.out "${MODULE}.out"; fi
+          echo "go test status: ${status}"
+          exit 0
+        env:
+          MODULE: ${{ matrix.module }}
+
+      - name: Count executed tests
+        working-directory: src
+        run: |
+          python3 - <<'PY' > "${MODULE}.tests"
+          import json
+          import os
+
+          seen = set()
+          if os.path.exists("test.json"):
+              for line in open("test.json", encoding="utf-8"):
+                  try:
+                      event = json.loads(line)
+                  except json.JSONDecodeError:
+                      continue
+                  if event.get("Action") in ("pass", "fail", "skip") and event.get("Test"):
+                      seen.add((event.get("Package"), event["Test"]))
+          print(len(seen))
+          PY
+        env:
+          MODULE: ${{ matrix.module }}
+
+      - name: Upload profile
+        uses: actions/upload-artifact@v4
+        with:
+          name: cov-${{ matrix.module }}
+          path: |
+            src/${{ matrix.module }}.out
+            src/${{ matrix.module }}.tests
+          if-no-files-found: warn
+          retention-days: 7
+
+  python:
+    name: python/agent
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout agent
+        uses: actions/checkout@v4
+        with:
+          repository: radryc/agent
+          path: src
+
+      - name: Checkout prefetcher (agent test dependency)
+        uses: actions/checkout@v4
+        with:
+          repository: radryc/prefetcher
+          path: src/prefetcher
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: src/backend/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r src/backend/requirements.txt coverage
+
+      - name: Test with coverage
+        working-directory: src
+        continue-on-error: true
+        run: |
+          set +e
+          python -m coverage run --source=backend/app -m unittest discover -s tests -q
+          python -m coverage json -o agent.json
+          echo "coverage status: $?"
+          exit 0
+
+      - name: Count tests
+        working-directory: src
+        run: |
+          python - <<'PY' > agent.tests
+          import unittest
+          suite = unittest.TestLoader().discover("tests")
+          print(suite.countTestCases())
+          PY
+
+      - name: Upload profile
+        uses: actions/upload-artifact@v4
+        with:
+          name: cov-agent
+          path: |
+            src/agent.json
+            src/agent.tests
+          if-no-files-found: warn
+          retention-days: 7
+
+  report:
+    name: report
+    needs: [go, python]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout hub
+        uses: actions/checkout@v4
+
+      - name: Download profiles
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cov-*
+          path: coverage-profiles
+          merge-multiple: true
+
+      - name: List profiles
+        run: ls -la coverage-profiles || true
+
+      - name: Generate snapshot
+        run: |
+          python3 scripts/coverage_report.py \
+            --profiles-dir coverage-profiles \
+            --out landing/coverage/data.json \
+            --commit "${GITHUB_SHA::12}" \
+            --source "github-actions/nightly"
+
+      - name: Commit snapshot
+        run: |
+          if git diff --quiet -- landing/coverage/data.json; then
+            echo "coverage snapshot unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add landing/coverage/data.json
+          git commit -m "chore(coverage): refresh snapshot"
+          git push
+
+      - name: Show Tier A status
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          data = json.load(open("landing/coverage/data.json"))
+          tier_a = data["totals"]["tier_a"]
+          gate = data["policy"].get("tier_a_min", 90)
+          print(f"Tier A: {tier_a['covered']}/{tier_a['statements']} = {tier_a['pct']}% (gate {gate}%)")
+          failing = [m["name"] for m in data["modules"] if m["status"] == "fail"]
+          missing = data.get("missing") or []
+          if failing:
+              print("below gate: " + ", ".join(failing))
+          if missing:
+              print("no data: " + ", ".join(missing))
+          # Nightly reporting stays green while the program is in progress;
+          # per-repo PR workflows enforce the actual merge gate.
+          sys.exit(0)
+          PY

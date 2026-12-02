@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "policy": {
+    "tier_a_min": 90,
+    "tier_b_min": 75,
+    "diff_min": 90,
+    "note": "Tier A is the request/security/data path. Generated protobuf, cmd/*, provider adapters, FUSE, UI, and terminal exec are excluded from the unit gate and covered by integration jobs."
+  },
+  "modules": [
+    {
+      "name": "monofs",
+      "title": "MonoFS",
+      "repo": "https://github.com/radryc/monofs",
+      "language": "Go",
+      "profile": "monofs.out",
+      "tier_a": [
+        "/internal/router",
+        "/internal/server",
+        "/internal/storage/blob",
+        "/internal/storage/logengine",
+        "/internal/storage/workspacestore",
+        "/internal/cache",
+        "/internal/sharding",
+        "/internal/workspacebundle",
+        "/pkg/authz"
+      ],
+      "exclude": [
+        "/internal/fuse",
+        "/internal/storage/git",
+        "/internal/storage/clickhouse",
+        "/internal/git",
+        "/internal/fetcher",
+        "/internal/registry",
+        "/api/proto"
+      ],
+      "exclude_files": [
+        "internal/router/ui.go"
+      ],
+      "module_path": "github.com/radryc/monofs"
+    },
+    {
+      "name": "guardian",
+      "title": "Guardian",
+      "repo": "https://github.com/radryc/guardian",
+      "language": "Go",
+      "profile": "guardian.out",
+      "tier_a": [
+        "/internal/forge/validate",
+        "/internal/forge/plan",
+        "/internal/forge/policy",
+        "/internal/orchestrator",
+        "/internal/store/fs",
+        "/internal/pusher/runtime",
+        "/internal/pusher/probes",
+        "/internal/domain",
+        "/internal/sets",
+        "/internal/registry",
+        "/internal/versioning"
+      ],
+      "exclude": [
+        "/internal/pusher/drivers",
+        "/internal/awsread",
+        "/internal/awsscan",
+        "/internal/gcpobserve",
+        "/internal/gcpread",
+        "/internal/gcpscan",
+        "/internal/gcpsetup",
+        "/internal/k8sobserve",
+        "/internal/k8sread",
+        "/internal/store/monofs",
+        "/internal/ui"
+      ],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/guardian"
+    },
+    {
+      "name": "doctor",
+      "title": "Doctor",
+      "repo": "https://github.com/radryc/doctor",
+      "language": "Go",
+      "profile": "doctor.out",
+      "tier_a": [
+        "/internal/query",
+        "/internal/alerting",
+        "/internal/federation",
+        "/internal/proxy",
+        "/internal/incident",
+        "/internal/ingest",
+        "/internal/wal",
+        "/internal/ruler",
+        "/internal/quota",
+        "/internal/privacy",
+        "/internal/otlp",
+        "/internal/auth",
+        "/internal/access",
+        "/internal/netguard",
+        "/internal/identity"
+      ],
+      "exclude": [
+        "/internal/store/aws",
+        "/internal/store/gcp",
+        "/internal/store/monofs"
+      ],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/doctor"
+    },
+    {
+      "name": "lb",
+      "title": "LB-Edge",
+      "repo": "https://github.com/radryc/lb",
+      "language": "Go",
+      "profile": "lb.out",
+      "tier_a": [
+        "/pkg/proxy",
+        "/pkg/registry",
+        "/pkg/k8sagent",
+        "/internal/tlsutil"
+      ],
+      "exclude": [
+        "/pkg/pb"
+      ],
+      "exclude_files": [],
+      "module_path": "github.com/rydzu/ainfra/lb"
+    },
+    {
+      "name": "kvs",
+      "title": "KVS",
+      "repo": "https://github.com/radryc/kvs",
+      "language": "Go",
+      "profile": "kvs.out",
+      "tier_a": [
+        "/internal/store/local",
+        "/internal/service/grpcapi",
+        "/pkg/raftstore",
+        "/pkg/grpcserver",
+        "/internal/versioning"
+      ],
+      "exclude": [
+        "/api/proto"
+      ],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/kvs"
+    },
+    {
+      "name": "sqlagregator",
+      "title": "sqlagregator",
+      "repo": "https://github.com/radryc/sqlagregator",
+      "language": "Go",
+      "profile": "sqlagregator.out",
+      "tier_a": [
+        "/internal/sql",
+        "/internal/plan",
+        "/internal/rewrite",
+        "/internal/merge",
+        "/internal/dialect",
+        "/internal/value",
+        "/internal/selector",
+        "/internal/execute",
+        "/internal/catalog",
+        "/internal/ast"
+      ],
+      "exclude": [],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/sqlagregator"
+    },
+    {
+      "name": "cfg",
+      "title": "cfg",
+      "repo": "https://github.com/radryc/cfg",
+      "language": "Go",
+      "profile": "cfg.out",
+      "tier_a": [
+        "github.com/radryc/cfg"
+      ],
+      "exclude": [],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/cfg"
+    },
+    {
+      "name": "k8s-top",
+      "title": "k8s-top",
+      "repo": "https://github.com/radryc/k8s-top",
+      "language": "Go",
+      "profile": "k8s-top.out",
+      "tier_a": [
+        "/internal/scrape",
+        "/internal/config",
+        "/internal/telemetry"
+      ],
+      "exclude": [],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/k8s-top"
+    },
+    {
+      "name": "compressor",
+      "title": "compressor",
+      "repo": "https://github.com/radryc/compressor",
+      "language": "Go",
+      "profile": "compressor.out",
+      "tier_a": [
+        "/stream",
+        "/codec",
+        "/model",
+        "/drift",
+        "/internal/train",
+        "/store/fs"
+      ],
+      "exclude": [],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/compressor"
+    },
+    {
+      "name": "packager",
+      "title": "packager",
+      "repo": "https://github.com/radryc/packager",
+      "language": "Go",
+      "profile": "packager.out",
+      "tier_a": [
+        "github.com/radryc/packager"
+      ],
+      "exclude": [],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/packager"
+    },
+    {
+      "name": "prefetcher",
+      "title": "prefetcher",
+      "repo": "https://github.com/radryc/prefetcher",
+      "language": "Go",
+      "profile": "prefetcher.out",
+      "tier_a": [
+        "github.com/radryc/prefetcher"
+      ],
+      "exclude": [],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/prefetcher"
+    },
+    {
+      "name": "sse",
+      "title": "sse",
+      "repo": "https://github.com/radryc/sse",
+      "language": "Go",
+      "profile": "sse.out",
+      "tier_a": [
+        "github.com/radryc/sse"
+      ],
+      "exclude": [],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/sse"
+    },
+    {
+      "name": "tlsx",
+      "title": "tlsx",
+      "repo": "https://github.com/radryc/tlsx",
+      "language": "Go",
+      "profile": "tlsx.out",
+      "tier_a": [
+        "github.com/radryc/tlsx"
+      ],
+      "exclude": [],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/tlsx"
+    },
+    {
+      "name": "agent",
+      "title": "Agent + Nightwatch",
+      "repo": "https://github.com/radryc/agent",
+      "language": "Python",
+      "profile": "agent.json",
+      "tier_a": [
+        "backend/app/nightwatch",
+        "backend/app/agent",
+        "backend/app/llm",
+        "backend/app/auth",
+        "backend/app/security",
+        "backend/app/telemetry"
+      ],
+      "exclude": [
+        "backend/app/terminal"
+      ],
+      "exclude_files": [
+        "backend/app/terminal/exec.py"
+      ],
+      "module_path": ""
+    }
+  ]
+}

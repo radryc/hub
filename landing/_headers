@@ -24,5 +24,11 @@
 /security/*
   Cache-Control: public, max-age=0, must-revalidate
 
+/coverage/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/coverage/data.json
+  Cache-Control: no-store
+
 /404.html
   Cache-Control: public, max-age=0, must-revalidate
