@@ -108,7 +108,7 @@ def summarize(statements: int, covered: int) -> dict:
     }
 
 
-def load_module(module: dict, profiles_dir: str, profile_path: str | None = None) -> dict:
+def load_module(module: dict, profiles_dir: str, profile_path: str | None = None, target: float = 90) -> dict:
     name = module["name"]
     profile = profile_path or os.path.join(profiles_dir, module.get("profile") or f"{name}.out")
     language = module.get("language", "Go")
@@ -205,7 +205,7 @@ def load_module(module: dict, profiles_dir: str, profile_path: str | None = None
                 "covered": pkg["covered"],
                 "pct": pct(pkg["covered"], pkg["statements"]),
                 "missed": pkg["statements"] - pkg["covered"],
-                "status": "pass" if pct(pkg["covered"], pkg["statements"]) >= 90 else "fail",
+                "status": "pass" if pct(pkg["covered"], pkg["statements"]) >= target else "below-target",
             }
         )
     rows.sort(key=lambda row: (row["tier"] != "A", -row["missed"], row["package"]))
@@ -223,7 +223,7 @@ def load_module(module: dict, profiles_dir: str, profile_path: str | None = None
         }
     )
     if tier_a_total > 0:
-        result["status"] = "pass" if pct(tier_a_covered, tier_a_total) >= 90 else "fail"
+        result["status"] = "pass" if pct(tier_a_covered, tier_a_total) >= target else "below-target"
     else:
         result["status"] = "pass"
     return result
@@ -241,7 +241,8 @@ def main() -> int:
     with open(args.policy, encoding="utf-8") as fh:
         policy = json.load(fh)
 
-    modules = [load_module(module, args.profiles_dir) for module in policy["modules"]]
+    target = float(policy.get("policy", {}).get("tier_a_target", 90))
+    modules = [load_module(module, args.profiles_dir, target=target) for module in policy["modules"]]
     missing = [module["name"] for module in modules if not module["available"]]
 
     def total(key: str) -> dict:

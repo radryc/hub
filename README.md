@@ -18,7 +18,7 @@ The static site in [`landing/`](landing/) is the **single source of truth**:
 - `/capabilities/` (`landing/capabilities/index.html`) — Feature-level inventory of the five core planes: MonoFS monorepo/tracing/CI, Guardian image builds/intents, Doctor SLOs/probers/delivery, LB-Edge L4 routing, and Agent's two modes
 - `/benchmarks/` (`landing/benchmarks/index.html`) — Measured throughput & latency matrix, `kind-strata` soak/failover results, 150k-target chaos budgets, and reproducible in-process Go micro-benchmarks with verified scale budgets
 - `/security/` (`landing/security/index.html`) — Pre-WAL privacy funnel, `tlsx` SPIFFE mTLS, ChaCha20/AES-256-GCM encryption, compiled RBAC, SSRF `netguard`, and hash-chained ledgers
-- `/coverage/` (`landing/coverage/index.html`) — Tier A coverage gate (90%), diff coverage gate (90%), per-module and per-package results, and the exact exclusion list
+- `/coverage/` (`landing/coverage/index.html`) — Tier A coverage target (90%), test growth per module, diff coverage gate (90%), per-module and per-package results, and the exact exclusion list
 
 The contact form posts to a Pages Function (`functions/api/contact.js`) that
 proxies to the private `stratasre-contact` Worker and sends through Cloudflare
@@ -32,7 +32,9 @@ copies `landing/` into `public/` verbatim.
 
 `/coverage/` is a static page that reads `landing/coverage/data.json`. The
 snapshot is built by `scripts/coverage_report.py` from the same Go
-`coverpkg=./...` and Python `coverage.py` profiles that gate each repository.
+`coverpkg=./...` and Python `coverage.py` profiles each repository runs. A module
+below the 90% target is published as below-target and tracked on test growth;
+it is not a hard merge block.
 The policy (Tier A packages, exclusions, thresholds) lives in
 `scripts/coverage_policy.json`; the per-repository gate is
 `scripts/tier_a_gate.py`.

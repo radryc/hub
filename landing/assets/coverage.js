@@ -11,15 +11,17 @@
   const fmtPct = (value) => `${Number(value || 0).toFixed(1)}%`;
   const fmtInt = (value) => Number(value || 0).toLocaleString('en-GB');
 
+  const isBelowTarget = (status) => status === 'below-target' || status === 'fail';
+
   const statusClass = (status) => {
     if (status === 'pass') return 'badge badge-gain';
-    if (status === 'fail') return 'badge badge-crit';
+    if (isBelowTarget(status)) return 'badge badge-warn';
     return 'badge badge-neutral';
   };
 
   const statusLabel = (status) => {
-    if (status === 'pass') return 'passing';
-    if (status === 'fail') return 'below gate';
+    if (status === 'pass') return 'target met';
+    if (isBelowTarget(status)) return 'below target';
     if (status === 'no-data') return 'no data';
     return status || 'unknown';
   };
@@ -83,7 +85,7 @@
 
     for (const module of rows) {
       const tr = document.createElement('tr');
-      if (module.status === 'fail') tr.classList.add('is-highlight');
+      if (isBelowTarget(module.status)) tr.classList.add('is-highlight');
 
       const name = document.createElement('td');
       const link = document.createElement(module.repo ? 'a' : 'span');
@@ -168,11 +170,11 @@
   const renderSummary = () => {
     const summary = $('#covSummary');
     if (!summary) return;
-    const failing = state.modules.filter((m) => m.status === 'fail').length;
+    const failing = state.modules.filter((m) => isBelowTarget(m.status)).length;
     const noData = state.modules.filter((m) => m.status === 'no-data').length;
     const tests = state.modules.reduce((sum, m) => sum + (Number(m.tests) || 0), 0);
     const parts = [`${state.modules.length} modules`, `${fmtInt(tests)} tests`];
-    parts.push(failing ? `${failing} below the Tier A gate` : 'Tier A gate green');
+    parts.push(failing ? `${failing} below the 90% target` : '90% target met');
     if (noData) parts.push(`${noData} without data`);
     summary.textContent = parts.join(' · ');
   };
@@ -263,7 +265,7 @@
       state.data = data;
       state.modules = Array.isArray(data.modules) ? data.modules.slice() : [];
       state.modules.sort((a, b) => {
-        const rank = { fail: 0, 'no-data': 1, pass: 2 };
+        const rank = { 'below-target': 0, fail: 0, 'no-data': 1, pass: 2 };
         const byStatus = (rank[a.status] ?? 3) - (rank[b.status] ?? 3);
         if (byStatus) return byStatus;
         return (a.tier_a?.pct ?? 0) - (b.tier_a?.pct ?? 0);

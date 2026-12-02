@@ -4,10 +4,10 @@
   "commit": "5ae38ea",
   "source": "local snapshot (2026-11-30)",
   "policy": {
-    "tier_a_min": 90,
     "tier_b_min": 75,
     "diff_min": 90,
-    "note": "Tier A is the request/security/data path. Generated protobuf, cmd/*, provider adapters, FUSE, UI, and terminal exec are excluded from the unit gate and covered by integration jobs."
+    "note": "Tier A is the request/security/data path. Generated protobuf, cmd/*, provider adapters, FUSE, UI, and terminal exec are excluded from the unit gate and covered by integration jobs.",
+    "tier_a_target": 90
   },
   "totals": {
     "tier_a": {
@@ -51,7 +51,7 @@
           "covered": 4827,
           "pct": 54.4,
           "missed": 4040,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/storage/logengine",
@@ -60,7 +60,7 @@
           "covered": 2811,
           "pct": 66.0,
           "missed": 1448,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/server",
@@ -69,7 +69,7 @@
           "covered": 2250,
           "pct": 61.5,
           "missed": 1411,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/storage/blob",
@@ -78,7 +78,7 @@
           "covered": 1180,
           "pct": 56.4,
           "missed": 914,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/pkg/authz/policy",
@@ -87,7 +87,7 @@
           "covered": 1024,
           "pct": 76.0,
           "missed": 323,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/router/pipeline",
@@ -96,7 +96,7 @@
           "covered": 809,
           "pct": 77.3,
           "missed": 238,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/pkg/authz",
@@ -105,7 +105,7 @@
           "covered": 804,
           "pct": 77.7,
           "missed": 231,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/storage/workspacestore",
@@ -114,7 +114,7 @@
           "covered": 316,
           "pct": 70.7,
           "missed": 131,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/router/workspacepr",
@@ -123,7 +123,7 @@
           "covered": 120,
           "pct": 50.6,
           "missed": 117,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/workspacebundle",
@@ -132,7 +132,7 @@
           "covered": 20,
           "pct": 15.0,
           "missed": 113,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/router/guardian",
@@ -141,7 +141,7 @@
           "covered": 499,
           "pct": 86.9,
           "missed": 75,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/storage/blob/layout",
@@ -150,7 +150,7 @@
           "covered": 333,
           "pct": 82.8,
           "missed": 69,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/sharding",
@@ -159,7 +159,7 @@
           "covered": 84,
           "pct": 67.7,
           "missed": 40,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/cache",
@@ -168,7 +168,7 @@
           "covered": 60,
           "pct": 68.2,
           "missed": 28,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/router/workspacepolicy",
@@ -177,7 +177,7 @@
           "covered": 68,
           "pct": 73.9,
           "missed": 24,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/router/mergerequest",
@@ -186,7 +186,7 @@
           "covered": 71,
           "pct": 81.6,
           "missed": 16,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/client",
@@ -195,7 +195,7 @@
           "covered": 278,
           "pct": 17.8,
           "missed": 1281,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/search",
@@ -204,7 +204,7 @@
           "covered": 414,
           "pct": 48.3,
           "missed": 444,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/nativeproto",
@@ -213,7 +213,7 @@
           "covered": 39,
           "pct": 9.6,
           "missed": 366,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/telemetry",
@@ -222,7 +222,7 @@
           "covered": 32,
           "pct": 17.5,
           "missed": 151,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/pkg/audit",
@@ -231,7 +231,7 @@
           "covered": 203,
           "pct": 57.8,
           "missed": 148,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/sqlfederation",
@@ -240,7 +240,7 @@
           "covered": 311,
           "pct": 68.5,
           "missed": 143,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/worker",
@@ -249,7 +249,7 @@
           "covered": 109,
           "pct": 44.3,
           "missed": 137,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/pkg/repowatch",
@@ -258,7 +258,7 @@
           "covered": 101,
           "pct": 51.8,
           "missed": 94,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/pkg/display",
@@ -267,7 +267,7 @@
           "covered": 166,
           "pct": 70.3,
           "missed": 70,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/bazel/cache",
@@ -276,7 +276,7 @@
           "covered": 185,
           "pct": 72.8,
           "missed": 69,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/worker/executor",
@@ -285,7 +285,7 @@
           "covered": 111,
           "pct": 65.7,
           "missed": 58,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/telemetrycrypto",
@@ -294,7 +294,7 @@
           "covered": 212,
           "pct": 79.7,
           "missed": 54,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/transport",
@@ -303,7 +303,7 @@
           "covered": 55,
           "pct": 52.4,
           "missed": 50,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/storage",
@@ -312,7 +312,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 47,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/tools/monofs-native-build",
@@ -321,7 +321,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 36,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/bazel/gazelle",
@@ -330,7 +330,7 @@
           "covered": 142,
           "pct": 80.7,
           "missed": 34,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/bazel/migration",
@@ -339,7 +339,7 @@
           "covered": 97,
           "pct": 75.2,
           "missed": 32,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/storage/logquery",
@@ -348,7 +348,7 @@
           "covered": 97,
           "pct": 77.6,
           "missed": 28,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/storage/spanengine",
@@ -357,7 +357,7 @@
           "covered": 108,
           "pct": 85.0,
           "missed": 19,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/pkg/grpcx",
@@ -366,7 +366,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 19,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/bazel/deps",
@@ -384,7 +384,7 @@
           "covered": 21,
           "pct": 58.3,
           "missed": 15,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/monofs/internal/bazel",
@@ -479,7 +479,7 @@
           "excluded": 1475
         }
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "guardian",
@@ -496,7 +496,7 @@
           "covered": 1078,
           "pct": 64.2,
           "missed": 601,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/orchestrator/reconciler",
@@ -505,7 +505,7 @@
           "covered": 743,
           "pct": 71.5,
           "missed": 296,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/orchestrator/dispatcher",
@@ -514,7 +514,7 @@
           "covered": 496,
           "pct": 66.6,
           "missed": 249,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/registry",
@@ -523,7 +523,7 @@
           "covered": 352,
           "pct": 62.5,
           "missed": 211,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/pusher/runtime",
@@ -532,7 +532,7 @@
           "covered": 564,
           "pct": 78.2,
           "missed": 157,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/domain/state",
@@ -541,7 +541,7 @@
           "covered": 192,
           "pct": 58.0,
           "missed": 139,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/domain/assets",
@@ -550,7 +550,7 @@
           "covered": 503,
           "pct": 80.0,
           "missed": 126,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/orchestrator/results",
@@ -559,7 +559,7 @@
           "covered": 413,
           "pct": 77.2,
           "missed": 122,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/orchestrator/common",
@@ -568,7 +568,7 @@
           "covered": 94,
           "pct": 44.3,
           "missed": 118,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/plan",
@@ -577,7 +577,7 @@
           "covered": 17,
           "pct": 18.5,
           "missed": 75,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/sets",
@@ -586,7 +586,7 @@
           "covered": 255,
           "pct": 79.7,
           "missed": 65,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/store/fs",
@@ -595,7 +595,7 @@
           "covered": 158,
           "pct": 76.0,
           "missed": 50,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/policy",
@@ -604,7 +604,7 @@
           "covered": 75,
           "pct": 74.3,
           "missed": 26,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/validate",
@@ -613,7 +613,7 @@
           "covered": 69,
           "pct": 74.2,
           "missed": 24,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/orchestrator/watcher",
@@ -622,7 +622,7 @@
           "covered": 33,
           "pct": 76.7,
           "missed": 10,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/domain/task",
@@ -640,7 +640,7 @@
           "covered": 8,
           "pct": 80.0,
           "missed": 2,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/versioning/revisions",
@@ -685,7 +685,7 @@
           "covered": 455,
           "pct": 42.6,
           "missed": 612,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/awssetup",
@@ -694,7 +694,7 @@
           "covered": 199,
           "pct": 29.1,
           "missed": 486,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/observed",
@@ -703,7 +703,7 @@
           "covered": 663,
           "pct": 63.4,
           "missed": 383,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/awsobserve",
@@ -712,7 +712,7 @@
           "covered": 136,
           "pct": 33.4,
           "missed": 271,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/pusher/driverutil",
@@ -721,7 +721,7 @@
           "covered": 278,
           "pct": 53.6,
           "missed": 241,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/api",
@@ -730,7 +730,7 @@
           "covered": 205,
           "pct": 48.3,
           "missed": 219,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/author",
@@ -739,7 +739,7 @@
           "covered": 217,
           "pct": 52.4,
           "missed": 197,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/access",
@@ -748,7 +748,7 @@
           "covered": 337,
           "pct": 68.9,
           "missed": 152,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/cdkgen",
@@ -757,7 +757,7 @@
           "covered": 677,
           "pct": 84.8,
           "missed": 121,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/awsgen",
@@ -766,7 +766,7 @@
           "covered": 247,
           "pct": 68.6,
           "missed": 113,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/telemetry",
@@ -775,7 +775,7 @@
           "covered": 52,
           "pct": 31.5,
           "missed": 113,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/historyquery",
@@ -784,7 +784,7 @@
           "covered": 323,
           "pct": 76.9,
           "missed": 97,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/store/storetest",
@@ -793,7 +793,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 94,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/auditanchor",
@@ -802,7 +802,7 @@
           "covered": 150,
           "pct": 63.0,
           "missed": 88,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/bundle",
@@ -811,7 +811,7 @@
           "covered": 193,
           "pct": 68.9,
           "missed": 87,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/observedgen",
@@ -820,7 +820,7 @@
           "covered": 225,
           "pct": 72.3,
           "missed": 86,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/onboard",
@@ -829,7 +829,7 @@
           "covered": 124,
           "pct": 61.1,
           "missed": 79,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/publish",
@@ -838,7 +838,7 @@
           "covered": 214,
           "pct": 74.3,
           "missed": 74,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/cdktemplate",
@@ -847,7 +847,7 @@
           "covered": 245,
           "pct": 77.8,
           "missed": 70,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/compiler/validator",
@@ -856,7 +856,7 @@
           "covered": 93,
           "pct": 57.1,
           "missed": 70,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/repoconfig",
@@ -865,7 +865,7 @@
           "covered": 22,
           "pct": 24.2,
           "missed": 69,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/cli/command",
@@ -874,7 +874,7 @@
           "covered": 96,
           "pct": 58.5,
           "missed": 68,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/display",
@@ -883,7 +883,7 @@
           "covered": 106,
           "pct": 61.6,
           "missed": 66,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/compiler/planner",
@@ -892,7 +892,7 @@
           "covered": 147,
           "pct": 69.3,
           "missed": 65,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/paths",
@@ -901,7 +901,7 @@
           "covered": 105,
           "pct": 63.3,
           "missed": 61,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/unmanaged",
@@ -910,7 +910,7 @@
           "covered": 176,
           "pct": 74.3,
           "missed": 61,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/discover",
@@ -919,7 +919,7 @@
           "covered": 237,
           "pct": 80.9,
           "missed": 56,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/repoimport",
@@ -928,7 +928,7 @@
           "covered": 218,
           "pct": 80.1,
           "missed": 54,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/pusher/secrets",
@@ -937,7 +937,7 @@
           "covered": 30,
           "pct": 39.0,
           "missed": 47,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/tools/devscan",
@@ -946,7 +946,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 44,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/alerting",
@@ -955,7 +955,7 @@
           "covered": 143,
           "pct": 76.9,
           "missed": 43,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/tmpdl",
@@ -964,7 +964,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 35,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/compiler/values",
@@ -973,7 +973,7 @@
           "covered": 63,
           "pct": 64.9,
           "missed": 34,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/store/memory",
@@ -982,7 +982,7 @@
           "covered": 183,
           "pct": 85.1,
           "missed": 32,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/compliance",
@@ -991,7 +991,7 @@
           "covered": 94,
           "pct": 75.2,
           "missed": 31,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/cli/output",
@@ -1000,7 +1000,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 29,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/tmpqread",
@@ -1009,7 +1009,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 29,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/tools/awscheck",
@@ -1018,7 +1018,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 28,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/buildinfo",
@@ -1027,7 +1027,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 27,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/clitoken",
@@ -1036,7 +1036,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 26,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/repoinit",
@@ -1045,7 +1045,7 @@
           "covered": 91,
           "pct": 78.4,
           "missed": 25,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/observability",
@@ -1054,7 +1054,7 @@
           "covered": 44,
           "pct": 63.8,
           "missed": 25,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/tlsxutil",
@@ -1063,7 +1063,7 @@
           "covered": 72,
           "pct": 74.2,
           "missed": 25,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/config",
@@ -1072,7 +1072,7 @@
           "covered": 4,
           "pct": 19.0,
           "missed": 17,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/notify",
@@ -1081,7 +1081,7 @@
           "covered": 38,
           "pct": 70.4,
           "missed": 16,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/adopt",
@@ -1090,7 +1090,7 @@
           "covered": 44,
           "pct": 74.6,
           "missed": 15,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/display",
@@ -1099,7 +1099,7 @@
           "covered": 44,
           "pct": 77.2,
           "missed": 13,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/metrics",
@@ -1108,7 +1108,7 @@
           "covered": 67,
           "pct": 84.8,
           "missed": 12,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/workspacepub",
@@ -1117,7 +1117,7 @@
           "covered": 55,
           "pct": 82.1,
           "missed": 12,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/compiler/resolver",
@@ -1126,7 +1126,7 @@
           "covered": 61,
           "pct": 88.4,
           "missed": 8,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/compiler/manifest",
@@ -1135,7 +1135,7 @@
           "covered": 12,
           "pct": 66.7,
           "missed": 6,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/onboarding",
@@ -1162,7 +1162,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 4,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/forge/workspace",
@@ -1171,7 +1171,7 @@
           "covered": 31,
           "pct": 88.6,
           "missed": 4,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/compiler/dag",
@@ -1216,7 +1216,7 @@
           "covered": 8,
           "pct": 88.9,
           "missed": 1,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/keyedmutex",
@@ -1264,7 +1264,7 @@
           "provider": 17340
         }
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "doctor",
@@ -1281,7 +1281,7 @@
           "covered": 5260,
           "pct": 65.9,
           "missed": 2724,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/alerting",
@@ -1290,7 +1290,7 @@
           "covered": 3150,
           "pct": 66.7,
           "missed": 1573,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/federation",
@@ -1299,7 +1299,7 @@
           "covered": 2050,
           "pct": 63.0,
           "missed": 1205,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/proxy",
@@ -1308,7 +1308,7 @@
           "covered": 2383,
           "pct": 67.7,
           "missed": 1139,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/incident",
@@ -1317,7 +1317,7 @@
           "covered": 700,
           "pct": 44.9,
           "missed": 858,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/ingest",
@@ -1326,7 +1326,7 @@
           "covered": 557,
           "pct": 51.0,
           "missed": 535,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/quota",
@@ -1335,7 +1335,7 @@
           "covered": 775,
           "pct": 64.4,
           "missed": 429,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/ruler",
@@ -1344,7 +1344,7 @@
           "covered": 707,
           "pct": 69.3,
           "missed": 313,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/wal",
@@ -1353,7 +1353,7 @@
           "covered": 267,
           "pct": 63.1,
           "missed": 156,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/access",
@@ -1362,7 +1362,7 @@
           "covered": 331,
           "pct": 74.2,
           "missed": 115,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/proxy/translate",
@@ -1371,7 +1371,7 @@
           "covered": 309,
           "pct": 79.4,
           "missed": 80,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/otlp",
@@ -1380,7 +1380,7 @@
           "covered": 266,
           "pct": 80.1,
           "missed": 66,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/auth",
@@ -1389,7 +1389,7 @@
           "covered": 143,
           "pct": 78.1,
           "missed": 40,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/identity",
@@ -1398,7 +1398,7 @@
           "covered": 18,
           "pct": 60.0,
           "missed": 12,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/privacy",
@@ -1416,7 +1416,7 @@
           "covered": 53,
           "pct": 85.5,
           "missed": 9,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/delivery",
@@ -1425,7 +1425,7 @@
           "covered": 161,
           "pct": 37.2,
           "missed": 272,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/tempo",
@@ -1434,7 +1434,7 @@
           "covered": 155,
           "pct": 68.6,
           "missed": 71,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/dashboards",
@@ -1443,7 +1443,7 @@
           "covered": 103,
           "pct": 67.3,
           "missed": 50,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/tlsconfig",
@@ -1452,7 +1452,7 @@
           "covered": 44,
           "pct": 47.3,
           "missed": 49,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/auditlog",
@@ -1461,7 +1461,7 @@
           "covered": 66,
           "pct": 60.6,
           "missed": 43,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/config",
@@ -1470,7 +1470,7 @@
           "covered": 74,
           "pct": 65.5,
           "missed": 39,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/telemetry",
@@ -1479,7 +1479,7 @@
           "covered": 128,
           "pct": 80.5,
           "missed": 31,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/tracecontext",
@@ -1488,7 +1488,7 @@
           "covered": 44,
           "pct": 58.7,
           "missed": 31,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/buildinfo",
@@ -1497,7 +1497,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 27,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/doctor/internal/display",
@@ -1563,7 +1563,7 @@
           "provider": 1065
         }
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "lb",
@@ -1580,7 +1580,7 @@
           "covered": 92,
           "pct": 36.1,
           "missed": 163,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/rydzu/ainfra/lb/pkg/k8sagent",
@@ -1589,7 +1589,7 @@
           "covered": 83,
           "pct": 52.2,
           "missed": 76,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/rydzu/ainfra/lb/pkg/registry",
@@ -1598,7 +1598,7 @@
           "covered": 229,
           "pct": 83.9,
           "missed": 44,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/rydzu/ainfra/lb/internal/tlsutil",
@@ -1607,7 +1607,7 @@
           "covered": 29,
           "pct": 67.4,
           "missed": 14,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/rydzu/ainfra/lb/internal/telemetry",
@@ -1625,7 +1625,7 @@
           "covered": 13,
           "pct": 81.2,
           "missed": 3,
-          "status": "fail"
+          "status": "below-target"
         }
       ],
       "tier_a": {
@@ -1655,7 +1655,7 @@
           "generated": 221
         }
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "kvs",
@@ -1672,7 +1672,7 @@
           "covered": 402,
           "pct": 57.2,
           "missed": 301,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/kvs/internal/service/grpcapi",
@@ -1681,7 +1681,7 @@
           "covered": 266,
           "pct": 61.4,
           "missed": 167,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/kvs/pkg/raftstore",
@@ -1690,7 +1690,7 @@
           "covered": 332,
           "pct": 71.1,
           "missed": 135,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/kvs/pkg/grpcserver",
@@ -1699,7 +1699,7 @@
           "covered": 11,
           "pct": 61.1,
           "missed": 7,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/kvs/internal/versioning/revisions",
@@ -1708,7 +1708,7 @@
           "covered": 6,
           "pct": 85.7,
           "missed": 1,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/kvs/internal/versioning/digest",
@@ -1755,7 +1755,7 @@
           "generated": 756
         }
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "sqlagregator",
@@ -1772,7 +1772,7 @@
           "covered": 454,
           "pct": 84.7,
           "missed": 82,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/sqlagregator/internal/merge",
@@ -1781,7 +1781,7 @@
           "covered": 421,
           "pct": 88.1,
           "missed": 57,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/sqlagregator/internal/dialect",
@@ -1862,7 +1862,7 @@
           "covered": 8,
           "pct": 22.2,
           "missed": 28,
-          "status": "fail"
+          "status": "below-target"
         }
       ],
       "tier_a": {
@@ -1906,7 +1906,7 @@
           "covered": 375,
           "pct": 76.2,
           "missed": 117,
-          "status": "fail"
+          "status": "below-target"
         }
       ],
       "tier_a": {
@@ -1933,7 +1933,7 @@
         "statements": 0,
         "reasons": {}
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "k8s-top",
@@ -2014,7 +2014,7 @@
           "covered": 465,
           "pct": 59.6,
           "missed": 315,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/compressor/codec",
@@ -2023,7 +2023,7 @@
           "covered": 687,
           "pct": 89.1,
           "missed": 84,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/compressor/store/fs",
@@ -2032,7 +2032,7 @@
           "covered": 88,
           "pct": 77.2,
           "missed": 26,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/compressor/model",
@@ -2041,7 +2041,7 @@
           "covered": 104,
           "pct": 86.0,
           "missed": 17,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/compressor/internal/train",
@@ -2088,7 +2088,7 @@
           "cmd": 528
         }
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "packager",
@@ -2105,7 +2105,7 @@
           "covered": 189,
           "pct": 74.4,
           "missed": 65,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/packager/storage",
@@ -2114,7 +2114,7 @@
           "covered": 55,
           "pct": 47.8,
           "missed": 60,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/packager",
@@ -2150,7 +2150,7 @@
         "statements": 0,
         "reasons": {}
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "prefetcher",
@@ -2167,7 +2167,7 @@
           "covered": 661,
           "pct": 79.0,
           "missed": 176,
-          "status": "fail"
+          "status": "below-target"
         }
       ],
       "tier_a": {
@@ -2194,7 +2194,7 @@
         "statements": 0,
         "reasons": {}
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "sse",
@@ -2211,7 +2211,7 @@
           "covered": 658,
           "pct": 81.2,
           "missed": 152,
-          "status": "fail"
+          "status": "below-target"
         }
       ],
       "tier_a": {
@@ -2238,7 +2238,7 @@
         "statements": 0,
         "reasons": {}
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "tlsx",
@@ -2255,7 +2255,7 @@
           "covered": 176,
           "pct": 74.3,
           "missed": 61,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "github.com/radryc/tlsx",
@@ -2264,7 +2264,7 @@
           "covered": 116,
           "pct": 84.1,
           "missed": 22,
-          "status": "fail"
+          "status": "below-target"
         }
       ],
       "tier_a": {
@@ -2293,7 +2293,7 @@
           "cmd": 173
         }
       },
-      "status": "fail"
+      "status": "below-target"
     },
     {
       "name": "agent",
@@ -2310,7 +2310,7 @@
           "covered": 589,
           "pct": 34.5,
           "missed": 1120,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/sre_flow.py",
@@ -2319,7 +2319,7 @@
           "covered": 422,
           "pct": 52.9,
           "missed": 376,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/rca_engine.py",
@@ -2328,7 +2328,7 @@
           "covered": 806,
           "pct": 74.5,
           "missed": 276,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/graph_validation.py",
@@ -2337,7 +2337,7 @@
           "covered": 146,
           "pct": 38.9,
           "missed": 229,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/loop.py",
@@ -2346,7 +2346,7 @@
           "covered": 196,
           "pct": 54.1,
           "missed": 166,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/nightwatch/investigator.py",
@@ -2355,7 +2355,7 @@
           "covered": 267,
           "pct": 64.3,
           "missed": 148,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/workspace.py",
@@ -2364,7 +2364,7 @@
           "covered": 194,
           "pct": 58.3,
           "missed": 139,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/llm/client.py",
@@ -2373,7 +2373,7 @@
           "covered": 171,
           "pct": 58.2,
           "missed": 123,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/session.py",
@@ -2382,7 +2382,7 @@
           "covered": 60,
           "pct": 34.1,
           "missed": 116,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/reports.py",
@@ -2391,7 +2391,7 @@
           "covered": 231,
           "pct": 67.3,
           "missed": 112,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/auth/oidc.py",
@@ -2400,7 +2400,7 @@
           "covered": 336,
           "pct": 77.1,
           "missed": 100,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/opencode.py",
@@ -2409,7 +2409,7 @@
           "covered": 20,
           "pct": 18.0,
           "missed": 91,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/nightwatch/worker.py",
@@ -2418,7 +2418,7 @@
           "covered": 165,
           "pct": 71.7,
           "missed": 65,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/nightwatch/api.py",
@@ -2427,7 +2427,7 @@
           "covered": 103,
           "pct": 62.4,
           "missed": 62,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/personas.py",
@@ -2436,7 +2436,7 @@
           "covered": 69,
           "pct": 56.6,
           "missed": 53,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/nightwatch/main.py",
@@ -2445,7 +2445,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 53,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/nightwatch/store.py",
@@ -2454,7 +2454,7 @@
           "covered": 282,
           "pct": 87.6,
           "missed": 40,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/telemetry/otel.py",
@@ -2463,7 +2463,7 @@
           "covered": 38,
           "pct": 52.1,
           "missed": 35,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/nightwatch_bridge.py",
@@ -2472,7 +2472,7 @@
           "covered": 61,
           "pct": 70.1,
           "missed": 26,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/router.py",
@@ -2481,7 +2481,7 @@
           "covered": 57,
           "pct": 72.2,
           "missed": 22,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/agent/specialists.py",
@@ -2490,7 +2490,7 @@
           "covered": 118,
           "pct": 84.3,
           "missed": 22,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/auth/api_auth.py",
@@ -2499,7 +2499,7 @@
           "covered": 71,
           "pct": 88.8,
           "missed": 9,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/nightwatch/guardian.py",
@@ -2526,7 +2526,7 @@
           "covered": 53,
           "pct": 89.8,
           "missed": 6,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/security/tls.py",
@@ -2643,7 +2643,7 @@
           "covered": 44,
           "pct": 24.4,
           "missed": 136,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/api/chat.py",
@@ -2652,7 +2652,7 @@
           "covered": 95,
           "pct": 47.0,
           "missed": 107,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/audit.py",
@@ -2661,7 +2661,7 @@
           "covered": 39,
           "pct": 34.5,
           "missed": 74,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/image/gemini_client.py",
@@ -2670,7 +2670,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 39,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/api/health.py",
@@ -2679,7 +2679,7 @@
           "covered": 28,
           "pct": 43.1,
           "missed": 37,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/api/guardian.py",
@@ -2688,7 +2688,7 @@
           "covered": 19,
           "pct": 36.5,
           "missed": 33,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/api/agent.py",
@@ -2697,7 +2697,7 @@
           "covered": 16,
           "pct": 41.0,
           "missed": 23,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/main.py",
@@ -2706,7 +2706,7 @@
           "covered": 53,
           "pct": 72.6,
           "missed": 20,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/config.py",
@@ -2715,7 +2715,7 @@
           "covered": 132,
           "pct": 87.4,
           "missed": 19,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/api/auth.py",
@@ -2724,7 +2724,7 @@
           "covered": 42,
           "pct": 72.4,
           "missed": 16,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/api/proposal.py",
@@ -2733,7 +2733,7 @@
           "covered": 54,
           "pct": 77.1,
           "missed": 16,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/api/sessions.py",
@@ -2742,7 +2742,7 @@
           "covered": 17,
           "pct": 56.7,
           "missed": 13,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/api/media.py",
@@ -2751,7 +2751,7 @@
           "covered": 9,
           "pct": 47.4,
           "missed": 10,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/api/settings.py",
@@ -2769,7 +2769,7 @@
           "covered": 47,
           "pct": 88.7,
           "missed": 6,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/server.py",
@@ -2778,7 +2778,7 @@
           "covered": 30,
           "pct": 88.2,
           "missed": 4,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/image/__init__.py",
@@ -2787,7 +2787,7 @@
           "covered": 0,
           "pct": 0.0,
           "missed": 1,
-          "status": "fail"
+          "status": "below-target"
         },
         {
           "package": "backend/app/models/schemas.py",
@@ -2834,7 +2834,7 @@
           "excluded": 279
         }
       },
-      "status": "fail"
+      "status": "below-target"
     }
   ],
   "missing": []

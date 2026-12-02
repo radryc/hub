@@ -197,12 +197,12 @@ jobs:
           import json, sys
           data = json.load(open("landing/coverage/data.json"))
           tier_a = data["totals"]["tier_a"]
-          gate = data["policy"].get("tier_a_min", 90)
-          print(f"Tier A: {tier_a['covered']}/{tier_a['statements']} = {tier_a['pct']}% (gate {gate}%)")
-          failing = [m["name"] for m in data["modules"] if m["status"] == "fail"]
+          target = data["policy"].get("tier_a_target", 90)
+          print(f"Tier A: {tier_a['covered']}/{tier_a['statements']} = {tier_a['pct']}% (target {target}%)")
+          failing = [m["name"] for m in data["modules"] if m["status"] == "below-target"]
           missing = data.get("missing") or []
           if failing:
-              print("below gate: " + ", ".join(failing))
+              print("below target: " + ", ".join(failing))
           if missing:
               print("no data: " + ", ".join(missing))
           # Nightly reporting stays green while the program is in progress;

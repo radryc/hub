@@ -49,7 +49,7 @@ def main() -> int:
     module = modules[0]
     gate = args.tier_a_min
     if gate is None:
-        gate = float((policy.get("policy") or {}).get("tier_a_min", 90))
+        gate = float((policy.get("policy") or {}).get("tier_a_target", (policy.get("policy") or {}).get("tier_a_min", 90)))
 
     result = load_module(module, profiles_dir="", profile_path=args.profile or args.coverage_json)
     if not result["available"]:
