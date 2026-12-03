@@ -225,7 +225,7 @@ def load_module(module: dict, profiles_dir: str, profile_path: str | None = None
     if tier_a_total > 0:
         result["status"] = "pass" if pct(tier_a_covered, tier_a_total) >= target else "below-target"
     else:
-        result["status"] = "pass"
+        result["status"] = "no-data"
     return result
 
 

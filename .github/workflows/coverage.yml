@@ -18,6 +18,13 @@ jobs:
   go:
     name: go/${{ matrix.module }}
     runs-on: ubuntu-latest
+    env:
+      DEP1: kvs
+      DEP2: cfg
+      DEP3: sse
+      DEP4: sqlagregator
+      DEP5: prefetcher
+      DEP6: monofs
     strategy:
       fail-fast: false
       matrix:
@@ -41,6 +48,44 @@ jobs:
         with:
           repository: ${{ matrix.repo }}
           path: src
+
+      # Several modules replace sibling modules with ../<name>. They must sit
+      # next to src/ or `go test ./...` silently builds only a subset.
+      - name: Checkout workspace dependencies
+        uses: actions/checkout@v4
+        with:
+          repository: radryc/${{ env.DEP1 }}
+          path: ${{ env.DEP1 }}
+
+      - name: Checkout workspace dependencies (2)
+        uses: actions/checkout@v4
+        with:
+          repository: radryc/${{ env.DEP2 }}
+          path: ${{ env.DEP2 }}
+
+      - name: Checkout workspace dependencies (3)
+        uses: actions/checkout@v4
+        with:
+          repository: radryc/${{ env.DEP3 }}
+          path: ${{ env.DEP3 }}
+
+      - name: Checkout workspace dependencies (4)
+        uses: actions/checkout@v4
+        with:
+          repository: radryc/${{ env.DEP4 }}
+          path: ${{ env.DEP4 }}
+
+      - name: Checkout workspace dependencies (5)
+        uses: actions/checkout@v4
+        with:
+          repository: radryc/${{ env.DEP5 }}
+          path: ${{ env.DEP5 }}
+
+      - name: Checkout workspace dependencies (6)
+        uses: actions/checkout@v4
+        with:
+          repository: radryc/${{ env.DEP6 }}
+          path: ${{ env.DEP6 }}
 
       - name: Setup Go
         uses: actions/setup-go@v5
