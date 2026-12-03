@@ -18,7 +18,7 @@ The static site in [`landing/`](landing/) is the **single source of truth**:
 - `/capabilities/` (`landing/capabilities/index.html`) — Feature-level inventory of the five core planes: MonoFS monorepo/tracing/CI, Guardian image builds/intents, Doctor SLOs/probers/delivery, LB-Edge L4 routing, and Agent's two modes
 - `/benchmarks/` (`landing/benchmarks/index.html`) — Measured throughput & latency matrix, `kind-strata` soak/failover results, 150k-target chaos budgets, and reproducible in-process Go micro-benchmarks with verified scale budgets
 - `/security/` (`landing/security/index.html`) — Pre-WAL privacy funnel, `tlsx` SPIFFE mTLS, ChaCha20/AES-256-GCM encryption, compiled RBAC, SSRF `netguard`, and hash-chained ledgers
-- `/coverage/` (`landing/coverage/index.html`) — Tier A coverage target (90%), test growth per module, diff coverage gate (90%), per-module and per-package results, and the exact exclusion list
+- `/coverage/` (`landing/coverage/index.html`) — portfolio proof page: core-path coverage per module, test counts, per-PR diff coverage, and the exclusion policy
 
 The contact form posts to a Pages Function (`functions/api/contact.js`) that
 proxies to the private `stratasre-contact` Worker and sends through Cloudflare

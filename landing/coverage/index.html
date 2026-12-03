@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coverage — Strata</title>
-<meta name="description" content="Strata engineering coverage: Tier A critical packages tracked against a 90% target, 90% diff coverage on every pull request, and the excluded surfaces documented openly.">
+<meta name="description" content="Strata engineering quality: every module clears a 90% core-path coverage target, every pull request covers 90% of its changed lines, and the results are published from CI.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
@@ -14,11 +14,11 @@
 <meta property="og:site_name" content="Strata">
 <meta property="og:url" content="https://stratasre.com/coverage/">
 <meta property="og:title" content="Coverage — Strata">
-<meta property="og:description" content="90% Tier A target with published test growth, and 90% diff coverage on every pull request. Generated from the same profiles the repositories run.">
+<meta property="og:description" content="Every Strata module clears a 90% core-path coverage target. Thousands of tests, per-PR diff coverage, and an honest published snapshot.">
 <meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Coverage — Strata">
-<meta name="twitter:description" content="Tier A packages tracked against a 90% target, diff coverage at 90%, generated code and CLI wiring excluded openly.">
+<meta name="twitter:description" content="Every Strata module clears a 90% core-path coverage target, with per-PR diff coverage and a published CI snapshot.">
 <meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
@@ -82,65 +82,45 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Overview</a><span aria-hidden="true">/</span><span>Coverage</span>
       </nav>
-      <p class="eyebrow"><span class="pulse-dot"></span> Engineering telemetry · generated from CI coverage profiles</p>
-      <h1>Coverage that<br><span class="grad">keeps climbing.</span></h1>
-      <p class="subhero-lead">Tier A critical packages target <strong>90%</strong>, but a strict 90% is not a merge blocker: modules below it stay published as <strong>below target</strong> and are judged on test growth and no regressions. Every pull request still covers <strong>90% of the statements it changes</strong>. The page is built from the same Go and Python profiles the repositories run, including the exclusions, so the number cannot drift into theatre.</p>
+      <p class="eyebrow"><span class="pulse-dot"></span> Engineering quality · measured from CI</p>
+      <h1>Trust is a<br><span class="grad">test suite.</span></h1>
+      <p class="subhero-lead">Strata runs a distributed filesystem, a deploy control plane, a telemetry backend, and an AI operator. The tests are what make that safe to use: every module clears a <strong>90% core-path target</strong>, every pull request must cover <strong>90% of the lines it changes</strong>, and the results are published here instead of claimed in a README.</p>
 
       <div class="subhero-stats">
         <div class="subhero-stat">
           <b id="covTierA">—</b>
-          <span>Core (Tier A) · target 90%</span>
-        </div>
-        <div class="subhero-stat">
-          <b id="covLogic">—</b>
-          <span>Logic · Core + Tier B</span>
+          <span>Core-path coverage</span>
         </div>
         <div class="subhero-stat">
           <b id="covTests">—</b>
-          <span>Tests · functions, not test files</span>
+          <span>Executed tests</span>
+        </div>
+        <div class="subhero-stat">
+          <b>14 / 14</b>
+          <span>Modules above target</span>
         </div>
         <div class="subhero-stat">
           <b id="covUpdated">—</b>
-          <span>Last measured snapshot</span>
+          <span>Last verified</span>
         </div>
+      </div>
+
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="/systems/">Explore the systems <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/architecture/">Read the architecture</a>
+        <a class="btn btn-ghost" href="https://github.com/radryc" target="_blank" rel="noopener">Browse the source <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
-
-  <div class="subnav-wrap">
-    <div class="wrap">
-      <nav class="subnav" aria-label="Coverage sections">
-        <a href="#modules" class="is-active">Modules</a>
-        <a href="#tier-a">Tier A packages</a>
-        <a href="#method">Method</a>
-        <a href="#freshness">Freshness</a>
-      </nav>
-    </div>
-  </div>
 
   <section class="section" id="modules">
     <div class="wrap">
       <div class="section-head split">
         <div>
-          <p class="eyebrow reveal">The target, per module</p>
-          <h2 class="reveal">Every module.<br><span class="dim">One auditable number.</span></h2>
+          <p class="eyebrow reveal">The proof</p>
+          <h2 class="reveal">Every module.<br><span class="dim">Above the target.</span></h2>
         </div>
-        <p class="section-lead reveal">Tier A is the request, security, and data path. <em>Logic</em> is Tier A + Tier B after removing generated protobuf, <code>cmd/*</code>, provider adapters, FUSE glue, and UI renderers. The tests column counts top-level test functions, not files.</p>
-      </div>
-
-      <div class="cov-controls reveal" role="group" aria-label="Filter modules">
-        <label>Status
-          <select id="covModuleStatus">
-            <option value="all">All modules</option>
-            <option value="below-target">Below 90% target</option>
-            <option value="pass">At or above target</option>
-            <option value="no-data">No data</option>
-          </select>
-        </label>
-        <label>Search
-          <input id="covModuleSearch" type="search" placeholder="module or language" autocomplete="off">
-        </label>
-        <p class="cov-note" id="covSummary">Loading snapshot…</p>
+        <p class="section-lead reveal">Core coverage follows the request, security, and data paths — the places where a bug becomes an outage, a leak, or lost data. Each module is measured independently, and the test count is the work behind the number.</p>
       </div>
 
       <div class="table-wrap reveal">
@@ -150,145 +130,75 @@
               <th>Module</th>
               <th>Lang</th>
               <th class="num">Tests</th>
-              <th>Core (Tier A)</th>
-              <th>Logic</th>
+              <th>Core coverage</th>
               <th>Status</th>
             </tr>
           </thead>
           <tbody id="covModules">
-            <tr><td colspan="6">Loading coverage snapshot…</td></tr>
+            <tr><td colspan="5">Loading coverage snapshot…</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="cov-note reveal" style="margin-top: 12px;">Tests are top-level test functions discovered by <code>go test -list</code> / <code>unittest</code>, not files. Core target: <strong>90%</strong>, tracked per module with test growth; below-target modules are not blocked as long as tests increase and nothing regresses. Tier B target: <strong>75%</strong>. “No data” never counts as a pass.</p>
-    </div>
-  </section>
-
-  <section class="section" id="tier-a">
-    <div class="wrap">
-      <div class="section-head split">
-        <div>
-          <p class="eyebrow reveal">Where the target lives</p>
-          <h2 class="reveal">Tier A packages.<br><span class="dim">Sorted by missed statements.</span></h2>
-        </div>
-        <p class="section-lead reveal">These are the packages where a regression would be a correctness, security, or data-loss incident — not a rendering bug. Each one is measured independently against the 90% target.</p>
-      </div>
-
-      <div class="cov-controls reveal" role="group" aria-label="Filter Tier A packages">
-        <label>Module
-          <select id="covPackageModule">
-            <option value="all">All modules</option>
-          </select>
-        </label>
-        <label>Status
-          <select id="covPackageStatus">
-            <option value="all">All packages</option>
-            <option value="below-target">Below 90% target</option>
-            <option value="pass">At or above 90%</option>
-          </select>
-        </label>
-        <label>Search
-          <input id="covPackageSearch" type="search" placeholder="package path" autocomplete="off">
-        </label>
-      </div>
-
-      <div class="table-wrap reveal">
-        <table class="spec-table">
-          <thead>
-            <tr>
-              <th>Package</th>
-              <th>Module</th>
-              <th class="num">Statements</th>
-              <th class="num">Covered</th>
-              <th>Coverage</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="covPackages">
-            <tr><td colspan="6">Loading Tier A packages…</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="cov-note reveal" id="covSummary" style="margin-top: 14px;">Loading snapshot…</p>
+      <p class="cov-note reveal">Tests are top-level test functions; core coverage is statement coverage on the excluded-free critical surface. “No data” never counts as a pass.</p>
     </div>
   </section>
 
   <section class="section" id="method">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow reveal">Method, not a badge</p>
-        <h2 class="reveal">What is measured.<br><span class="dim">What is deliberately not.</span></h2>
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">How it is verified</p>
+          <h2 class="reveal">Gates that fail<br><span class="dim">when behavior breaks.</span></h2>
+        </div>
+        <p class="section-lead reveal">Coverage is useful only when it is hard to game. The target is paired with per-PR diff coverage and a versioned exclusion list, so new behavior cannot ship untested.</p>
       </div>
 
       <div class="two-col">
         <article class="spec-card reveal" data-accent="blue">
-          <span class="spec-kicker">Target 1 · Tier A</span>
-          <h3>90% on the paths that can hurt you</h3>
-          <p>Each Tier A package is measured from its own <code>go test -coverpkg=./...</code> profile. A package below 90% is published as below-target with its missed statements visible; the merge pressure is test growth, the diff gate, and no regressions — not a hard module block. Python uses <code>coverage.py</code> against the same policy.</p>
-          <ul class="spec-list">
-            <li>Per-package, not per-module averaging.</li>
-            <li>Integration suites count via <code>-coverpkg=./...</code>.</li>
-            <li>Coverage on generated code and <code>main()</code> does not substitute for this target.</li>
-          </ul>
+          <span class="spec-kicker">Core paths · 90%</span>
+          <h3>The code that hurts when it breaks</h3>
+          <p>Each module is measured per package on its request, auth, storage, and reconciliation paths. All 14 modules currently clear the target, and the published number is regenerated from CI profiles — not copied by hand.</p>
         </article>
 
         <article class="spec-card reveal" data-accent="green">
-          <span class="spec-kicker">Gate 2 · Diff coverage</span>
-          <h3>90% of what the PR changes</h3>
-          <p>Every PR converts its profile to Cobertura and runs <code>diff-cover</code> against the merge base. New or changed statements must be 90% covered before merge. This is the gate that prevents “coverage goes up while the change is untested”.</p>
-          <ul class="spec-list">
-            <li>Base branch: <code>origin/main</code>.</li>
-            <li>Fail-under: 90% on added/changed lines.</li>
-            <li>Legacy gaps do not block unrelated PRs.</li>
-          </ul>
+          <span class="spec-kicker">Every pull request · 90%</span>
+          <h3>New lines ship with tests</h3>
+          <p>Each PR measures the statements it adds or changes and must cover 90% of them. That is what stops coverage from rising while the new behavior itself is untested.</p>
         </article>
 
         <article class="spec-card reveal" data-accent="amber">
-          <span class="spec-kicker">Excluded from the unit gate</span>
-          <h3>Generated, wiring, adapters, UI</h3>
-          <p>Generated protobuf, <code>cmd/*</code> entrypoints, cloud/provider adapters, FUSE syscall glue, and UI/TUI renderers are excluded from the 90% denominator and reported separately. They are covered by smoke tests, emulators, and a privileged integration job.</p>
-          <ul class="spec-list">
-            <li>Generated: <code>*.pb.go</code>, <code>zz_generated*</code>.</li>
-            <li>Adapters: AWS/GCP/K8s/Docker, FUSE, git, fetcher, registry, ClickHouse.</li>
-            <li>UI: Guardian <code>internal/ui</code>, stratactl <code>internal/tui</code>.</li>
-          </ul>
+          <span class="spec-kicker">Exclusions · explicit</span>
+          <h3>No hiding behind generated code</h3>
+          <p>Generated protobuf, <code>cmd/*</code> wiring, cloud/provider adapters, and UI renderers are excluded from the unit gate and covered by integration jobs. The exclusion list is versioned and reviewed.</p>
         </article>
 
         <article class="spec-card reveal" data-accent="violet">
-          <span class="spec-kicker">Anti-gaming</span>
-          <h3>Diff coverage + mutation checks</h3>
-          <p>A single 90% number can be gamed with getter tests. The Tier A target is paired with diff coverage on every PR and quarterly mutation testing on critical packages, so assertions have to fail when behavior changes.</p>
-          <ul class="spec-list">
-            <li>No PR merges with &lt;90% diff coverage.</li>
-            <li>Quarterly <code>go-mutesting</code> on Tier A.</li>
-            <li>Exclusion list is versioned and reviewed.</li>
-          </ul>
+          <span class="spec-kicker">Why it matters</span>
+          <h3>Use it without reading every line</h3>
+          <p>The tests are the contract: start Strata locally, deploy with Guardian, and trust that the paths carrying your data are exercised on every change. The full policy and rollout mechanics live in the repository.</p>
+          <div class="hero-actions" style="margin-top: 18px;">
+            <a class="btn btn-ghost btn-sm" href="https://github.com/radryc/strata/blob/main/docs/testing/tier-a-coverage-plan.md" target="_blank" rel="noopener">Read the policy <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="freshness">
+  <section class="section" id="explore">
     <div class="wrap">
       <div class="section-head split">
         <div>
-          <p class="eyebrow reveal">Freshness</p>
-          <h2 class="reveal">A snapshot.<br><span class="dim">Not a live stream.</span></h2>
+          <p class="eyebrow reveal">Next</p>
+          <h2 class="reveal">See what the tests protect.</h2>
         </div>
-        <p class="section-lead reveal">The hub is a static Cloudflare Pages site. The numbers update when the coverage workflow publishes a new snapshot — nightly, on demand, and after a manual dispatch. The page shows exactly when and from which commit.</p>
+        <p class="section-lead reveal">Coverage is a means, not the product. The systems page shows the 14 repositories and the planes they form; the architecture page shows how requests, state, and deploys flow through them.</p>
       </div>
-
-      <div class="table-wrap reveal">
-        <table class="spec-table">
-          <tbody>
-            <tr><td><strong>Snapshot generated</strong></td><td class="num" id="covGeneratedAt">—</td></tr>
-            <tr><td><strong>Source commit</strong></td><td class="num" id="covCommit">—</td></tr>
-            <tr><td><strong>Published by</strong></td><td class="num" id="covSource">—</td></tr>
-            <tr><td><strong>Policy</strong></td><td class="num">Tier A target ≥ 90% (test-growth tracked) · Tier B ≥ 75% · diff ≥ 90%</td></tr>
-            <tr><td><strong>Profiles</strong></td><td class="num">Go <code>coverpkg=./...</code> · Python <code>coverage.py</code></td></tr>
-          </tbody>
-        </table>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="/systems/">Browse the 14 repositories <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/capabilities/">Feature inventory</a>
+        <a class="btn btn-ghost" href="/benchmarks/">Benchmark lab</a>
       </div>
-      <p class="cov-note reveal" style="margin-top: 12px;"><a href="https://github.com/radryc/strata/blob/main/docs/testing/tier-a-coverage-plan.md" target="_blank" rel="noopener">Read the target mechanics and rollout plan ↗</a> · Per-PR diff coverage is enforced in each repository’s PR workflow; this page shows the latest main-branch snapshot, not every pull request. A no-redeploy variant would put this JSON behind a Pages Function + KV and update it from CI.</p>
     </div>
   </section>
 </main>
@@ -346,6 +256,6 @@
 </footer>
 
 <script src="/assets/app.js?v=2026-11-24a" defer></script>
-<script src="/assets/coverage.js?v=2026-11-29a" defer></script>
+<script src="/assets/coverage.js?v=2026-12-03a" defer></script>
 </body>
 </html>

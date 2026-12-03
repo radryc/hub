@@ -78,7 +78,7 @@
     if (!rows.length) {
       const tr = document.createElement('tr');
       tr.appendChild(cell('No modules match this filter.', 'cov-empty'));
-      tr.firstChild.colSpan = 6;
+      tr.firstChild.colSpan = 5;
       body.appendChild(tr);
       return;
     }
@@ -105,7 +105,6 @@
         cell(module.language || '', 'cov-lang'),
         cell(module.tests == null ? '—' : fmtInt(module.tests), 'num'),
         barCell(module.tier_a?.pct),
-        barCell(module.logic?.pct),
       );
 
       const status = document.createElement('td');
