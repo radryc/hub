@@ -3,3 +3,6 @@ public/
 resources/
 
 .wrangler/
+
+__pycache__/
+*.pyc
