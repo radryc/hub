@@ -402,14 +402,14 @@ no workspace is mounted and no repository is cloned.</pre>
                     <header><h3>Route table</h3><span class="sim-chip">showing 6 of 14 · drain is simulated</span></header>
                     <div class="sim-table-wrap">
                       <table class="sim-table" id="lbRouteTable">
-                        <thead><tr><th>Listener</th><th>Target</th><th>Protocol</th><th>Health</th><th></th></tr></thead>
+                        <thead><tr><th>Listener</th><th>Service</th><th>Protocol</th><th>Health</th><th>Connections</th><th>Backends</th><th></th></tr></thead>
                         <tbody>
-                          <tr data-route="checkout"><td><code>:443</code></td><td>checkout-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                          <tr data-route="catalog"><td><code>:8443</code></td><td>catalog-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                          <tr data-route="payments"><td><code>:9443</code></td><td>payments-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                          <tr data-route="postgres"><td><code>:5432</code></td><td>postgres-primary</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                          <tr data-route="redis"><td><code>:6379</code></td><td>redis-cache</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                          <tr data-route="prometheus"><td><code>:9090</code></td><td>prometheus</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="checkout"><td><code>:443</code></td><td>checkout-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>2,104</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="catalog"><td><code>:8443</code></td><td>catalog-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,982</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="payments"><td><code>:9443</code></td><td>payments-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,440</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="postgres"><td><code>:5432</code></td><td>postgres-primary</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,701</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="redis"><td><code>:6379</code></td><td>redis-cache</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,194</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="prometheus"><td><code>:9090</code></td><td>prometheus</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>0</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
                         </tbody>
                       </table>
                     </div>
@@ -433,16 +433,15 @@ no workspace is mounted and no repository is cloned.</pre>
                 <article class="sim-card sim-card-wide">
                   <header><h3>Upstream health</h3><span class="sim-chip">showing 7 of 14</span></header>
                   <div class="sim-table-wrap">
-                    <table class="sim-table">
-                      <thead><tr><th>Upstream</th><th>Route</th><th>Address</th><th>Weight</th><th>Connections</th><th>p95 dial</th><th>State</th></tr></thead>
+                    <table class="sim-table" id="lbUpstreamsTable">
+                      <thead><tr><th>Upstream</th><th>Route</th><th>Service</th><th>State</th><th>Connections</th><th>Failures</th><th></th></tr></thead>
                       <tbody>
-                        <tr data-upstream="checkout"><td>checkout-api</td><td><code>:443</code></td><td><code>10.42.1.18:8080</code></td><td>100</td><td>2,104</td><td>2.1 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
-                        <tr data-upstream="catalog"><td>catalog-api</td><td><code>:8443</code></td><td><code>10.42.2.22:8080</code></td><td>100</td><td>1,982</td><td>2.4 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
-                        <tr data-upstream="payments"><td>payments-api</td><td><code>:9443</code></td><td><code>10.42.3.9:8444</code></td><td>100</td><td>1,440</td><td>3.0 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
-                        <tr data-upstream="postgres"><td>postgres-primary</td><td><code>:5432</code></td><td><code>10.42.4.11:5432</code></td><td>100</td><td>1,701</td><td>1.8 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
-                        <tr data-upstream="redis"><td>redis-cache</td><td><code>:6379</code></td><td><code>10.42.5.14:6379</code></td><td>100</td><td>1,194</td><td>1.2 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
-                        <tr data-upstream="prometheus"><td>prometheus</td><td><code>:9090</code></td><td><code>10.42.6.7:9090</code></td><td>50</td><td>0</td><td>14.8 ms</td><td><span class="sim-status sim-status-warn">degraded</span></td></tr>
-                        <tr><td>edge-lb-1</td><td><code>control</code></td><td><code>10.42.0.10:18081</code></td><td>—</td><td>1</td><td>0.4 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
+                        <tr data-upstream="checkout" data-route="checkout"><td>checkout-api</td><td><code>:443</code></td><td>checkout</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>2,104</td><td>0</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                        <tr data-upstream="catalog" data-route="catalog"><td>catalog-api</td><td><code>:8443</code></td><td>catalog</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,982</td><td>0</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                        <tr data-upstream="payments" data-route="payments"><td>payments-api</td><td><code>:9443</code></td><td>payments</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,440</td><td>0</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                        <tr data-upstream="postgres" data-route="postgres"><td>postgres-primary</td><td><code>:5432</code></td><td>postgres</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,701</td><td>0</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                        <tr data-upstream="redis" data-route="redis"><td>redis-cache</td><td><code>:6379</code></td><td>redis</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,194</td><td>0</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                        <tr data-upstream="prometheus" data-route="prometheus"><td>prometheus</td><td><code>:9090</code></td><td>prometheus</td><td><span class="sim-status sim-status-warn">degraded</span></td><td>0</td><td>2</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -461,24 +460,24 @@ no workspace is mounted and no repository is cloned.</pre>
 
               <div class="sim-view" data-lb-view="connections" hidden>
                 <div class="sim-kpis">
-                  <div class="sim-kpi"><span class="sim-kpi-label">Active</span><b>8,421</b><small>TCP connections</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">New / sec</span><b>128</b><small>last 5m</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">p95 connect</span><b>3.2 ms</b><small>handshake</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Dropped</span><b>0</b><small>last 15m</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Routes</span><b>14</b><small>TCP listeners</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Active connections</span><b>8,421</b><small>current data plane</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Healthy upstreams</span><b>13 / 14</b><small>active backends</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">p95 connect</span><b>3.2 ms</b><small>recent dials</small></div>
                 </div>
                 <div class="sim-grid-2">
                   <article class="sim-card sim-card-wide">
                     <header><h3>Active connections</h3><span class="sim-chip">showing 6 of 8,421</span></header>
                     <div class="sim-table-wrap">
                       <table class="sim-table">
-                        <thead><tr><th>Client</th><th>Route</th><th>Upstream</th><th>Duration</th><th>Bytes</th><th>State</th></tr></thead>
+                        <thead><tr><th>Route</th><th>Service</th><th>Upstream</th><th>State</th><th>Connections</th></tr></thead>
                         <tbody>
-                          <tr data-conn-route="checkout"><td><code>10.24.7.31:51642</code></td><td><code>:443</code></td><td>checkout-api</td><td>00:04:12</td><td>1.8 MB</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
-                          <tr data-conn-route="catalog"><td><code>10.24.7.44:49810</code></td><td><code>:8443</code></td><td>catalog-api</td><td>00:12:44</td><td>4.2 MB</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
-                          <tr data-conn-route="payments"><td><code>10.24.8.12:60221</code></td><td><code>:9443</code></td><td>payments-api</td><td>00:01:08</td><td>640 KB</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
-                          <tr data-conn-route="postgres"><td><code>10.24.8.19:57703</code></td><td><code>:5432</code></td><td>postgres-primary</td><td>00:28:51</td><td>12.4 MB</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
-                          <tr data-conn-route="redis"><td><code>10.24.9.5:44117</code></td><td><code>:6379</code></td><td>redis-cache</td><td>00:00:42</td><td>212 KB</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
-                          <tr data-conn-route="prometheus"><td><code>10.24.9.8:39004</code></td><td><code>:9090</code></td><td>prometheus</td><td>00:02:19</td><td>1.1 MB</td><td><span class="sim-status sim-status-warn">draining</span></td></tr>
+                          <tr data-conn-route="checkout"><td><code>:443</code></td><td>checkout-api</td><td><code>10.42.1.18:8080</code></td><td><span class="sim-status sim-status-ok">active</span></td><td>2,104</td></tr>
+                          <tr data-conn-route="catalog"><td><code>:8443</code></td><td>catalog-api</td><td><code>10.42.2.22:8080</code></td><td><span class="sim-status sim-status-ok">active</span></td><td>1,982</td></tr>
+                          <tr data-conn-route="payments"><td><code>:9443</code></td><td>payments-api</td><td><code>10.42.3.9:8444</code></td><td><span class="sim-status sim-status-ok">active</span></td><td>1,440</td></tr>
+                          <tr data-conn-route="postgres"><td><code>:5432</code></td><td>postgres-primary</td><td><code>10.42.4.11:5432</code></td><td><span class="sim-status sim-status-ok">active</span></td><td>1,701</td></tr>
+                          <tr data-conn-route="redis"><td><code>:6379</code></td><td>redis-cache</td><td><code>10.42.5.14:6379</code></td><td><span class="sim-status sim-status-ok">active</span></td><td>1,194</td></tr>
+                          <tr data-conn-route="prometheus"><td><code>:9090</code></td><td>prometheus</td><td><code>10.42.6.7:9090</code></td><td><span class="sim-status sim-status-warn">draining</span></td><td>0</td></tr>
                         </tbody>
                       </table>
                     </div>
@@ -494,10 +493,10 @@ no workspace is mounted and no repository is cloned.</pre>
 
               <div class="sim-view" data-lb-view="failover" hidden>
                 <div class="sim-kpis">
-                  <div class="sim-kpi"><span class="sim-kpi-label">Edge pair</span><b>2 / 2</b><small>edge-lb-1 · edge-lb-2</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Open breakers</span><b>1</b><small>prometheus</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Failovers (24h)</span><b>3</b><small>automatic</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Last failover</span><b>14m</b><small>checkout-api</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Backends</span><b>14</b><small>registered upstreams</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Closed</span><b>12</b><small>no recent failures</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Half-open</span><b>1</b><small>prometheus</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Open</span><b>1</b><small>awaiting recovery</small></div>
                 </div>
                 <div class="sim-grid-2">
                   <article class="sim-card">
@@ -515,15 +514,17 @@ no workspace is mounted and no repository is cloned.</pre>
                     </div>
                   </article>
                   <article class="sim-card">
-                    <header><h3>Failover events</h3><span class="sim-chip">last 24h</span></header>
-                    <div class="sim-log">
-                      <div class="sim-log-line is-ok">08:42:10  checkout-api  breaker open after 3 dial failures</div>
-                      <div class="sim-log-line">08:42:14  fallback pool selected · 142 connections rebalanced</div>
-                      <div class="sim-log-line is-ok">08:43:02  checkout-api  probe recovered · breaker closed</div>
-                      <div class="sim-log-line">08:39:54  prometheus  2 dial failures · half-open</div>
-                      <div class="sim-log-line">08:31:22  edge-lb-1  standby promoted · 0 dropped</div>
+                    <header><h3>Operator drains</h3><span class="sim-chip">2 active</span></header>
+                    <div class="sim-table-wrap">
+                      <table class="sim-table">
+                        <thead><tr><th>Scope</th><th>Target</th><th>Actor</th><th>Expires</th><th>Reason</th></tr></thead>
+                        <tbody>
+                          <tr><td><span class="sim-badge">ROUTE</span></td><td><code>:9090</code></td><td>radek</td><td>24h</td><td>maintenance window</td></tr>
+                          <tr><td><span class="sim-badge">BACKEND</span></td><td><code>10.42.1.18:8080</code> on <code>:443</code></td><td>sre</td><td>never</td><td>canary hold</td></tr>
+                        </tbody>
+                      </table>
                     </div>
-                    <p class="sim-copy">Failover is passive in the current build: dial failures trip a breaker, and recovery follows the next registry snapshot. Events are canned for the demo.</p>
+                    <p class="sim-copy">Drains are durable when the edge uses KVS. Breakers are passive: three dial failures open a target until a later registry snapshot re-activates it.</p>
                   </article>
                 </div>
               </div>
@@ -830,13 +831,13 @@ no workspace is mounted and no repository is cloned.</pre>
                   <header><h3>Incident queue</h3><span class="sim-chip">showing 5 of 5</span></header>
                   <div class="sim-table-wrap">
                     <table class="sim-table">
-                      <thead><tr><th>ID</th><th>Incident</th><th>Partition</th><th>Severity</th><th>Status</th><th>Owner</th><th>Opened</th></tr></thead>
+                      <thead><tr><th>Incident</th><th>Partition</th><th>Severity</th><th>Status</th><th>Alerts</th><th>Opened</th><th></th></tr></thead>
                       <tbody>
-                        <tr><td><code>INC-1042</code></td><td>Checkout p95 latency burn</td><td>checkout</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status sim-status-warn">investigating</span></td><td>nightwatch</td><td>08:26</td></tr>
-                        <tr><td><code>INC-1041</code></td><td>Edge upstream unhealthy</td><td>edge</td><td><span class="sim-status sim-status-bad">critical</span></td><td><span class="sim-status">open</span></td><td>nightwatch</td><td>08:19</td></tr>
-                        <tr><td><code>INC-1040</code></td><td>Payments drift detected</td><td>payments</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status">open</span></td><td>guardian</td><td>08:00</td></tr>
-                        <tr><td><code>INC-1039</code></td><td>Catalog cache miss spike</td><td>catalog</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status sim-status-ok">resolved</span></td><td>otto</td><td>06:12</td></tr>
-                        <tr><td><code>INC-1038</code></td><td>Checkout 5xx burst</td><td>checkout</td><td><span class="sim-status sim-status-bad">critical</span></td><td><span class="sim-status sim-status-ok">resolved</span></td><td>otto</td><td>04:44</td></tr>
+                        <tr><td>Checkout p95 latency burn</td><td>checkout</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status sim-status-warn">investigating</span></td><td>1</td><td>08:26</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-incident="checkout">Inspect</button></td></tr>
+                        <tr><td>Edge upstream unhealthy</td><td>edge</td><td><span class="sim-status sim-status-bad">critical</span></td><td><span class="sim-status">open</span></td><td>1</td><td>08:19</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-incident="edge">Inspect</button></td></tr>
+                        <tr><td>Payments drift detected</td><td>payments</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status">open</span></td><td>1</td><td>08:00</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-incident="payments">Inspect</button></td></tr>
+                        <tr><td>Catalog cache miss spike</td><td>catalog</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status sim-status-ok">resolved</span></td><td>1</td><td>06:12</td><td><span class="sim-copy">—</span></td></tr>
+                        <tr><td>Checkout 5xx burst</td><td>checkout</td><td><span class="sim-status sim-status-bad">critical</span></td><td><span class="sim-status sim-status-ok">resolved</span></td><td>1</td><td>04:44</td><td><span class="sim-copy">—</span></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -869,11 +870,11 @@ no workspace is mounted and no repository is cloned.</pre>
                   <header><h3>Sessions</h3><span class="sim-chip">showing 3 of 3</span></header>
                   <div class="sim-table-wrap">
                     <table class="sim-table">
-                      <thead><tr><th>Session</th><th>Persona</th><th>Last message</th><th>Mode</th><th>Updated</th><th>State</th></tr></thead>
+                      <thead><tr><th>Session</th><th>Persona</th><th>Created</th><th>Updated</th><th></th></tr></thead>
                       <tbody>
-                        <tr><td><code>ses-checkout-burn</code></td><td>Otto</td><td>p95 regressed after 1842; rollback proposed</td><td>local</td><td>2m ago</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
-                        <tr><td><code>ses-edge-review</code></td><td>Otto</td><td>route :443 healthy; no action needed</td><td>local</td><td>9m ago</td><td><span class="sim-status">idle</span></td></tr>
-                        <tr><td><code>ses-dashboard-diff</code></td><td>Steve</td><td>add p95 panel to doctor/dashboard/checkout</td><td>opencode</td><td>14m ago</td><td><span class="sim-status sim-status-warn">pending diff</span></td></tr>
+                        <tr><td><code>ses-checkout-burn</code></td><td>Otto</td><td>08:12</td><td>2m ago</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-session>Open</button></td></tr>
+                        <tr><td><code>ses-edge-review</code></td><td>Otto</td><td>08:04</td><td>9m ago</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-session>Open</button></td></tr>
+                        <tr><td><code>ses-dashboard-diff</code></td><td>Steve</td><td>07:58</td><td>14m ago</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-session>Open</button></td></tr>
                       </tbody>
                     </table>
                   </div>
@@ -890,13 +891,10 @@ no workspace is mounted and no repository is cloned.</pre>
                     <div class="nw-improvement-actions"><button class="sim-btn sim-btn-small" type="button" data-agent-terminal>Open terminal</button><span class="sim-copy">Simulated shell.</span></div>
                   </article>
                   <article class="sim-card">
-                    <header><h3>Pending approval</h3><span class="sim-chip">confirm=true</span></header>
-                    <p class="sim-copy">Reconcile <code>checkout-api</code> to revision 1839 after the p95 burn. Infrastructure mutations never run from Nightwatch.</p>
-                    <div class="nw-improvement-actions">
-                      <button class="sim-btn sim-btn-primary sim-btn-small" type="button" data-agent-approve>Approve</button>
-                      <button class="sim-btn sim-btn-small" type="button" data-agent-deny>Deny</button>
-                    </div>
-                    <p class="sim-copy">Approval is a demo interaction; no deployment is triggered.</p>
+                    <header><h3>New chat</h3><span class="sim-chip">persona</span></header>
+                    <p class="sim-copy">Start a new session with Otto or Steve. The real Agent routes to <code>/chat/{id}</code>; workspace tools stay scoped to that session.</p>
+                    <button class="sim-btn sim-btn-primary sim-btn-small" type="button" data-agent-open-session>New chat</button>
+                    <p class="sim-copy">Sessions are persisted in SQLite; the demo list is canned.</p>
                   </article>
                 </div>
               </div>

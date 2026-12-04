@@ -344,10 +344,33 @@
     const upstreamClass = draining || prometheus ? "sim-status-warn" : "sim-status-ok";
     const connectionLabel = draining ? "draining" : prometheus ? "draining" : "active";
     const connectionClass = draining || prometheus ? "sim-status-warn" : "sim-status-ok";
-    const upstream = $(`[data-upstream="${routeKey}"] .sim-status`);
-    if (upstream) {
-      upstream.className = "sim-status " + upstreamClass;
-      upstream.textContent = upstreamLabel;
+    const routeRow = $(`#lbRouteTable tr[data-route="${routeKey}"]`);
+    if (routeRow) {
+      routeRow.classList.toggle("is-draining", draining);
+      const status = routeRow.querySelector(".sim-status");
+      if (status) {
+        status.className = "sim-status " + (draining ? "sim-status-warn" : "sim-status-ok");
+        status.textContent = draining ? "draining" : "healthy";
+      }
+      const button = routeRow.querySelector("[data-drain]");
+      if (button) {
+        button.textContent = draining ? "Restore" : "Drain";
+        button.setAttribute("aria-label", draining ? "Restore route" : "Drain route");
+      }
+    }
+    const upstreamRow = $(`[data-upstream="${routeKey}"]`);
+    if (upstreamRow) {
+      upstreamRow.classList.toggle("is-draining", draining);
+      const status = upstreamRow.querySelector(".sim-status");
+      if (status) {
+        status.className = "sim-status " + upstreamClass;
+        status.textContent = upstreamLabel;
+      }
+      const button = upstreamRow.querySelector("[data-drain]");
+      if (button) {
+        button.textContent = draining ? "Restore" : "Drain";
+        button.setAttribute("aria-label", draining ? "Restore route" : "Drain route");
+      }
     }
     const connection = $(`[data-conn-route="${routeKey}"] .sim-status`);
     if (connection) {
@@ -369,7 +392,7 @@
     if (lbConnections) lbConnections.textContent = lbConnectionsValue.toLocaleString("en-US");
   }
 
-  $$("#lbRouteTable [data-drain]").forEach((button) => {
+  $$("#lbRouteTable [data-drain], #lbUpstreamsTable [data-drain]").forEach((button) => {
     button.addEventListener("click", () => {
       const row = button.closest("tr");
       if (!row) return;
@@ -414,11 +437,18 @@
       }
     });
     $$("[data-upstream]").forEach((row) => {
+      row.classList.remove("is-draining");
       const status = row.querySelector(".sim-status");
-      if (!status) return;
-      const degraded = row.dataset.upstream === "prometheus";
-      status.className = "sim-status " + (degraded ? "sim-status-warn" : "sim-status-ok");
-      status.textContent = degraded ? "degraded" : "healthy";
+      if (status) {
+        const degraded = row.dataset.upstream === "prometheus";
+        status.className = "sim-status " + (degraded ? "sim-status-warn" : "sim-status-ok");
+        status.textContent = degraded ? "degraded" : "healthy";
+      }
+      const button = row.querySelector("[data-drain]");
+      if (button) {
+        button.textContent = "Drain";
+        button.setAttribute("aria-label", "Drain route");
+      }
     });
     $$("[data-conn-route]").forEach((row) => {
       const status = row.querySelector(".sim-status");
@@ -547,6 +577,18 @@
           selectNwIncident(edge);
           toast("Selected related incident inc-edge-upstream.");
         }
+        return;
+      }
+      if (target.closest("[data-agent-open-incident]")) {
+        const key = target.closest("[data-agent-open-incident]").dataset.agentOpenIncident;
+        const nav = $('#pane-agent .sim-nav-item[data-agent-view="nightwatch"]');
+        if (nav) setAgentView(nav);
+        const incident = nwIncidentButtons.find((button) => button.dataset.nwIncident === key);
+        if (incident) selectNwIncident(incident);
+        return;
+      }
+      if (target.closest("[data-agent-open-session]")) {
+        toast("Chat sessions are available in the real Agent UI (simulated).");
         return;
       }
       if (target.closest("[data-agent-refresh]")) {
