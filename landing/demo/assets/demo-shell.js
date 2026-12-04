@@ -51,6 +51,8 @@
 
 
   const isGuardianDemo = location.pathname.startsWith("/demo/guardian");
+  const isLbDemo = location.pathname.startsWith("/demo/lb-edge");
+  const isAgentDemo = location.pathname.startsWith("/demo/agent");
 
   if (isGuardianDemo) {
     // The Guardian builder is a full authoring workbench and is intentionally
@@ -119,11 +121,11 @@
           return;
         }
       }
-      if (isGuardianDemo && event.target instanceof Element) {
+      if ((isGuardianDemo || isLbDemo || isAgentDemo) && event.target instanceof Element) {
         const home = event.target.closest('a[href="/"]');
         if (home && !home.closest('.s-skip-link')) {
           event.preventDefault();
-          window.top.location.href = "/";
+          window.top.location.href = "/demo/";
           return;
         }
       }

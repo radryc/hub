@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strata Console — interactive demo</title>
-<meta name="description" content="Walk through the Strata console without running a cluster. The real Doctor and Guardian frontends run against an in-browser mock API; MonoFS, LB-Edge, and Agent are simulated surfaces. No backend, no sign-in, no cost.">
+<meta name="description" content="Walk through the Strata console without running a cluster. The real Doctor, Guardian, LB-Edge, and Agent UIs run against an in-browser mock API; MonoFS is a simulated surface. No backend, no sign-in, no cost.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="keywords" content="Strata demo, Doctor demo, Guardian demo, MonoFS, LB-Edge, Agent, Nightwatch, interactive infrastructure demo">
@@ -83,11 +83,11 @@
       <div class="demo-masthead-copy">
         <p class="eyebrow"><span class="pulse-dot"></span> Interactive demo · no cluster required</p>
         <h1>See the Strata console <span class="grad">in action.</span></h1>
-        <p class="demo-masthead-lead">Doctor and Guardian are the <strong>real product UIs</strong>, running against an in-browser mock API. Nothing is deployed, queried, or billed. MonoFS, LB-Edge, and Agent are simulated surfaces built on the same design system.</p>
+        <p class="demo-masthead-lead">Doctor, Guardian, LB-Edge, and Agent are the <strong>real product UIs</strong>, running against an in-browser mock API. Nothing is deployed, queried, or billed. MonoFS is a simulated surface built on the same design system.</p>
       </div>
       <ul class="demo-masthead-facts" aria-label="Demo facts">
-        <li><b>2</b><span>exact product UIs</span></li>
-        <li><b>3</b><span>simulated planes</span></li>
+        <li><b>4</b><span>exact product UIs</span></li>
+        <li><b>1</b><span>simulated plane</span></li>
         <li><b>0</b><span>network writes</span></li>
         <li><b>~0</b><span>infrastructure cost</span></li>
       </ul>
@@ -115,10 +115,10 @@
           <span class="demo-tab-dot" aria-hidden="true"></span>MonoFS
         </button>
         <button class="demo-tab" type="button" role="tab" aria-selected="false" data-target="lb-edge" aria-controls="pane-lb-edge">
-          <span class="demo-tab-dot" aria-hidden="true"></span>LB-Edge
+          <span class="demo-tab-dot demo-tab-dot-exact" aria-hidden="true"></span>LB-Edge
         </button>
         <button class="demo-tab" type="button" role="tab" aria-selected="false" data-target="agent" aria-controls="pane-agent">
-          <span class="demo-tab-dot" aria-hidden="true"></span>Agent
+          <span class="demo-tab-dot demo-tab-dot-exact" aria-hidden="true"></span>Agent
         </button>
       </div>
 
@@ -375,532 +375,20 @@ no workspace is mounted and no repository is cloned.</pre>
         </div>
       </div>
 
-      <div class="demo-sim-pane" id="pane-lb-edge" data-pane="lb-edge" role="tabpanel" hidden>
-        <div class="sim-app">
-          <aside class="sim-side">
-            <div class="sim-brand"><span class="sim-brand-mark">◈</span><div><strong>LB-EDGE</strong><span>traffic plane</span></div></div>
-            <nav class="sim-nav" aria-label="LB-Edge views">
-              <button class="sim-nav-item is-active" type="button" data-lb-view="routes">Routes</button>
-              <button class="sim-nav-item" type="button" data-lb-view="upstreams">Upstreams</button>
-              <button class="sim-nav-item" type="button" data-lb-view="connections">Connections</button>
-              <button class="sim-nav-item" type="button" data-lb-view="failover">Failover</button>
-            </nav>
-            <div class="sim-side-foot"><span class="sim-dot sim-dot-healthy"></span>edge-lb · 14 routes</div>
-          </aside>
-          <div class="sim-main">
-            <div class="sim-topbar"><span id="lbTopbar">LB-Edge / Routes</span><span class="sim-kbd">L4</span><span class="sim-badge-sim">simulated surface</span></div>
-            <div class="sim-content">
-              <div class="sim-view is-active" data-lb-view="routes">
-                <div class="sim-kpis">
-                  <div class="sim-kpi"><span class="sim-kpi-label">Routes</span><b>14</b><small>TCP listeners</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Connections</span><b id="lbConnections">8,421</b><small>active · last 15m</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Healthy</span><b id="lbHealthy">13 / 14</b><small>upstreams</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">p95 connect</span><b>3.2 ms</b><small>handshake</small></div>
-                </div>
-                <div class="sim-grid-2">
-                  <article class="sim-card sim-card-wide">
-                    <header><h3>Route table</h3><span class="sim-chip">showing 6 of 14 · drain is simulated</span></header>
-                    <div class="sim-table-wrap">
-                      <table class="sim-table" id="lbRouteTable">
-                        <thead><tr><th>Listener</th><th>Service</th><th>Protocol</th><th>Health</th><th>Connections</th><th>Backends</th><th></th></tr></thead>
-                        <tbody>
-                          <tr data-route="checkout"><td><code>:443</code></td><td>checkout-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>2,104</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                          <tr data-route="catalog"><td><code>:8443</code></td><td>catalog-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,982</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                          <tr data-route="payments"><td><code>:9443</code></td><td>payments-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,440</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                          <tr data-route="postgres"><td><code>:5432</code></td><td>postgres-primary</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,701</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                          <tr data-route="redis"><td><code>:6379</code></td><td>redis-cache</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,194</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                          <tr data-route="prometheus"><td><code>:9090</code></td><td>prometheus</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>0</td><td>1</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </article>
-                  <article class="sim-card">
-                    <header><h3>Live connections</h3><span class="sim-chip">simulated</span></header>
-                    <svg class="sim-spark sim-spark-lg" id="lbSpark" viewBox="0 0 320 120" role="img" aria-label="Simulated LB-Edge connections"></svg>
-                    <div class="sim-legend"><span><i class="sim-legend-dot"></i>active connections</span><span>refresh: 3s</span></div>
-                    <p class="sim-copy">LB-Edge is a TCP registry and proxy. This surface mirrors the route concepts; the drain action updates local state only.</p>
-                  </article>
-                </div>
-              </div>
-
-              <div class="sim-view" data-lb-view="upstreams" hidden>
-                <div class="sim-kpis">
-                  <div class="sim-kpi"><span class="sim-kpi-label">Upstreams</span><b>14</b><small>across 14 routes</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Healthy</span><b id="lbUpstreamHealthy">13 / 14</b><small>1 degraded</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Circuit breaks</span><b>1</b><small>prometheus</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">p95 dial</span><b>2.8 ms</b><small>all upstreams</small></div>
-                </div>
-                <article class="sim-card sim-card-wide">
-                  <header><h3>Upstream health</h3><span class="sim-chip">showing 7 of 14</span></header>
-                  <div class="sim-table-wrap">
-                    <table class="sim-table" id="lbUpstreamsTable">
-                      <thead><tr><th>Upstream</th><th>Route</th><th>Service</th><th>State</th><th>Connections</th><th>Failures</th><th></th></tr></thead>
-                      <tbody>
-                        <tr data-upstream="checkout" data-route="checkout"><td>checkout-api</td><td><code>:443</code></td><td>checkout</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>2,104</td><td>0</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        <tr data-upstream="catalog" data-route="catalog"><td>catalog-api</td><td><code>:8443</code></td><td>catalog</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,982</td><td>0</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        <tr data-upstream="payments" data-route="payments"><td>payments-api</td><td><code>:9443</code></td><td>payments</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,440</td><td>0</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        <tr data-upstream="postgres" data-route="postgres"><td>postgres-primary</td><td><code>:5432</code></td><td>postgres</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,701</td><td>0</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        <tr data-upstream="redis" data-route="redis"><td>redis-cache</td><td><code>:6379</code></td><td>redis</td><td><span class="sim-status sim-status-ok">healthy</span></td><td>1,194</td><td>0</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        <tr data-upstream="prometheus" data-route="prometheus"><td>prometheus</td><td><code>:9090</code></td><td>prometheus</td><td><span class="sim-status sim-status-warn">degraded</span></td><td>0</td><td>2</td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </article>
-                <div class="sim-grid-2">
-                  <article class="sim-card">
-                    <header><h3>Selection policy</h3><span class="sim-chip">round-robin</span></header>
-                    <p class="sim-copy">Each external listener picks one active backend per connection. Three consecutive dial failures open a passive breaker and the target is skipped until the next registry snapshot re-activates it.</p>
-                  </article>
-                  <article class="sim-card">
-                    <header><h3>Registry snapshot</h3><span class="sim-chip">2s sync</span></header>
-                    <p class="sim-copy">The proxy polls the registry snapshot every two seconds. Upstreams and weights shown here are canned fixtures for the demo, not a live registry.</p>
-                  </article>
-                </div>
-              </div>
-
-              <div class="sim-view" data-lb-view="connections" hidden>
-                <div class="sim-kpis">
-                  <div class="sim-kpi"><span class="sim-kpi-label">Routes</span><b>14</b><small>TCP listeners</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Active connections</span><b>8,421</b><small>current data plane</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Healthy upstreams</span><b>13 / 14</b><small>active backends</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">p95 connect</span><b>3.2 ms</b><small>recent dials</small></div>
-                </div>
-                <div class="sim-grid-2">
-                  <article class="sim-card sim-card-wide">
-                    <header><h3>Active connections</h3><span class="sim-chip">showing 6 of 8,421</span></header>
-                    <div class="sim-table-wrap">
-                      <table class="sim-table">
-                        <thead><tr><th>Route</th><th>Service</th><th>Upstream</th><th>State</th><th>Connections</th></tr></thead>
-                        <tbody>
-                          <tr data-conn-route="checkout"><td><code>:443</code></td><td>checkout-api</td><td><code>10.42.1.18:8080</code></td><td><span class="sim-status sim-status-ok">active</span></td><td>2,104</td></tr>
-                          <tr data-conn-route="catalog"><td><code>:8443</code></td><td>catalog-api</td><td><code>10.42.2.22:8080</code></td><td><span class="sim-status sim-status-ok">active</span></td><td>1,982</td></tr>
-                          <tr data-conn-route="payments"><td><code>:9443</code></td><td>payments-api</td><td><code>10.42.3.9:8444</code></td><td><span class="sim-status sim-status-ok">active</span></td><td>1,440</td></tr>
-                          <tr data-conn-route="postgres"><td><code>:5432</code></td><td>postgres-primary</td><td><code>10.42.4.11:5432</code></td><td><span class="sim-status sim-status-ok">active</span></td><td>1,701</td></tr>
-                          <tr data-conn-route="redis"><td><code>:6379</code></td><td>redis-cache</td><td><code>10.42.5.14:6379</code></td><td><span class="sim-status sim-status-ok">active</span></td><td>1,194</td></tr>
-                          <tr data-conn-route="prometheus"><td><code>:9090</code></td><td>prometheus</td><td><code>10.42.6.7:9090</code></td><td><span class="sim-status sim-status-warn">draining</span></td><td>0</td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </article>
-                  <article class="sim-card">
-                    <header><h3>Connection rate</h3><span class="sim-chip">simulated</span></header>
-                    <svg class="sim-spark sim-spark-lg" id="lbConnSpark" viewBox="0 0 320 120" role="img" aria-label="Simulated LB-Edge connection rate"></svg>
-                    <div class="sim-legend"><span><i class="sim-legend-dot"></i>new connections</span><span>refresh: 3s</span></div>
-                    <p class="sim-copy">Long-lived TCP connections are drained, not cut, when a route is removed. The table is a canned sample of the active set.</p>
-                  </article>
-                </div>
-              </div>
-
-              <div class="sim-view" data-lb-view="failover" hidden>
-                <div class="sim-kpis">
-                  <div class="sim-kpi"><span class="sim-kpi-label">Backends</span><b>14</b><small>registered upstreams</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Closed</span><b>12</b><small>no recent failures</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Half-open</span><b>1</b><small>prometheus</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Open</span><b>1</b><small>awaiting recovery</small></div>
-                </div>
-                <div class="sim-grid-2">
-                  <article class="sim-card">
-                    <header><h3>Circuit breakers</h3><span class="sim-chip">3 dial failures</span></header>
-                    <div class="sim-table-wrap">
-                      <table class="sim-table">
-                        <thead><tr><th>Upstream</th><th>Failures</th><th>State</th><th>Last failure</th></tr></thead>
-                        <tbody>
-                          <tr data-breaker="checkout"><td>checkout-api</td><td>0 / 3</td><td><span class="sim-status sim-status-ok">closed</span></td><td>08:42:10</td></tr>
-                          <tr data-breaker="catalog"><td>catalog-api</td><td>0 / 3</td><td><span class="sim-status sim-status-ok">closed</span></td><td>—</td></tr>
-                          <tr data-breaker="payments"><td>payments-api</td><td>0 / 3</td><td><span class="sim-status sim-status-ok">closed</span></td><td>—</td></tr>
-                          <tr data-breaker="prometheus"><td>prometheus</td><td>2 / 3</td><td><span class="sim-status sim-status-warn">half-open</span></td><td>08:39:54</td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </article>
-                  <article class="sim-card">
-                    <header><h3>Operator drains</h3><span class="sim-chip">2 active</span></header>
-                    <div class="sim-table-wrap">
-                      <table class="sim-table">
-                        <thead><tr><th>Scope</th><th>Target</th><th>Actor</th><th>Expires</th><th>Reason</th></tr></thead>
-                        <tbody>
-                          <tr><td><span class="sim-badge">ROUTE</span></td><td><code>:9090</code></td><td>radek</td><td>24h</td><td>maintenance window</td></tr>
-                          <tr><td><span class="sim-badge">BACKEND</span></td><td><code>10.42.1.18:8080</code> on <code>:443</code></td><td>sre</td><td>never</td><td>canary hold</td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <p class="sim-copy">Drains are durable when the edge uses KVS. Breakers are passive: three dial failures open a target until a later registry snapshot re-activates it.</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="demo-frame-pane" id="pane-lb-edge" data-pane="lb-edge" role="tabpanel">
+        <div class="demo-frame-bar">
+          <span><b>LB-Edge</b> · traffic plane · exact product UI</span>
+          <span class="demo-frame-note">real Go dashboard · local mock API</span>
         </div>
+        <iframe class="demo-frame" id="lbEdgeFrame" title="LB Edge interactive demo" data-src="/demo/lb-edge/" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
       </div>
 
-      <div class="demo-sim-pane" id="pane-agent" data-pane="agent" role="tabpanel" hidden>
-        <div class="sim-app">
-          <aside class="sim-side">
-            <div class="sim-brand"><span class="sim-brand-mark">◈</span><div><strong>AGENT</strong><span>assistance plane</span></div></div>
-            <nav class="sim-nav" aria-label="Agent views">
-              <button class="sim-nav-item" type="button" data-agent-view="mission" data-agent-label="Mission Control">Mission Control</button>
-              <button class="sim-nav-item is-active" type="button" data-agent-view="nightwatch" data-agent-label="Nightwatch">Nightwatch <span class="nw-nav-badge">shadow</span></button>
-              <button class="sim-nav-item" type="button" data-agent-view="incidents" data-agent-label="Incidents">Incidents</button>
-              <button class="sim-nav-item" type="button" data-agent-view="sessions" data-agent-label="Sessions">Sessions</button>
-            </nav>
-            <div class="sim-side-foot"><span class="sim-dot sim-dot-warn"></span>shadow mode · recommends only</div>
-          </aside>
-          <div class="sim-main">
-            <div class="sim-topbar"><span id="agentTopbar">Agent / Nightwatch</span><span class="sim-kbd">⌘K</span><span class="sim-badge-sim">simulated surface</span></div>
-            <div class="sim-content nw-content">
-              <div class="sim-view nw-view is-active" data-agent-view="nightwatch">
-<header class="nw-header">
-                <div>
-                  <p class="nw-eyebrow">☾ NIGHTWATCH</p>
-                  <h1>Shadow SRE observer</h1>
-                  <p>Observes alerts, investigates with Doctor &amp; Guardian, builds causal chains, and never mutates infrastructure.</p>
-                </div>
-                <div class="nw-header-actions">
-                  <span class="sim-chip">shadow</span>
-                  <span class="sim-status sim-status-ok">watching</span>
-                  <button class="sim-btn sim-btn-small" type="button" data-nw-refresh>Refresh</button>
-                </div>
-              </header>
-
-              <div class="sim-kpis sim-kpis-5 nw-kpis">
-                <div class="sim-kpi"><span class="sim-kpi-label">Assignments</span><b>4</b><small>watched partitions</small></div>
-                <div class="sim-kpi"><span class="sim-kpi-label">Open incidents</span><b>2</b><small>one investigating</small></div>
-                <div class="sim-kpi"><span class="sim-kpi-label">Investigating</span><b>1</b><small>checkout p95 burn</small></div>
-                <div class="sim-kpi"><span class="sim-kpi-label">Handed off</span><b>0</b><small>proposal-only</small></div>
-                <div class="sim-kpi"><span class="sim-kpi-label">Escalations</span><b>1</b><small>edge upstream</small></div>
-              </div>
-
-              <article class="sim-card nw-watched">
-                <header><h3>Watched partitions</h3><span class="sim-chip">4 enabled</span></header>
-                <div class="nw-badges"><span class="sim-chip">checkout</span><span class="sim-chip">catalog</span><span class="sim-chip">payments</span><span class="sim-chip">edge</span></div>
-                <div class="nw-filters">
-                  <select class="nw-select" aria-label="Filter by status"><option>All statuses</option><option>Open</option><option>Investigating</option><option>Resolved</option></select>
-                  <select class="nw-select" aria-label="Filter by partition"><option>All partitions</option><option>checkout</option><option>payments</option><option>edge</option></select>
-                  <span class="sim-copy">Last poll 08:42:12</span>
-                </div>
-              </article>
-
-              <div class="nw-layout">
-                <aside class="sim-card nw-incident-list">
-                  <header><h3>Incidents</h3><span class="sim-chip">3</span></header>
-                  <button class="nw-incident-item is-active" type="button" data-nw-incident="checkout"
-                    data-title="Checkout p95 latency burn" data-partition="checkout" data-severity="warning" data-status="investigating"
-                    data-root="checkout-api" data-confidence="78" data-summary="Revision 1842 is healthy at the process level, but p95 latency regressed after the rollout."
-                    data-recommendation="Roll back checkout-api to revision 1839">
-                    <span class="nw-incident-dot"></span>
-                    <span class="nw-incident-copy"><strong>Checkout p95 latency burn</strong><small>checkout · 1 alert · 2m ago</small><em>→ checkout-api</em><span class="nw-incident-tags"><span class="sim-status sim-status-warn">warning</span><span class="sim-status">investigating</span></span></span>
-                  </button>
-                  <button class="nw-incident-item" type="button" data-nw-incident="edge"
-                    data-title="Edge upstream unhealthy" data-partition="edge" data-severity="critical" data-status="open"
-                    data-root="edge-route" data-confidence="64" data-summary="checkout-api was marked unhealthy after three failed probes; the fallback pool is serving traffic."
-                    data-recommendation="Restore the checkout-api upstream through LB-Edge">
-                    <span class="nw-incident-dot nw-incident-dot-warn"></span>
-                    <span class="nw-incident-copy"><strong>Edge upstream unhealthy</strong><small>edge · 1 alert · 7m ago</small><em>→ edge-route</em><span class="nw-incident-tags"><span class="sim-status sim-status-bad">critical</span><span class="sim-status">open</span></span></span>
-                  </button>
-                  <button class="nw-incident-item" type="button" data-nw-incident="payments"
-                    data-title="Payments drift detected" data-partition="payments" data-severity="warning" data-status="open"
-                    data-root="payments-worker" data-confidence="51" data-summary="Observed image 1.13.9 differs from desired 1.14.2; a reconcile is queued."
-                    data-recommendation="Let Guardian reconcile payments-worker at the next interval">
-                    <span class="nw-incident-dot nw-incident-dot-blue"></span>
-                    <span class="nw-incident-copy"><strong>Payments drift detected</strong><small>payments · 1 alert · 26m ago</small><em>→ payments-worker</em><span class="nw-incident-tags"><span class="sim-status sim-status-warn">warning</span><span class="sim-status">open</span></span></span>
-                  </button>
-                </aside>
-
-                <div class="nw-detail" id="nwDetail">
-                  <header class="nw-detail-header">
-                    <div>
-                      <p class="nw-eyebrow" id="nwPartition">checkout</p>
-                      <h2 id="nwTitle">Checkout p95 latency burn</h2>
-                      <p class="sim-copy">Opened 08:26:10 · last update 08:42:04</p>
-                    </div>
-                    <div class="nw-detail-actions">
-                      <button class="sim-btn sim-btn-primary sim-btn-small" type="button" data-nw-otto>Investigate with Otto</button>
-                      <button class="sim-btn sim-btn-small" type="button" data-nw-reinvestigate>Re-investigate</button>
-                      <span class="sim-status sim-status-warn" id="nwSeverity">warning</span>
-                      <span class="sim-status" id="nwStatus">investigating</span>
-                    </div>
-                  </header>
-
-                  <div class="nw-deeplinks">
-                    <button class="nw-link" type="button" data-nw-link="Doctor traces">Doctor traces ↗</button>
-                    <button class="nw-link" type="button" data-nw-link="Guardian revision 1842">Guardian revision 1842 ↗</button>
-                    <button class="nw-link" type="button" data-nw-link="LB-Edge route :443">LB-Edge route :443 ↗</button>
-                  </div>
-
-                  <article class="sim-card nw-mb">
-                    <header><h3>Causal chain</h3><span class="sim-chip">4 steps</span></header>
-                    <div class="nw-chain">
-                      <div class="nw-chain-step"><span class="nw-stage nw-stage-change">change</span><div><p>checkout-api revision 1842 applied 38m before onset</p><small>checkout/checkout-api · 08:04 · ev-rollout</small></div></div>
-                      <div class="nw-chain-step"><span class="nw-stage nw-stage-root">root cause</span><div><p>p95 latency rose from 340 ms to 512 ms after the image change</p><small>checkout/checkout-api · 08:25 · ev-metric</small></div></div>
-                      <div class="nw-chain-step"><span class="nw-stage nw-stage-symptom">symptom</span><div><p>CheckoutLatencyP95 fired at 1.8x burn</p><small>checkout · 08:26 · ev-trace</small></div></div>
-                      <div class="nw-chain-step"><span class="nw-stage nw-stage-impact">impact</span><div><p>checkout-latency SLO is in slow burn; one partition degraded</p><small>checkout · 08:27 · ev-metric</small></div></div>
-                    </div>
-                  </article>
-
-                  <article class="sim-card nw-mb">
-                    <header><h3>Recent rollouts near onset</h3><span class="sim-chip">1</span></header>
-                    <div class="nw-rollout"><span class="sim-status sim-status-warn">checkout-api @ 1842</span><span class="sim-chip">38m before onset</span><span class="sim-copy">Applied by aws-pusher · image 1.14.2</span></div>
-                  </article>
-
-                  <div class="nw-grid-2">
-                    <article class="sim-card">
-                      <header><h3>Agent assessment</h3><span class="sim-chip">shadow</span></header>
-                      <div class="nw-assessment">
-                        <p class="nw-label">Root-cause candidate</p>
-                        <p class="nw-root" id="nwRoot">checkout-api</p>
-                        <div class="nw-conf"><span>Confidence</span><b id="nwConfidence">78%</b></div>
-                        <div class="sim-meter nw-conf-meter"><span id="nwConfBar" style="width:78%"></span></div>
-                        <p class="sim-copy" id="nwSummary">Revision 1842 is healthy at the process level, but p95 latency regressed after the rollout.</p>
-                        <div class="nw-why"><span>WHY</span><p>Only checkout-api shows a matching latency shift. Error rate is flat at 0.02%, and LB-Edge reports a healthy upstream.</p><span class="nw-ev-ids"><i>ev-trace</i><i>ev-metric</i><i>ev-rollout</i></span></div>
-                        <div class="nw-callout"><span>WHAT WOULD PROVE THIS WRONG</span><p>If p95 returns below 480 ms without a revision change, the change correlation is weak.</p></div>
-                        <div class="nw-pills"><span class="nw-slo">⚡ checkout-latency: slow burn (31% budget left)</span></div>
-                        <div class="nw-pills"><span class="nw-signal is-ok">✓ traces</span><span class="nw-signal is-ok">✓ metrics</span><span class="nw-signal is-ok">✓ logs</span><span class="nw-signal is-ok">✓ topology</span></div>
-                        <div class="nw-recommend"><span>Recommendation only</span><p id="nwRecommendation">Roll back checkout-api to revision 1839</p><small>Shadow mode never executes actions.</small></div>
-                      </div>
-                    </article>
-
-                    <div class="nw-stack">
-                      <article class="sim-card">
-                        <header><h3>Alerts</h3><span class="sim-chip">1</span></header>
-                        <div class="nw-alert"><div><strong>CheckoutLatencyP95</strong><span class="sim-status sim-status-warn">firing</span></div><p>warning · started 08:26</p><p>p95 latency is burning the 99.9% SLO at 1.8x</p></div>
-                      </article>
-                      <article class="sim-card">
-                        <header><h3>Related incidents</h3><span class="sim-chip">1</span></header>
-                        <button class="nw-link" type="button" data-nw-related>inc-edge-upstream</button>
-                      </article>
-                    </div>
-                  </div>
-
-                  <article class="sim-card nw-mb nw-mt">
-                    <header><h3>Candidates</h3><span class="sim-chip">3</span></header>
-                    <div class="sim-table-wrap">
-                      <table class="sim-table">
-                        <thead><tr><th>Partition</th><th>Service</th><th>Score / Conf</th><th>Signals</th><th>Rationale</th></tr></thead>
-                        <tbody>
-                          <tr><td>checkout</td><td><code>checkout-api</code></td><td>78% / 74%</td><td><span class="nw-signal is-ok">Trace Leaf</span> <span class="nw-signal is-ok">Rollout</span></td><td>Only service with a matching latency shift.</td></tr>
-                          <tr><td>catalog</td><td><code>catalog-api</code></td><td>21% / 42%</td><td><span class="nw-signal">Metric Shift</span></td><td>Latency flat; no correlated rollout.</td></tr>
-                          <tr><td>edge</td><td><code>edge-lb</code></td><td>12% / 28%</td><td><span class="nw-signal">Log Spike</span></td><td>No route errors during the onset window.</td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </article>
-
-                  <article class="sim-card nw-mb">
-                    <header><h3>Improvement proposals</h3><span class="sim-chip">1</span></header>
-                    <p class="sim-copy">Observability gaps found during the investigation. Software Steve can turn a proposal into a reviewable workspace diff.</p>
-                    <div class="nw-improvement">
-                      <div><strong>Add p95 latency panel to checkout dashboard</strong><span class="sim-chip">dashboard · 82%</span></div>
-                      <p>Expose the checkout-api p95 histogram next to the SLO burn so the next investigation needs fewer queries.</p>
-                      <div class="nw-code"><span>proposed change</span><code>Add histogram_quantile(0.95, ...) panel to doctor/dashboard/checkout</code></div>
-                      <div class="nw-improvement-actions"><button class="sim-btn sim-btn-small" type="button" data-nw-steve>Ask Software Steve for a diff</button><span class="sim-copy">Proposal-only; nothing is committed or pushed.</span></div>
-                    </div>
-                  </article>
-
-                  <div class="nw-grid-2">
-                    <article class="sim-card">
-                      <header><h3>Timeline</h3><span class="sim-chip">telemetry / audit</span></header>
-                      <div class="nw-tabs">
-                        <button class="nw-tab is-active" type="button" data-nw-tab="telemetry">Telemetry (6)</button>
-                        <button class="nw-tab" type="button" data-nw-tab="ledger">Audit Ledger (3)</button>
-                      </div>
-                      <ol class="nw-timeline is-active" data-nw-timeline="telemetry">
-                        <li><time>08:26</time><span class="nw-kind">alert firing</span><p>CheckoutLatencyP95 started firing</p></li>
-                        <li><time>08:25</time><span class="nw-kind">latency shift</span><p>checkout-api p95 512 ms vs 340 ms baseline</p></li>
-                        <li><time>08:04</time><span class="nw-kind">rollout</span><p>revision 1842 applied by aws-pusher</p></li>
-                        <li><time>08:12</time><span class="nw-kind">probe</span><p>checkout health check passed (42 ms)</p></li>
-                        <li><time>08:34</time><span class="nw-kind">log spike</span><p>p95 budget warning in checkout-api logs</p></li>
-                        <li><time>08:42</time><span class="nw-kind">assessment</span><p>Nightwatch completed at 78% confidence</p></li>
-                      </ol>
-                      <ol class="nw-timeline" data-nw-timeline="ledger" hidden>
-                        <li><time>08:26</time><span class="nw-kind">opened</span><p>sentinel opened incident inc-checkout-latency</p></li>
-                        <li><time>08:27</time><span class="nw-kind">started</span><p>nightwatch began investigation (shadow)</p></li>
-                        <li><time>08:42</time><span class="nw-kind">finding</span><p>root-cause candidate checkout-api recorded</p></li>
-                      </ol>
-                    </article>
-
-                    <article class="sim-card">
-                      <header><h3>Evidence</h3><span class="sim-chip">4 records</span></header>
-                      <div class="nw-evidence-filters">
-                        <button class="nw-ev-filter is-active" type="button" data-nw-evidence="all">all</button>
-                        <button class="nw-ev-filter" type="button" data-nw-evidence="trace">trace</button>
-                        <button class="nw-ev-filter" type="button" data-nw-evidence="metric">metric</button>
-                        <button class="nw-ev-filter" type="button" data-nw-evidence="topology">topology</button>
-                        <button class="nw-ev-filter" type="button" data-nw-evidence="rollout">rollout</button>
-                      </div>
-                      <div class="nw-evidence-list">
-                        <details class="nw-evidence" data-nw-ev-kind="trace" open><summary><span class="nw-ev-kind">trace</span><code>ev-trace</code><span>p95 512ms across checkout spans</span><small>doctor</small></summary><p>Leaf spans show payments.authorize taking 43ms; checkout-api request time is dominated by queueing before the handler.</p><p class="nw-ev-meta">08:25 → 08:26 · hash 6d069314</p></details>
-                        <details class="nw-evidence" data-nw-ev-kind="metric"><summary><span class="nw-ev-kind">metric</span><code>ev-metric</code><span>p95 +41% vs baseline</span><small>doctor</small></summary><p>Histogram p95 moved from 340ms to 512ms after revision 1842. Error rate stayed at 0.02%.</p><p class="nw-ev-meta">08:25 → 08:42 · hash 9d71f362</p></details>
-                        <details class="nw-evidence" data-nw-ev-kind="rollout"><summary><span class="nw-ev-kind">rollout</span><code>ev-rollout</code><span>revision 1842 applied 38m before onset</span><small>guardian</small></summary><p>checkout-api image updated from 1.14.1 to 1.14.2. The rollout completed 38 minutes before the latency burn.</p><p class="nw-ev-meta">08:04 · hash a1842c1</p></details>
-                        <details class="nw-evidence" data-nw-ev-kind="topology"><summary><span class="nw-ev-kind">topology</span><code>ev-topology</code><span>route :443 → checkout-api healthy</span><small>lb-edge</small></summary><p>LB-Edge reports a healthy upstream and normal connection volume. The edge is not the source of the burn.</p><p class="nw-ev-meta">08:25 → 08:42 · hash 4f2a9c1e</p></details>
-                      </div>
-                    </article>
-                  </div>
-
-                  <article class="sim-card nw-activity nw-mt">
-                    <header><h3>Activity</h3><span class="sim-chip">6</span></header>
-                    <div class="sim-table-wrap">
-                      <table class="sim-table">
-                        <thead><tr><th>Time</th><th>Partition</th><th>Incident</th><th>Event</th><th>Actor</th></tr></thead>
-                        <tbody>
-                          <tr><td>08:42</td><td>checkout</td><td>Checkout p95 latency burn</td><td>finding.local · root cause candidate recorded</td><td>nightwatch</td></tr>
-                          <tr><td>08:34</td><td>checkout</td><td>Checkout p95 latency burn</td><td>log spike · p95 budget warning</td><td>doctor</td></tr>
-                          <tr><td>08:27</td><td>checkout</td><td>Checkout p95 latency burn</td><td>investigation.started · shadow mode</td><td>nightwatch</td></tr>
-                          <tr><td>08:26</td><td>checkout</td><td>Checkout p95 latency burn</td><td>alert.firing · CheckoutLatencyP95</td><td>sentinel</td></tr>
-                          <tr><td>08:20</td><td>edge</td><td>Edge upstream unhealthy</td><td>incident.correlated · checkout-api upstream</td><td>nightwatch</td></tr>
-                          <tr><td>08:10</td><td>payments</td><td>Payments drift detected</td><td>alert.firing · IntentDrifted</td><td>sentinel</td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </article>
-
-                  <p class="nw-foot">↗ Shadow mode: Nightwatch recommends only. Assist mode, approvals, and actions are disabled.</p>
-                </div>
-              </div>
-              </div>
-
-              <div class="sim-view nw-view" data-agent-view="mission" hidden>
-                <header class="nw-header">
-                  <div>
-                    <p class="nw-eyebrow">⌂ MISSION CONTROL</p>
-                    <h1>Assistance plane</h1>
-                    <p>Two personas, one tool loop. Otto investigates live SRE evidence; Steve edits the workspace and returns reviewable diffs.</p>
-                  </div>
-                  <div class="nw-header-actions">
-                    <span class="sim-chip">local gemma</span>
-                    <span class="sim-status sim-status-ok">ready</span>
-                    <button class="sim-btn sim-btn-small" type="button" data-agent-refresh>Refresh</button>
-                  </div>
-                </header>
-                <div class="sim-kpis">
-                  <div class="sim-kpi"><span class="sim-kpi-label">Watched partitions</span><b>4</b><small>checkout · catalog · payments · edge</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Open incidents</span><b>2</b><small>1 investigating</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Workspace sessions</span><b>3</b><small>1 with pending diff</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Pending approvals</span><b>1</b><small>infra mutation</small></div>
-                </div>
-                <div class="sim-grid-2">
-                  <article class="sim-card sim-card-wide">
-                    <header><h3>Active investigations</h3><span class="sim-chip">shadow mode</span></header>
-                    <div class="sim-table-wrap">
-                      <table class="sim-table">
-                        <thead><tr><th>Partition</th><th>Incident</th><th>Confidence</th><th>Persona</th><th>State</th></tr></thead>
-                        <tbody>
-                          <tr><td>checkout</td><td>Checkout p95 latency burn</td><td>78%</td><td>Otto</td><td><span class="sim-status sim-status-warn">investigating</span></td></tr>
-                          <tr><td>edge</td><td>Edge upstream unhealthy</td><td>64%</td><td>Otto</td><td><span class="sim-status sim-status-bad">open</span></td></tr>
-                          <tr><td>payments</td><td>Payments drift detected</td><td>51%</td><td>Otto</td><td><span class="sim-status">open</span></td></tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </article>
-                  <article class="sim-card">
-                    <header><h3>Runtime</h3><span class="sim-chip">ready</span></header>
-                    <p class="sim-copy">LLM mode: <strong>local</strong> · Gemma chat profile. Workspace is headless over the session socket; no FUSE mount is required.</p>
-                    <div class="nw-pills"><span class="nw-signal is-ok">✓ tools</span><span class="nw-signal is-ok">✓ guardian</span><span class="nw-signal is-ok">✓ doctor</span><span class="nw-signal is-ok">✓ monofs</span></div>
-                    <p class="sim-copy">Mutation tools require <code>confirm=true</code>; Nightwatch remains shadow-only.</p>
-                  </article>
-                </div>
-                <article class="sim-card">
-                  <header><h3>Recent activity</h3><span class="sim-chip">canned</span></header>
-                  <div class="sim-log">
-                    <div class="sim-log-line is-ok">08:42  nightwatch  finding.local · checkout-api root-cause candidate</div>
-                    <div class="sim-log-line">08:35  steve       workspace.diff · checkout dashboard panel</div>
-                    <div class="sim-log-line">08:26  sentinel    alert.firing · CheckoutLatencyP95</div>
-                    <div class="sim-log-line">08:19  nightwatch  incident.opened · edge upstream unhealthy</div>
-                  </div>
-                </article>
-              </div>
-
-              <div class="sim-view nw-view" data-agent-view="incidents" hidden>
-                <header class="nw-header">
-                  <div>
-                    <p class="nw-eyebrow">◈ INCIDENTS</p>
-                    <h1>Incident ledger</h1>
-                    <p>Sentinel alerts, Nightwatch findings, and resolved incidents in one queue. The demo data is canned and read-only.</p>
-                  </div>
-                  <div class="nw-header-actions">
-                    <span class="sim-chip">last 24h</span>
-                    <span class="sim-status sim-status-warn">2 open</span>
-                  </div>
-                </header>
-                <div class="sim-kpis">
-                  <div class="sim-kpi"><span class="sim-kpi-label">Open</span><b>2</b><small>1 investigating</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Resolved (24h)</span><b>3</b><small>auto + manual</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">MTTR</span><b>18m</b><small>rolling median</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Escalations</span><b>1</b><small>edge upstream</small></div>
-                </div>
-                <article class="sim-card sim-card-wide">
-                  <header><h3>Incident queue</h3><span class="sim-chip">showing 5 of 5</span></header>
-                  <div class="sim-table-wrap">
-                    <table class="sim-table">
-                      <thead><tr><th>Incident</th><th>Partition</th><th>Severity</th><th>Status</th><th>Alerts</th><th>Opened</th><th></th></tr></thead>
-                      <tbody>
-                        <tr><td>Checkout p95 latency burn</td><td>checkout</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status sim-status-warn">investigating</span></td><td>1</td><td>08:26</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-incident="checkout">Inspect</button></td></tr>
-                        <tr><td>Edge upstream unhealthy</td><td>edge</td><td><span class="sim-status sim-status-bad">critical</span></td><td><span class="sim-status">open</span></td><td>1</td><td>08:19</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-incident="edge">Inspect</button></td></tr>
-                        <tr><td>Payments drift detected</td><td>payments</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status">open</span></td><td>1</td><td>08:00</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-incident="payments">Inspect</button></td></tr>
-                        <tr><td>Catalog cache miss spike</td><td>catalog</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status sim-status-ok">resolved</span></td><td>1</td><td>06:12</td><td><span class="sim-copy">—</span></td></tr>
-                        <tr><td>Checkout 5xx burst</td><td>checkout</td><td><span class="sim-status sim-status-bad">critical</span></td><td><span class="sim-status sim-status-ok">resolved</span></td><td>1</td><td>04:44</td><td><span class="sim-copy">—</span></td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </article>
-                <div class="sim-grid-2">
-                  <article class="sim-card"><header><h3>Routing</h3><span class="sim-chip">sentinel</span></header><p class="sim-copy">Alerts route by partition and severity. Critical edge incidents page the platform on-call; warnings land in the morning queue.</p></article>
-                  <article class="sim-card"><header><h3>Postmortems</h3><span class="sim-chip">draft</span></header><p class="sim-copy">Resolved incidents keep a draft timeline and evidence bundle. Publishing a postmortem is an explicit operator action.</p></article>
-                </div>
-              </div>
-
-              <div class="sim-view nw-view" data-agent-view="sessions" hidden>
-                <header class="nw-header">
-                  <div>
-                    <p class="nw-eyebrow">◈ SESSIONS</p>
-                    <h1>Chat &amp; workspace</h1>
-                    <p>Persistent chat sessions for Otto and Steve. The canonical session store is SQLite; this list is canned for the demo.</p>
-                  </div>
-                  <div class="nw-header-actions">
-                    <span class="sim-chip">3 active</span>
-                    <span class="sim-status sim-status-ok">workspace ready</span>
-                  </div>
-                </header>
-                <div class="sim-kpis">
-                  <div class="sim-kpi"><span class="sim-kpi-label">Active sessions</span><b>3</b><small>2 Otto · 1 Steve</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Pending diff</span><b>1</b><small>2 files changed</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Approvals</span><b>1</b><small>confirm=true</small></div>
-                  <div class="sim-kpi"><span class="sim-kpi-label">Terminal</span><b>ready</b><small>shell session</small></div>
-                </div>
-                <article class="sim-card sim-card-wide">
-                  <header><h3>Sessions</h3><span class="sim-chip">showing 3 of 3</span></header>
-                  <div class="sim-table-wrap">
-                    <table class="sim-table">
-                      <thead><tr><th>Session</th><th>Persona</th><th>Created</th><th>Updated</th><th></th></tr></thead>
-                      <tbody>
-                        <tr><td><code>ses-checkout-burn</code></td><td>Otto</td><td>08:12</td><td>2m ago</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-session>Open</button></td></tr>
-                        <tr><td><code>ses-edge-review</code></td><td>Otto</td><td>08:04</td><td>9m ago</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-session>Open</button></td></tr>
-                        <tr><td><code>ses-dashboard-diff</code></td><td>Steve</td><td>07:58</td><td>14m ago</td><td><button class="sim-btn sim-btn-small" type="button" data-agent-open-session>Open</button></td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </article>
-                <div class="sim-grid-2">
-                  <article class="sim-card">
-                    <header><h3>Workspace</h3><span class="sim-chip">overlay</span></header>
-                    <p class="sim-copy">Repo <code>radryc/doctor</code> · branch <code>ses-checkout-dashboard</code> · 2 files changed, +18 −4.</p>
-                    <div class="sim-log">
-                      <div class="sim-log-line is-ok">M  doctor/dashboard/checkout.json</div>
-                      <div class="sim-log-line is-ok">M  docs/dashboards/checkout.md</div>
-                      <div class="sim-log-line">   diff is reviewable; nothing is committed or pushed</div>
-                    </div>
-                    <div class="nw-improvement-actions"><button class="sim-btn sim-btn-small" type="button" data-agent-terminal>Open terminal</button><span class="sim-copy">Simulated shell.</span></div>
-                  </article>
-                  <article class="sim-card">
-                    <header><h3>New chat</h3><span class="sim-chip">persona</span></header>
-                    <p class="sim-copy">Start a new session with Otto or Steve. The real Agent routes to <code>/chat/{id}</code>; workspace tools stay scoped to that session.</p>
-                    <button class="sim-btn sim-btn-primary sim-btn-small" type="button" data-agent-open-session>New chat</button>
-                    <p class="sim-copy">Sessions are persisted in SQLite; the demo list is canned.</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="demo-frame-pane" id="pane-agent" data-pane="agent" role="tabpanel">
+        <div class="demo-frame-bar">
+          <span><b>Agent</b> · assistance plane · exact product UI</span>
+          <span class="demo-frame-note">real React frontend · local mock API</span>
         </div>
+        <iframe class="demo-frame" id="agentFrame" title="Agent interactive demo" data-src="/demo/agent/" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
       </div>
 
       <div class="demo-noscript">
@@ -916,8 +404,8 @@ no workspace is mounted and no repository is cloned.</pre>
         <div>
           <p class="eyebrow">How this demo works</p>
           <h2>Real frontends. Mock data. Zero infrastructure.</h2>
-          <p class="section-lead">Doctor and Guardian are built from the same source as the product UIs in this repository. A small in-browser API shim answers their requests with canned fixtures, so every screen, chart, table, and interaction is the real implementation.</p>
-          <p class="section-lead">The MonoFS, LB-Edge, and Agent tabs are simulated surfaces built with the same tokens and layout language. They demonstrate the workflow without claiming to be the internal app.</p>
+          <p class="section-lead">Doctor, Guardian, and Agent are built from the same source as the product UIs in this repository, and LB-Edge is the registry dashboard exported from the Go product. A small in-browser API shim answers their requests with canned fixtures, so every screen, chart, table, and interaction is the real implementation.</p>
+          <p class="section-lead">The MonoFS tab is a simulated surface built with the same tokens and layout language. It demonstrates the workflow without claiming to be the internal app.</p>
           <div class="demo-note-actions">
             <a class="btn btn-primary" href="https://github.com/radryc/strata" target="_blank" rel="noopener">Read the source <span class="btn-arrow" aria-hidden="true">↗</span></a>
             <button class="btn btn-ghost" id="demoGuideClose" type="button">Back to console</button>
@@ -928,8 +416,8 @@ no workspace is mounted and no repository is cloned.</pre>
           <div class="demo-truth-row" role="row"><span><b>Doctor</b></span><span>Real React frontend</span><span>Mock API</span></div>
           <div class="demo-truth-row" role="row"><span><b>Guardian</b></span><span>Real TypeScript frontend</span><span>Mock API</span></div>
           <div class="demo-truth-row" role="row"><span><b>MonoFS</b></span><span>Simulated surface</span><span>Canned</span></div>
-          <div class="demo-truth-row" role="row"><span><b>LB-Edge</b></span><span>Simulated surface</span><span>Canned</span></div>
-          <div class="demo-truth-row" role="row"><span><b>Agent</b></span><span>Simulated surface</span><span>Canned</span></div>
+          <div class="demo-truth-row" role="row"><span><b>LB-Edge</b></span><span>Real Go dashboard</span><span>Mock API</span></div>
+          <div class="demo-truth-row" role="row"><span><b>Agent</b></span><span>Real React frontend</span><span>Mock API + socket</span></div>
         </div>
         <p class="demo-note-small">Guardian's writable Build workbench is intentionally omitted from the static demo. The rest of Guardian is the real frontend, running against mock data.</p>
       </div>
@@ -966,8 +454,8 @@ no workspace is mounted and no repository is cloned.</pre>
         <a href="/demo/#doctor">Doctor · exact UI</a>
         <a href="/demo/#guardian">Guardian · exact UI</a>
         <a href="/demo/#monofs">MonoFS · simulated</a>
-        <a href="/demo/#lb-edge">LB-Edge · simulated</a>
-        <a href="/demo/#agent">Agent · simulated</a>
+        <a href="/demo/#lb-edge">LB-Edge · exact UI</a>
+        <a href="/demo/#agent">Agent · exact UI</a>
       </div>
       <div>
         <span class="footer-head">Core Planes</span>
@@ -980,12 +468,12 @@ no workspace is mounted and no repository is cloned.</pre>
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-03">demo build 3 Dec 2026</time></span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-04">demo build 4 Dec 2026</time></span>
     <span class="footer-status"><i></i> Static demo · mocked data · @radryc</span>
   </div>
 </footer>
 
 <script src="/assets/app.js?v=2026-11-24a" defer></script>
-<script src="/assets/demo.js?v=2026-12-03k" defer></script>
+<script src="/assets/demo.js?v=2026-12-04a" defer></script>
 </body>
 </html>
