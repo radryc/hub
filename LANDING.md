@@ -28,6 +28,13 @@ landing/
 │   └── index.html        # measured throughput, latency matrix, 150k chaos, Go micro-benchmarks
 ├── security/
 │   └── index.html        # pre-WAL privacy, SPIFFE mTLS, AEAD, RBAC, audits
+├── demo/
+│   ├── index.html        # interactive console demo (real Doctor + Guardian UIs,
+│   │                     #   simulated MonoFS/LB-Edge/Agent surfaces)
+│   ├── doctor/           # generated Doctor build + mock API entrypoint
+│   ├── guardian/         # generated Guardian build + mock API entrypoint
+│   ├── mock/             # in-browser mock API fixtures (no network)
+│   └── agent-embed/      # simulated Ask Strata panel for the app drawers
 ├── 404.html              # on-brand not-found page
 ├── assets/
 │   ├── style.css         # design system + responsive layout
@@ -168,6 +175,18 @@ justifies it.
 
 ## Editing the site
 
+- The `/demo/` page is a static shell around two generated app bundles. After
+  changing Doctor or Guardian, rebuild them from the sibling checkouts:
+
+  ```bash
+  ./scripts/build-demo-apps.sh
+  ```
+
+  The script builds with the `/demo/doctor/` and `/demo/guardian/` base paths,
+  injects the mock API, and keeps the fixtures in `landing/demo/mock/`.
+- The demo embeds those builds as same-origin iframes, so `landing/_headers`
+  uses `frame-ancestors 'self'` and `X-Frame-Options: SAMEORIGIN`. External
+  framing is still blocked; do not restore `DENY` while `/demo/` exists.
 - Overview copy lives in `landing/index.html`; deep-dive pages live in
   `landing/{architecture,systems,benchmarks,security}/index.html`.
 - The `#answer` short-answer card is the AI Overview / definition block. Keep it
