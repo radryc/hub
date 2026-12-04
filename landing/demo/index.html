@@ -380,45 +380,152 @@ no workspace is mounted and no repository is cloned.</pre>
           <aside class="sim-side">
             <div class="sim-brand"><span class="sim-brand-mark">◈</span><div><strong>LB-EDGE</strong><span>traffic plane</span></div></div>
             <nav class="sim-nav" aria-label="LB-Edge views">
-              <button class="sim-nav-item is-active" type="button">Routes</button>
-              <button class="sim-nav-item" type="button">Upstreams</button>
-              <button class="sim-nav-item" type="button">Connections</button>
-              <button class="sim-nav-item" type="button">Failover</button>
+              <button class="sim-nav-item is-active" type="button" data-lb-view="routes">Routes</button>
+              <button class="sim-nav-item" type="button" data-lb-view="upstreams">Upstreams</button>
+              <button class="sim-nav-item" type="button" data-lb-view="connections">Connections</button>
+              <button class="sim-nav-item" type="button" data-lb-view="failover">Failover</button>
             </nav>
             <div class="sim-side-foot"><span class="sim-dot sim-dot-healthy"></span>edge-lb · 14 routes</div>
           </aside>
           <div class="sim-main">
-            <div class="sim-topbar"><span>LB-Edge / Routes</span><span class="sim-kbd">L4</span><span class="sim-badge-sim">simulated surface</span></div>
+            <div class="sim-topbar"><span id="lbTopbar">LB-Edge / Routes</span><span class="sim-kbd">L4</span><span class="sim-badge-sim">simulated surface</span></div>
             <div class="sim-content">
-              <div class="sim-kpis">
-                <div class="sim-kpi"><span class="sim-kpi-label">Routes</span><b>14</b><small>TCP listeners</small></div>
-                <div class="sim-kpi"><span class="sim-kpi-label">Connections</span><b id="lbConnections">8,421</b><small>active · last 15m</small></div>
-                <div class="sim-kpi"><span class="sim-kpi-label">Healthy</span><b id="lbHealthy">13 / 14</b><small>upstreams</small></div>
-                <div class="sim-kpi"><span class="sim-kpi-label">p95 connect</span><b>3.2 ms</b><small>handshake</small></div>
+              <div class="sim-view is-active" data-lb-view="routes">
+                <div class="sim-kpis">
+                  <div class="sim-kpi"><span class="sim-kpi-label">Routes</span><b>14</b><small>TCP listeners</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Connections</span><b id="lbConnections">8,421</b><small>active · last 15m</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Healthy</span><b id="lbHealthy">13 / 14</b><small>upstreams</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">p95 connect</span><b>3.2 ms</b><small>handshake</small></div>
+                </div>
+                <div class="sim-grid-2">
+                  <article class="sim-card sim-card-wide">
+                    <header><h3>Route table</h3><span class="sim-chip">showing 6 of 14 · drain is simulated</span></header>
+                    <div class="sim-table-wrap">
+                      <table class="sim-table" id="lbRouteTable">
+                        <thead><tr><th>Listener</th><th>Target</th><th>Protocol</th><th>Health</th><th></th></tr></thead>
+                        <tbody>
+                          <tr data-route="checkout"><td><code>:443</code></td><td>checkout-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="catalog"><td><code>:8443</code></td><td>catalog-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="payments"><td><code>:9443</code></td><td>payments-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="postgres"><td><code>:5432</code></td><td>postgres-primary</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="redis"><td><code>:6379</code></td><td>redis-cache</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                          <tr data-route="prometheus"><td><code>:9090</code></td><td>prometheus</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </article>
+                  <article class="sim-card">
+                    <header><h3>Live connections</h3><span class="sim-chip">simulated</span></header>
+                    <svg class="sim-spark sim-spark-lg" id="lbSpark" viewBox="0 0 320 120" role="img" aria-label="Simulated LB-Edge connections"></svg>
+                    <div class="sim-legend"><span><i class="sim-legend-dot"></i>active connections</span><span>refresh: 3s</span></div>
+                    <p class="sim-copy">LB-Edge is a TCP registry and proxy. This surface mirrors the route concepts; the drain action updates local state only.</p>
+                  </article>
+                </div>
               </div>
-              <div class="sim-grid-2">
+
+              <div class="sim-view" data-lb-view="upstreams" hidden>
+                <div class="sim-kpis">
+                  <div class="sim-kpi"><span class="sim-kpi-label">Upstreams</span><b>14</b><small>across 14 routes</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Healthy</span><b id="lbUpstreamHealthy">13 / 14</b><small>1 degraded</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Circuit breaks</span><b>1</b><small>prometheus</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">p95 dial</span><b>2.8 ms</b><small>all upstreams</small></div>
+                </div>
                 <article class="sim-card sim-card-wide">
-                  <header><h3>Route table</h3><span class="sim-chip">drain is simulated</span></header>
+                  <header><h3>Upstream health</h3><span class="sim-chip">showing 7 of 14</span></header>
                   <div class="sim-table-wrap">
-                    <table class="sim-table" id="lbRouteTable">
-                      <thead><tr><th>Listener</th><th>Target</th><th>Protocol</th><th>Health</th><th></th></tr></thead>
+                    <table class="sim-table">
+                      <thead><tr><th>Upstream</th><th>Route</th><th>Address</th><th>Weight</th><th>Connections</th><th>p95 dial</th><th>State</th></tr></thead>
                       <tbody>
-                        <tr data-route="checkout"><td><code>:443</code></td><td>checkout-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        <tr data-route="catalog"><td><code>:8443</code></td><td>catalog-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        <tr data-route="payments"><td><code>:9443</code></td><td>payments-api</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        <tr data-route="postgres"><td><code>:5432</code></td><td>postgres-primary</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        <tr data-route="redis"><td><code>:6379</code></td><td>redis-cache</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
-                        <tr data-route="prometheus"><td><code>:9090</code></td><td>prometheus</td><td>TCP</td><td><span class="sim-status sim-status-ok">healthy</span></td><td><button class="sim-btn sim-btn-small" type="button" data-drain>Drain</button></td></tr>
+                        <tr data-upstream="checkout"><td>checkout-api</td><td><code>:443</code></td><td><code>10.42.1.18:8080</code></td><td>100</td><td>2,104</td><td>2.1 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
+                        <tr data-upstream="catalog"><td>catalog-api</td><td><code>:8443</code></td><td><code>10.42.2.22:8080</code></td><td>100</td><td>1,982</td><td>2.4 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
+                        <tr data-upstream="payments"><td>payments-api</td><td><code>:9443</code></td><td><code>10.42.3.9:8444</code></td><td>100</td><td>1,440</td><td>3.0 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
+                        <tr data-upstream="postgres"><td>postgres-primary</td><td><code>:5432</code></td><td><code>10.42.4.11:5432</code></td><td>100</td><td>1,701</td><td>1.8 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
+                        <tr data-upstream="redis"><td>redis-cache</td><td><code>:6379</code></td><td><code>10.42.5.14:6379</code></td><td>100</td><td>1,194</td><td>1.2 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
+                        <tr data-upstream="prometheus"><td>prometheus</td><td><code>:9090</code></td><td><code>10.42.6.7:9090</code></td><td>50</td><td>0</td><td>14.8 ms</td><td><span class="sim-status sim-status-warn">degraded</span></td></tr>
+                        <tr><td>edge-lb-1</td><td><code>control</code></td><td><code>10.42.0.10:18081</code></td><td>—</td><td>1</td><td>0.4 ms</td><td><span class="sim-status sim-status-ok">healthy</span></td></tr>
                       </tbody>
                     </table>
                   </div>
                 </article>
-                <article class="sim-card">
-                  <header><h3>Live connections</h3><span class="sim-chip">simulated</span></header>
-                  <svg class="sim-spark sim-spark-lg" id="lbSpark" viewBox="0 0 320 120" role="img" aria-label="Simulated LB-Edge connections"></svg>
-                  <div class="sim-legend"><span><i class="sim-legend-dot"></i>active connections</span><span>refresh: 3s</span></div>
-                  <p class="sim-copy">LB-Edge is a TCP registry and proxy. This surface mirrors the route concepts; the drain action updates local state only.</p>
-                </article>
+                <div class="sim-grid-2">
+                  <article class="sim-card">
+                    <header><h3>Selection policy</h3><span class="sim-chip">round-robin</span></header>
+                    <p class="sim-copy">Each external listener picks one active backend per connection. Three consecutive dial failures open a passive breaker and the target is skipped until the next registry snapshot re-activates it.</p>
+                  </article>
+                  <article class="sim-card">
+                    <header><h3>Registry snapshot</h3><span class="sim-chip">2s sync</span></header>
+                    <p class="sim-copy">The proxy polls the registry snapshot every two seconds. Upstreams and weights shown here are canned fixtures for the demo, not a live registry.</p>
+                  </article>
+                </div>
+              </div>
+
+              <div class="sim-view" data-lb-view="connections" hidden>
+                <div class="sim-kpis">
+                  <div class="sim-kpi"><span class="sim-kpi-label">Active</span><b>8,421</b><small>TCP connections</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">New / sec</span><b>128</b><small>last 5m</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">p95 connect</span><b>3.2 ms</b><small>handshake</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Dropped</span><b>0</b><small>last 15m</small></div>
+                </div>
+                <div class="sim-grid-2">
+                  <article class="sim-card sim-card-wide">
+                    <header><h3>Active connections</h3><span class="sim-chip">showing 6 of 8,421</span></header>
+                    <div class="sim-table-wrap">
+                      <table class="sim-table">
+                        <thead><tr><th>Client</th><th>Route</th><th>Upstream</th><th>Duration</th><th>Bytes</th><th>State</th></tr></thead>
+                        <tbody>
+                          <tr data-conn-route="checkout"><td><code>10.24.7.31:51642</code></td><td><code>:443</code></td><td>checkout-api</td><td>00:04:12</td><td>1.8 MB</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
+                          <tr data-conn-route="catalog"><td><code>10.24.7.44:49810</code></td><td><code>:8443</code></td><td>catalog-api</td><td>00:12:44</td><td>4.2 MB</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
+                          <tr data-conn-route="payments"><td><code>10.24.8.12:60221</code></td><td><code>:9443</code></td><td>payments-api</td><td>00:01:08</td><td>640 KB</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
+                          <tr data-conn-route="postgres"><td><code>10.24.8.19:57703</code></td><td><code>:5432</code></td><td>postgres-primary</td><td>00:28:51</td><td>12.4 MB</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
+                          <tr data-conn-route="redis"><td><code>10.24.9.5:44117</code></td><td><code>:6379</code></td><td>redis-cache</td><td>00:00:42</td><td>212 KB</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
+                          <tr data-conn-route="prometheus"><td><code>10.24.9.8:39004</code></td><td><code>:9090</code></td><td>prometheus</td><td>00:02:19</td><td>1.1 MB</td><td><span class="sim-status sim-status-warn">draining</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </article>
+                  <article class="sim-card">
+                    <header><h3>Connection rate</h3><span class="sim-chip">simulated</span></header>
+                    <svg class="sim-spark sim-spark-lg" id="lbConnSpark" viewBox="0 0 320 120" role="img" aria-label="Simulated LB-Edge connection rate"></svg>
+                    <div class="sim-legend"><span><i class="sim-legend-dot"></i>new connections</span><span>refresh: 3s</span></div>
+                    <p class="sim-copy">Long-lived TCP connections are drained, not cut, when a route is removed. The table is a canned sample of the active set.</p>
+                  </article>
+                </div>
+              </div>
+
+              <div class="sim-view" data-lb-view="failover" hidden>
+                <div class="sim-kpis">
+                  <div class="sim-kpi"><span class="sim-kpi-label">Edge pair</span><b>2 / 2</b><small>edge-lb-1 · edge-lb-2</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Open breakers</span><b>1</b><small>prometheus</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Failovers (24h)</span><b>3</b><small>automatic</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Last failover</span><b>14m</b><small>checkout-api</small></div>
+                </div>
+                <div class="sim-grid-2">
+                  <article class="sim-card">
+                    <header><h3>Circuit breakers</h3><span class="sim-chip">3 dial failures</span></header>
+                    <div class="sim-table-wrap">
+                      <table class="sim-table">
+                        <thead><tr><th>Upstream</th><th>Failures</th><th>State</th><th>Last failure</th></tr></thead>
+                        <tbody>
+                          <tr data-breaker="checkout"><td>checkout-api</td><td>0 / 3</td><td><span class="sim-status sim-status-ok">closed</span></td><td>08:42:10</td></tr>
+                          <tr data-breaker="catalog"><td>catalog-api</td><td>0 / 3</td><td><span class="sim-status sim-status-ok">closed</span></td><td>—</td></tr>
+                          <tr data-breaker="payments"><td>payments-api</td><td>0 / 3</td><td><span class="sim-status sim-status-ok">closed</span></td><td>—</td></tr>
+                          <tr data-breaker="prometheus"><td>prometheus</td><td>2 / 3</td><td><span class="sim-status sim-status-warn">half-open</span></td><td>08:39:54</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </article>
+                  <article class="sim-card">
+                    <header><h3>Failover events</h3><span class="sim-chip">last 24h</span></header>
+                    <div class="sim-log">
+                      <div class="sim-log-line is-ok">08:42:10  checkout-api  breaker open after 3 dial failures</div>
+                      <div class="sim-log-line">08:42:14  fallback pool selected · 142 connections rebalanced</div>
+                      <div class="sim-log-line is-ok">08:43:02  checkout-api  probe recovered · breaker closed</div>
+                      <div class="sim-log-line">08:39:54  prometheus  2 dial failures · half-open</div>
+                      <div class="sim-log-line">08:31:22  edge-lb-1  standby promoted · 0 dropped</div>
+                    </div>
+                    <p class="sim-copy">Failover is passive in the current build: dial failures trip a breaker, and recovery follows the next registry snapshot. Events are canned for the demo.</p>
+                  </article>
+                </div>
               </div>
             </div>
           </div>
