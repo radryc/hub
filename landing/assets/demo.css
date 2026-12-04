@@ -5,6 +5,45 @@
   padding-top: 88px;
 }
 
+/* Standalone console mode (?console=1): hide the marketing chrome so the
+   console can be opened in its own tab and played with directly. */
+.demo-console-only .nav,
+.demo-console-only .footer,
+.demo-console-only .demo-masthead,
+.demo-console-only .demo-notes,
+.demo-console-only .demo-noscript,
+.demo-console-only .progress,
+.demo-console-only #demoOpenTab {
+  display: none !important;
+}
+.demo-console-only .demo-page {
+  padding-top: 0;
+  min-height: 100vh;
+}
+.demo-console-only .demo-console {
+  padding-top: 10px;
+}
+.demo-console-only .demo-toolbar {
+  top: 0;
+}
+.demo-console-only .demo-frame {
+  height: calc(100vh - 160px);
+  min-height: 520px;
+  max-height: none;
+}
+.demo-console-only .sim-app {
+  height: calc(100vh - 160px);
+  min-height: 520px;
+  max-height: none;
+}
+.demo-exit-link { display: none; }
+.demo-console-only .demo-exit-link { display: inline-block; }
+
+@media (max-width: 620px) {
+  .demo-console-only .demo-frame { height: calc(100vh - 150px); }
+  .demo-console-only .sim-app { height: calc(100vh - 150px); }
+}
+
 .demo-page [hidden] { display: none !important; }
 
 .demo-noscript { display: none; }
