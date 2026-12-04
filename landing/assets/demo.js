@@ -311,16 +311,12 @@
         setLbView(button);
         return;
       }
-      const label = button.textContent.trim().toLowerCase();
+      if (pane?.dataset.pane === "agent") {
+        setAgentView(button);
+        return;
+      }
       $$(".sim-nav-item", pane || document).forEach((b) => b.classList.remove("is-active"));
       button.classList.add("is-active");
-      let target = null;
-      if (pane?.dataset.pane === "agent") {
-        target = label.includes("approval") ? $(".sim-agent-actions") : label.includes("incident") ? $(".sim-incident") : $("#agentChat");
-      }
-      if (target?.scrollIntoView) {
-        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-      }
     });
   });
 
@@ -434,6 +430,7 @@
     lbConnectionsValue = 8421;
     updateLbKpis();
     drawLbSpark();
+    setLbView($('#pane-lb-edge .sim-nav-item[data-lb-view="routes"]'));
   }
 
   let lbTimer = window.setInterval(() => {
@@ -455,6 +452,19 @@
   const nwRecommendation = $("#nwRecommendation");
   const nwSeverity = $("#nwSeverity");
   const nwStatus = $("#nwStatus");
+
+  function setAgentView(button) {
+    const pane = $("#pane-agent");
+    if (!pane || !button) return;
+    const view = button.dataset.agentView || "nightwatch";
+    const label = button.dataset.agentLabel || button.textContent.trim();
+    $$(".sim-nav-item", pane).forEach((item) => item.classList.toggle("is-active", item === button));
+    $$(".sim-view", pane).forEach((section) => {
+      section.hidden = section.dataset.agentView !== view;
+    });
+    const topbar = $("#agentTopbar");
+    if (topbar) topbar.textContent = "Agent / " + label;
+  }
 
   function selectNwIncident(button) {
     if (!button) return;
@@ -539,6 +549,22 @@
         }
         return;
       }
+      if (target.closest("[data-agent-refresh]")) {
+        toast("Agent status refreshed (simulated).");
+        return;
+      }
+      if (target.closest("[data-agent-terminal]")) {
+        toast("Terminal shell is simulated in this demo.");
+        return;
+      }
+      if (target.closest("[data-agent-approve]")) {
+        toast("Approval recorded (simulated). No deployment was triggered.");
+        return;
+      }
+      if (target.closest("[data-agent-deny]")) {
+        toast("Approval denied (simulated).");
+        return;
+      }
       const deepLink = target.closest("[data-nw-link]");
       if (deepLink) {
         toast((deepLink.dataset.nwLink || "Deep link") + " opened in the product UI (simulated).");
@@ -547,6 +573,7 @@
   }
 
   function resetAgent() {
+    setAgentView($('#pane-agent .sim-nav-item[data-agent-view="nightwatch"]'));
     const first = nwIncidentButtons[0];
     if (first) selectNwIncident(first);
     if (nwPane) {

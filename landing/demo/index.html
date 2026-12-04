@@ -535,19 +535,20 @@ no workspace is mounted and no repository is cloned.</pre>
       <div class="demo-sim-pane" id="pane-agent" data-pane="agent" role="tabpanel" hidden>
         <div class="sim-app">
           <aside class="sim-side">
-            <div class="sim-brand"><span class="sim-brand-mark">◈</span><div><strong>AGENT</strong><span>Nightwatch</span></div></div>
+            <div class="sim-brand"><span class="sim-brand-mark">◈</span><div><strong>AGENT</strong><span>assistance plane</span></div></div>
             <nav class="sim-nav" aria-label="Agent views">
-              <button class="sim-nav-item" type="button">Mission Control</button>
-              <button class="sim-nav-item is-active" type="button">Nightwatch <span class="nw-nav-badge">shadow</span></button>
-              <button class="sim-nav-item" type="button">Incidents</button>
-              <button class="sim-nav-item" type="button">Sessions</button>
+              <button class="sim-nav-item" type="button" data-agent-view="mission" data-agent-label="Mission Control">Mission Control</button>
+              <button class="sim-nav-item is-active" type="button" data-agent-view="nightwatch" data-agent-label="Nightwatch">Nightwatch <span class="nw-nav-badge">shadow</span></button>
+              <button class="sim-nav-item" type="button" data-agent-view="incidents" data-agent-label="Incidents">Incidents</button>
+              <button class="sim-nav-item" type="button" data-agent-view="sessions" data-agent-label="Sessions">Sessions</button>
             </nav>
             <div class="sim-side-foot"><span class="sim-dot sim-dot-warn"></span>shadow mode · recommends only</div>
           </aside>
           <div class="sim-main">
-            <div class="sim-topbar"><span>Agent / Nightwatch</span><span class="sim-kbd">⌘K</span><span class="sim-badge-sim">simulated surface</span></div>
+            <div class="sim-topbar"><span id="agentTopbar">Agent / Nightwatch</span><span class="sim-kbd">⌘K</span><span class="sim-badge-sim">simulated surface</span></div>
             <div class="sim-content nw-content">
-              <header class="nw-header">
+              <div class="sim-view nw-view is-active" data-agent-view="nightwatch">
+<header class="nw-header">
                 <div>
                   <p class="nw-eyebrow">☾ NIGHTWATCH</p>
                   <h1>Shadow SRE observer</h1>
@@ -752,6 +753,151 @@ no workspace is mounted and no repository is cloned.</pre>
                   </article>
 
                   <p class="nw-foot">↗ Shadow mode: Nightwatch recommends only. Assist mode, approvals, and actions are disabled.</p>
+                </div>
+              </div>
+              </div>
+
+              <div class="sim-view nw-view" data-agent-view="mission" hidden>
+                <header class="nw-header">
+                  <div>
+                    <p class="nw-eyebrow">⌂ MISSION CONTROL</p>
+                    <h1>Assistance plane</h1>
+                    <p>Two personas, one tool loop. Otto investigates live SRE evidence; Steve edits the workspace and returns reviewable diffs.</p>
+                  </div>
+                  <div class="nw-header-actions">
+                    <span class="sim-chip">local gemma</span>
+                    <span class="sim-status sim-status-ok">ready</span>
+                    <button class="sim-btn sim-btn-small" type="button" data-agent-refresh>Refresh</button>
+                  </div>
+                </header>
+                <div class="sim-kpis">
+                  <div class="sim-kpi"><span class="sim-kpi-label">Watched partitions</span><b>4</b><small>checkout · catalog · payments · edge</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Open incidents</span><b>2</b><small>1 investigating</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Workspace sessions</span><b>3</b><small>1 with pending diff</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Pending approvals</span><b>1</b><small>infra mutation</small></div>
+                </div>
+                <div class="sim-grid-2">
+                  <article class="sim-card sim-card-wide">
+                    <header><h3>Active investigations</h3><span class="sim-chip">shadow mode</span></header>
+                    <div class="sim-table-wrap">
+                      <table class="sim-table">
+                        <thead><tr><th>Partition</th><th>Incident</th><th>Confidence</th><th>Persona</th><th>State</th></tr></thead>
+                        <tbody>
+                          <tr><td>checkout</td><td>Checkout p95 latency burn</td><td>78%</td><td>Otto</td><td><span class="sim-status sim-status-warn">investigating</span></td></tr>
+                          <tr><td>edge</td><td>Edge upstream unhealthy</td><td>64%</td><td>Otto</td><td><span class="sim-status sim-status-bad">open</span></td></tr>
+                          <tr><td>payments</td><td>Payments drift detected</td><td>51%</td><td>Otto</td><td><span class="sim-status">open</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </article>
+                  <article class="sim-card">
+                    <header><h3>Runtime</h3><span class="sim-chip">ready</span></header>
+                    <p class="sim-copy">LLM mode: <strong>local</strong> · Gemma chat profile. Workspace is headless over the session socket; no FUSE mount is required.</p>
+                    <div class="nw-pills"><span class="nw-signal is-ok">✓ tools</span><span class="nw-signal is-ok">✓ guardian</span><span class="nw-signal is-ok">✓ doctor</span><span class="nw-signal is-ok">✓ monofs</span></div>
+                    <p class="sim-copy">Mutation tools require <code>confirm=true</code>; Nightwatch remains shadow-only.</p>
+                  </article>
+                </div>
+                <article class="sim-card">
+                  <header><h3>Recent activity</h3><span class="sim-chip">canned</span></header>
+                  <div class="sim-log">
+                    <div class="sim-log-line is-ok">08:42  nightwatch  finding.local · checkout-api root-cause candidate</div>
+                    <div class="sim-log-line">08:35  steve       workspace.diff · checkout dashboard panel</div>
+                    <div class="sim-log-line">08:26  sentinel    alert.firing · CheckoutLatencyP95</div>
+                    <div class="sim-log-line">08:19  nightwatch  incident.opened · edge upstream unhealthy</div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="sim-view nw-view" data-agent-view="incidents" hidden>
+                <header class="nw-header">
+                  <div>
+                    <p class="nw-eyebrow">◈ INCIDENTS</p>
+                    <h1>Incident ledger</h1>
+                    <p>Sentinel alerts, Nightwatch findings, and resolved incidents in one queue. The demo data is canned and read-only.</p>
+                  </div>
+                  <div class="nw-header-actions">
+                    <span class="sim-chip">last 24h</span>
+                    <span class="sim-status sim-status-warn">2 open</span>
+                  </div>
+                </header>
+                <div class="sim-kpis">
+                  <div class="sim-kpi"><span class="sim-kpi-label">Open</span><b>2</b><small>1 investigating</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Resolved (24h)</span><b>3</b><small>auto + manual</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">MTTR</span><b>18m</b><small>rolling median</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Escalations</span><b>1</b><small>edge upstream</small></div>
+                </div>
+                <article class="sim-card sim-card-wide">
+                  <header><h3>Incident queue</h3><span class="sim-chip">showing 5 of 5</span></header>
+                  <div class="sim-table-wrap">
+                    <table class="sim-table">
+                      <thead><tr><th>ID</th><th>Incident</th><th>Partition</th><th>Severity</th><th>Status</th><th>Owner</th><th>Opened</th></tr></thead>
+                      <tbody>
+                        <tr><td><code>INC-1042</code></td><td>Checkout p95 latency burn</td><td>checkout</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status sim-status-warn">investigating</span></td><td>nightwatch</td><td>08:26</td></tr>
+                        <tr><td><code>INC-1041</code></td><td>Edge upstream unhealthy</td><td>edge</td><td><span class="sim-status sim-status-bad">critical</span></td><td><span class="sim-status">open</span></td><td>nightwatch</td><td>08:19</td></tr>
+                        <tr><td><code>INC-1040</code></td><td>Payments drift detected</td><td>payments</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status">open</span></td><td>guardian</td><td>08:00</td></tr>
+                        <tr><td><code>INC-1039</code></td><td>Catalog cache miss spike</td><td>catalog</td><td><span class="sim-status sim-status-warn">warning</span></td><td><span class="sim-status sim-status-ok">resolved</span></td><td>otto</td><td>06:12</td></tr>
+                        <tr><td><code>INC-1038</code></td><td>Checkout 5xx burst</td><td>checkout</td><td><span class="sim-status sim-status-bad">critical</span></td><td><span class="sim-status sim-status-ok">resolved</span></td><td>otto</td><td>04:44</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+                <div class="sim-grid-2">
+                  <article class="sim-card"><header><h3>Routing</h3><span class="sim-chip">sentinel</span></header><p class="sim-copy">Alerts route by partition and severity. Critical edge incidents page the platform on-call; warnings land in the morning queue.</p></article>
+                  <article class="sim-card"><header><h3>Postmortems</h3><span class="sim-chip">draft</span></header><p class="sim-copy">Resolved incidents keep a draft timeline and evidence bundle. Publishing a postmortem is an explicit operator action.</p></article>
+                </div>
+              </div>
+
+              <div class="sim-view nw-view" data-agent-view="sessions" hidden>
+                <header class="nw-header">
+                  <div>
+                    <p class="nw-eyebrow">◈ SESSIONS</p>
+                    <h1>Chat &amp; workspace</h1>
+                    <p>Persistent chat sessions for Otto and Steve. The canonical session store is SQLite; this list is canned for the demo.</p>
+                  </div>
+                  <div class="nw-header-actions">
+                    <span class="sim-chip">3 active</span>
+                    <span class="sim-status sim-status-ok">workspace ready</span>
+                  </div>
+                </header>
+                <div class="sim-kpis">
+                  <div class="sim-kpi"><span class="sim-kpi-label">Active sessions</span><b>3</b><small>2 Otto · 1 Steve</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Pending diff</span><b>1</b><small>2 files changed</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Approvals</span><b>1</b><small>confirm=true</small></div>
+                  <div class="sim-kpi"><span class="sim-kpi-label">Terminal</span><b>ready</b><small>shell session</small></div>
+                </div>
+                <article class="sim-card sim-card-wide">
+                  <header><h3>Sessions</h3><span class="sim-chip">showing 3 of 3</span></header>
+                  <div class="sim-table-wrap">
+                    <table class="sim-table">
+                      <thead><tr><th>Session</th><th>Persona</th><th>Last message</th><th>Mode</th><th>Updated</th><th>State</th></tr></thead>
+                      <tbody>
+                        <tr><td><code>ses-checkout-burn</code></td><td>Otto</td><td>p95 regressed after 1842; rollback proposed</td><td>local</td><td>2m ago</td><td><span class="sim-status sim-status-ok">active</span></td></tr>
+                        <tr><td><code>ses-edge-review</code></td><td>Otto</td><td>route :443 healthy; no action needed</td><td>local</td><td>9m ago</td><td><span class="sim-status">idle</span></td></tr>
+                        <tr><td><code>ses-dashboard-diff</code></td><td>Steve</td><td>add p95 panel to doctor/dashboard/checkout</td><td>opencode</td><td>14m ago</td><td><span class="sim-status sim-status-warn">pending diff</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+                <div class="sim-grid-2">
+                  <article class="sim-card">
+                    <header><h3>Workspace</h3><span class="sim-chip">overlay</span></header>
+                    <p class="sim-copy">Repo <code>radryc/doctor</code> · branch <code>ses-checkout-dashboard</code> · 2 files changed, +18 −4.</p>
+                    <div class="sim-log">
+                      <div class="sim-log-line is-ok">M  doctor/dashboard/checkout.json</div>
+                      <div class="sim-log-line is-ok">M  docs/dashboards/checkout.md</div>
+                      <div class="sim-log-line">   diff is reviewable; nothing is committed or pushed</div>
+                    </div>
+                    <div class="nw-improvement-actions"><button class="sim-btn sim-btn-small" type="button" data-agent-terminal>Open terminal</button><span class="sim-copy">Simulated shell.</span></div>
+                  </article>
+                  <article class="sim-card">
+                    <header><h3>Pending approval</h3><span class="sim-chip">confirm=true</span></header>
+                    <p class="sim-copy">Reconcile <code>checkout-api</code> to revision 1839 after the p95 burn. Infrastructure mutations never run from Nightwatch.</p>
+                    <div class="nw-improvement-actions">
+                      <button class="sim-btn sim-btn-primary sim-btn-small" type="button" data-agent-approve>Approve</button>
+                      <button class="sim-btn sim-btn-small" type="button" data-agent-deny>Deny</button>
+                    </div>
+                    <p class="sim-copy">Approval is a demo interaction; no deployment is triggered.</p>
+                  </article>
                 </div>
               </div>
             </div>
