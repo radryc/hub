@@ -15,6 +15,7 @@
   const modePill = $("#demoModePill");
   const modeText = $("#demoModeText");
   const fullLink = $("#demoFullLink");
+  const openTab = $("#demoOpenTab");
   const doctorFrame = $("#doctorFrame");
   const guardianFrame = $("#guardianFrame");
   const lbEdgeFrame = $("#lbEdgeFrame");
@@ -65,6 +66,11 @@
     if (id === "agent" && agentFrame && !agentFrame.src) {
       agentFrame.src = agentFrame.dataset.src;
       agentFrame.addEventListener("load", () => postTheme(agentFrame), { once: true });
+    }
+
+    if (openTab) {
+      openTab.href = "/demo/#" + id;
+      openTab.setAttribute("aria-label", "Open the " + id + " demo in a new tab");
     }
 
     const exact = EXACT.has(id);
