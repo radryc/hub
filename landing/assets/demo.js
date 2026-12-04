@@ -17,9 +17,11 @@
   const fullLink = $("#demoFullLink");
   const doctorFrame = $("#doctorFrame");
   const guardianFrame = $("#guardianFrame");
-  const frames = [doctorFrame, guardianFrame].filter(Boolean);
+  const lbEdgeFrame = $("#lbEdgeFrame");
+  const agentFrame = $("#agentFrame");
+  const frames = [doctorFrame, guardianFrame, lbEdgeFrame, agentFrame].filter(Boolean);
 
-  const EXACT = new Set(["doctor", "guardian"]);
+  const EXACT = new Set(["doctor", "guardian", "lb-edge", "agent"]);
 
   function postTheme(frame) {
     if (!frame || !frame.contentWindow) return;
@@ -56,13 +58,21 @@
       guardianFrame.src = guardianFrame.dataset.src;
       guardianFrame.addEventListener("load", () => postTheme(guardianFrame), { once: true });
     }
+    if (id === "lb-edge" && lbEdgeFrame && !lbEdgeFrame.src) {
+      lbEdgeFrame.src = lbEdgeFrame.dataset.src;
+      lbEdgeFrame.addEventListener("load", () => postTheme(lbEdgeFrame), { once: true });
+    }
+    if (id === "agent" && agentFrame && !agentFrame.src) {
+      agentFrame.src = agentFrame.dataset.src;
+      agentFrame.addEventListener("load", () => postTheme(agentFrame), { once: true });
+    }
 
     const exact = EXACT.has(id);
     modePill.classList.toggle("is-sim", !exact);
     modeText.textContent = exact ? "Exact UI · mock data" : "Simulated surface";
     if (exact) {
       fullLink.hidden = false;
-      fullLink.href = id === "guardian" ? "/demo/guardian/?partition=checkout" : "/demo/doctor/";
+      fullLink.href = id === "guardian" ? "/demo/guardian/?partition=checkout" : id === "lb-edge" ? "/demo/lb-edge/" : id === "agent" ? "/demo/agent/" : "/demo/doctor/";
       fullLink.setAttribute("aria-label", "Open " + id + " full page");
     } else {
       fullLink.hidden = true;
@@ -640,6 +650,8 @@
     resetButton.addEventListener("click", () => {
       reloadFrame(doctorFrame);
       if (guardianFrame && guardianFrame.getAttribute("src")) reloadFrame(guardianFrame);
+      if (lbEdgeFrame && lbEdgeFrame.getAttribute("src")) reloadFrame(lbEdgeFrame);
+      if (agentFrame && agentFrame.getAttribute("src")) reloadFrame(agentFrame);
       resetHydration();
       resetLb();
       resetAgent();

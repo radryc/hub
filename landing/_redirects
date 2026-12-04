@@ -16,3 +16,13 @@
 /coverage            /systems/#coverage  301
 /coverage/           /systems/#coverage  301
 /coverage/index.html /systems/#coverage  301
+
+# The embedded Agent demo is a single-page app. Serve its shell for client-side
+# routes so deep links and refreshes work on the static host.
+/demo/agent/dashboard   /demo/agent/  200
+/demo/agent/nightwatch  /demo/agent/  200
+/demo/agent/incidents   /demo/agent/  200
+/demo/agent/sessions    /demo/agent/  200
+/demo/agent/settings    /demo/agent/  200
+/demo/agent/chat        /demo/agent/  200
+/demo/agent/chat/*      /demo/agent/  200
