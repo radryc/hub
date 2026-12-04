@@ -37,11 +37,24 @@ find "$OUT" -name '*Zone.Identifier*' -delete
 
 python3 - "$OUT" <<'PY'
 import pathlib
+import re
 import sys
 
 out = pathlib.Path(sys.argv[1])
 index = out / "index.html"
 html = index.read_text(encoding="utf-8")
+
+# The product index bootstraps the theme with an inline script. The site's CSP
+# allows only hashed inline scripts, and demo-shell.js already applies the
+# theme, so drop the product inline bootstrap from the embedded build.
+html = re.sub(
+    r"\n    <script>\n      \(function \(\) \{.*?\n      \}\)\(\);\n    </script>",
+    "",
+    html,
+    count=1,
+    flags=re.S,
+)
+
 inject = (
     '    <script src="/demo/assets/demo-shell.js?v=2026-12-04b"></script>\n'
     '    <script src="/demo/mock/agent-mock.js?v=2026-12-04b"></script>\n'
