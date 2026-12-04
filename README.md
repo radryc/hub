@@ -18,7 +18,8 @@ The static site in [`landing/`](landing/) is the **single source of truth**:
 - `/capabilities/` (`landing/capabilities/index.html`) — Feature-level inventory of the five core planes: MonoFS monorepo/tracing/CI, Guardian image builds/intents, Doctor SLOs/probers/delivery, LB-Edge L4 routing, and Agent's two modes
 - `/benchmarks/` (`landing/benchmarks/index.html`) — Measured throughput & latency matrix, `kind-strata` soak/failover results, 150k-target chaos budgets, and reproducible in-process Go micro-benchmarks with verified scale budgets
 - `/security/` (`landing/security/index.html`) — Pre-WAL privacy funnel, `tlsx` SPIFFE mTLS, ChaCha20/AES-256-GCM encryption, compiled RBAC, SSRF `netguard`, and hash-chained ledgers
-- `/coverage/` (`landing/coverage/index.html`) — portfolio proof page: core-path coverage per module, test counts, per-PR diff coverage, and the exclusion policy
+- `/systems/#coverage` (`landing/systems/index.html`) — the repository directory plus the coverage proof: core-path coverage per module, test counts, per-PR diff coverage, and the exclusion policy
+- `/demo/` (`landing/demo/index.html`) — interactive console demo: the real Doctor and Guardian frontends with an in-browser mock API, plus simulated MonoFS, LB-Edge, and Agent surfaces. No backend, no sign-in, no cost. Rebuild the exact app bundles with `scripts/build-demo-apps.sh`.
 
 The contact form posts to a Pages Function (`functions/api/contact.js`) that
 proxies to the private `stratasre-contact` Worker and sends through Cloudflare
@@ -30,7 +31,7 @@ copies `landing/` into `public/` verbatim.
 
 ## Coverage dashboard
 
-`/coverage/` is a static page that reads `landing/coverage/data.json`. The
+The coverage section on `/systems/#coverage` reads `landing/coverage/data.json`. The
 snapshot is built by `scripts/coverage_report.py` from the same Go
 `coverpkg=./...` and Python `coverage.py` profiles each repository runs. A module
 below the 90% target is published as below-target and tracked on test growth;

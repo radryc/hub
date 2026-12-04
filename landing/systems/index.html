@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>14 Repositories &amp; Systems — Strata</title>
-<meta name="description" content="Explore all 14 public Apache-2.0 Strata repositories (7,767 tests) across Go, TypeScript, Python, Protobuf, and C — plus byte layouts, state machines, and a two-brain predictive query cache.">
+<title>14 Repositories, Systems &amp; Coverage — Strata</title>
+<meta name="description" content="Explore all 14 public Apache-2.0 Strata repositories (7,767 tests) across Go, TypeScript, Python, Protobuf, and C, plus measured core-path coverage, byte layouts, state machines, and a two-brain predictive query cache.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
@@ -59,12 +59,13 @@
 
     <nav class="nav-links" id="navLinks" aria-label="Primary">
       <a href="/">Overview</a>
+      <a href="/demo/">Demo</a>
       <a href="/architecture/">Architecture</a>
       <a href="/systems/" aria-current="page">Systems</a>
       <a href="/capabilities/">Capabilities</a>
       <a href="/benchmarks/">Benchmarks</a>
       <a href="/security/">Security</a>
-      <a href="/coverage/">Coverage</a>
+      <a href="/systems/#coverage">Coverage</a>
       <a href="/#about">About</a>
       <a href="/#contact">Contact</a>
     </nav>
@@ -123,6 +124,7 @@
     <div class="wrap">
       <nav class="subnav" aria-label="Systems sections">
         <a href="#repos" class="is-active">14 Repos</a>
+        <a href="#coverage">Coverage</a>
         <a href="#monofs">MonoFS</a>
         <a href="#guardian">Guardian</a>
         <a href="#doctor">Doctor</a>
@@ -326,6 +328,98 @@
     </div>
   </section>
 
+  <section class="section" id="coverage">
+      <div class="wrap">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow reveal">The proof</p>
+            <h2 class="reveal">Every module.<br><span class="dim">Above the target.</span></h2>
+          </div>
+          <p class="section-lead reveal">Core coverage follows the request, security, and data paths — the places where a bug becomes an outage, a leak, or lost data. Each module is measured independently, and the test count is the work behind the number.</p>
+        </div>
+
+        <div class="subhero-stats">
+          <div class="subhero-stat">
+            <b id="covTierA">—</b>
+            <span>Core-path coverage</span>
+          </div>
+          <div class="subhero-stat">
+            <b id="covTests">—</b>
+            <span>Executed tests</span>
+          </div>
+          <div class="subhero-stat">
+            <b>14 / 14</b>
+            <span>Modules above target</span>
+          </div>
+          <div class="subhero-stat">
+            <b id="covUpdated">—</b>
+            <span>Last verified</span>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Lang</th>
+                <th class="num">Tests</th>
+                <th>Core coverage</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="covModules">
+              <tr><td colspan="5">Loading coverage snapshot…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cov-note reveal" id="covSummary" style="margin-top: 14px;">Loading snapshot…</p>
+        <p class="cov-note reveal">Tests are top-level test functions; core coverage is statement coverage on the excluded-free critical surface. “No data” never counts as a pass.</p>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="wrap">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow reveal">How it is verified</p>
+            <h2 class="reveal">Gates that fail<br><span class="dim">when behavior breaks.</span></h2>
+          </div>
+          <p class="section-lead reveal">Coverage is useful only when it is hard to game. The target is paired with per-PR diff coverage and a versioned exclusion list, so new behavior cannot ship untested.</p>
+        </div>
+
+        <div class="two-col">
+          <article class="spec-card reveal" data-accent="blue">
+            <span class="spec-kicker">Core paths · 90%</span>
+            <h3>The code that hurts when it breaks</h3>
+            <p>Each module is measured per package on its request, auth, storage, and reconciliation paths. All 14 modules currently clear the target, and the published number is regenerated from CI profiles — not copied by hand.</p>
+          </article>
+
+          <article class="spec-card reveal" data-accent="green">
+            <span class="spec-kicker">Every pull request · 90%</span>
+            <h3>New lines ship with tests</h3>
+            <p>Each PR measures the statements it adds or changes and must cover 90% of them. That is what stops coverage from rising while the new behavior itself is untested.</p>
+          </article>
+
+          <article class="spec-card reveal" data-accent="amber">
+            <span class="spec-kicker">Exclusions · explicit</span>
+            <h3>No hiding behind generated code</h3>
+            <p>Generated protobuf, <code>cmd/*</code> wiring, cloud/provider adapters, and UI renderers are excluded from the unit gate and covered by integration jobs. The exclusion list is versioned and reviewed.</p>
+          </article>
+
+          <article class="spec-card reveal" data-accent="violet">
+            <span class="spec-kicker">Why it matters</span>
+            <h3>Use it without reading every line</h3>
+            <p>The tests are the contract: start Strata locally, deploy with Guardian, and trust that the paths carrying your data are exercised on every change. The full policy and rollout mechanics live in the repository.</p>
+            <div class="hero-actions" style="margin-top: 18px;">
+              <a class="btn btn-ghost btn-sm" href="https://github.com/radryc/strata/blob/main/docs/testing/tier-a-coverage-plan.md" target="_blank" rel="noopener">Read the policy <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  
   <!-- DEEP DIVES -->
   <section class="section" id="monofs">
     <div class="wrap">
@@ -571,12 +665,13 @@
       <div>
         <span class="footer-head">Hub Pages</span>
         <a href="/">Overview</a>
+        <a href="/demo/">Interactive Demo</a>
         <a href="/architecture/">Architecture</a>
         <a href="/systems/">14 Repositories</a>
         <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
         <a href="/security/">Security &amp; Privacy</a>
-        <a href="/coverage/">Coverage</a>
+        <a href="/systems/#coverage">Coverage</a>
         <a href="/#quickstart">Local Bootstrap</a>
       </div>
       <div>
@@ -607,5 +702,6 @@
 </footer>
 
 <script src="/assets/app.js?v=2026-11-24a" defer></script>
+<script src="/assets/coverage.js?v=2026-12-03a" defer></script>
 </body>
 </html>

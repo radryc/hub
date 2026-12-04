@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Strata — demo</title>
+<link rel="stylesheet" href="/assets/demo-agent-embed.css?v=2026-12-03h">
+</head>
+<body>
+<div class="ae-app">
+  <header class="ae-head">
+    <div class="ae-brand"><span class="ae-mark">◈</span><div><strong>Ask Strata</strong><span>Agent · simulated</span></div></div>
+    <span class="ae-badge">demo</span>
+  </header>
+  <div class="ae-context" id="aeContext">Context: current view</div>
+  <div class="ae-chat" id="aeChat" aria-live="polite">
+    <div class="ae-msg ae-agent">
+      <span class="ae-avatar">N</span>
+      <div><b>Nightwatch</b><p>I can explain what this view shows, walk through the mock data, or draft a handoff. Nothing here reaches a cluster.</p></div>
+    </div>
+  </div>
+  <div class="ae-suggestions">
+    <button type="button" data-prompt="Why is checkout p95 burning?">Why is checkout p95 burning?</button>
+    <button type="button" data-prompt="Show me the recent Guardian revision.">Recent Guardian revision</button>
+    <button type="button" data-prompt="What would a handoff change?">What would a handoff change?</button>
+  </div>
+  <form class="ae-form" id="aeForm">
+    <label class="sr-only" for="aeInput">Ask about this view</label>
+    <input id="aeInput" name="q" autocomplete="off" placeholder="Ask about this view…" maxlength="400">
+    <button type="submit">Send</button>
+  </form>
+  <p class="ae-foot">Simulated assistant · canned answers · no writes</p>
+</div>
+<script src="/demo/agent-embed/embed.js?v=2026-12-03h"></script>
+</body>
+</html>

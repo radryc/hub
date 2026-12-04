@@ -8,3 +8,11 @@
 /tags/*     /  301
 /categories/* / 301
 /about/*    /  301
+
+# Keep the simulated Ask Strata panel reachable without a trailing slash.
+/demo/agent-embed/embed/ask    /demo/agent-embed/embed/ask/   301
+
+# Coverage is merged into the Systems page.
+/coverage            /systems/#coverage  301
+/coverage/           /systems/#coverage  301
+/coverage/index.html /systems/#coverage  301
