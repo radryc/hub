@@ -110,15 +110,6 @@
     });
   });
 
-  let initial = "doctor";
-  try {
-    const hash = (location.hash || "").replace(/^#/, "");
-    if (panes.has(hash)) initial = hash;
-  } catch {
-    /* ignore */
-  }
-  activate(initial, { updateHash: false });
-
   if (doctorFrame) doctorFrame.addEventListener("load", () => postTheme(doctorFrame));
   if (guardianFrame) guardianFrame.addEventListener("load", () => postTheme(guardianFrame));
 
@@ -185,6 +176,15 @@
   }
   drawMonofsSpark();
   drawLbSpark();
+
+  let initial = "doctor";
+  try {
+    const hash = (location.hash || "").replace(/^#/, "");
+    if (panes.has(hash)) initial = hash;
+  } catch {
+    /* ignore */
+  }
+  activate(initial, { updateHash: false });
 
   /* ── MonoFS simulated surface ─────────────────────── */
 
