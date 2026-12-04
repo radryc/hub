@@ -69,7 +69,7 @@
     }
 
     if (openTab) {
-      openTab.href = "/demo/#" + id;
+      openTab.href = "/demo/?console=1#" + id;
       openTab.setAttribute("aria-label", "Open the " + id + " demo in a new tab");
     }
 
@@ -86,7 +86,7 @@
 
     if (updateHash) {
       try {
-        history.replaceState(null, "", "#" + id);
+        history.replaceState(null, "", location.pathname + location.search + "#" + id);
       } catch {
         /* ignore */
       }
