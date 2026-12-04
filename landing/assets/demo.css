@@ -1005,6 +1005,8 @@
   letter-spacing: .05em;
 }
 .nw-content { display: flex; flex-direction: column; gap: 12px; }
+.sim-view.nw-view { display: flex; flex-direction: column; gap: 12px; }
+.sim-view.nw-view[hidden] { display: none !important; }
 .nw-header {
   display: flex;
   flex-wrap: wrap;
