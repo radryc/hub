@@ -76,7 +76,11 @@
       }
     }
     if (id === "monofs") drawMonofsSpark();
-    if (id === "lb-edge") drawLbSpark();
+    if (id === "lb-edge") {
+      drawLbSpark();
+      const connectionsView = $("#pane-lb-edge .sim-view[data-lb-view='connections']");
+      if (connectionsView && !connectionsView.hidden) drawLbConnSpark();
+    }
   }
 
   tabs.forEach((tab) => {
@@ -158,6 +162,10 @@
   const lbSparkValues = [42, 48, 45, 61, 58, 70, 66, 78, 74, 82, 77, 86, 83, 91, 88, 95, 90, 98, 93, 102, 97, 105];
   function drawLbSpark() {
     sparkline($("#lbSpark"), lbSparkValues, { height: 120 });
+  }
+  const lbConnSparkValues = [18, 22, 20, 28, 26, 34, 31, 39, 36, 44, 41, 50, 47, 55, 52, 61, 58, 66, 63, 72, 69, 78];
+  function drawLbConnSpark() {
+    sparkline($("#lbConnSpark"), lbConnSparkValues, { height: 120 });
   }
   drawMonofsSpark();
   drawLbSpark();
@@ -299,13 +307,15 @@
   $$(".sim-nav-item:not([data-monofs-view])").forEach((button) => {
     button.addEventListener("click", () => {
       const pane = button.closest("[data-pane]");
+      if (pane?.dataset.pane === "lb-edge") {
+        setLbView(button);
+        return;
+      }
       const label = button.textContent.trim().toLowerCase();
       $$(".sim-nav-item", pane || document).forEach((b) => b.classList.remove("is-active"));
       button.classList.add("is-active");
       let target = null;
-      if (pane?.dataset.pane === "lb-edge") {
-        target = label.includes("connection") ? $("#lbSpark") : $("#lbRouteTable");
-      } else if (pane?.dataset.pane === "agent") {
+      if (pane?.dataset.pane === "agent") {
         target = label.includes("approval") ? $(".sim-agent-actions") : label.includes("incident") ? $(".sim-incident") : $("#agentChat");
       }
       if (target?.scrollIntoView) {
@@ -316,14 +326,50 @@
 
   /* ── LB-Edge simulated surface ────────────────────── */
 
+  function setLbView(button) {
+    const pane = $("#pane-lb-edge");
+    if (!pane || !button) return;
+    const view = button.dataset.lbView || "routes";
+    const label = button.textContent.trim() || "Routes";
+    $$(".sim-nav-item", pane).forEach((item) => item.classList.toggle("is-active", item === button));
+    $$(".sim-view", pane).forEach((section) => {
+      section.hidden = section.dataset.lbView !== view;
+    });
+    const topbar = $("#lbTopbar");
+    if (topbar) topbar.textContent = "LB-Edge / " + label;
+    if (view === "routes") drawLbSpark();
+    if (view === "connections") drawLbConnSpark();
+  }
+
+  function updateRouteViews(routeKey, draining) {
+    if (!routeKey) return;
+    const prometheus = routeKey === "prometheus";
+    const upstreamLabel = draining ? "draining" : prometheus ? "degraded" : "healthy";
+    const upstreamClass = draining || prometheus ? "sim-status-warn" : "sim-status-ok";
+    const connectionLabel = draining ? "draining" : prometheus ? "draining" : "active";
+    const connectionClass = draining || prometheus ? "sim-status-warn" : "sim-status-ok";
+    const upstream = $(`[data-upstream="${routeKey}"] .sim-status`);
+    if (upstream) {
+      upstream.className = "sim-status " + upstreamClass;
+      upstream.textContent = upstreamLabel;
+    }
+    const connection = $(`[data-conn-route="${routeKey}"] .sim-status`);
+    if (connection) {
+      connection.className = "sim-status " + connectionClass;
+      connection.textContent = connectionLabel;
+    }
+  }
+
   const lbHealthy = $("#lbHealthy");
   const lbConnections = $("#lbConnections");
   let lbConnectionsValue = 8421;
 
   function updateLbKpis() {
     const rows = $$("#lbRouteTable tbody tr");
-    const healthy = rows.filter((row) => !row.classList.contains("is-draining")).length;
-    if (lbHealthy) lbHealthy.textContent = healthy + " / " + rows.length;
+    const drained = rows.filter((row) => row.classList.contains("is-draining")).length;
+    if (lbHealthy) lbHealthy.textContent = (13 - drained) + " / 14";
+    const upstreamHealthy = $("#lbUpstreamHealthy");
+    if (upstreamHealthy) upstreamHealthy.textContent = (13 - drained) + " / 14";
     if (lbConnections) lbConnections.textContent = lbConnectionsValue.toLocaleString("en-US");
   }
 
@@ -353,6 +399,7 @@
         toast("Route restored (simulated).");
       }
       updateLbKpis();
+      updateRouteViews(row.dataset.route, draining);
     });
   });
 
@@ -369,6 +416,20 @@
         button.textContent = "Drain";
         button.setAttribute("aria-label", "Drain route");
       }
+    });
+    $$("[data-upstream]").forEach((row) => {
+      const status = row.querySelector(".sim-status");
+      if (!status) return;
+      const degraded = row.dataset.upstream === "prometheus";
+      status.className = "sim-status " + (degraded ? "sim-status-warn" : "sim-status-ok");
+      status.textContent = degraded ? "degraded" : "healthy";
+    });
+    $$("[data-conn-route]").forEach((row) => {
+      const status = row.querySelector(".sim-status");
+      if (!status) return;
+      const draining = row.dataset.connRoute === "prometheus";
+      status.className = "sim-status " + (draining ? "sim-status-warn" : "sim-status-ok");
+      status.textContent = draining ? "draining" : "active";
     });
     lbConnectionsValue = 8421;
     updateLbKpis();
