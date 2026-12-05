@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T03:33:49Z",
-  "commit": "b6994fd348da",
+  "generated_at": "2026-12-05T03:28:50Z",
+  "commit": "2132a8d225c0",
   "source": "github-actions/nightly",
   "policy": {
     "tier_a_target": 90,
@@ -11,27 +11,27 @@
   },
   "totals": {
     "tier_a": {
-      "statements": 71761,
-      "covered": 66823,
-      "pct": 93.1
+      "statements": 72298,
+      "covered": 67238,
+      "pct": 93.0
     },
     "tier_b": {
-      "statements": 22202,
-      "covered": 14017,
-      "pct": 63.1
+      "statements": 23253,
+      "covered": 14835,
+      "pct": 63.8
     },
     "logic": {
-      "statements": 93963,
-      "covered": 80840,
-      "pct": 86.0
+      "statements": 95551,
+      "covered": 82073,
+      "pct": 85.9
     },
     "raw": {
-      "statements": 148452,
-      "covered": 99289,
-      "pct": 66.9
+      "statements": 150689,
+      "covered": 100911,
+      "pct": 67.0
     },
     "tests": {
-      "count": 7767,
+      "count": 7846,
       "modules": 14
     }
   },
@@ -84,9 +84,9 @@
           "package": "github.com/radryc/monofs/internal/router/pipeline",
           "tier": "A",
           "statements": 1049,
-          "covered": 983,
-          "pct": 93.7,
-          "missed": 66,
+          "covered": 981,
+          "pct": 93.5,
+          "missed": 68,
           "status": "pass"
         },
         {
@@ -443,7 +443,7 @@
       ],
       "tier_a": {
         "statements": 15918,
-        "covered": 14531,
+        "covered": 14529,
         "pct": 91.3
       },
       "tier_b": {
@@ -453,19 +453,19 @@
       },
       "logic": {
         "statements": 22717,
-        "covered": 18023,
+        "covered": 18021,
         "pct": 79.3
       },
       "raw": {
         "statements": 46709,
-        "covered": 24501,
+        "covered": 24500,
         "pct": 52.5
       },
       "excluded": {
         "statements": 23992,
         "reasons": {
-          "generated": 8416,
           "cmd": 5413,
+          "generated": 8416,
           "provider": 10163
         }
       },
@@ -476,16 +476,16 @@
       "title": "Guardian",
       "repo": "https://github.com/radryc/guardian",
       "language": "Go",
-      "tests": 1943,
+      "tests": 1993,
       "available": true,
       "packages": [
         {
           "package": "github.com/radryc/guardian/internal/pusher/probes",
           "tier": "A",
           "statements": 1679,
-          "covered": 1581,
-          "pct": 94.2,
-          "missed": 98,
+          "covered": 1579,
+          "pct": 94.0,
+          "missed": 100,
           "status": "pass"
         },
         {
@@ -680,19 +680,19 @@
         {
           "package": "github.com/radryc/guardian/internal/bootstrap",
           "tier": "B",
-          "statements": 1067,
-          "covered": 627,
-          "pct": 58.8,
-          "missed": 440,
+          "statements": 1091,
+          "covered": 650,
+          "pct": 59.6,
+          "missed": 441,
           "status": "below-target"
         },
         {
           "package": "github.com/radryc/guardian/internal/observed",
           "tier": "B",
-          "statements": 1046,
-          "covered": 685,
-          "pct": 65.5,
-          "missed": 361,
+          "statements": 1059,
+          "covered": 696,
+          "pct": 65.7,
+          "missed": 363,
           "status": "below-target"
         },
         {
@@ -711,6 +711,15 @@
           "covered": 205,
           "pct": 48.3,
           "missed": 219,
+          "status": "below-target"
+        },
+        {
+          "package": "github.com/radryc/guardian/internal/traffic",
+          "tier": "B",
+          "statements": 751,
+          "covered": 585,
+          "pct": 77.9,
+          "missed": 166,
           "status": "below-target"
         },
         {
@@ -1229,29 +1238,29 @@
       ],
       "tier_a": {
         "statements": 7426,
-        "covered": 7082,
-        "pct": 95.4
+        "covered": 7080,
+        "pct": 95.3
       },
       "tier_b": {
-        "statements": 12261,
-        "covered": 8373,
-        "pct": 68.3
+        "statements": 13049,
+        "covered": 8992,
+        "pct": 68.9
       },
       "logic": {
-        "statements": 19687,
-        "covered": 15455,
+        "statements": 20475,
+        "covered": 16072,
         "pct": 78.5
       },
       "raw": {
-        "statements": 45656,
-        "covered": 26181,
-        "pct": 57.3
+        "statements": 46766,
+        "covered": 27046,
+        "pct": 57.8
       },
       "excluded": {
-        "statements": 25969,
+        "statements": 26291,
         "reasons": {
-          "cmd": 8629,
-          "provider": 17340
+          "cmd": 8864,
+          "provider": 17427
         }
       },
       "status": "pass"
@@ -1560,32 +1569,32 @@
       "title": "LB-Edge",
       "repo": "https://github.com/radryc/lb",
       "language": "Go",
-      "tests": 148,
+      "tests": 177,
       "available": true,
       "packages": [
         {
-          "package": "github.com/rydzu/ainfra/lb/pkg/proxy",
-          "tier": "A",
-          "statements": 255,
-          "covered": 244,
-          "pct": 95.7,
-          "missed": 11,
-          "status": "pass"
-        },
-        {
           "package": "github.com/rydzu/ainfra/lb/pkg/registry",
           "tier": "A",
-          "statements": 273,
-          "covered": 262,
-          "pct": 96.0,
-          "missed": 11,
+          "statements": 537,
+          "covered": 449,
+          "pct": 83.6,
+          "missed": 88,
+          "status": "below-target"
+        },
+        {
+          "package": "github.com/rydzu/ainfra/lb/pkg/proxy",
+          "tier": "A",
+          "statements": 507,
+          "covered": 457,
+          "pct": 90.1,
+          "missed": 50,
           "status": "pass"
         },
         {
           "package": "github.com/rydzu/ainfra/lb/pkg/k8sagent",
           "tier": "A",
-          "statements": 159,
-          "covered": 153,
+          "statements": 156,
+          "covered": 150,
           "pct": 96.2,
           "missed": 6,
           "status": "pass"
@@ -1593,11 +1602,29 @@
         {
           "package": "github.com/rydzu/ainfra/lb/internal/tlsutil",
           "tier": "A",
-          "statements": 43,
-          "covered": 39,
-          "pct": 90.7,
-          "missed": 4,
+          "statements": 67,
+          "covered": 62,
+          "pct": 92.5,
+          "missed": 5,
           "status": "pass"
+        },
+        {
+          "package": "github.com/rydzu/ainfra/lb/internal/auth",
+          "tier": "B",
+          "statements": 93,
+          "covered": 61,
+          "pct": 65.6,
+          "missed": 32,
+          "status": "below-target"
+        },
+        {
+          "package": "github.com/rydzu/ainfra/lb/pkg/drains",
+          "tier": "B",
+          "statements": 170,
+          "covered": 138,
+          "pct": 81.2,
+          "missed": 32,
+          "status": "below-target"
         },
         {
           "package": "github.com/rydzu/ainfra/lb/internal/telemetry",
@@ -1619,33 +1646,33 @@
         }
       ],
       "tier_a": {
-        "statements": 730,
-        "covered": 698,
-        "pct": 95.6
+        "statements": 1267,
+        "covered": 1118,
+        "pct": 88.2
       },
       "tier_b": {
-        "statements": 122,
-        "covered": 113,
-        "pct": 92.6
+        "statements": 385,
+        "covered": 312,
+        "pct": 81.0
       },
       "logic": {
-        "statements": 852,
-        "covered": 811,
-        "pct": 95.2
+        "statements": 1652,
+        "covered": 1430,
+        "pct": 86.6
       },
       "raw": {
-        "statements": 1396,
-        "covered": 888,
-        "pct": 63.6
+        "statements": 2523,
+        "covered": 1647,
+        "pct": 65.3
       },
       "excluded": {
-        "statements": 544,
+        "statements": 871,
         "reasons": {
-          "cmd": 323,
+          "cmd": 650,
           "generated": 221
         }
       },
-      "status": "pass"
+      "status": "below-target"
     },
     {
       "name": "kvs",
@@ -2010,9 +2037,9 @@
           "package": "github.com/radryc/compressor/stream",
           "tier": "A",
           "statements": 780,
-          "covered": 758,
-          "pct": 97.2,
-          "missed": 22,
+          "covered": 759,
+          "pct": 97.3,
+          "missed": 21,
           "status": "pass"
         },
         {
@@ -2054,7 +2081,7 @@
       ],
       "tier_a": {
         "statements": 2053,
-        "covered": 1936,
+        "covered": 1937,
         "pct": 94.3
       },
       "tier_b": {
@@ -2064,12 +2091,12 @@
       },
       "logic": {
         "statements": 2053,
-        "covered": 1936,
+        "covered": 1937,
         "pct": 94.3
       },
       "raw": {
         "statements": 2053,
-        "covered": 1936,
+        "covered": 1937,
         "pct": 94.3
       },
       "excluded": {
@@ -2152,16 +2179,16 @@
           "package": "github.com/radryc/prefetcher",
           "tier": "A",
           "statements": 837,
-          "covered": 828,
-          "pct": 98.9,
-          "missed": 9,
+          "covered": 826,
+          "pct": 98.7,
+          "missed": 11,
           "status": "pass"
         }
       ],
       "tier_a": {
         "statements": 837,
-        "covered": 828,
-        "pct": 98.9
+        "covered": 826,
+        "pct": 98.7
       },
       "tier_b": {
         "statements": 0,
@@ -2170,13 +2197,13 @@
       },
       "logic": {
         "statements": 837,
-        "covered": 828,
-        "pct": 98.9
+        "covered": 826,
+        "pct": 98.7
       },
       "raw": {
         "statements": 837,
-        "covered": 828,
-        "pct": 98.9
+        "covered": 826,
+        "pct": 98.7
       },
       "excluded": {
         "statements": 0,
