@@ -20,7 +20,8 @@
   const guardianFrame = $("#guardianFrame");
   const lbEdgeFrame = $("#lbEdgeFrame");
   const agentFrame = $("#agentFrame");
-  const frames = [doctorFrame, guardianFrame, lbEdgeFrame, agentFrame].filter(Boolean);
+  const grafanaFrame = $("#grafanaFrame");
+  const frames = [doctorFrame, guardianFrame, lbEdgeFrame, agentFrame, grafanaFrame].filter(Boolean);
 
   const EXACT = new Set(["doctor", "guardian", "lb-edge", "agent"]);
 
@@ -104,10 +105,24 @@
 
     const exact = EXACT.has(id);
     modePill.classList.toggle("is-sim", !exact);
-    modeText.textContent = exact ? "Exact UI · mock data" : "Simulated surface";
-    if (exact) {
+    modeText.textContent = exact
+      ? "Exact UI · mock data"
+      : id === "grafana"
+        ? "Grafana mockup · canned data"
+        : "Simulated surface";
+    const fullHref =
+      id === "guardian"
+        ? "/demo/guardian/?partition=checkout"
+        : id === "lb-edge"
+          ? "/demo/lb-edge/"
+          : id === "agent"
+            ? "/demo/agent/"
+            : id === "grafana"
+              ? "/demo/grafana/"
+              : "/demo/doctor/";
+    if (exact || id === "grafana") {
       fullLink.hidden = false;
-      fullLink.href = id === "guardian" ? "/demo/guardian/?partition=checkout" : id === "lb-edge" ? "/demo/lb-edge/" : id === "agent" ? "/demo/agent/" : "/demo/doctor/";
+      fullLink.href = fullHref;
       fullLink.setAttribute("aria-label", "Open " + id + " full page");
     } else {
       fullLink.hidden = true;
@@ -141,6 +156,7 @@
 
   if (doctorFrame) doctorFrame.addEventListener("load", () => postTheme(doctorFrame));
   if (guardianFrame) guardianFrame.addEventListener("load", () => postTheme(guardianFrame));
+  if (grafanaFrame) grafanaFrame.addEventListener("load", () => postTheme(grafanaFrame));
 
   const themeObserver = new MutationObserver(syncThemes);
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });

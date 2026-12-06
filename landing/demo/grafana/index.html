@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafana — Doctor Golden Signals (mockup)</title>
+<meta name="description" content="Grafana-style dashboard mockup for Strata: Doctor exposes Prometheus, Loki, and Tempo compatible APIs, so stock Grafana panels work with no custom plugin.">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/tokens.css">
+<style>
+/* ── Base reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; color: inherit; background: none; border: 0; }
+a { color: inherit; text-decoration: none; }
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/assets/fonts/manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+body {
+  background: var(--strata-bg);
+  color: var(--strata-text);
+  font-family: var(--strata-font-ui);
+  font-size: var(--strata-text-base);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.gf-skip {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 1000;
+  padding: 10px 14px;
+  border-radius: var(--strata-radius-sm);
+  background: var(--strata-accent);
+  color: var(--strata-accent-contrast);
+  font-weight: 700;
+}
+.gf-skip:focus { top: 12px; }
+
+/* ── Grafana-style chrome ───────────────────────────────────────────── */
+.gf-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 18px;
+  background: color-mix(in oklab, var(--strata-panel) 94%, transparent);
+  border-bottom: 1px solid var(--strata-border);
+  backdrop-filter: blur(12px);
+}
+.gf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 176px;
+  font-family: var(--strata-font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.gf-brand svg { width: 22px; height: 22px; }
+.gf-brand small {
+  color: var(--strata-text-tertiary);
+  font-size: var(--strata-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.gf-divider { width: 1px; height: 20px; background: var(--strata-border-strong); }
+.gf-org { color: var(--strata-text-secondary); font-size: var(--strata-text-sm); font-weight: 700; }
+.gf-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 460px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--strata-border);
+  border-radius: var(--strata-radius-sm);
+  background: var(--strata-input);
+  color: var(--strata-text-tertiary);
+  font-size: var(--strata-text-sm);
+}
+.gf-search svg { width: 15px; height: 15px; flex: 0 0 auto; }
+.gf-top-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.gf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid var(--strata-border);
+  border-radius: var(--strata-radius-pill);
+  background: var(--strata-elevated);
+  color: var(--strata-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.gf-chip .gf-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--strata-healthy); }
+.gf-chip.is-warm .gf-dot { background: var(--strata-warning); }
+.gf-select {
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid var(--strata-border);
+  border-radius: var(--strata-radius-sm);
+  background: var(--strata-input);
+  color: var(--strata-text-secondary);
+  font-size: var(--strata-text-xs);
+  font-weight: 700;
+}
+.gf-select option { background: var(--strata-panel); color: var(--strata-text); }
+.gf-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--strata-border);
+  border-radius: var(--strata-radius-sm);
+  background: var(--strata-elevated);
+  color: var(--strata-text-secondary);
+}
+.gf-icon-btn:hover { color: var(--strata-text); border-color: var(--strata-border-strong); }
+.gf-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--strata-overlay-soft);
+  border: 1px solid var(--strata-overlay-border);
+  color: var(--strata-accent);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* ── Shell ──────────────────────────────────────────────────────────── */
+.gf-shell { display: flex; min-height: calc(100vh - 52px); }
+.gf-sidebar {
+  flex: 0 0 232px;
+  width: 232px;
+  padding: 14px 10px 20px;
+  border-right: 1px solid var(--strata-border);
+  background: var(--strata-panel);
+}
+.gf-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 8px;
+  color: var(--strata-text-tertiary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gf-side-list { display: flex; flex-direction: column; gap: 2px; }
+.gf-side-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: var(--strata-radius-sm);
+  color: var(--strata-text-secondary);
+  font-size: var(--strata-text-sm);
+  font-weight: 600;
+  text-align: left;
+}
+.gf-side-item:hover { background: var(--strata-hover); color: var(--strata-text); }
+.gf-side-item.is-active {
+  background: var(--strata-overlay-soft);
+  border-color: var(--strata-overlay-border);
+  color: var(--strata-accent);
+}
+.gf-side-item .gf-ico { width: 15px; height: 15px; flex: 0 0 auto; opacity: 0.85; }
+.gf-side-item .gf-sub { margin-left: auto; color: var(--strata-text-tertiary); font-size: 10px; font-weight: 700; }
+.gf-side-sep { height: 1px; margin: 12px 8px; background: var(--strata-border); }
+.gf-ds {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--strata-radius-sm);
+  color: var(--strata-text-secondary);
+  font-size: var(--strata-text-sm);
+}
+.gf-ds:hover { background: var(--strata-hover); }
+.gf-ds .gf-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--strata-healthy); flex: 0 0 auto; }
+.gf-ds small { margin-left: auto; color: var(--strata-text-tertiary); font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.gf-side-foot {
+  margin-top: 18px;
+  padding: 10px;
+  border: 1px dashed var(--strata-border-strong);
+  border-radius: var(--strata-radius-md);
+  color: var(--strata-text-tertiary);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* ── Main ───────────────────────────────────────────────────────────── */
+.gf-main { flex: 1; min-width: 0; padding: 18px 22px 34px; }
+.gf-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  color: var(--strata-text-tertiary);
+  font-size: var(--strata-text-xs);
+  font-weight: 600;
+}
+.gf-breadcrumb b { color: var(--strata-text-secondary); font-weight: 700; }
+.gf-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.gf-title { margin: 0; font-family: var(--strata-font-display); font-size: var(--strata-text-2xl); font-weight: 700; letter-spacing: -0.01em; }
+.gf-sub { margin: 5px 0 0; max-width: 760px; color: var(--strata-text-secondary); font-size: var(--strata-text-sm); }
+.gf-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.gf-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border: 1px solid var(--strata-border);
+  border-radius: var(--strata-radius-pill);
+  background: var(--strata-hover);
+  color: var(--strata-text-tertiary);
+  font-size: 10px;
+  font-weight: 700;
+}
+.gf-title-actions { display: flex; align-items: center; gap: 8px; }
+.gf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 6px 11px;
+  border: 1px solid var(--strata-border);
+  border-radius: var(--strata-radius-sm);
+  background: var(--strata-elevated);
+  color: var(--strata-text);
+  font-size: var(--strata-text-xs);
+  font-weight: 700;
+}
+.gf-btn:hover { border-color: var(--strata-border-strong); background: var(--strata-overlay); }
+.gf-btn-primary { background: var(--strata-accent); border-color: var(--strata-accent); color: var(--strata-accent-contrast); }
+.gf-btn-primary:hover { background: var(--strata-accent-strong); border-color: var(--strata-accent-strong); }
+.gf-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0 18px;
+  padding: 11px 13px;
+  border: 1px solid var(--strata-overlay-border);
+  border-radius: var(--strata-radius-md);
+  background: var(--strata-overlay-soft);
+  color: var(--strata-text-secondary);
+  font-size: var(--strata-text-xs);
+}
+.gf-banner svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--strata-accent); margin-top: 1px; }
+.gf-banner b { color: var(--strata-text); }
+.gf-banner a { color: var(--strata-accent); font-weight: 700; }
+
+/* ── Panels ─────────────────────────────────────────────────────────── */
+.gf-panel {
+  border: 1px solid var(--strata-border);
+  border-radius: var(--strata-radius-md);
+  background: var(--strata-panel);
+  min-width: 0;
+}
+.gf-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--strata-border);
+}
+.gf-panel-title { display: flex; align-items: center; gap: 7px; margin: 0; font-size: var(--strata-text-sm); font-weight: 700; }
+.gf-panel-title svg { width: 13px; height: 13px; color: var(--strata-text-tertiary); }
+.gf-panel-note { color: var(--strata-text-tertiary); font-size: 10px; font-weight: 600; white-space: nowrap; }
+.gf-panel-body { padding: 12px 13px; }
+
+.gf-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.gf-kpi { padding: 12px 13px; }
+.gf-kpi-label { display: flex; align-items: center; justify-content: space-between; color: var(--strata-text-tertiary); font-size: 10px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; }
+.gf-kpi-value { margin-top: 6px; font-family: var(--strata-font-display); font-size: 26px; font-weight: 700; line-height: 1.05; }
+.gf-kpi-value small { margin-left: 3px; color: var(--strata-text-tertiary); font-family: var(--strata-font-ui); font-size: 12px; font-weight: 600; }
+.gf-kpi-delta { margin-top: 4px; font-size: 11px; font-weight: 700; color: var(--strata-healthy); }
+.gf-kpi-delta.is-warn { color: var(--strata-warning); }
+.gf-kpi-delta.is-muted { color: var(--strata-text-tertiary); }
+.gf-kpi-spark { display: block; width: 100%; height: 34px; margin-top: 8px; }
+
+.gf-grid { display: grid; gap: 12px; margin-top: 12px; }
+.gf-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gf-grid-3 { grid-template-columns: 1.15fr 1fr 1fr; }
+.gf-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.gf-chart text { fill: var(--strata-text-tertiary); font-family: var(--strata-font-ui); font-size: 9px; }
+.gf-chart .gf-gridline { stroke: var(--strata-grid); stroke-width: 1; }
+.gf-chart .gf-axis { stroke: var(--strata-border-strong); stroke-width: 1; }
+.gf-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 13px 0; }
+.gf-legend button { display: inline-flex; align-items: center; gap: 6px; color: var(--strata-text-secondary); font-size: 10px; font-weight: 700; }
+.gf-legend button.is-off { opacity: 0.36; }
+.gf-legend i { width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+
+.gf-bar-row { display: grid; grid-template-columns: 96px 1fr 52px; align-items: center; gap: 9px; padding: 5px 0; font-size: 11px; }
+.gf-bar-row span:first-child { color: var(--strata-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf-bar-row b { text-align: right; color: var(--strata-text); font-weight: 700; }
+.gf-bar-track { height: 8px; border-radius: 999px; background: var(--strata-hover); overflow: hidden; }
+.gf-bar-fill { height: 100%; border-radius: 999px; background: var(--strata-chart-5); }
+
+.gf-log-toolbar { display: flex; gap: 6px; padding: 0 0 9px; }
+.gf-log-filter { padding: 3px 8px; border: 1px solid var(--strata-border); border-radius: 999px; color: var(--strata-text-tertiary); font-size: 10px; font-weight: 700; }
+.gf-log-filter.is-active { border-color: var(--strata-overlay-border); background: var(--strata-overlay-soft); color: var(--strata-accent); }
+.gf-log-list { display: flex; flex-direction: column; gap: 2px; max-height: 214px; overflow: auto; font-family: var(--strata-font-mono); font-size: 10.5px; }
+.gf-log-row { display: grid; grid-template-columns: 62px 54px 1fr; gap: 8px; align-items: start; padding: 4px 6px; border-radius: 4px; }
+.gf-log-row:hover { background: var(--strata-hover); }
+.gf-log-time { color: var(--strata-text-tertiary); }
+.gf-log-level { font-weight: 700; text-transform: uppercase; font-size: 9.5px; }
+.gf-log-level.info { color: var(--strata-accent); }
+.gf-log-level.warn { color: var(--strata-warning); }
+.gf-log-level.error { color: var(--strata-critical); }
+.gf-log-msg { color: var(--strata-text-secondary); overflow-wrap: anywhere; }
+.gf-log-msg em { color: var(--strata-text); font-style: normal; }
+
+.gf-table-wrap { overflow-x: auto; }
+.gf-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.gf-table th, .gf-table td { padding: 7px 9px; border-bottom: 1px solid var(--strata-border); text-align: left; white-space: nowrap; }
+.gf-table th { color: var(--strata-text-tertiary); font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.gf-table td { color: var(--strata-text-secondary); }
+.gf-table tbody tr { cursor: pointer; }
+.gf-table tbody tr:hover td { background: var(--strata-hover); }
+.gf-table code { color: var(--strata-accent); font-family: var(--strata-font-mono); font-size: 10px; }
+.gf-status { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; }
+.gf-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.gf-status.ok { color: var(--strata-healthy); }
+.gf-status.warn { color: var(--strata-warning); }
+.gf-status.err { color: var(--strata-critical); }
+
+.gf-ds-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.gf-ds-table td { padding: 6px 4px; border-bottom: 1px solid var(--strata-border); color: var(--strata-text-secondary); }
+.gf-ds-table tr:last-child td { border-bottom: 0; }
+.gf-ds-table code { color: var(--strata-text); font-family: var(--strata-font-mono); font-size: 10px; }
+.gf-ds-table .gf-status { float: right; }
+
+/* ── Trace drawer ───────────────────────────────────────────────────── */
+.gf-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: flex-end;
+  background: var(--strata-scrim);
+  backdrop-filter: blur(3px);
+}
+.gf-drawer-backdrop[hidden] { display: none; }
+.gf-drawer {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100vw);
+  height: 100%;
+  border-left: 1px solid var(--strata-border);
+  background: var(--strata-panel);
+  box-shadow: var(--strata-shadow-lg);
+}
+.gf-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--strata-border); }
+.gf-drawer-head h2 { margin: 0; font-size: var(--strata-text-md); }
+.gf-drawer-body { flex: 1; overflow: auto; padding: 14px 16px; }
+.gf-drawer-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.gf-waterfall { display: flex; flex-direction: column; gap: 5px; }
+.gf-span { display: grid; grid-template-columns: 130px 1fr 54px; align-items: center; gap: 9px; font-size: 10.5px; }
+.gf-span-name { color: var(--strata-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf-span-track { position: relative; height: 14px; border-radius: 3px; background: var(--strata-hover); overflow: hidden; }
+.gf-span-bar { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--strata-chart-1); opacity: 0.9; }
+.gf-span:nth-child(3n) .gf-span-bar { background: var(--strata-chart-2); }
+.gf-span:nth-child(3n+1) .gf-span-bar { background: var(--strata-chart-3); }
+.gf-span-dur { text-align: right; color: var(--strata-text-tertiary); font-family: var(--strata-font-mono); font-size: 9.5px; }
+
+.gf-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 20px; color: var(--strata-text-tertiary); font-size: 10px; font-weight: 600; }
+.gf-footer span { display: inline-flex; align-items: center; gap: 6px; }
+.gf-footer i { width: 6px; height: 6px; border-radius: 50%; background: var(--strata-healthy); }
+
+/* ── Toasts ─────────────────────────────────────────────────────────── */
+.gf-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 120;
+  transform: translateX(-50%) translateY(14px);
+  padding: 9px 14px;
+  border: 1px solid var(--strata-border-strong);
+  border-radius: var(--strata-radius-md);
+  background: var(--strata-elevated);
+  color: var(--strata-text);
+  box-shadow: var(--strata-shadow-md);
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.gf-toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 1080px) {
+  .gf-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gf-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .gf-sidebar { display: none; }
+  .gf-topbar { flex-wrap: wrap; height: auto; padding: 8px 12px; }
+  .gf-search { order: 3; max-width: none; flex-basis: 100%; }
+  .gf-grid-2, .gf-grid-3 { grid-template-columns: 1fr; }
+  .gf-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gf-main { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<a class="gf-skip" href="#gf-main">Skip to dashboard</a>
+
+<header class="gf-topbar">
+  <div class="gf-brand" aria-label="Grafana, Strata organisation">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.7 20.3 7v10L12 21.3 3.7 17V7L12 2.7Z" stroke="#f46800" stroke-width="1.5"/>
+      <path d="m3.9 7.1 8.1 4.6 8.1-4.6M12 11.7v9.5" stroke="#f46800" stroke-width="1.5"/>
+    </svg>
+    <span>Grafana</span>
+    <span class="gf-divider" aria-hidden="true"></span>
+    <span class="gf-org">Strata</span>
+    <small>/ mockup</small>
+  </div>
+
+  <div class="gf-search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+    Search dashboards, folders, panels…
+  </div>
+
+  <div class="gf-top-actions">
+    <span class="gf-chip"><span class="gf-dot"></span>Doctor datasource</span>
+    <label class="gf-chip" title="Dashboard time range">
+      <select class="gf-select" id="gfRange" aria-label="Time range">
+        <option value="5m">Last 5 minutes</option>
+        <option value="30m" selected>Last 30 minutes</option>
+        <option value="1h">Last 1 hour</option>
+        <option value="6h">Last 6 hours</option>
+      </select>
+    </label>
+    <button class="gf-icon-btn" type="button" id="gfRefresh" title="Refresh" aria-label="Refresh dashboard">↻</button>
+    <label class="gf-chip" title="Theme">
+      <select class="gf-select" id="themeSelect" aria-label="Color theme">
+        <option value="system">System</option>
+        <option value="midnight">Midnight</option>
+        <option value="daylight">Daylight</option>
+        <option value="graphite">Graphite</option>
+        <option value="ocean">Ocean</option>
+        <option value="forest">Forest</option>
+      </select>
+    </label>
+    <span class="gf-avatar" title="admin@example.com">AD</span>
+  </div>
+</header>
+
+<div class="gf-shell">
+  <aside class="gf-sidebar" aria-label="Grafana navigation">
+    <div class="gf-side-head"><span>Dashboards</span><span>⌘K</span></div>
+    <div class="gf-side-list">
+      <button class="gf-side-item is-active" type="button" data-gf-dashboard="doctor">
+        <svg class="gf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m6 14V9m6 10V3m4 16v-7"/></svg>
+        Doctor · Golden Signals
+      </button>
+      <button class="gf-side-item" type="button" data-gf-dashboard="guardian">
+        <svg class="gf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/></svg>
+        Guardian · Deployments
+      </button>
+      <button class="gf-side-item" type="button" data-gf-dashboard="monofs">
+        <svg class="gf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        MonoFS · Workspace
+      </button>
+      <button class="gf-side-item" type="button" data-gf-dashboard="lbedge">
+        <svg class="gf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        LB Edge · Traffic
+      </button>
+      <button class="gf-side-item" type="button" data-gf-dashboard="k8s">
+        <svg class="gf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+        Kubernetes · Cluster
+      </button>
+    </div>
+
+    <div class="gf-side-sep" role="separator"></div>
+    <div class="gf-side-head"><span>Datasources</span><span>3</span></div>
+    <div class="gf-ds" data-gf-ds="prometheus"><span class="gf-dot"></span>Doctor · Prometheus<small>metrics</small></div>
+    <div class="gf-ds" data-gf-ds="loki"><span class="gf-dot"></span>Doctor · Loki<small>logs</small></div>
+    <div class="gf-ds" data-gf-ds="tempo"><span class="gf-dot"></span>Doctor · Tempo<small>traces</small></div>
+
+    <div class="gf-side-foot">
+      Every datasource is served by Doctor's compatible HTTP APIs. No Grafana plugin installation is required.
+    </div>
+  </aside>
+
+  <main class="gf-main" id="gf-main">
+    <nav class="gf-breadcrumb" aria-label="Breadcrumb">
+      Dashboards <span aria-hidden="true">/</span> <b>Strata</b> <span aria-hidden="true">/</span> <b>Doctor</b>
+    </nav>
+
+    <div class="gf-title-row">
+      <div>
+        <h1 class="gf-title">Doctor — Golden Signals</h1>
+        <p class="gf-sub">Request rate, errors, latency, logs, and traces from one OTLP backend. Guardian deployment context is joined into every panel.</p>
+        <div class="gf-tags">
+          <span class="gf-tag">strata</span>
+          <span class="gf-tag">doctor</span>
+          <span class="gf-tag">otel</span>
+          <span class="gf-tag">grafana-compatible</span>
+        </div>
+      </div>
+      <div class="gf-title-actions">
+        <a class="gf-btn" href="/demo/doctor/" target="_blank" rel="noopener">Open Doctor ↗</a>
+        <button class="gf-btn gf-btn-primary" type="button" id="gfAddPanel">Add panel</button>
+      </div>
+    </div>
+
+    <div class="gf-banner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+      <div><b>Grafana-style mockup.</b> Canned data. In the live stack, Doctor exposes Prometheus, Loki, and Tempo compatible APIs, so these stock panels query it as a datasource with no custom plugin. <a href="/demo/doctor/">See the real Doctor UI →</a></div>
+    </div>
+
+    <section class="gf-kpis" aria-label="Golden signals">
+      <article class="gf-panel gf-kpi">
+        <div class="gf-kpi-label"><span>Request rate</span><span>req/s</span></div>
+        <div class="gf-kpi-value" data-kpi="req">1.24k</div>
+        <div class="gf-kpi-delta" data-kpi-delta="req">▲ 12.4% vs previous</div>
+        <svg class="gf-kpi-spark" id="gfSparkReq" role="img" aria-label="Request rate sparkline"></svg>
+      </article>
+      <article class="gf-panel gf-kpi">
+        <div class="gf-kpi-label"><span>Error rate</span><span>%</span></div>
+        <div class="gf-kpi-value" data-kpi="err">0.21<small>%</small></div>
+        <div class="gf-kpi-delta" data-kpi-delta="err">▼ 0.04% vs previous</div>
+        <svg class="gf-kpi-spark" id="gfSparkErr" role="img" aria-label="Error rate sparkline"></svg>
+      </article>
+      <article class="gf-panel gf-kpi">
+        <div class="gf-kpi-label"><span>p95 latency</span><span>ms</span></div>
+        <div class="gf-kpi-value" data-kpi="lat">218<small>ms</small></div>
+        <div class="gf-kpi-delta is-warn" data-kpi-delta="lat">▲ 18 ms vs previous</div>
+        <svg class="gf-kpi-spark" id="gfSparkLat" role="img" aria-label="Latency sparkline"></svg>
+      </article>
+      <article class="gf-panel gf-kpi">
+        <div class="gf-kpi-label"><span>Span ingest</span><span>spans/s</span></div>
+        <div class="gf-kpi-value" data-kpi="spans">48.2k</div>
+        <div class="gf-kpi-delta is-muted" data-kpi-delta="spans">Tempo · 6 services</div>
+        <svg class="gf-kpi-spark" id="gfSparkSpans" role="img" aria-label="Span ingest sparkline"></svg>
+      </article>
+      <article class="gf-panel gf-kpi">
+        <div class="gf-kpi-label"><span>Log volume</span><span>MB/h</span></div>
+        <div class="gf-kpi-value" data-kpi="logs">312</div>
+        <div class="gf-kpi-delta is-muted" data-kpi-delta="logs">Loki · 4 streams</div>
+        <svg class="gf-kpi-spark" id="gfSparkLogs" role="img" aria-label="Log volume sparkline"></svg>
+      </article>
+    </section>
+
+    <section class="gf-grid gf-grid-2" aria-label="Metrics">
+      <article class="gf-panel">
+        <div class="gf-panel-head">
+          <h2 class="gf-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m6 14V9m6 10V3m4 16v-7"/></svg>
+            Request rate by service
+          </h2>
+          <span class="gf-panel-note">Prometheus · rate(5m)</span>
+        </div>
+        <div class="gf-legend" id="gfReqLegend"></div>
+        <div class="gf-panel-body"><svg class="gf-chart" id="gfReqChart" viewBox="0 0 760 220" role="img" aria-label="Request rate by service"></svg></div>
+      </article>
+
+      <article class="gf-panel">
+        <div class="gf-panel-head">
+          <h2 class="gf-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Latency p50 / p95 / p99
+          </h2>
+          <span class="gf-panel-note">Prometheus · histogram_quantile</span>
+        </div>
+        <div class="gf-legend" id="gfLatLegend"></div>
+        <div class="gf-panel-body"><svg class="gf-chart" id="gfLatChart" viewBox="0 0 760 220" role="img" aria-label="Latency percentiles"></svg></div>
+      </article>
+    </section>
+
+    <section class="gf-grid gf-grid-3" aria-label="Errors, logs, and datasource health">
+      <article class="gf-panel">
+        <div class="gf-panel-head">
+          <h2 class="gf-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 17.5v.5"/></svg>
+            Errors by service
+          </h2>
+          <span class="gf-panel-note">last 30m</span>
+        </div>
+        <div class="gf-panel-body" id="gfErrBars"></div>
+      </article>
+
+      <article class="gf-panel">
+        <div class="gf-panel-head">
+          <h2 class="gf-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14M5 10h14M5 14h9M5 18h5"/></svg>
+            Logs · Loki
+          </h2>
+          <span class="gf-panel-note">Doctor /loki</span>
+        </div>
+        <div class="gf-panel-body">
+          <div class="gf-log-toolbar" id="gfLogFilters">
+            <button class="gf-log-filter is-active" type="button" data-gf-level="all">All</button>
+            <button class="gf-log-filter" type="button" data-gf-level="info">Info</button>
+            <button class="gf-log-filter" type="button" data-gf-level="warn">Warn</button>
+            <button class="gf-log-filter" type="button" data-gf-level="error">Error</button>
+          </div>
+          <div class="gf-log-list" id="gfLogList"></div>
+        </div>
+      </article>
+
+      <article class="gf-panel">
+        <div class="gf-panel-head">
+          <h2 class="gf-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+            Datasource health
+          </h2>
+          <span class="gf-panel-note">Grafana → Doctor</span>
+        </div>
+        <div class="gf-panel-body">
+          <table class="gf-ds-table">
+            <tbody>
+              <tr><td><code>/prometheus</code> metrics<small> · 18.4 ms</small></td><td><span class="gf-status ok">200</span></td></tr>
+              <tr><td><code>/loki</code> logs<small> · 22.1 ms</small></td><td><span class="gf-status ok">200</span></td></tr>
+              <tr><td><code>/tempo</code> traces<small> · 19.7 ms</small></td><td><span class="gf-status ok">200</span></td></tr>
+              <tr><td><code>/api/guardian</code> context<small> · 8.2 ms</small></td><td><span class="gf-status ok">200</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="gf-grid gf-grid-2" aria-label="Traces and deployment context">
+      <article class="gf-panel">
+        <div class="gf-panel-head">
+          <h2 class="gf-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h10M4 12h16M4 18h7"/></svg>
+            Recent traces · Tempo
+          </h2>
+          <span class="gf-panel-note">click a row for the span waterfall</span>
+        </div>
+        <div class="gf-panel-body gf-table-wrap">
+          <table class="gf-table">
+            <thead><tr><th>Trace ID</th><th>Root service</th><th>Duration</th><th>Spans</th><th>Status</th></tr></thead>
+            <tbody id="gfTraceRows"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="gf-panel">
+        <div class="gf-panel-head">
+          <h2 class="gf-panel-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/></svg>
+            Guardian deployment context
+          </h2>
+          <span class="gf-panel-note">annotations</span>
+        </div>
+        <div class="gf-panel-body gf-table-wrap">
+          <table class="gf-table">
+            <thead><tr><th>Partition</th><th>Asset</th><th>Rollout</th><th>Version</th></tr></thead>
+            <tbody>
+              <tr><td>agent</td><td>lagent-backend</td><td><span class="gf-status ok">healthy</span></td><td><code>20261206-1433</code></td></tr>
+              <tr><td>doctor</td><td>doctor-query</td><td><span class="gf-status ok">healthy</span></td><td><code>20261206-1348</code></td></tr>
+              <tr><td>monofs</td><td>router-a</td><td><span class="gf-status ok">healthy</span></td><td><code>20261206-1421</code></td></tr>
+              <tr><td>fcm-bridge</td><td>fcm-bridge</td><td><span class="gf-status warn">syncing</span></td><td><code>20261206-1539</code></td></tr>
+              <tr><td>lb-edge</td><td>haproxy</td><td><span class="gf-status ok">healthy</span></td><td><code>20261206-1538</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <footer class="gf-footer">
+      <span><i></i><b id="gfUpdated">updated just now</b> · auto-refresh 30s</span>
+      <span>Data source: <b>Doctor</b> · Prometheus + Loki + Tempo · mockup build 6 Dec 2026</span>
+    </footer>
+  </main>
+</div>
+
+<div class="gf-drawer-backdrop" id="gfDrawer" hidden>
+  <aside class="gf-drawer" role="dialog" aria-modal="true" aria-labelledby="gfDrawerTitle">
+    <div class="gf-drawer-head">
+      <h2 id="gfDrawerTitle">Trace detail</h2>
+      <button class="gf-icon-btn" type="button" id="gfDrawerClose" aria-label="Close trace detail">✕</button>
+    </div>
+    <div class="gf-drawer-body">
+      <div class="gf-drawer-meta" id="gfDrawerMeta"></div>
+      <div class="gf-waterfall" id="gfWaterfall"></div>
+    </div>
+  </aside>
+</div>
+
+<script src="/demo/assets/demo-shell.js"></script>
+<script src="/demo/grafana/grafana.js" defer></script>
+</body>
+</html>
