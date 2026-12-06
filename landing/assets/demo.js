@@ -24,15 +24,44 @@
 
   const EXACT = new Set(["doctor", "guardian", "lb-edge", "agent"]);
 
+  function currentThemePreference() {
+    if (window.StrataTheme) return window.StrataTheme.read();
+    return (
+      document.documentElement.dataset.themePreference ||
+      document.documentElement.dataset.theme ||
+      "system"
+    );
+  }
+
   function postTheme(frame) {
     if (!frame || !frame.contentWindow) return;
-    const theme = document.documentElement.dataset.theme || "midnight";
-    frame.contentWindow.postMessage({ type: "strata-demo-theme", theme }, location.origin);
+    frame.contentWindow.postMessage(
+      { type: "strata-demo-theme", theme: currentThemePreference() },
+      location.origin
+    );
   }
 
   function syncThemes() {
     frames.forEach(postTheme);
   }
+
+  // A product UI inside an iframe (Doctor, Guardian, Agent, LB-Edge) emits
+  // `strata:themechange` when its own theme picker changes. Adopt that choice
+  // for the whole demo instead of letting the next load reset it.
+  window.addEventListener("message", (event) => {
+    if (event.origin !== location.origin) return;
+    const data = event.data;
+    if (!data || data.type !== "strata-theme-change") return;
+    const theme = data.theme;
+    if (window.StrataTheme) {
+      window.StrataTheme.apply(theme, true);
+    } else {
+      if (!theme) return;
+      document.documentElement.dataset.theme = theme === "system" ? "midnight" : theme;
+      document.documentElement.dataset.themePreference = theme;
+    }
+    syncThemes();
+  });
 
   function activate(id, options = {}) {
     const { updateHash = true, focus = false } = options;

@@ -1,6 +1,7 @@
 (function () {
   var THEME_KEY = "strata.theme";
   var LEGACY_THEME_KEY = "lb.theme";
+  var LANDING_THEME_KEY = "strata-theme";
   var THEMES = ["system", "midnight", "daylight", "graphite", "ocean", "forest"];
 
   function isTheme(value) {
@@ -22,6 +23,8 @@
       if (isTheme(stored)) return stored;
       var legacy = localStorage.getItem(LEGACY_THEME_KEY);
       if (isTheme(legacy) && legacy !== "system") return legacy;
+      var landing = localStorage.getItem(LANDING_THEME_KEY);
+      if (isTheme(landing) && landing !== "system") return landing;
     } catch (e) { /* localStorage unavailable */ }
     return "system";
   }

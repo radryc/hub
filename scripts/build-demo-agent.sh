@@ -56,7 +56,7 @@ html = re.sub(
 )
 
 inject = (
-    '    <script src="/demo/assets/demo-shell.js?v=2026-12-04b"></script>\n'
+    '    <script src="/demo/assets/demo-shell.js?v=2026-12-06a"></script>\n'
     '    <script src="/demo/mock/agent-mock.js?v=2026-12-04b"></script>\n'
 )
 marker = '    <script type="module" crossorigin src="/demo/agent/assets/'

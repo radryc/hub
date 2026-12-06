@@ -56,7 +56,7 @@ if 'name="robots"' not in html:
         '<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <meta name="robots" content="noindex, nofollow">',
     )
 inject = (
-    '    <script src="/demo/assets/demo-shell.js?v=2026-12-03h"></script>\n'
+    '    <script src="/demo/assets/demo-shell.js?v=2026-12-06a"></script>\n'
     '    <script src="/demo/mock/doctor-mock.js?v=2026-12-03h"></script>\n'
 )
 if "/demo/mock/doctor-mock.js" not in html:
@@ -80,7 +80,7 @@ if 'name="robots"' not in html:
         '<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <meta name="robots" content="noindex, nofollow">',
     )
 inject = (
-    '  <script src="/demo/assets/demo-shell.js?v=2026-12-03h"></script>\n'
+    '  <script src="/demo/assets/demo-shell.js?v=2026-12-06a"></script>\n'
     '  <script src="/demo/mock/guardian-mock.js?v=2026-12-03h"></script>\n'
 )
 if "/demo/mock/guardian-mock.js" not in html:

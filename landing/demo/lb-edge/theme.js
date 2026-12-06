@@ -2,7 +2,10 @@
   try {
     var THEME_KEY = "strata.theme";
     var LEGACY_THEME_KEY = "lb.theme";
-    var theme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
+    var LANDING_THEME_KEY = "strata-theme";
+    var theme = localStorage.getItem(THEME_KEY) ||
+      localStorage.getItem(LEGACY_THEME_KEY) ||
+      localStorage.getItem(LANDING_THEME_KEY);
     if (!theme) theme = "system";
     var resolved = theme;
     if (theme === "system") {

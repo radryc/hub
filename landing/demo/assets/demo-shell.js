@@ -4,8 +4,13 @@
 
   window.STRATA_AGENT_URL = "/demo/agent-embed";
 
+  const THEME_KEY = "strata.theme";
+  const LEGACY_THEME_KEY = "strata-theme";
+  const THEMES = ["system", "midnight", "daylight", "graphite", "ocean", "forest"];
+  const isTheme = (value) => THEMES.indexOf(value) !== -1;
+
   const resolveTheme = (preference) => {
-    if (preference && preference !== "system") return preference;
+    if (preference && preference !== "system") return isTheme(preference) ? preference : "midnight";
     try {
       return window.matchMedia("(prefers-color-scheme: light)").matches ? "daylight" : "midnight";
     } catch {
@@ -13,16 +18,59 @@
     }
   };
 
-  let preference = "system";
-  try {
-    preference =
-      localStorage.getItem("strata.theme") ||
-      localStorage.getItem("strata-theme") ||
-      "system";
-  } catch {
-    /* storage can be unavailable */
-  }
-  document.documentElement.setAttribute("data-theme", resolveTheme(preference));
+  const readTheme = () => {
+    try {
+      const stored = localStorage.getItem(THEME_KEY);
+      if (isTheme(stored)) return stored;
+      const legacy = localStorage.getItem(LEGACY_THEME_KEY);
+      if (legacy === "midnight" || legacy === "daylight") {
+        try { localStorage.setItem(THEME_KEY, legacy); } catch { /* storage unavailable */ }
+        return legacy;
+      }
+    } catch {
+      /* storage can be unavailable */
+    }
+    return "system";
+  };
+
+  const applyTheme = (preference, options) => {
+    const next = isTheme(preference) ? preference : "system";
+    document.documentElement.setAttribute("data-theme", resolveTheme(next));
+    document.documentElement.dataset.themePreference = next;
+    if (options && options.persist) {
+      try { localStorage.setItem(THEME_KEY, next); } catch { /* storage unavailable */ }
+    }
+    // Non-React product surfaces (Guardian, LB-Edge) keep their picker as a
+    // plain select. Keep it aligned when the demo shell drives the theme.
+    const select = document.getElementById("themeSelect");
+    if (select && select.value !== next) select.value = next;
+    return next;
+  };
+
+  let currentPreference = applyTheme(readTheme(), { persist: false });
+
+  const notifyParent = (preference) => {
+    if (window.parent === window) return;
+    try {
+      window.parent.postMessage(
+        { type: "strata-theme-change", theme: preference },
+        location.origin
+      );
+    } catch {
+      /* parent unavailable */
+    }
+  };
+
+  // The embedded product UI's own picker persists and emits this event. Adopt
+  // the preference and forward it so the demo shell (and its other iframes)
+  // follow instead of resetting on the next load.
+  window.addEventListener("strata:themechange", (event) => {
+    const detail = event && event.detail;
+    if (detail && detail.source === "demo-shell") return;
+    const next = detail && isTheme(detail.preference) ? detail.preference : readTheme();
+    currentPreference = applyTheme(next, { persist: false });
+    notifyParent(currentPreference);
+  });
 
   const toast = (message) => {
     const node = document.createElement("div");
@@ -151,9 +199,23 @@
   );
 
   window.addEventListener("message", (event) => {
-    if (event.source !== window.parent) return;
+    if (event.source !== window.parent || event.origin !== location.origin) return;
     const data = event.data;
-    if (!data || data.type !== "strata-demo-theme") return;
-    document.documentElement.setAttribute("data-theme", resolveTheme(data.theme));
+    if (!data || data.type !== "strata-demo-theme" || !isTheme(data.theme)) return;
+    if (data.theme === currentPreference) return;
+
+    currentPreference = applyTheme(data.theme, { persist: true });
+    // Let a mounted product theme picker update its selected option. The
+    // `source` marker prevents this synthetic event from being sent back to
+    // the parent as a user-driven change.
+    window.dispatchEvent(
+      new CustomEvent("strata:themechange", {
+        detail: {
+          preference: currentPreference,
+          resolved: resolveTheme(currentPreference),
+          source: "demo-shell",
+        },
+      })
+    );
   });
 })();

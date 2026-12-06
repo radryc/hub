@@ -14,25 +14,65 @@
 
   /* Theme */
   const themeToggle = $('#themeToggle');
-  const themeKey = 'strata-theme';
+  const themeStore = window.StrataTheme;
 
-  const applyTheme = (theme) => {
-    document.documentElement.dataset.theme = theme;
+  const syncThemeToggle = () => {
     if (!themeToggle) return;
-    const light = theme === 'daylight';
+    const resolved = document.documentElement.dataset.theme || 'midnight';
+    const light = resolved === 'daylight';
     themeToggle.setAttribute('aria-pressed', String(light));
     themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
   };
 
   if (themeToggle) {
-    applyTheme(document.documentElement.dataset.theme || 'midnight');
-    themeToggle.addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'daylight' ? 'midnight' : 'daylight';
-      applyTheme(next);
+    const DARK_THEME_KEY = 'strata.theme.dark';
+    const fallbackDark = 'midnight';
+
+    const readDarkTheme = () => {
       try {
-        localStorage.setItem(themeKey, next);
+        const stored = localStorage.getItem(DARK_THEME_KEY);
+        if (themeStore && themeStore.isTheme(stored) && stored !== 'daylight' && stored !== 'system') {
+          return stored;
+        }
+        if (stored === 'midnight' || stored === 'graphite' || stored === 'ocean' || stored === 'forest') {
+          return stored;
+        }
       } catch {
-        /* storage can be unavailable; the page still switches for this visit */
+        /* storage unavailable */
+      }
+      return fallbackDark;
+    };
+
+    const apply = (next) => {
+      if (themeStore) {
+        themeStore.apply(next, true);
+        return;
+      }
+      document.documentElement.dataset.theme = next;
+      document.documentElement.dataset.themePreference = next;
+      try { localStorage.setItem('strata.theme', next); } catch { /* storage unavailable */ }
+    };
+
+    syncThemeToggle();
+    themeToggle.addEventListener('click', () => {
+      const resolved = document.documentElement.dataset.theme || fallbackDark;
+      if (resolved === 'daylight') {
+        apply(readDarkTheme());
+      } else {
+        try { localStorage.setItem(DARK_THEME_KEY, resolved); } catch { /* storage unavailable */ }
+        apply('daylight');
+      }
+      syncThemeToggle();
+    });
+    window.addEventListener('strata:themechange', syncThemeToggle);
+    window.addEventListener('storage', (event) => {
+      if (
+        !event.key ||
+        event.key === 'strata.theme' ||
+        event.key === 'strata-theme' ||
+        event.key === DARK_THEME_KEY
+      ) {
+        syncThemeToggle();
       }
     });
   }
