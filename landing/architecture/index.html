@@ -24,8 +24,8 @@
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/theme.js?v=2026-12-06a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-11-29e">
+<script src="/assets/theme.js?v=2026-12-06e"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2026-12-06e">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -165,31 +165,38 @@
           <text x="34" y="38" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">TRUST BOUNDARY · TLSX SPIFFE MTLS (STRATA_TLS_*) + COMPILED ACCESS POLICY (PARTITIONS · LOGS · TRACES · SQL · MONOFS)</text>
 
           <!-- Developer / Client -->
-          <rect x="34" y="68" width="198" height="106" rx="12" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <rect x="34" y="68" width="198" height="106" rx="10" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
           <text x="48" y="92" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">AUTHORING</text>
           <text x="48" y="116" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600">Dev / CI / CLI</text>
           <text x="48" y="138" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">monofs-client (FUSE / headless)</text>
-          <text x="48" y="156" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">guardianctl · forge · NutsDB</text>
+          <text x="48" y="156" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">guardianctl · NutsDB overlay</text>
+
+          <!-- Upstream GitHub / GitLab Forges -->
+          <rect x="254" y="68" width="220" height="106" rx="10" fill="var(--panel)" stroke="var(--green)" stroke-opacity="0.6" stroke-width="1.4"/>
+          <text x="268" y="92" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">UPSTREAM GIT FORGES</text>
+          <text x="268" y="116" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600">GitHub &amp; GitLab</text>
+          <text x="268" y="138" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">--git-sync branch watch &amp; ingest</text>
+          <text x="268" y="156" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">PR / MR push · CODEOWNERS</text>
 
           <!-- MonoFS Plane -->
-          <rect x="34" y="214" width="440" height="236" rx="14" fill="var(--panel)" stroke="var(--green)" stroke-opacity="0.55" stroke-width="1.5"/>
+          <rect x="34" y="214" width="440" height="236" rx="12" fill="var(--panel)" stroke="var(--green)" stroke-opacity="0.55" stroke-width="1.5"/>
           <text x="52" y="240" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">05 · MONOFS STORAGE &amp; SOURCE FABRIC</text>
 
-          <rect x="52" y="258" width="192" height="72" rx="9" fill="var(--bg)" stroke="var(--line-strong)"/>
+          <rect x="52" y="258" width="192" height="72" rx="8" fill="var(--bg)" stroke="var(--line-strong)"/>
           <text x="64" y="280" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">monofs-router :9090</text>
-          <text x="64" y="298" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Control · UI :8080 · SQL</text>
+          <text x="64" y="298" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Control · :8080 · --git-sync</text>
           <text x="64" y="314" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">guardian/ &amp; guardian-system/</text>
 
-          <rect x="262" y="258" width="194" height="72" rx="9" fill="var(--bg)" stroke="var(--line-strong)"/>
+          <rect x="262" y="258" width="194" height="72" rx="8" fill="var(--bg)" stroke="var(--line-strong)"/>
           <text x="274" y="280" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">monofs-server :9000</text>
           <text x="274" y="298" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">HRW shards · Pebble DB</text>
           <text x="274" y="314" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Parquet + Bluge logengine</text>
 
-          <rect x="52" y="346" width="192" height="86" rx="9" fill="var(--bg)" stroke="var(--line-strong)"/>
+          <rect x="52" y="346" width="192" height="86" rx="8" fill="var(--bg)" stroke="var(--line-strong)"/>
           <text x="64" y="368" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">monofs-fetcher :9200</text>
           <text x="64" y="386" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Packager ChaCha20 archives</text>
           <text x="64" y="402" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">O(1) S3 / GCS / MinIO reads</text>
-          <text x="64" y="418" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Git sync &amp; PR rollback</text>
+          <text x="64" y="418" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">GitHub/GitLab fetch &amp; PR/MR</text>
 
           <rect x="262" y="346" width="194" height="86" rx="9" fill="var(--bg)" stroke="var(--line-strong)"/>
           <text x="274" y="368" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Fabric Services</text>
@@ -251,12 +258,18 @@
 
           <!-- Arrows -->
           <!-- Dev -> MonoFS router/server -->
-          <path d="M 130 174 L 130 212" stroke="var(--green)" stroke-width="1.5" fill="none" marker-end="url(#arr-green)"/>
-          <text x="140" y="198" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">direct HRW read (:9000)</text>
+          <path d="M 96 174 L 96 212" stroke="var(--green)" stroke-width="1.5" fill="none" marker-end="url(#arr-green)"/>
+          <text x="104" y="198" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">HRW read (:9000)</text>
+
+          <!-- GitHub & GitLab <-> MonoFS -->
+          <path d="M 326 174 L 326 212" stroke="var(--green)" stroke-width="1.5" fill="none" marker-end="url(#arr-green)"/>
+          <path d="M 396 214 L 396 176" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-green)"/>
+          <text x="262" y="198" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9">sync ↓</text>
+          <text x="404" y="198" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9">↑ PR / MR</text>
 
           <!-- Dev -> Guardian -->
-          <path d="M 232 118 L 520 118" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#arr-accent)"/>
-          <text x="295" y="110" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">push bundles (CAS)</text>
+          <path d="M 210 174 L 210 192 L 520 192" stroke="var(--accent)" stroke-width="1.4" fill="none" marker-end="url(#arr-accent)"/>
+          <text x="412" y="186" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9">push bundles (CAS)</text>
 
           <!-- Guardian <-> MonoFS -->
           <path d="M 522 210 L 474 260" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#arr-accent)" marker-start="url(#arr-accent)"/>
@@ -281,7 +294,7 @@
           <path d="M 798 424 L 840 478" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-amber)"/>
         </svg>
         <figcaption class="arch-caption">
-          <span>Every plane shares MonoFS namespaces and tlsx SPIFFE identities; Guardian pushers hold no open deployment server port.</span>
+          <span>MonoFS syncs upstream GitHub &amp; GitLab repositories and pushes grouped PRs/MRs; Guardian pushers hold no open inbound deployment port.</span>
           <span>Source: strata/docs · monofs/docs · guardian/docs · doctor/docs · prefetcher/README</span>
         </figcaption>
       </figure>
@@ -398,6 +411,12 @@
               <td><code>monofs-fetcher</code> / S3 / GCS</td>
               <td>Packager WORM archives (<code>ChaCha20-Poly1305</code> + <code>zstd</code>)</td>
               <td>Content-addressed, immutable, O(1) 2-request HTTP byte-range reads</td>
+            </tr>
+            <tr>
+              <td><strong>Upstream Git repos &amp; reviews</strong></td>
+              <td>GitHub &amp; GitLab ↔ <code>monofs-fetcher</code> / <code>router</code></td>
+              <td><code>--git-sync</code> mirror + forge PR/MR bridge</td>
+              <td>Auto-ingests upstream commits + <code>OWNERS</code>/<code>CODEOWNERS</code>; <code>monofs-session push</code> opens per-repo GitHub PRs / GitLab MRs and reverts cleanly on partial multi-repo failure</td>
             </tr>
             <tr>
               <td><strong>Uncommitted IDE / Steve edits</strong></td>
@@ -664,6 +683,6 @@
   </div>
 </footer>
 
-<script src="/assets/app.js?v=2026-12-06a" defer></script>
+<script src="/assets/app.js?v=2026-12-06e" defer></script>
 </body>
 </html>

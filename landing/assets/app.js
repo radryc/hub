@@ -12,38 +12,19 @@
   const year = $('#year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* Theme */
+  /* 5-Theme Picker (Midnight, Graphite, Ocean, Forest, Daylight) */
   const themeToggle = $('#themeToggle');
   const themeStore = window.StrataTheme;
-
-  const syncThemeToggle = () => {
-    if (!themeToggle) return;
-    const resolved = document.documentElement.dataset.theme || 'midnight';
-    const light = resolved === 'daylight';
-    themeToggle.setAttribute('aria-pressed', String(light));
-    themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-  };
+  const THEME_META = [
+    { id: 'midnight', label: 'Midnight', bg: '#060a14', fg: '#00ade4' },
+    { id: 'graphite', label: 'Graphite', bg: '#0a0b0d', fg: '#f59e0b' },
+    { id: 'ocean', label: 'Ocean', bg: '#031019', fg: '#22d3ee' },
+    { id: 'forest', label: 'Forest', bg: '#07120c', fg: '#34d399' },
+    { id: 'daylight', label: 'Daylight', bg: '#edf1f7', fg: '#0284c7' },
+  ];
 
   if (themeToggle) {
-    const DARK_THEME_KEY = 'strata.theme.dark';
-    const fallbackDark = 'midnight';
-
-    const readDarkTheme = () => {
-      try {
-        const stored = localStorage.getItem(DARK_THEME_KEY);
-        if (themeStore && themeStore.isTheme(stored) && stored !== 'daylight' && stored !== 'system') {
-          return stored;
-        }
-        if (stored === 'midnight' || stored === 'graphite' || stored === 'ocean' || stored === 'forest') {
-          return stored;
-        }
-      } catch {
-        /* storage unavailable */
-      }
-      return fallbackDark;
-    };
-
-    const apply = (next) => {
+    const applyTheme = (next) => {
       if (themeStore) {
         themeStore.apply(next, true);
         return;
@@ -53,26 +34,105 @@
       try { localStorage.setItem('strata.theme', next); } catch { /* storage unavailable */ }
     };
 
-    syncThemeToggle();
-    themeToggle.addEventListener('click', () => {
-      const resolved = document.documentElement.dataset.theme || fallbackDark;
-      if (resolved === 'daylight') {
-        apply(readDarkTheme());
-      } else {
-        try { localStorage.setItem(DARK_THEME_KEY, resolved); } catch { /* storage unavailable */ }
-        apply('daylight');
-      }
-      syncThemeToggle();
+    const picker = document.createElement('div');
+    picker.className = 'theme-picker';
+    themeToggle.parentNode.insertBefore(picker, themeToggle);
+    picker.appendChild(themeToggle);
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'theme-current-label';
+    const dotSpan = document.createElement('span');
+    dotSpan.className = 'theme-swatch-dot';
+    dotSpan.setAttribute('aria-hidden', 'true');
+    const caretSpan = document.createElement('span');
+    caretSpan.className = 'theme-caret';
+    caretSpan.setAttribute('aria-hidden', 'true');
+    caretSpan.textContent = '▾';
+
+    themeToggle.innerHTML = '';
+    themeToggle.append(dotSpan, labelSpan, caretSpan);
+    themeToggle.setAttribute('aria-haspopup', 'menu');
+    themeToggle.setAttribute('aria-expanded', 'false');
+    themeToggle.removeAttribute('aria-pressed');
+
+    const menu = document.createElement('div');
+    menu.className = 'theme-menu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', 'Color theme');
+    menu.hidden = true;
+
+    THEME_META.forEach((t) => {
+      const opt = document.createElement('button');
+      opt.type = 'button';
+      opt.className = 'theme-opt';
+      opt.setAttribute('role', 'menuitemradio');
+      opt.dataset.themeChoice = t.id;
+      opt.style.setProperty('--sw-bg', t.bg);
+      opt.style.setProperty('--sw-fg', t.fg);
+
+      const chip = document.createElement('span');
+      chip.className = 'theme-opt-chip';
+      chip.setAttribute('aria-hidden', 'true');
+      chip.appendChild(document.createElement('i'));
+
+      const name = document.createElement('span');
+      name.textContent = t.label;
+
+      const check = document.createElement('span');
+      check.className = 'theme-opt-check';
+      check.setAttribute('aria-hidden', 'true');
+      check.textContent = '✓';
+
+      opt.append(chip, name, check);
+      opt.addEventListener('click', () => {
+        applyTheme(t.id);
+        syncThemeUI();
+        closeThemeMenu();
+      });
+      menu.appendChild(opt);
     });
-    window.addEventListener('strata:themechange', syncThemeToggle);
+
+    picker.appendChild(menu);
+
+    const syncThemeUI = () => {
+      const resolved = document.documentElement.dataset.theme || 'midnight';
+      const meta = THEME_META.find((t) => t.id === resolved) || THEME_META[0];
+      labelSpan.textContent = meta.label;
+      themeToggle.setAttribute('aria-label', `Theme: ${meta.label}. Choose color theme`);
+      $$('.theme-opt', menu).forEach((btn) => {
+        const active = btn.dataset.themeChoice === meta.id;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-checked', String(active));
+      });
+    };
+
+    const closeThemeMenu = () => {
+      menu.hidden = true;
+      themeToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    themeToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      themeToggle.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menu.hidden && !picker.contains(e.target)) closeThemeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        closeThemeMenu();
+        themeToggle.focus();
+      }
+    });
+
+    syncThemeUI();
+    window.addEventListener('strata:themechange', syncThemeUI);
     window.addEventListener('storage', (event) => {
-      if (
-        !event.key ||
-        event.key === 'strata.theme' ||
-        event.key === 'strata-theme' ||
-        event.key === DARK_THEME_KEY
-      ) {
-        syncThemeToggle();
+      if (!event.key || event.key === 'strata.theme' || event.key === 'strata-theme') {
+        syncThemeUI();
       }
     });
   }
@@ -165,6 +225,53 @@
       { rootMargin: '-28% 0px -60% 0px' }
     );
     sections.forEach((section) => activeObserver.observe(section));
+  }
+
+  /* Console screenshot showcase tabs */
+  const screenTabs = $$('[data-screen]');
+  const screenPanes = $$('[data-screen-pane]');
+  const showcaseLaunch = $('#showcaseLaunch');
+  const DEMO_HASH = {
+    doctor: '/demo/#doctor',
+    guardian: '/demo/#guardian',
+    lbedge: '/demo/#lb-edge',
+    grafana: '/demo/#grafana',
+  };
+
+  if (screenTabs.length && screenPanes.length) {
+    const activateScreen = (name, focus = false) => {
+      const tab = screenTabs.find((t) => t.dataset.screen === name);
+      const pane = screenPanes.find((p) => p.dataset.screenPane === name);
+      if (!tab || !pane) return;
+
+      screenTabs.forEach((t) => {
+        const selected = t === tab;
+        t.classList.toggle('is-active', selected);
+        t.setAttribute('aria-selected', String(selected));
+      });
+      screenPanes.forEach((p) => {
+        const selected = p === pane;
+        p.classList.toggle('is-active', selected);
+        p.hidden = !selected;
+      });
+      if (showcaseLaunch && DEMO_HASH[name]) {
+        showcaseLaunch.setAttribute('href', DEMO_HASH[name]);
+      }
+      if (focus) tab.focus();
+    };
+
+    screenTabs.forEach((tab) => {
+      tab.addEventListener('click', () => activateScreen(tab.dataset.screen));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const idx = screenTabs.indexOf(tab);
+        const next = e.key === 'ArrowRight'
+          ? (idx + 1) % screenTabs.length
+          : (idx - 1 + screenTabs.length) % screenTabs.length;
+        activateScreen(screenTabs[next].dataset.screen, true);
+      });
+    });
   }
 
   /* Flow tabs */
@@ -316,7 +423,22 @@
     });
   }
 
-  /* Generic [data-copy] buttons on standalone snippets */
+  /* Generic [data-copy] and [data-copy-raw] buttons on standalone snippets */
+  $$('[data-copy-raw]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const raw = btn.dataset.copyRaw || '';
+      if (!raw) return;
+      const orig = btn.textContent;
+      await copyText(raw);
+      btn.textContent = 'Copied';
+      btn.classList.add('is-copied');
+      window.setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('is-copied');
+      }, 1800);
+    });
+  });
+
   $$('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const card = btn.closest('.snippet-card, .quickstart-panel, .code-panel') || btn.parentElement;
@@ -363,67 +485,8 @@
     });
   });
 
-  /* Pointer spotlight (desktop, fine pointers only) */
-  const glow = $('#cursorGlow');
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
-  if (glow && finePointer && !reduceMotion) {
-    let raf = 0;
-    let mx = 0;
-    let my = 0;
-    window.addEventListener('pointermove', (event) => {
-      mx = event.clientX;
-      my = event.clientY;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        glow.style.setProperty('--mx', `${mx}px`);
-        glow.style.setProperty('--my', `${my}px`);
-        raf = 0;
-      });
-      glow.classList.add('is-on');
-    }, { passive: true });
-  }
-
-  /* 3D strata tilt */
-  const core = $('#core');
-  const stage = $('#coreStage');
-  if (core && stage && finePointer && !reduceMotion) {
-    stage.addEventListener('pointermove', (event) => {
-      const rect = stage.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      core.style.setProperty('--ry', `${-15 + x * 14}deg`);
-      core.style.setProperty('--rx', `${9 - y * 10}deg`);
-      core.style.setProperty('--rz', `${-1.6 + x * 2}deg`);
-    });
-    stage.addEventListener('pointerleave', () => {
-      core.style.setProperty('--ry', '-15deg');
-      core.style.setProperty('--rx', '9deg');
-      core.style.setProperty('--rz', '-1.6deg');
-    });
-  }
-
-  /* Magnetic primary buttons (subtle) */
-  if (finePointer && !reduceMotion) {
-    $$('.btn-primary').forEach((button) => {
-      button.addEventListener('pointermove', (event) => {
-        const rect = button.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        button.style.transform = `translate(${x * 4}px, ${y * 3 - 2}px)`;
-      });
-      button.addEventListener('pointerleave', () => {
-        button.style.transform = '';
-      });
-    });
-  }
-
-  /* Pause ticker when the tab is hidden */
-  const ticker = $('.ticker-track');
-  if (ticker) {
-    document.addEventListener('visibilitychange', () => {
-      ticker.style.animationPlayState = document.hidden ? 'paused' : 'running';
-    });
-  }
+  /* Deliberately omit pointer spotlights, 3D card tilt, and magnetic button shifts
+     so controls stay crisp and predictable. */
 
   /* Contact form: POST /api/contact (Pages Function -> stratasre-contact Worker),
      fall back to the visitor's mail client when the endpoint is unavailable
