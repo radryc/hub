@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T03:28:50Z",
-  "commit": "2132a8d225c0",
+  "generated_at": "2026-12-06T03:30:10Z",
+  "commit": "0c86449c589f",
   "source": "github-actions/nightly",
   "policy": {
     "tier_a_target": 90,
@@ -12,7 +12,7 @@
   "totals": {
     "tier_a": {
       "statements": 72298,
-      "covered": 67238,
+      "covered": 67243,
       "pct": 93.0
     },
     "tier_b": {
@@ -22,12 +22,12 @@
     },
     "logic": {
       "statements": 95551,
-      "covered": 82073,
+      "covered": 82078,
       "pct": 85.9
     },
     "raw": {
       "statements": 150689,
-      "covered": 100911,
+      "covered": 100915,
       "pct": 67.0
     },
     "tests": {
@@ -84,9 +84,9 @@
           "package": "github.com/radryc/monofs/internal/router/pipeline",
           "tier": "A",
           "statements": 1049,
-          "covered": 981,
-          "pct": 93.5,
-          "missed": 68,
+          "covered": 982,
+          "pct": 93.6,
+          "missed": 67,
           "status": "pass"
         },
         {
@@ -443,7 +443,7 @@
       ],
       "tier_a": {
         "statements": 15918,
-        "covered": 14529,
+        "covered": 14530,
         "pct": 91.3
       },
       "tier_b": {
@@ -453,7 +453,7 @@
       },
       "logic": {
         "statements": 22717,
-        "covered": 18021,
+        "covered": 18022,
         "pct": 79.3
       },
       "raw": {
@@ -483,9 +483,9 @@
           "package": "github.com/radryc/guardian/internal/pusher/probes",
           "tier": "A",
           "statements": 1679,
-          "covered": 1579,
-          "pct": 94.0,
-          "missed": 100,
+          "covered": 1581,
+          "pct": 94.2,
+          "missed": 98,
           "status": "pass"
         },
         {
@@ -1238,8 +1238,8 @@
       ],
       "tier_a": {
         "statements": 7426,
-        "covered": 7080,
-        "pct": 95.3
+        "covered": 7082,
+        "pct": 95.4
       },
       "tier_b": {
         "statements": 13049,
@@ -1248,12 +1248,12 @@
       },
       "logic": {
         "statements": 20475,
-        "covered": 16072,
+        "covered": 16074,
         "pct": 78.5
       },
       "raw": {
         "statements": 46766,
-        "covered": 27046,
+        "covered": 27048,
         "pct": 57.8
       },
       "excluded": {
@@ -1376,9 +1376,9 @@
           "package": "github.com/radryc/doctor/internal/access",
           "tier": "A",
           "statements": 446,
-          "covered": 438,
-          "pct": 98.2,
-          "missed": 8,
+          "covered": 439,
+          "pct": 98.4,
+          "missed": 7,
           "status": "pass"
         },
         {
@@ -1537,7 +1537,7 @@
       ],
       "tier_a": {
         "statements": 26527,
-        "covered": 24237,
+        "covered": 24238,
         "pct": 91.4
       },
       "tier_b": {
@@ -1547,12 +1547,12 @@
       },
       "logic": {
         "statements": 28089,
-        "covered": 25422,
+        "covered": 25423,
         "pct": 90.5
       },
       "raw": {
         "statements": 30717,
-        "covered": 25922,
+        "covered": 25923,
         "pct": 84.4
       },
       "excluded": {
@@ -2055,9 +2055,9 @@
           "package": "github.com/radryc/compressor/model",
           "tier": "A",
           "statements": 121,
-          "covered": 109,
-          "pct": 90.1,
-          "missed": 12,
+          "covered": 110,
+          "pct": 90.9,
+          "missed": 11,
           "status": "pass"
         },
         {
@@ -2081,8 +2081,8 @@
       ],
       "tier_a": {
         "statements": 2053,
-        "covered": 1937,
-        "pct": 94.3
+        "covered": 1938,
+        "pct": 94.4
       },
       "tier_b": {
         "statements": 0,
@@ -2091,13 +2091,13 @@
       },
       "logic": {
         "statements": 2053,
-        "covered": 1937,
-        "pct": 94.3
+        "covered": 1938,
+        "pct": 94.4
       },
       "raw": {
         "statements": 2053,
-        "covered": 1937,
-        "pct": 94.3
+        "covered": 1938,
+        "pct": 94.4
       },
       "excluded": {
         "statements": 0,
