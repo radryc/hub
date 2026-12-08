@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T03:34:18Z",
-  "commit": "b9ed432b964a",
+  "generated_at": "2026-12-08T03:29:42Z",
+  "commit": "2b79850949d9",
   "source": "github-actions/nightly",
   "policy": {
     "tier_a_target": 90,
@@ -17,18 +17,18 @@
     },
     "tier_b": {
       "statements": 9949,
-      "covered": 5647,
-      "pct": 56.8
+      "covered": 5641,
+      "pct": 56.7
     },
     "logic": {
       "statements": 73626,
-      "covered": 64749,
+      "covered": 64743,
       "pct": 87.9
     },
     "raw": {
       "statements": 101606,
-      "covered": 72395,
-      "pct": 71.3
+      "covered": 72389,
+      "pct": 71.2
     },
     "tests": {
       "count": 5690,
@@ -48,9 +48,9 @@
           "package": "github.com/radryc/monofs/internal/storage/logengine",
           "tier": "A",
           "statements": 4448,
-          "covered": 4023,
-          "pct": 90.4,
-          "missed": 425,
+          "covered": 4024,
+          "pct": 90.5,
+          "missed": 424,
           "status": "pass"
         },
         {
@@ -183,9 +183,9 @@
           "package": "github.com/radryc/monofs/internal/client",
           "tier": "B",
           "statements": 1559,
-          "covered": 284,
-          "pct": 18.2,
-          "missed": 1275,
+          "covered": 278,
+          "pct": 17.8,
+          "missed": 1281,
           "status": "below-target"
         },
         {
@@ -443,29 +443,29 @@
       ],
       "tier_a": {
         "statements": 15925,
-        "covered": 14535,
+        "covered": 14536,
         "pct": 91.3
       },
       "tier_b": {
         "statements": 6799,
-        "covered": 3498,
+        "covered": 3492,
         "pct": 51.4
       },
       "logic": {
         "statements": 22724,
-        "covered": 18033,
-        "pct": 79.4
+        "covered": 18028,
+        "pct": 79.3
       },
       "raw": {
         "statements": 46716,
-        "covered": 24511,
+        "covered": 24506,
         "pct": 52.5
       },
       "excluded": {
         "statements": 23992,
         "reasons": {
-          "cmd": 5413,
           "generated": 8416,
+          "cmd": 5413,
           "provider": 10163
         }
       },
@@ -1199,9 +1199,9 @@
           "package": "github.com/radryc/compressor/stream",
           "tier": "A",
           "statements": 780,
-          "covered": 757,
-          "pct": 97.1,
-          "missed": 23,
+          "covered": 758,
+          "pct": 97.2,
+          "missed": 22,
           "status": "pass"
         },
         {
@@ -1243,7 +1243,7 @@
       ],
       "tier_a": {
         "statements": 2053,
-        "covered": 1935,
+        "covered": 1936,
         "pct": 94.3
       },
       "tier_b": {
@@ -1253,12 +1253,12 @@
       },
       "logic": {
         "statements": 2053,
-        "covered": 1935,
+        "covered": 1936,
         "pct": 94.3
       },
       "raw": {
         "statements": 2053,
-        "covered": 1935,
+        "covered": 1936,
         "pct": 94.3
       },
       "excluded": {
@@ -1341,16 +1341,16 @@
           "package": "github.com/radryc/prefetcher",
           "tier": "A",
           "statements": 837,
-          "covered": 828,
-          "pct": 98.9,
-          "missed": 9,
+          "covered": 826,
+          "pct": 98.7,
+          "missed": 11,
           "status": "pass"
         }
       ],
       "tier_a": {
         "statements": 837,
-        "covered": 828,
-        "pct": 98.9
+        "covered": 826,
+        "pct": 98.7
       },
       "tier_b": {
         "statements": 0,
@@ -1359,13 +1359,13 @@
       },
       "logic": {
         "statements": 837,
-        "covered": 828,
-        "pct": 98.9
+        "covered": 826,
+        "pct": 98.7
       },
       "raw": {
         "statements": 837,
-        "covered": 828,
-        "pct": 98.9
+        "covered": 826,
+        "pct": 98.7
       },
       "excluded": {
         "statements": 0,
