@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T03:38:11Z",
-  "commit": "de7df8c59291",
+  "generated_at": "2026-12-10T03:35:52Z",
+  "commit": "6ed1d1c6ccc1",
   "source": "github-actions/nightly",
   "policy": {
     "tier_a_target": 90,
@@ -12,7 +12,7 @@
   "totals": {
     "tier_a": {
       "statements": 63677,
-      "covered": 59105,
+      "covered": 59103,
       "pct": 92.8
     },
     "tier_b": {
@@ -22,12 +22,12 @@
     },
     "logic": {
       "statements": 73626,
-      "covered": 64746,
+      "covered": 64744,
       "pct": 87.9
     },
     "raw": {
       "statements": 101606,
-      "covered": 72392,
+      "covered": 72390,
       "pct": 71.2
     },
     "tests": {
@@ -75,9 +75,9 @@
           "package": "github.com/radryc/monofs/pkg/authz/policy",
           "tier": "A",
           "statements": 1349,
-          "covered": 1228,
+          "covered": 1227,
           "pct": 91.0,
-          "missed": 121,
+          "missed": 122,
           "status": "pass"
         },
         {
@@ -443,7 +443,7 @@
       ],
       "tier_a": {
         "statements": 15925,
-        "covered": 14536,
+        "covered": 14535,
         "pct": 91.3
       },
       "tier_b": {
@@ -453,19 +453,19 @@
       },
       "logic": {
         "statements": 22724,
-        "covered": 18028,
+        "covered": 18027,
         "pct": 79.3
       },
       "raw": {
         "statements": 46716,
-        "covered": 24506,
+        "covered": 24505,
         "pct": 52.5
       },
       "excluded": {
         "statements": 23992,
         "reasons": {
-          "generated": 8416,
           "cmd": 5413,
+          "generated": 8416,
           "provider": 10163
         }
       },
@@ -516,9 +516,9 @@
           "package": "github.com/radryc/doctor/internal/query",
           "tier": "A",
           "statements": 8096,
-          "covered": 7282,
+          "covered": 7281,
           "pct": 89.9,
-          "missed": 814,
+          "missed": 815,
           "status": "below-target"
         },
         {
@@ -776,7 +776,7 @@
       ],
       "tier_a": {
         "statements": 26592,
-        "covered": 24294,
+        "covered": 24293,
         "pct": 91.4
       },
       "tier_b": {
@@ -786,12 +786,12 @@
       },
       "logic": {
         "statements": 28284,
-        "covered": 25589,
+        "covered": 25588,
         "pct": 90.5
       },
       "raw": {
         "statements": 30916,
-        "covered": 26089,
+        "covered": 26088,
         "pct": 84.4
       },
       "excluded": {
@@ -1199,9 +1199,9 @@
           "package": "github.com/radryc/compressor/stream",
           "tier": "A",
           "statements": 780,
-          "covered": 758,
-          "pct": 97.2,
-          "missed": 22,
+          "covered": 757,
+          "pct": 97.1,
+          "missed": 23,
           "status": "pass"
         },
         {
@@ -1217,9 +1217,9 @@
           "package": "github.com/radryc/compressor/model",
           "tier": "A",
           "statements": 121,
-          "covered": 109,
-          "pct": 90.1,
-          "missed": 12,
+          "covered": 110,
+          "pct": 90.9,
+          "missed": 11,
           "status": "pass"
         },
         {
