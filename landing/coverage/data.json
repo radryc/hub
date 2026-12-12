@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T03:39:35Z",
-  "commit": "2c147ecc6ac4",
+  "generated_at": "2026-12-12T03:33:35Z",
+  "commit": "39d0b7bc7a5a",
   "source": "github-actions/nightly",
   "policy": {
     "tier_a_target": 90,
@@ -12,22 +12,22 @@
   "totals": {
     "tier_a": {
       "statements": 72076,
-      "covered": 67013,
+      "covered": 67015,
       "pct": 93.0
     },
     "tier_b": {
       "statements": 27177,
-      "covered": 17634,
+      "covered": 17647,
       "pct": 64.9
     },
     "logic": {
       "statements": 99253,
-      "covered": 84647,
+      "covered": 84662,
       "pct": 85.3
     },
     "raw": {
       "statements": 155014,
-      "covered": 103628,
+      "covered": 103646,
       "pct": 66.9
     },
     "tests": {
@@ -84,9 +84,9 @@
           "package": "github.com/radryc/monofs/internal/router/pipeline",
           "tier": "A",
           "statements": 1054,
-          "covered": 986,
-          "pct": 93.5,
-          "missed": 68,
+          "covered": 987,
+          "pct": 93.6,
+          "missed": 67,
           "status": "pass"
         },
         {
@@ -183,9 +183,9 @@
           "package": "github.com/radryc/monofs/internal/client",
           "tier": "B",
           "statements": 1566,
-          "covered": 290,
-          "pct": 18.5,
-          "missed": 1276,
+          "covered": 296,
+          "pct": 18.9,
+          "missed": 1270,
           "status": "below-target"
         },
         {
@@ -255,9 +255,9 @@
           "package": "github.com/radryc/monofs/internal/sequencer",
           "tier": "B",
           "statements": 566,
-          "covered": 435,
-          "pct": 76.9,
-          "missed": 131,
+          "covered": 442,
+          "pct": 78.1,
+          "missed": 124,
           "status": "below-target"
         },
         {
@@ -497,29 +497,29 @@
       ],
       "tier_a": {
         "statements": 15972,
-        "covered": 14579,
+        "covered": 14580,
         "pct": 91.3
       },
       "tier_b": {
         "statements": 8776,
-        "covered": 4943,
-        "pct": 56.3
+        "covered": 4956,
+        "pct": 56.5
       },
       "logic": {
         "statements": 24748,
-        "covered": 19522,
+        "covered": 19536,
         "pct": 78.9
       },
       "raw": {
         "statements": 48907,
-        "covered": 26032,
-        "pct": 53.2
+        "covered": 26046,
+        "pct": 53.3
       },
       "excluded": {
         "statements": 24159,
         "reasons": {
-          "cmd": 5539,
           "generated": 8419,
+          "cmd": 5539,
           "provider": 10201
         }
       },
@@ -1325,7 +1325,7 @@
       },
       "raw": {
         "statements": 49179,
-        "covered": 28454,
+        "covered": 28457,
         "pct": 57.9
       },
       "excluded": {
@@ -1349,9 +1349,9 @@
           "package": "github.com/radryc/doctor/internal/query",
           "tier": "A",
           "statements": 8096,
-          "covered": 7281,
+          "covered": 7282,
           "pct": 89.9,
-          "missed": 815,
+          "missed": 814,
           "status": "below-target"
         },
         {
@@ -1609,7 +1609,7 @@
       ],
       "tier_a": {
         "statements": 26592,
-        "covered": 24293,
+        "covered": 24294,
         "pct": 91.4
       },
       "tier_b": {
@@ -1619,12 +1619,12 @@
       },
       "logic": {
         "statements": 28295,
-        "covered": 25597,
+        "covered": 25598,
         "pct": 90.5
       },
       "raw": {
         "statements": 30927,
-        "covered": 26097,
+        "covered": 26098,
         "pct": 84.4
       },
       "excluded": {
@@ -2118,9 +2118,9 @@
           "package": "github.com/radryc/compressor/stream",
           "tier": "A",
           "statements": 780,
-          "covered": 757,
-          "pct": 97.1,
-          "missed": 23,
+          "covered": 758,
+          "pct": 97.2,
+          "missed": 22,
           "status": "pass"
         },
         {
@@ -2136,9 +2136,9 @@
           "package": "github.com/radryc/compressor/model",
           "tier": "A",
           "statements": 121,
-          "covered": 110,
-          "pct": 90.9,
-          "missed": 11,
+          "covered": 109,
+          "pct": 90.1,
+          "missed": 12,
           "status": "pass"
         },
         {
