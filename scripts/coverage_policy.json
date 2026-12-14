@@ -262,6 +262,27 @@
       "module_path": "github.com/radryc/tlsx"
     },
     {
+      "name": "kestrel",
+      "title": "Kestrel",
+      "repo": "https://github.com/radryc/kestrel",
+      "language": "Go",
+      "profile": "kestrel.out",
+      "tier_a": [
+        "/internal/api",
+        "/internal/auth",
+        "/internal/config",
+        "/internal/domain",
+        "/internal/ledger",
+        "/internal/service",
+        "/internal/store/sqlite"
+      ],
+      "exclude": [
+        "/internal/web"
+      ],
+      "exclude_files": [],
+      "module_path": "github.com/radryc/kestrel"
+    },
+    {
       "name": "agent",
       "title": "Agent + Nightwatch",
       "repo": "https://github.com/radryc/agent",

@@ -32,6 +32,7 @@ jobs:
           - { module: monofs, repo: radryc/monofs }
           - { module: guardian, repo: radryc/guardian }
           - { module: doctor, repo: radryc/doctor }
+          - { module: kestrel, repo: radryc/kestrel }
           - { module: lb, repo: radryc/lb }
           - { module: kvs, repo: radryc/kvs }
           - { module: sqlagregator, repo: radryc/sqlagregator }

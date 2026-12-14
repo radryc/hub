@@ -171,9 +171,10 @@
     if (!summary) return;
     const failing = state.modules.filter((m) => isBelowTarget(m.status)).length;
     const noData = state.modules.filter((m) => m.status === 'no-data').length;
+    const passing = state.modules.filter((m) => m.status === 'pass').length;
     const tests = state.modules.reduce((sum, m) => sum + (Number(m.tests) || 0), 0);
-    const parts = [`${state.modules.length} modules`, `${fmtInt(tests)} tests`];
-    parts.push(failing ? `${failing} below the 90% target` : '90% target met');
+    const parts = [`${state.modules.length} modules`, `${fmtInt(tests)} tests`, `${passing}/${state.modules.length} at or above 90%`];
+    if (failing) parts.push(`${failing} below target`);
     if (noData) parts.push(`${noData} without data`);
     summary.textContent = parts.join(' · ');
   };
@@ -189,6 +190,8 @@
     setText('#covTierA', fmtPct(totals.tier_a?.pct));
     setText('#covLogic', fmtPct(totals.logic?.pct));
     setText('#covTests', fmtInt(totals.tests?.count));
+    const passCount = state.modules.filter((m) => m.status === 'pass').length;
+    setText('#covPassCount', `${passCount} / ${state.modules.length}`);
 
     if (data.generated_at) {
       const when = new Date(data.generated_at);

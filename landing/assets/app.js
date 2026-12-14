@@ -142,6 +142,16 @@
   const nav = $('#nav');
   let ticking = false;
 
+  const toTop = document.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'to-top';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.innerHTML = '<span aria-hidden="true">↑</span>';
+  document.body.appendChild(toTop);
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
   const onScroll = () => {
     if (ticking) return;
     ticking = true;
@@ -151,6 +161,7 @@
       const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       if (progress) progress.style.transform = `scaleX(${ratio})`;
       if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 12);
+      toTop.classList.toggle('is-visible', window.scrollY > 700);
       ticking = false;
     });
   };
@@ -236,6 +247,7 @@
     guardian: '/demo/#guardian',
     lbedge: '/demo/#lb-edge',
     grafana: '/demo/#grafana',
+    kestrel: 'https://github.com/radryc/kestrel',
   };
 
   if (screenTabs.length && screenPanes.length) {
@@ -256,6 +268,15 @@
       });
       if (showcaseLaunch && DEMO_HASH[name]) {
         showcaseLaunch.setAttribute('href', DEMO_HASH[name]);
+        if (name === 'kestrel') {
+          showcaseLaunch.innerHTML = 'View Kestrel repo <span aria-hidden="true">↗</span>';
+          showcaseLaunch.setAttribute('target', '_blank');
+          showcaseLaunch.setAttribute('rel', 'noopener');
+        } else {
+          showcaseLaunch.innerHTML = 'Open interactive demo <span aria-hidden="true">→</span>';
+          showcaseLaunch.removeAttribute('target');
+          showcaseLaunch.removeAttribute('rel');
+        }
       }
       if (focus) tab.focus();
     };

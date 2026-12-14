@@ -39,6 +39,7 @@ MODULE_LABELS = {
     "prefetcher": ["prefetcher"],
     "tlsx": ["tlsx"],
     "compressor": ["compressor"],
+    "kestrel": ["Kestrel", "kestrel"],
     "sse": ["sse"],
 }
 

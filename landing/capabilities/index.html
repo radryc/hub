@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Core Product Capabilities — Strata</title>
-<meta name="description" content="Feature-level inventory of the five Strata core planes: MonoFS monorepo + tracing backend + Bazel workers, Guardian image builds + intents, Doctor automated SLOs + probers + custom alert delivery, LB-Edge L4 routing, and Agent's two modes.">
+<meta name="description" content="Feature-level inventory of the five Strata core planes — MonoFS, Guardian, Doctor, LB-Edge, and Agent — plus Kestrel's decision workspace and the FCB on-call console.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
@@ -14,27 +14,27 @@
 <meta property="og:site_name" content="Strata">
 <meta property="og:url" content="https://stratasre.com/capabilities/">
 <meta property="og:title" content="Core Product Capabilities — Strata">
-<meta property="og:description" content="What each Strata core plane actually ships: monorepo + tracing in MonoFS, image builds + intents in Guardian, SLOs/probers/delivery in Doctor, L4 routing in LB-Edge, and two modes in Agent.">
-<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
+<meta property="og:description" content="What each Strata product actually ships: MonoFS, Guardian, Doctor, LB-Edge, Agent, Kestrel decisions, and the FCB on-call console.">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Core Product Capabilities — Strata">
 <meta name="twitter:description" content="5 core planes, one capability surface: MonoFS tracing backend, Guardian image builds, Doctor SLOs + probers, LB-Edge L4 routing, Agent's two modes.">
-<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-11-29e">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/theme.js?v=2026-12-06a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-12-06e">
+<script src="/assets/theme.js?v=2026-12-14a"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2026-12-14a">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Strata Core Product Capabilities — Feature Inventory Across Five Planes",
-  "description": "Feature-level inventory of the five Strata core planes: MonoFS, Guardian, Doctor, LB-Edge, and Agent.",
+  "description": "Feature-level inventory of Strata: MonoFS, Guardian, Doctor, LB-Edge, Agent, Kestrel human decisions, and the FCB on-call console.",
   "url": "https://stratasre.com/capabilities/",
-  "dateModified": "2026-11-29",
+  "dateModified": "2026-12-14",
   "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
   "publisher": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" }
 }
@@ -128,6 +128,7 @@
         <a href="#doctor">Doctor</a>
         <a href="#lb-edge">LB-Edge</a>
         <a href="#agent">Agent</a>
+        <a href="#collab">Kestrel &amp; On-Call</a>
       </nav>
     </div>
   </div>
@@ -319,7 +320,7 @@
           <p>Alerts and incidents share one delivery queue, and each channel receives a message shaped for its own format.</p>
           <ul class="spec-list">
             <li><strong>Reliable delivery:</strong> every alert is normalized, fingerprinted, deduplicated, routed, and retried from an outbox until the channel accepts it.</li>
-            <li><strong>Eight built-ins:</strong> generic webhook, Slack, Microsoft Teams, Zoom Team Chat, GoAlert, PagerDuty Events v2, Android webhook, and FCB (<code>fcm-bridge</code> / FCM topic).</li>
+            <li><strong>Nine built-ins:</strong> generic webhook, Slack, Microsoft Teams, Zoom Team Chat, GoAlert, PagerDuty Events v2, Android webhook, FCB (<code>fcm-bridge</code> / FCM topic), and Kestrel issue filing for non-critical alerts. When Kestrel is enabled, FCB receivers are reserved for critical pages.</li>
             <li><strong>Add a channel:</strong> implement a small transport interface and register it, or point the generic webhook at your service — no fork required.</li>
             <li><strong>Generic webhook:</strong> raw alert JSON for alerts, incident objects for incidents, optional per-kind body templates, HMAC signing, and URLs resolved from environment variables.</li>
             <li><strong>Per-partition routing:</strong> alert labels override the partition receiver, which overrides the global default.</li>
@@ -413,6 +414,44 @@
     </div>
   </section>
 
+  <!-- KESTREL & FCB ON-CALL -->
+  <section class="section" id="collab">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">Beyond the core planes</p>
+          <h2 class="reveal">Decisions and on-call,<br><span class="dim">on the same fabric.</span></h2>
+        </div>
+        <p class="section-lead reveal">Two product surfaces sit beside the five runtime planes: Kestrel turns alerts, deploys, and reviews into traceable human decisions, while FCB and the DoctorNotify console deliver pages, escalation, schedules, and overrides to the on-call phone.</p>
+      </div>
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="green">
+          <span class="spec-kicker">Kestrel · Human decision layer</span>
+          <h3>Issues, unified reviews, and evidence in one workspace</h3>
+          <p>Kestrel is a self-contained Go + React + SQLite service (with an optional append-only NDJSON ledger and Markdown mirror) that tracks issues and routes code, deploy, incident, and design reviews through one decision model.</p>
+          <ul class="spec-list">
+            <li><strong>Unified review model:</strong> votes, checks, risk, subject references, and decision history for code, deploy, incident, and design reviews.</li>
+            <li><strong>Evidence with permissions:</strong> typed links into MonoFS, Guardian, Doctor traces, incidents, repos, and docs; a link is a reference, never a permission grant.</li>
+            <li><strong>Workspace UI:</strong> sidebar navigation with inbox triage, readiness-first decision panels, dense track rows, filterable review board, inline property editing, unified activity timelines, and a <code>⌘K</code> command palette.</li>
+            <li><strong>Machine-ready:</strong> REST API with dev, static-token, and OIDC auth; inbox projection answers “what needs me?” for humans and agents.</li>
+          </ul>
+        </article>
+        <article class="spec-card reveal" data-accent="amber">
+          <span class="spec-kicker">FCB · fcm-bridge on-call console</span>
+          <h3>Pages, escalation, schedules, and overrides for DoctorNotify</h3>
+          <p>FCB is Doctor's Android push delivery backend and on-call control plane. It accepts signed <code>doctor.android/v1</code> webhooks, routes them to partitions or notification targets, and tracks acknowledgements end to end.</p>
+          <ul class="spec-list">
+            <li><strong>Paging &amp; escalation:</strong> primary/secondary policies, broadcast targets, ack/nack responses, and automatic escalation on nack or timeout.</li>
+            <li><strong>Schedules &amp; fairness:</strong> weekly/daily/custom shift rotations with fair or round-robin strategies that skip out-of-office users.</li>
+            <li><strong>Coverage &amp; calendars:</strong> manual and per-shift overrides plus Google/Outlook/ICS OOO sync with a manual OOO fallback.</li>
+            <li><strong>Operator console:</strong> overview with current on-call and shift progress, filterable page/acknowledgement timeline, device and target management, and live theme support.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="fine-print reveal">Boundaries: Kestrel does not host code or run CI; it links to external systems and records decisions. FCB stores no FCM device tokens on behalf of Doctor beyond registered device records, and its console is an admin surface — keep it behind SSO or an admin token. Repo map: <a href="/systems/#repos">Kestrel in the repository directory</a> · alerts: <a href="/capabilities/#doctor">Doctor delivery</a>.</p>
+    </div>
+  </section>
+
   <section class="section" id="next">
     <div class="wrap">
       <div class="cta-actions reveal" style="justify-content: flex-start;">
@@ -435,7 +474,7 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 14 public repositories · 5 connected planes · 8,402 tests.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 17 public repositories · 5 connected planes · 8,459 tests.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
@@ -471,11 +510,11 @@
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-11-29">last updated 29 Nov 2026</time></span>
-    <span class="footer-status"><i></i> Built in public · 14 repos · @radryc</span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-14">last updated 14 Dec 2026</time></span>
+    <span class="footer-status"><i></i> Built in public · 17 repos · @radryc</span>
   </div>
 </footer>
 
-<script src="/assets/app.js?v=2026-12-06e" defer></script>
+<script src="/assets/app.js?v=2026-12-14a" defer></script>
 </body>
 </html>
