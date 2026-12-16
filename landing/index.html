@@ -274,7 +274,7 @@
       <div class="hero-copy">
         <p class="eyebrow">Open-source infrastructure · Apache-2.0 · maintained by @radryc</p>
         <h1 class="hero-title">Source, deployments, traffic, and telemetry on one storage fabric.</h1>
-        <p class="hero-lead">Strata is a self-hosted systems stack written primarily in Go across 17 public repositories. Five planes — <strong>MonoFS</strong>, <strong>Guardian</strong>, <strong>Doctor</strong>, <strong>LB-Edge</strong>, and <strong>Agent</strong> — share versioned Raft state, ChaCha20 indexed archives, two-phase federated SQL, and SPIFFE mTLS instead of stitching separate databases and glue scripts across <strong>GCP</strong>, <strong>AWS</strong>, and <strong>on-prem Kubernetes</strong>. <strong>Kestrel</strong> adds the human decision layer and <strong>FCB</strong> delivers on-call pages to Android devices.</p>
+        <p class="hero-lead">Strata is a self-hosted systems stack written primarily in Go across 17 public repositories. Five planes — <strong>MonoFS</strong>, <strong>Guardian</strong>, <strong>Doctor</strong>, <strong>LB-Edge</strong>, and <strong>Agent</strong> — share versioned Raft state, ChaCha20 indexed archives, two-phase federated SQL, SPIFFE mTLS, and <strong>full post-quantum encryption</strong> (hybrid ML-KEM-768/1024 TLS 1.3, ML-KEM DEK wrapping, and ML-DSA-65 hybrid signatures) instead of stitching separate databases and glue scripts across <strong>GCP</strong>, <strong>AWS</strong>, and <strong>on-prem Kubernetes</strong>. <strong>Kestrel</strong> adds the human decision layer and <strong>FCB</strong> delivers on-call pages to Android devices.</p>
 
         <div class="hero-actions">
           <a class="btn btn-primary" href="/demo/">Open console demo <span class="btn-arrow" aria-hidden="true">→</span></a>
@@ -650,17 +650,17 @@
 
         <a class="portal-card" href="/security/">
           <div class="portal-top">
-            <span class="portal-kicker">04 / Security &amp; Privacy</span>
-            <span class="portal-stat">SPIFFE mTLS · Pre-WAL HMAC</span>
+            <span class="portal-kicker">04 / Security &amp; Post-Quantum</span>
+            <span class="portal-stat">ML-KEM · ML-DSA · SPIFFE mTLS</span>
           </div>
-          <h3>Redaction before WAL fsync, hot-reload mTLS, fail-closed ACLs</h3>
-          <p>Deterministic HMAC-SHA256 tokenization rules, <code>tlsx</code> mtime leaf rotation with URI SAN allowlists, <code>netguard</code> SSRF checks, and hash-chained audit ledgers.</p>
+          <h3>Post-quantum encryption, pre-WAL redaction, hot-reload mTLS, fail-closed ACLs</h3>
+          <p>Hybrid <code>X25519MLKEM768</code> / <code>ML-KEM-1024</code> TLS 1.3 across every plane, <code>ML-KEM-768</code> DEK wrapping, <code>Ed25519 + ML-DSA-65</code> commit &amp; backup signatures, deterministic pre-WAL HMAC-SHA256 privacy, and hash-chained audit ledgers.</p>
           <ul class="portal-bullets">
+            <li>Hybrid <code>ML-KEM</code> transport &amp; <code>ML-DSA-65</code> commit/backup signatures (<code>STRATA_TLS_PQC=required</code>)</li>
+            <li><code>PKGRv2</code> <code>ML-KEM-768</code> + <code>AES-256-GCM</code> envelopes and <code>pq-mlkem</code> backups</li>
             <li>Secrets, JWTs, emails, IPv4, SSNs, and Luhn PANs scrubbed pre-WAL</li>
-            <li><code>PKGRv2</code> AES-256-GCM envelope keys and enforced telemetry encryption</li>
-            <li>One compiled <code>access</code> policy across Guardian, Doctor, MonoFS, and SQL</li>
           </ul>
-          <span class="portal-cta">Read security architecture <span aria-hidden="true">→</span></span>
+          <span class="portal-cta">Read post-quantum &amp; security architecture <span aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>

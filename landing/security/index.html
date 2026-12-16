@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security, Privacy &amp; Hardening — Strata</title>
-<meta name="description" content="Strata security architecture: pre-WAL PII/PCI HMAC tokenization, SPIFFE hot-reload mTLS (tlsx), ChaCha20/AES-256-GCM envelope encryption, compiled RBAC, SSRF netguard, and hash-chained audit ledgers.">
+<meta name="description" content="Strata security &amp; post-quantum encryption architecture: hybrid ML-KEM-768/1024 TLS 1.3, ML-KEM-768 DEK wrapping, Ed25519+ML-DSA-65 signatures, pre-WAL PII/PCI HMAC tokenization, SPIFFE mTLS (tlsx), ChaCha20/AES-256-GCM envelopes, compiled RBAC, and hash-chained audit ledgers.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
@@ -94,18 +94,22 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Overview</a><span aria-hidden="true">/</span><span>Security</span>
       </nav>
-      <p class="eyebrow"><span class="pulse-dot"></span> Defense in depth · strata/docs/hardening.md</p>
-      <h1>Privacy before disk.<br><span class="grad">SPIFFE mTLS on every plane.</span></h1>
-      <p class="subhero-lead">Strata ships fail-closed security contracts across all five planes: pre-WAL PII/PCI HMAC tokenization, hot-reloading SPIFFE mTLS, ChaCha20-Poly1305 &amp; AES-256-GCM envelope encryption, compiled RBAC, SSRF fail-closed DNS checks, and tamper-evident audit chains. Transport security is opt-in: <code>STRATA_TLS_MODE=off</code> is the default, and <code>required</code> enforces mTLS everywhere.</p>
+      <p class="eyebrow"><span class="pulse-dot"></span> Post-quantum defense in depth · strata/docs/post-quantum.md</p>
+      <h1>Post-quantum encryption.<br><span class="grad">Privacy before disk. SPIFFE mTLS on every plane.</span></h1>
+      <p class="subhero-lead">Strata ships native post-quantum and fail-closed security contracts across all planes: hybrid <strong>ML-KEM-768/1024</strong> TLS 1.3 (<code>STRATA_TLS_PQC</code>), <strong>ML-KEM-768</strong> at-rest DEK wrapping, <strong>Ed25519 + ML-DSA-65</strong> hybrid commit and backup signatures, pre-WAL PII/PCI HMAC tokenization, hot-reloading SPIFFE mTLS, ChaCha20 &amp; AES-256-GCM envelopes, compiled RBAC, and tamper-evident audit chains.</p>
 
       <div class="subhero-stats">
+        <div class="subhero-stat">
+          <b>ML-KEM · ML-DSA</b>
+          <span>FIPS 203/204 hybrid TLS, DEKs &amp; sigs</span>
+        </div>
         <div class="subhero-stat">
           <b>Pre-WAL</b>
           <span>Secrets &amp; PCI scrubbed before fsync</span>
         </div>
         <div class="subhero-stat">
           <b>SPIFFE</b>
-          <span>mtime hot-reload mTLS across 6 services</span>
+          <span>mtime hot-reload mTLS across all services</span>
         </div>
         <div class="subhero-stat">
           <b>AEAD</b>
@@ -122,7 +126,8 @@
   <div class="subnav-wrap">
     <div class="wrap">
       <nav class="subnav" aria-label="Security sections">
-        <a href="#privacy" class="is-active">Pre-WAL Privacy</a>
+        <a href="#post-quantum" class="is-active">Post-Quantum</a>
+        <a href="#privacy">Pre-WAL Privacy</a>
         <a href="#mtls">SPIFFE mTLS</a>
         <a href="#encryption">Encryption at Rest</a>
         <a href="#rbac">Compiled RBAC</a>
@@ -132,6 +137,42 @@
       </nav>
     </div>
   </div>
+
+  <!-- POST-QUANTUM CRYPTOGRAPHY -->
+  <section class="section" id="post-quantum">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">NIST FIPS 203 · FIPS 204 · FIPS 202</p>
+          <h2 class="reveal">Post-quantum across<br><span class="dim">every plane and backup.</span></h2>
+        </div>
+        <p class="section-lead reveal">Hybrid post-quantum cryptography protects transport sessions, at-rest DEK wrapping, source pushes, and disaster-recovery backups against harvest-now-decrypt-later (HNDL) and quantum adversaries — without single-primitive risk.</p>
+      </div>
+
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="violet">
+          <span class="spec-kicker">Transport · STRATA_TLS_PQC</span>
+          <h3>Hybrid ML-KEM TLS 1.3 across Go &amp; Python</h3>
+          <p>All Go planes (<code>MonoFS</code>, <code>Guardian</code>, <code>Doctor</code>, <code>LB-Edge</code>, <code>KVS</code>, <code>Atlas</code>, <code>Kestrel</code>) and the Python <code>Agent</code> backend share <code>STRATA_TLS_PQC=off|preferred|required</code> (default <code>preferred</code> whenever TLS is enabled).</p>
+          <ul class="spec-list">
+            <li>Negotiates <code>X25519MLKEM768</code>, <code>SecP256r1MLKEM768</code>, and <code>SecP384r1MLKEM1024</code> over TLS 1.3.</li>
+            <li><code>STRATA_TLS_PQC=required</code> (or <code>strata up --tls-pqc required</code>) rejects classical-only handshakes and fails closed on Python runtimes lacking OpenSSL 3.5+ ML-KEM support.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="violet">
+          <span class="spec-kicker">At-Rest &amp; Signatures · monofs-pqkey</span>
+          <h3>ML-KEM-768 DEK wrapping &amp; ML-DSA-65 signatures</h3>
+          <p><code>monofs-pqkey</code> provisions the <code>strata-pq</code> bundle (or AWS Secrets Manager <code>pqSecretArn</code>) so plaintext DEKs never sit in container envs and commits/manifests carry hybrid quantum-safe signatures.</p>
+          <ul class="spec-list">
+            <li><code>packager/pipeline</code> <code>HybridKEMKeyProvider</code> and MonoFS routers/fetchers wrap 32-byte DEKs with <code>X25519 + ML-KEM-768</code> + <code>HKDF-SHA3-256</code> + <code>AES-256-GCM</code>.</li>
+            <li>MonoFS source pushes (<code>MONOFS_PQ_REQUIRE_COMMIT_SIG=true</code>) and <code>monofs-backup</code> (<code>--encryption pq-mlkem</code>, <code>pq-seal</code>/<code>pq-open</code>) sign and verify with <code>Ed25519 + ML-DSA-65</code>.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="fine-print reveal">Boundary: Hybrid ML-KEM TLS protects session confidentiality against harvest-now-decrypt-later today; X.509 peer leaf certificates remain ECDSA/Ed25519/RSA until Go <code>crypto/x509</code> and SPIFFE/cert-manager standardize ML-DSA X.509 certs, while hybrid <code>Ed25519 + ML-DSA-65</code> commit and manifest signatures cover quantum-safe authentication at the application layer.</p>
+    </div>
+  </section>
 
   <!-- PRE-WAL PRIVACY FUNNEL -->
   <section class="section" id="privacy">
@@ -383,10 +424,12 @@
           <span class="snippet-title">production-hardening.env</span>
           <button class="copy-btn" type="button" data-copy>Copy</button>
         </div>
-<pre tabindex="0"><code><span class="tok-comment"># 1. Shared mTLS (tlsx contract across MonoFS, Guardian, Doctor, LB, KVS)</span>
+<pre tabindex="0"><code><span class="tok-comment"># 1. Shared post-quantum mTLS (tlsx contract across all Go &amp; Python services)</span>
 <span class="tok-key">STRATA_TLS_MODE</span>=required
+<span class="tok-key">STRATA_TLS_PQC</span>=required
 <span class="tok-key">STRATA_TLS_REQUIRE_CLIENT_CERT</span>=true
 <span class="tok-key">STRATA_TLS_ALLOWED_SPIFFE_IDS</span>=spiffe://strata.local/ns/monofs/sa/monofs-router
+<span class="tok-key">MONOFS_PQ_REQUIRE_COMMIT_SIG</span>=true
 
 <span class="tok-comment"># 2. Compiled RBAC enforcement across all planes</span>
 <span class="tok-key">MONOFS_ACCESS_ENFORCE</span>=true

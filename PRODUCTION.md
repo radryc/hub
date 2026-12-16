@@ -319,9 +319,18 @@ The bootstrap defaults are developer-friendly. At minimum:
 - Enforce authorization: `GUARDIAN_ACCESS_ENFORCE=true` and publish the
   compiled policy. Scope the Kubernetes pusher RBAC to the namespaces and
   resources you actually use.
-- Enable transport security: `STRATA_TLS_MODE=required`, mount per-service
-  certificates, and use SPIFFE allowlists. Terminate external TLS at the
-  ingress.
+- Enable transport security and post-quantum encryption:
+  `STRATA_TLS_MODE=required`, `STRATA_TLS_PQC=required` (enforces TLS 1.3 with
+  `X25519MLKEM768`, `SecP256r1MLKEM768`, and `SecP384r1MLKEM1024`), mount
+  per-service certificates, and use SPIFFE allowlists. Terminate external TLS at
+  the ingress.
+- Provision post-quantum at-rest key wrapping and hybrid commit signatures:
+  generate the `strata-pq` bundle with `monofs-pqkey` (`X25519 + ML-KEM-768`
+  DEK wrapping and `Ed25519 + ML-DSA-65` signatures), reference it via Helm
+  `pq.existingSecret=strata-pq` or AWS `-c pqSecretArn=... -c tlsPqc=required`,
+  and set `MONOFS_PQ_REQUIRE_COMMIT_SIG=true`. Use
+  `monofs-backup --encryption pq-mlkem --pq-signing-key ...` for quantum-safe
+  backups.
 - Harden Doctor: `DOCTOR_ACCESS_MODE=enforce`, a high-entropy
   `DOCTOR_PRIVACY_HMAC_KEY`, and TLS to MonoFS.
 - Keep secrets in your secret manager, not in `.strata/dev.env` or ConfigMaps.

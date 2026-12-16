@@ -1,7 +1,7 @@
 # frame-ancestors 'self' / SAMEORIGIN are required so /demo/ can embed the
 # same-origin Doctor and Guardian builds. External framing stays blocked.
 /*
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-BPDF9PkGpfA5UsJ+328ms1R+XA/aykPkKSnJTw6JagY=' 'sha256-HwRM4LxeP7f3iITN0N9LyY2MNy7d2CR9MPGx1pIRF6g=' 'sha256-PQaM55uduvRxMdvxu/zUYAH8Ohxzmhkf1AO6aeXqR54=' 'sha256-UDKx9Z1RBYGpWsiUtXQMCL8alqRriwBKeOj0wlgIJ4U=' 'sha256-kZRLN0vhjmAtRVvR9Ue+OVCCEWQNT57ZfQMM6dAXBeI=' 'sha256-ylRL9agZLRceDhwb9Lw2M4FyC+Xbofj4cdhic3CdUeQ='; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; frame-src 'self'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-BPDF9PkGpfA5UsJ+328ms1R+XA/aykPkKSnJTw6JagY=' 'sha256-HwRM4LxeP7f3iITN0N9LyY2MNy7d2CR9MPGx1pIRF6g=' 'sha256-eeM0ScqtIG3DmbrGz8GJ73v3TOMj4/sL70E9oytEAw4=' 'sha256-UDKx9Z1RBYGpWsiUtXQMCL8alqRriwBKeOj0wlgIJ4U=' 'sha256-kZRLN0vhjmAtRVvR9Ue+OVCCEWQNT57ZfQMM6dAXBeI=' 'sha256-ylRL9agZLRceDhwb9Lw2M4FyC+Xbofj4cdhic3CdUeQ='; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; frame-src 'self'
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin

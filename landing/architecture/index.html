@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture — Strata Infrastructure Stack</title>
-<meta name="description" content="End-to-end systems architecture of Strata: client-side HRW sharding, zero-DB CAS lease deployment queues, pre-WAL privacy funnel, two-phase federated SQL, 150k-target federation, and SRE failure playbooks.">
+<meta name="description" content="End-to-end systems architecture of Strata: six planes on one storage fabric, including Atlas multi-cloud capacity brokerage, client-side HRW sharding, zero-DB CAS lease deployment queues, pre-WAL privacy funnel, two-phase federated SQL, 150k-target federation, and SRE failure playbooks.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
@@ -14,11 +14,11 @@
 <meta property="og:site_name" content="Strata">
 <meta property="og:url" content="https://stratasre.com/architecture/">
 <meta property="og:title" content="Architecture — Strata Infrastructure Stack">
-<meta property="og:description" content="How MonoFS, Guardian, Doctor, LB-Edge, and Agent compose into a single storage-backed control plane with zero external deployment databases.">
+<meta property="og:description" content="How MonoFS, Guardian, Doctor, LB-Edge, Agent, and Atlas compose into a single storage-backed control plane with zero external deployment databases.">
 <meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Architecture — Strata Infrastructure Stack">
-<meta name="twitter:description" content="Topology, state ownership, wire ports, and 10 failure-mode playbooks across Strata's five planes.">
+<meta name="twitter:description" content="Topology, state ownership, wire ports, and failure-mode playbooks across Strata's six planes.">
 <meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
@@ -31,10 +31,10 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Strata System Architecture — Five Planes on One Storage Fabric",
-  "description": "System topology, core architectural bets, state ownership matrix, wire ports, and failure recovery playbooks for Strata.",
+  "headline": "Strata System Architecture — Six Planes on One Storage Fabric",
+  "description": "System topology, Atlas capacity brokerage, core architectural bets, state ownership matrix, wire surfaces, and failure recovery playbooks for Strata.",
   "url": "https://stratasre.com/architecture/",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-15",
   "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
   "publisher": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" }
 }
@@ -95,13 +95,13 @@
         <a href="/">Overview</a><span aria-hidden="true">/</span><span>Architecture</span>
       </nav>
       <p class="eyebrow"><span class="pulse-dot"></span> System topology &amp; invariants</p>
-      <h1>Five planes.<br><span class="grad">One storage fabric.</span></h1>
-      <p class="subhero-lead">Strata eliminates the external SQL databases, static load-balancer files, and disconnected telemetry silos between source, deployment, traffic, and observability. Below are the exact wire paths, durability boundaries, and failure modes.</p>
+      <h1>Six planes.<br><span class="grad">One storage fabric.</span></h1>
+      <p class="subhero-lead">Strata eliminates the external SQL databases, static load-balancer files, and disconnected telemetry silos between source, deployment, traffic, observability, and capacity. Six planes — MonoFS, Guardian, Doctor, LB-Edge, Agent, and <strong>Atlas</strong> — share the same versioned CAS fabric: Atlas brokers placement across Kubernetes clusters and API/LLM providers while Guardian keeps the audited deploy slow loop. Below are the exact wire paths, durability boundaries, and failure modes.</p>
 
       <div class="subhero-stats">
         <div class="subhero-stat">
           <b>0 DBs</b>
-          <span>Guardian &amp; LB-Edge require no SQL DB</span>
+          <span>Guardian, LB-Edge &amp; Atlas require no external SQL DB</span>
         </div>
         <div class="subhero-stat">
           <b>5m / 30m</b>
@@ -123,9 +123,10 @@
     <div class="wrap">
       <nav class="subnav" aria-label="Architecture sections">
         <a href="#topology" class="is-active">Topology Diagram</a>
-        <a href="#bets">6 Core Bets</a>
+        <a href="#atlas">Atlas Capacity</a>
+        <a href="#bets">7 Core Bets</a>
         <a href="#state">State Ownership</a>
-        <a href="#ports">Wire Ports</a>
+        <a href="#ports">Wire Surfaces</a>
         <a href="#failures">Failure Playbook</a>
         <a href="#boundaries">Known Boundaries</a>
       </nav>
@@ -140,11 +141,11 @@
           <p class="eyebrow reveal">Control &amp; data paths</p>
           <h2 class="reveal">System Topology</h2>
         </div>
-        <p class="section-lead reveal">Coordination flows through routers and CAS queues; steady-state file reads bypass the router directly to HRW-selected Pebble storage nodes, while deployment workers pull work with zero inbound deploy ports.</p>
+        <p class="section-lead reveal">Coordination flows through routers and CAS queues; steady-state file reads bypass the router directly to HRW-selected Pebble storage nodes, while deployment workers pull work with zero inbound deploy ports. Atlas layers the fast capacity-placement loop on top of the same MonoFS CAS fabric — detailed next.</p>
       </div>
 
       <figure class="arch-diagram-card reveal">
-        <svg class="arch-svg" viewBox="0 0 1120 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strata end-to-end architecture diagram connecting MonoFS, Guardian, LB-Edge, Doctor, Agent, tlsx, and compiled RBAC">
+        <svg class="arch-svg" viewBox="0 0 1120 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strata end-to-end architecture diagram connecting MonoFS, Guardian, LB-Edge, Doctor, Agent, Atlas, tlsx, and compiled RBAC">
           <defs>
             <marker id="arr-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
               <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
@@ -183,17 +184,17 @@
           <text x="52" y="240" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">05 · MONOFS STORAGE &amp; SOURCE FABRIC</text>
 
           <rect x="52" y="258" width="192" height="72" rx="8" fill="var(--bg)" stroke="var(--line-strong)"/>
-          <text x="64" y="280" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">monofs-router :9090</text>
-          <text x="64" y="298" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Control · :8080 · --git-sync</text>
+          <text x="64" y="280" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">monofs-router</text>
+          <text x="64" y="298" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Control API · HTTP UI · --git-sync</text>
           <text x="64" y="314" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">guardian/ &amp; guardian-system/</text>
 
           <rect x="262" y="258" width="194" height="72" rx="8" fill="var(--bg)" stroke="var(--line-strong)"/>
-          <text x="274" y="280" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">monofs-server :9000</text>
+          <text x="274" y="280" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">monofs-server</text>
           <text x="274" y="298" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">HRW shards · Pebble DB</text>
           <text x="274" y="314" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Parquet + Bluge logengine</text>
 
           <rect x="52" y="346" width="192" height="86" rx="8" fill="var(--bg)" stroke="var(--line-strong)"/>
-          <text x="64" y="368" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">monofs-fetcher :9200</text>
+          <text x="64" y="368" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">monofs-fetcher</text>
           <text x="64" y="386" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Packager ChaCha20 archives</text>
           <text x="64" y="402" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">O(1) S3 / GCS / MinIO reads</text>
           <text x="64" y="418" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">GitHub/GitLab fetch &amp; PR/MR</text>
@@ -201,16 +202,16 @@
           <rect x="262" y="346" width="194" height="86" rx="9" fill="var(--bg)" stroke="var(--line-strong)"/>
           <text x="274" y="368" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">Fabric Services</text>
           <text x="274" y="386" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Raft KVS (CAS + watch)</text>
-          <text x="274" y="402" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Zoekt :9100 · OCI :5000</text>
-          <text x="274" y="418" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Bazel :9092 · sqlagregator</text>
+          <text x="274" y="402" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Zoekt · OCI v2</text>
+          <text x="274" y="418" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Bazel cache · sqlagregator</text>
 
           <!-- Guardian Plane -->
           <rect x="522" y="68" width="276" height="170" rx="14" fill="var(--panel)" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.5"/>
           <text x="540" y="94" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">04 · GUARDIAN CONTROL PLANE</text>
-          <text x="540" y="120" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600">guardiand :18090</text>
+          <text x="540" y="120" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600">guardiand</text>
           <text x="540" y="142" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Intent + Asset DAG Compiler</text>
           <text x="540" y="160" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Queues tasks → /.queues/&lt;pusher&gt;/</text>
-          <text x="540" y="178" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Observed Collector (:19090 / :19091)</text>
+          <text x="540" y="178" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Observed Collector</text>
           <text x="540" y="196" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Immutable .archive/ + HMAC webhooks</text>
           <text x="540" y="218" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10">Zero DB · zero inbound pusher port</text>
 
@@ -227,39 +228,47 @@
           <!-- LB-Edge Plane -->
           <rect x="836" y="274" width="248" height="114" rx="14" fill="var(--panel)" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
           <text x="854" y="300" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">02 · LB-EDGE TRAFFIC</text>
-          <text x="854" y="324" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Registry :15051 + Proxy</text>
+          <text x="854" y="324" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Registry + Proxy</text>
           <text x="854" y="344" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">k8s-agent watches Endpoints</text>
           <text x="854" y="362" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">2s sync · 3-strike breaker · drain</text>
-          <text x="854" y="378" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="10">Prometheus :19090/metrics</text>
+          <text x="854" y="378" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="10">Prometheus /metrics</text>
 
           <!-- Doctor Plane -->
           <rect x="522" y="274" width="276" height="176" rx="14" fill="var(--panel)" stroke="var(--amber)" stroke-opacity="0.55" stroke-width="1.5"/>
           <text x="540" y="300" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">03 · DOCTOR OBSERVABILITY</text>
-          <text x="540" y="324" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Ingest :4317/:4318 · Query :18080</text>
+          <text x="540" y="324" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">OTLP Ingest · Query API</text>
           <text x="540" y="345" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Pre-WAL HMAC + Luhn PCI funnel</text>
           <text x="540" y="363" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Per-signal fsync WAL (429 cap)</text>
           <text x="540" y="381" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">PromQL · LogQL · TraceQL · SQL</text>
-          <text x="540" y="399" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Sentinel :18081 · Rules leader lease</text>
+          <text x="540" y="399" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Sentinel · Rules leader lease</text>
           <text x="540" y="421" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="10">150k-target federation (500-target shards)</text>
 
           <!-- Agent + Nightwatch Plane -->
-          <rect x="34" y="480" width="690" height="104" rx="14" fill="var(--panel)" stroke="var(--violet)" stroke-opacity="0.55" stroke-width="1.5"/>
+          <rect x="34" y="480" width="430" height="104" rx="14" fill="var(--panel)" stroke="var(--violet)" stroke-opacity="0.55" stroke-width="1.5"/>
           <text x="52" y="505" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">01 · AGENT &amp; NIGHTWATCH ASSISTANCE PLANE</text>
-          <text x="52" y="531" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">FastAPI :8090 · React :3000 · Nightwatch :8091</text>
-          <text x="52" y="553" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Otto (SRE tools + confirm=true gate) · Steve (MonoFS overlay diffs, zero infra mutate)</text>
-          <text x="52" y="571" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Nightwatch: 30s Sentinel poll · hash-chained SQLite ledger · escalation &lt; 0.5 confidence</text>
+          <text x="52" y="529" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">FastAPI · React UI · Nightwatch</text>
+          <text x="52" y="549" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Otto: SRE tools + confirm=true · Steve: MonoFS overlay diffs</text>
+          <text x="52" y="567" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Nightwatch: 30s Sentinel poll · hash-chained ledger · escalation</text>
+
+          <!-- Atlas Capacity Plane -->
+          <rect x="480" y="480" width="276" height="104" rx="14" fill="var(--panel)" stroke="var(--amber)" stroke-opacity="0.65" stroke-width="1.6"/>
+          <text x="496" y="504" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.3">06 · ATLAS CAPACITY &amp; ROUTING</text>
+          <text x="496" y="526" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600">atlasd · atlas-agent · atlas-gateway</text>
+          <text x="496" y="546" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">optimizer · guardrails · DecisionTrace</text>
+          <text x="496" y="560" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">/atlas/v1 CAS · KVS · region mirror · lease</text>
+          <text x="496" y="574" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Tier-1 Envoy routes · virtual-key L7 proxy</text>
 
           <!-- Storage / Cloud Backends box -->
-          <rect x="758" y="480" width="326" height="104" rx="14" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
-          <text x="776" y="505" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">EXTERNAL STORAGE &amp; SQL</text>
-          <text x="776" y="531" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">S3 · GCS · ClickHouse · BigQuery · Omni</text>
-          <text x="776" y="553" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">sqlagregator two-phase pushdowns</text>
-          <text x="776" y="571" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Packager O(1) byte-range archives (PKGRv2)</text>
+          <rect x="772" y="480" width="312" height="104" rx="14" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="788" y="505" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">EXTERNAL STORAGE &amp; SQL</text>
+          <text x="788" y="531" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">S3 · GCS · ClickHouse · BigQuery · Omni</text>
+          <text x="788" y="553" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">sqlagregator two-phase pushdowns</text>
+          <text x="788" y="571" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Packager O(1) byte-range archives (PKGRv2)</text>
 
           <!-- Arrows -->
           <!-- Dev -> MonoFS router/server -->
           <path d="M 96 174 L 96 212" stroke="var(--green)" stroke-width="1.5" fill="none" marker-end="url(#arr-green)"/>
-          <text x="104" y="198" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">HRW read (:9000)</text>
+          <text x="104" y="198" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">HRW read</text>
 
           <!-- GitHub & GitLab <-> MonoFS -->
           <path d="M 326 174 L 326 212" stroke="var(--green)" stroke-width="1.5" fill="none" marker-end="url(#arr-green)"/>
@@ -286,27 +295,285 @@
           <!-- Doctor -> MonoFS logengine -->
           <path d="M 522 356 L 476 356" stroke="var(--amber)" stroke-width="1.5" fill="none" marker-end="url(#arr-amber)" marker-start="url(#arr-green)"/>
 
-          <!-- Agent -> MonoFS / Doctor / Guardian -->
+          <!-- Agent -> MonoFS / Doctor -->
           <path d="M 240 480 L 240 452" stroke="var(--violet)" stroke-width="1.5" fill="none" marker-end="url(#arr-violet)"/>
-          <path d="M 590 480 L 590 452" stroke="var(--violet)" stroke-width="1.5" fill="none" marker-end="url(#arr-violet)"/>
+          <path d="M 430 480 L 430 458 L 560 458 L 560 452" stroke="var(--violet)" stroke-width="1.4" fill="none" marker-end="url(#arr-violet)"/>
+
+          <!-- Atlas <-> Agent / MonoFS / Guardian / Doctor -->
+          <path d="M 464 540 L 478 540" stroke="var(--amber)" stroke-width="1.4" fill="none" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+          <path d="M 500 480 L 500 464 L 460 464 L 460 452" stroke="var(--amber)" stroke-width="1.4" fill="none" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+          <path d="M 640 480 L 640 452" stroke="var(--amber)" stroke-width="1.5" fill="none" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+          <path d="M 750 480 L 750 462 L 812 462 L 812 252 L 780 252 L 780 240" stroke="var(--amber)" stroke-width="1.4" fill="none" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+          <text x="608" y="470" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">plans / timeline</text>
 
           <!-- Doctor -> External SQL / Cloud -->
           <path d="M 798 424 L 840 478" stroke="var(--amber)" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-amber)"/>
         </svg>
         <figcaption class="arch-caption">
-          <span>MonoFS syncs upstream GitHub &amp; GitLab repositories and pushes grouped PRs/MRs; Guardian pushers hold no open inbound deployment port.</span>
-          <span>Source: strata/docs · monofs/docs · guardian/docs · doctor/docs · prefetcher/README</span>
+          <span>MonoFS syncs upstream GitHub &amp; GitLab repositories and pushes grouped PRs/MRs; Guardian pushers hold no open inbound deployment port. Atlas capacity/routing topology is shown in the next section.</span>
+          <span>Source: strata/docs · monofs/docs · guardian/docs · doctor/docs · prefetcher/README · atlas/README</span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 6 CORE BETS -->
+
+  <!-- ATLAS CAPACITY PLANE -->
+  <section class="section" id="atlas">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">Sixth plane · Capacity &amp; routing</p>
+          <h2 class="reveal">Atlas brokers capacity<br><span class="dim">across clusters and providers.</span></h2>
+        </div>
+        <p class="section-lead reveal">Atlas separates the fast placement loop from Guardian's audited deploy slow loop. <code>atlasd</code> evaluates <code>WorkloadCapacity</code> against local <code>CapacityPool</code> supply, <code>PoolRate</code> and commitments, persists monotonic-epoch <code>PlacementPlan</code>s under MonoFS <code>/atlas/v1</code>, and fans decisions to per-cluster <code>atlas-agent</code>s and <code>atlas-gateway</code>. Observe mode is the default; active scaling and Tier-1 spillover are opt-in. <strong>Envoy Gateway is optional</strong> — only Tier-1 route reconciliation requires it when <code>ATLAS_GATEWAY_NAME</code> / <code>atlas.gatewayName</code> is configured; <code>atlasd</code>, agents, gateway, CLI and UI run without it.</p>
+      </div>
+
+      <figure class="arch-diagram-card reveal">
+        <svg class="arch-svg" viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atlas capacity architecture: atlasd control plane, MonoFS /atlas/v1 CAS store, per-cluster atlas-agents, Tier-1 Envoy Gateway routing, atlas-gateway provider proxy, Guardian and Doctor integration, atlasctl and cross-region replication">
+          <defs>
+            <marker id="arr-atlas-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
+            </marker>
+            <marker id="arr-atlas-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green)"/>
+            </marker>
+            <marker id="arr-atlas-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--amber)"/>
+            </marker>
+            <marker id="arr-atlas-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--violet)"/>
+            </marker>
+          </defs>
+
+          <rect x="14" y="14" width="1172" height="612" rx="18" fill="none" stroke="var(--line-strong)" stroke-dasharray="6 5" stroke-width="1.2"/>
+          <text x="34" y="38" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.2">ATLAS CAPACITY PLANE · MONOFS /atlas/v1 CAS · OIDC/ACL REST + gRPC · TLSX SPIFFE MTLS</text>
+
+          <!-- Operators / CLI -->
+          <rect x="34" y="72" width="210" height="100" rx="10" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="48" y="94" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">OPERATORS &amp; SIMULATION</text>
+          <text x="48" y="116" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">atlasctl</text>
+          <text x="48" y="136" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">pools · plan get · explain</text>
+          <text x="48" y="150" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">simulate · drain / freeze</text>
+          <text x="48" y="164" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">keys create / list / revoke</text>
+
+          <!-- Doctor UI/API -->
+          <rect x="34" y="192" width="210" height="122" rx="10" fill="var(--panel)" stroke="var(--amber)" stroke-opacity="0.55" stroke-width="1.4"/>
+          <text x="48" y="214" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">OBSERVE &amp; TIMELINE</text>
+          <text x="48" y="236" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Doctor + Atlas UI</text>
+          <text x="48" y="255" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">/atlas page → /v1/atlas/* proxy</text>
+          <text x="48" y="269" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">/v1/atlas/events timeline</text>
+          <text x="48" y="283" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">/v1/cost/rates rate blend</text>
+          <text x="48" y="297" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">break-glass / OIDC session</text>
+
+          <!-- Guardian interop -->
+          <rect x="34" y="334" width="210" height="120" rx="10" fill="var(--panel)" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.4"/>
+          <text x="48" y="356" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">DEPLOY INTEROP</text>
+          <text x="48" y="378" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Guardian</text>
+          <text x="48" y="397" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">defaults.capacity.poolSet</text>
+          <text x="48" y="411" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">partial fan-out → OUT_OF_SYNC</text>
+          <text x="48" y="425" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">skip replicas if Atlas-managed</text>
+          <text x="48" y="439" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">joins health gate → spillover</text>
+
+          <!-- atlasd control plane -->
+          <rect x="276" y="72" width="360" height="256" rx="12" fill="var(--panel)" stroke="var(--green)" stroke-opacity="0.6" stroke-width="1.6"/>
+          <text x="292" y="96" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.3">CONTROL PLANE · FAST LOOP</text>
+          <text x="292" y="120" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600">atlasd control plane</text>
+          <text x="292" y="143" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">REST /v1/* · gRPC AtlasControl</text>
+          <text x="292" y="161" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Reconciler + deterministic optimizer</text>
+          <text x="292" y="179" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Locality-first waterfall · cost scoring</text>
+          <text x="292" y="197" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Guardrails: spend · velocity · freeze</text>
+          <text x="292" y="215" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">5xx breaker · joins gate · drain</text>
+          <text x="292" y="233" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">DecisionTrace + Doctor timeline emitter</text>
+          <text x="292" y="251" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Lease /atlas/v1/.lease/atlasd-leader.json</text>
+          <text x="292" y="269" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Replicator → peer region MonoFS router</text>
+          <text x="292" y="293" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="9.5">Single-writer · Recreate strategy · observe default</text>
+          <text x="292" y="309" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9">ATLAS_MODE=observe | active · ATLAS_HA_MODE=single | active-active</text>
+
+          <!-- MonoFS /atlas/v1 -->
+          <rect x="276" y="360" width="360" height="168" rx="12" fill="var(--panel)" stroke="var(--green)" stroke-opacity="0.6" stroke-width="1.6"/>
+          <text x="292" y="384" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.3">DURABLE STATE · CAS + AUDIT</text>
+          <text x="292" y="408" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600">MonoFS /atlas/v1</text>
+          <text x="292" y="429" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">pools/ poolsets/ rates/ commitments/ workloads/</text>
+          <text x="292" y="444" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">plans/ decisions/ keys/ drains/ freeze.yaml</text>
+          <text x="292" y="459" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">KVS shared version store (all routers agree)</text>
+          <text x="292" y="474" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">expectedVersionId CAS · MutationContext audit</text>
+          <text x="292" y="489" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">FS/PVC fallback when router=local</text>
+          <text x="292" y="508" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="9.5">ATLAS_REPLICA_MONOFS_ROUTER mirrors /atlas/v1</text>
+
+          <!-- Tier-1 Envoy -->
+          <rect x="680" y="72" width="220" height="158" rx="12" fill="var(--panel)" stroke="var(--violet)" stroke-opacity="0.55" stroke-width="1.5"/>
+          <text x="694" y="94" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">TIER-1 SPILLOVER · OPTIONAL ENVOY</text>
+          <text x="694" y="116" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Envoy Gateway</text>
+          <text x="694" y="136" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">HTTPRoute · Backend</text>
+          <text x="694" y="150" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">BackendTLSPolicy · SPIFFE SANs</text>
+          <text x="694" y="164" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">tlsx public mTLS</text>
+          <text x="694" y="178" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">X-Strata-Atlas-Hop: 1 loop guard</text>
+          <text x="694" y="192" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">separate from Guardian Tier-2</text>
+          <text x="694" y="212" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="9">enabled when ATLAS_GATEWAY_NAME is set</text>
+
+          <!-- Atlas gateway -->
+          <rect x="680" y="260" width="220" height="156" rx="12" fill="var(--panel)" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
+          <text x="694" y="282" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">L7 API / LLM GATEWAY</text>
+          <text x="694" y="304" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">atlas-gateway</text>
+          <text x="694" y="324" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Bearer sk-strata-... virtual keys</text>
+          <text x="694" y="338" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">allowedPoolSets · model allow-list</text>
+          <text x="694" y="352" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">RPM / TPM / concurrency / USD caps</text>
+          <text x="694" y="366" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">429/502/503 pre-flush failover</text>
+          <text x="694" y="380" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">SSE usage token accounting</text>
+          <text x="694" y="400" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">usage gRPC ⇄ APIPoolPlan cooldowns</text>
+
+          <!-- Agents -->
+          <rect x="936" y="72" width="230" height="158" rx="12" fill="var(--panel)" stroke="var(--violet)" stroke-opacity="0.55" stroke-width="1.5"/>
+          <text x="950" y="94" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">PER-CLUSTER AGENT</text>
+          <text x="950" y="116" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">atlas-agent · aws-eu</text>
+          <text x="950" y="136" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Nodes/Pods/Metrics/Events/RTT</text>
+          <text x="950" y="150" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">supply snapshot gRPC → atlasd</text>
+          <text x="950" y="164" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">monotonic Epoch plan apply</text>
+          <text x="950" y="178" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">Deployment scale · Envoy (optional)</text>
+          <text x="950" y="192" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">fail-static cache · gossip fallback</text>
+          <text x="950" y="212" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="9">health endpoint · observe | active mode</text>
+
+          <rect x="936" y="260" width="230" height="156" rx="12" fill="var(--panel)" stroke="var(--violet)" stroke-opacity="0.55" stroke-width="1.5"/>
+          <text x="950" y="282" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">REMOTE CLUSTER AGENT</text>
+          <text x="950" y="304" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">atlas-agent · gcp-eu</text>
+          <text x="950" y="324" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">cluster B supply → primary atlasd</text>
+          <text x="950" y="338" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">atlas.atlasdAddr / ATLAS_ATLASD_ADDR</text>
+          <text x="950" y="352" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">same fail-static · optional Envoy</text>
+          <text x="950" y="366" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">peer gossip + fallback config</text>
+          <text x="950" y="380" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">2-cluster kind E2E validated</text>
+          <text x="950" y="400" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="9">cross-cluster spillover supply source</text>
+
+          <!-- External providers -->
+          <rect x="680" y="448" width="486" height="84" rx="12" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="696" y="470" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">PROVIDER / MODEL POOLS</text>
+          <text x="696" y="493" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">OpenAI · Anthropic · Gemini · OpenAI-compatible</text>
+          <text x="696" y="512" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">API CapacityPools discovered from /atlas/v1 pools/ + rates/ · provider keys via SecretEnv</text>
+
+          <!-- Region mirror -->
+          <rect x="276" y="548" width="890" height="58" rx="10" fill="var(--panel)" stroke="var(--green)" stroke-opacity="0.45" stroke-width="1.2"/>
+          <text x="292" y="570" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">CROSS-REGION MIRROR · ATLAS_REPLICA_MONOFS_ROUTER / ATLAS_REPLICA_DIR</text>
+          <text x="292" y="589" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">/atlas/v1 objects mirrored via CAS to a peer region's MonoFS router; remote agents point at primary atlasd with ATLAS_ATLASD_ADDR</text>
+
+          <!-- Arrows -->
+          <path d="M244 122 L274 122" stroke="var(--accent)" stroke-width="1.4" fill="none" marker-end="url(#arr-atlas-accent)"/>
+          <text x="248" y="116" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">REST</text>
+
+          <path d="M244 250 L260 250 L260 210 L274 210" stroke="var(--amber)" stroke-width="1.4" fill="none" marker-end="url(#arr-atlas-amber)" marker-start="url(#arr-atlas-amber)"/>
+          <text x="214" y="330" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">timeline / proxy / cost</text>
+
+          <path d="M244 392 L258 392 L258 300 L274 300" stroke="#22d3ee" stroke-width="1.4" fill="none" marker-end="url(#arr-atlas-accent)" marker-start="url(#arr-atlas-accent)"/>
+          <text x="252" y="286" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">poolSet</text>
+
+          <path d="M456 328 L456 358" stroke="var(--green)" stroke-width="1.6" fill="none" marker-end="url(#arr-atlas-green)" marker-start="url(#arr-atlas-green)"/>
+          <text x="464" y="347" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">CAS + audit</text>
+
+          <path d="M456 528 L456 546" stroke="var(--green)" stroke-width="1.5" fill="none" marker-end="url(#arr-atlas-green)" marker-start="url(#arr-atlas-green)"/>
+          <text x="464" y="541" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">mirror</text>
+
+          <!-- Agent streams to atlasd, routed above boxes -->
+          <path d="M936 140 L920 140 L920 56 L658 56 L658 116 L638 116" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#arr-atlas-accent)" marker-start="url(#arr-atlas-accent)"/>
+          <path d="M936 320 L912 320 L912 64 L664 64 L664 190 L638 190" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-atlas-accent)" marker-start="url(#arr-atlas-accent)"/>
+          <text x="704" y="50" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">gRPC AtlasControl · supply ↑ / plan ↓</text>
+
+          <!-- Agents manage local Tier-1 objects -->
+          <path d="M936 190 L902 190" stroke="var(--violet)" stroke-width="1.4" fill="none" marker-end="url(#arr-atlas-violet)"/>
+          <text x="902" y="204" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8">reconcile</text>
+          <path d="M936 390 L912 390 L912 230 L902 230" stroke="var(--violet)" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-atlas-violet)"/>
+
+          <!-- Gateway <-> atlasd -->
+          <path d="M680 320 L658 320 L658 250 L638 250" stroke="var(--accent)" stroke-width="1.4" fill="none" marker-end="url(#arr-atlas-accent)" marker-start="url(#arr-atlas-accent)"/>
+          <text x="646" y="240" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8">usage / plan</text>
+
+          <!-- Gateway -> providers -->
+          <path d="M790 416 L790 446" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#arr-atlas-accent)"/>
+          <text x="798" y="436" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">provider proxy / failover</text>
+        </svg>
+        <figcaption class="arch-caption">
+          <span>Supply snapshots arrive over gRPC; monotonic plans leave on the same stream. All durable state is CAS-versioned under MonoFS <code>/atlas/v1</code> with <code>MutationContext</code> audit records.</span>
+          <span>Source: atlas/README · atlas/internal/{store,optimizer,guard,gateway} · strata/deploy/helm/strata/templates/atlas.yaml</span>
+        </figcaption>
+      </figure>
+
+      <div class="two-col" style="margin-top: 16px;">
+        <article class="spec-card reveal" data-accent="cyan">
+          <span class="spec-kicker">Control plane · atlasd</span>
+          <h3>Deterministic placement with CAS-backed history</h3>
+          <p><code>atlasd</code> loads <code>CapacityPool</code>, <code>CapacityPoolSet</code>, <code>PoolRate</code>, <code>Commitment</code>, and <code>WorkloadCapacity</code> resources from MonoFS <code>/atlas/v1</code>, runs the five-stage optimizer, and persists every <code>PlacementPlan</code> and <code>DecisionTrace</code> with versioned CAS writes.</p>
+          <ul class="spec-list">
+            <li><strong>Guardrails:</strong> hourly spend caps, scale velocity clamps, freeze/drain state, 5xx negative-feedback breaker, and Guardian <code>joins</code> downstream-health gating.</li>
+            <li><strong>Decision history:</strong> epoch-versioned plans and decisions answer historical <code>explain --epoch N</code> queries and emit timeline events to Doctor.</li>
+            <li><strong>HA primitives:</strong> leased regional ownership at <code>/atlas/v1/.lease/atlasd-leader.json</code>, one-way region mirroring, and serialized reconciles to keep epochs monotonic.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="violet">
+          <span class="spec-kicker">Runtime · atlas-agent + optional Tier-1 Envoy</span>
+          <h3>Supply in, monotonic plans out, fail-static locally</h3>
+          <p>Each cluster runs <code>atlas-agent</code> as a DaemonSet. It collects Nodes, Pods, metrics, NodeClaim/event capacity signals, and measured RTT into <code>SupplySnapshot</code>s, then applies valid plans to owned Deployments and, when configured, Tier-1 Envoy Gateway objects. Envoy Gateway is not installed by the chart and is not required for placement, scaling, fail-static or gateway operation.</p>
+          <ul class="spec-list">
+            <li><strong>Observe vs active:</strong> <code>ATLAS_MODE=observe</code> caches and validates plans without scaling or route mutation; <code>active</code> applies them.</li>
+            <li><strong>Optional Tier-1 routing:</strong> only when <code>ATLAS_GATEWAY_NAME</code> / <code>atlas.gatewayName</code> is set does the agent reconcile <code>HTTPRoute</code>/<code>Backend</code>/<code>BackendTLSPolicy</code> with SPIFFE SAN mTLS through <code>tlsx</code> and <code>X-Strata-Atlas-Hop: 1</code>, distinct from Guardian Tier-2 rollout routes.</li>
+            <li><strong>Outage behavior:</strong> on disconnect the agent replays its cached plan with a stale-epoch guard; optional peer gossip and <code>ATLAS_FALLBACK_CONFIG</code> recompute a local fallback plan.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="amber">
+          <span class="spec-kicker">Data plane · atlas-gateway</span>
+          <h3>L7 API/LLM capacity proxy with fail-closed keys</h3>
+          <p><code>atlas-gateway</code> turns API/LLM capacity pools into an OpenAI/Anthropic/Gemini/OpenAI-compatible endpoint. Virtual keys resolve against SHA-256 hashes stored under <code>/atlas/v1/keys/</code> and enforce pool-set and model ACLs.</p>
+          <ul class="spec-list">
+            <li><strong>Limits:</strong> per-key RPM, TPM, concurrency, and USD budgets with sliding windows and daily/monthly caps.</li>
+            <li><strong>Failover:</strong> pre-flush <code>429</code>/<code>502</code>/<code>503</code> waterfall selection across allowed provider pools; <code>APIPoolPlan</code> cooldown updates flow back over gRPC.</li>
+            <li><strong>Accounting:</strong> SSE usage is parsed per stream; failed usage batches are requeued asynchronously instead of dropped.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="green">
+          <span class="spec-kicker">Fabric &amp; operator surfaces</span>
+          <h3>One state graph across CLI, API, UI, and Guardian</h3>
+          <p><code>atlasctl</code>, the Doctor <strong>Atlas Capacity</strong> page (via <code>doctor-query</code>'s authenticated <code>/v1/atlas/*</code> proxy), Guardian pool resolution, and <code>atlasd</code> all read and write the same MonoFS-backed state.</p>
+          <ul class="spec-list">
+            <li><strong>MonoFS consistency:</strong> <code>/atlas</code> uses the shared KVS version store so every router replica resolves the same CAS state; FS/PVC fallback is available for local installs.</li>
+            <li><strong>Guardian coordinates the slow loop:</strong> partitions may bind <code>defaults.capacity.poolSet</code>; Guardian fans out partially, marks unreachable pools <code>OUT_OF_SYNC</code>, and strips <code>spec.replicas</code> for Atlas-managed workloads.</li>
+            <li><strong>Doctor closes the loop:</strong> <code>/v1/cost/rates</code> blends fresh (&lt;48h) FinOps rates, <code>/v1/atlas/events</code> stores the decision timeline, and the UI exposes explain, simulation, keys, freeze/drain and history.</li>
+            <li><strong>Guardian inventory:</strong> observe-only platform partitions adopt Helm-owned workloads with <code>observeExisting</code> — <code>guardian</code>, <code>monofs</code>, <code>monofs-search</code>, <code>atlas</code>/<code>atlas-gateway</code> (when Atlas is enabled), and <code>opentelemetry</code> — so the Guardian UI reports their assets, health probes, and drift without duplicating workloads.</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="spec-card reveal" data-accent="green" style="margin-top: 16px;">
+        <span class="spec-kicker">Placement pipeline · every epoch</span>
+        <h3>Supply → constraints → score → waterfall → guardrails → DecisionTrace</h3>
+        <div class="state-strip" aria-label="Atlas placement optimizer pipeline">
+          <span class="state-node is-accent">Supply Snapshot</span><span class="state-arrow">→</span>
+          <span class="state-node">Hard Constraints</span><span class="state-arrow">→</span>
+          <span class="state-node is-amber">Cost / Commitment Score</span><span class="state-arrow">→</span>
+          <span class="state-node is-violet">Locality-First Waterfall</span><span class="state-arrow">→</span>
+          <span class="state-node is-green">Guardrails + Hysteresis</span><span class="state-arrow">→</span>
+          <span class="state-node">Plan + DecisionTrace</span>
+        </div>
+        <ul class="spec-list">
+          <li><strong>Rejections are explicit:</strong> every candidate pool records accepted/rejected state, score components, and a <code>RejectionReason</code> + detail such as <code>UNREACHABLE</code>, <code>DRAINING</code>, <code>STOCKOUT_COOLDOWN</code>, <code>FROZEN</code>, or <code>DOWNSTREAM_UNHEALTHY</code>.</li>
+          <li><strong>Emergency bypass:</strong> stockout and spot-preemption signals bypass steady-state hysteresis for immediate failover; cooldowns back off 2m → 5m → 15m with jitter.</li>
+          <li><strong>Verified end to end:</strong> 2-cluster kind runs validated cross-cluster agent supply, spillover from a failed home pool to a peer cluster, <code>/atlas/v1</code> region mirroring, and gateway virtual-key enforcement.</li>
+        </ul>
+      </article>
+
+      <div class="callout-honest reveal" data-tone="violet" style="margin-top: 16px;">
+        <span class="callout-kicker">Traffic-plane roles · no hidden dependency</span>
+        <h3>LB-Edge, optional Tier-1 Envoy, and atlas-gateway are not substitutes</h3>
+        <p><strong>LB-Edge</strong> remains the default stateless L4 traffic plane: Kubernetes Endpoint annotation discovery, TCP proxy, passive breaker, drain/restore and Guardian LB inventory. <strong>Envoy Gateway</strong> is optional and only used for Atlas Tier-1 weighted HTTP spillover with SPIFFE mTLS and hop-header loop prevention when <code>ATLAS_GATEWAY_NAME</code> is configured. <strong>atlas-gateway</strong> is the L7 API/LLM provider proxy with virtual keys, budgets, SSE accounting and provider failover. Atlas does not require Envoy Gateway or LB-Edge to produce plans, scale Deployments, stay fail-static or run <code>atlasctl</code>/UI flows.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 CORE BETS -->
   <section class="section" id="bets">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow reveal">Design decisions</p>
-        <h2 class="reveal">Six architectural bets<br><span class="dim">that define the stack.</span></h2>
+        <h2 class="reveal">Seven architectural bets<br><span class="dim">that define the stack.</span></h2>
       </div>
 
       <div class="two-col">
@@ -317,14 +584,14 @@
           <ul class="spec-list">
             <li>Reconciler compiles intent <code>joins</code> and asset <code>dependsOn</code> DAGs, resolving <code>${intent.X.outputs.KEY}</code>.</li>
             <li>Tasks land in <code>/.queues/&lt;pusher&gt;/</code>; pushers CAS-create <code>.claims/&lt;taskID&gt;.json</code> with a 5-minute lease (30m stale cutoff).</li>
-            <li><code>DESTROY</code> executes in reverse dependency order; <code>observed</code> intents stay strictly read-only via <code>:19090/:19091</code>.</li>
+            <li><code>DESTROY</code> executes in reverse dependency order; <code>observed</code> intents stay strictly read-only via the observed read APIs.</li>
           </ul>
         </article>
 
         <article class="spec-card reveal" data-accent="green">
           <span class="spec-kicker">Bet 02 · MonoFS + Packager</span>
           <h3>Client-side HRW sharding &amp; headless writable overlays</h3>
-          <p>Hot steady-state reads never hop through the router. <code>monofs-client</code> fetches topology once, builds a local weighted Rendezvous ring, and hashes paths directly to <code>monofs-server:9000</code>.</p>
+          <p>Hot steady-state reads never hop through the router. <code>monofs-client</code> fetches topology once, builds a local weighted Rendezvous ring, and hashes paths directly to <code>monofs-server</code>.</p>
           <ul class="spec-list">
             <li>Local edits land in a per-session <strong>NutsDB overlay</strong>; <code>--headless</code> serves the identical workspace over a Unix socket without <code>/dev/fuse</code>.</li>
             <li>Cold content lives in <strong>Packager</strong> Indexed-Tail archives (<code>ChaCha20-Poly1305</code> + <code>zstd</code>), retrieving any file in 2–3 HTTP byte-range requests.</li>
@@ -338,6 +605,7 @@
           <p>Doctor owns no custom segment format — it writes Parquet + Bluge chunks into MonoFS logengine while guaranteeing raw secrets and unmasked PII never hit disk.</p>
           <ul class="spec-list">
             <li>Privacy runs during OTLP flattening <em>before</em> WAL append: secret keys/bearer/JWTs become <code>[REDACTED]</code>; identity/PCI fields become HMAC <code>tok_&lt;16 hex&gt;</code>.</li>
+            <li>A central OTLP collector at <code>otel-collector.otel.svc.cluster.local:4317/4318</code> fans traces, metrics, and logs into <code>doctor-ingest</code> with the ingest bearer token; Atlas and Guardian-injected Compute envs target it while MonoFS keeps self-telemetry off to avoid a Doctor storage feedback loop.</li>
             <li>Independent per-signal <code>fsync</code> WAL buffers return <code>429 / ResourceExhausted</code> cleanly on backpressure.</li>
             <li>One query service serves native JSON, Prometheus, Loki, Tempo, DuckDB SQL, and leader-leased recording rules (30s CAS lease).</li>
             <li><code>prefetcher</code> learns time-of-day and next-click habits from query audit logs, pre-warms L1/L2 caches, and pauses itself when rolling precision drifts or the backend pushes back.</li>
@@ -374,6 +642,18 @@
             <li>Multi-port Kubernetes Services match the exact Service port backing <code>guardian.intent/external-port</code> so traffic never round-robins across unrelated ports.</li>
             <li>Proxy polls <code>GET /services</code> every 2s; removed backends stop taking new TCP connections and drain to zero active streams.</li>
             <li>3 consecutive dial failures trip the passive breaker until the next healthy snapshot refreshes the pool.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="green">
+          <span class="spec-kicker">Bet 07 · Atlas + MonoFS + Guardian</span>
+          <h3>Locality-first capacity brokerage with monotonic-epoch fail-static</h3>
+          <p>Atlas adds a fast capacity and API/LLM routing plane above clusters and providers without creating a second state silo. Control-plane resources, plans, decisions, virtual keys, drains and freeze state live under MonoFS <code>/atlas/v1</code> with CAS versions and audited <code>MutationContext</code> writes.</p>
+          <ul class="spec-list">
+            <li>Deterministic Locality-First + Cost Waterfall optimizer with explicit candidate rejection traces, commitment-aware scoring and hysteresis for steady cost rebalances.</li>
+            <li>Guardian resolves <code>poolSet</code> pools, fans out manifests partially, marks unreachable pools <code>OUT_OF_SYNC</code>, and skips <code>spec.replicas</code> diffs for Atlas-managed workloads while keeping audited rollout semantics.</li>
+            <li>Agents enforce monotonic epochs, reconcile Tier-1 Envoy Gateway routes, and replay a fail-static cache with optional gossip fallback; <code>atlas-gateway</code> adds virtual-key enforcement, budgets, SSE accounting and provider failover.</li>
+            <li>Single-writer <code>atlasd</code> with regional CAS lease, one-way <code>/atlas/v1</code> mirroring, Doctor timeline/cost integration, and CLI/UI parity through <code>atlasctl</code> and the Doctor Atlas page.</li>
           </ul>
         </article>
       </div>
@@ -431,6 +711,24 @@
               <td>Optimistic CAS versions, 5m task claim leases, immutable <code>.archive/</code> logs</td>
             </tr>
             <tr>
+              <td><strong>Atlas desired state, plans &amp; keys</strong></td>
+              <td>MonoFS <code>/atlas/v1/</code></td>
+              <td>KVS shared version store + CAS files (<code>pools/ poolsets/ rates/ commitments/ workloads/ plans/ decisions/ keys/ drains/ freeze.yaml</code>); <code>MutationContext</code> audit under <code>.audit/</code></td>
+              <td>Optimistic <code>expectedVersionId</code> CAS; single-writer <code>atlasd</code> lease + <code>Recreate</code> rollout; one-way mirror via <code>ATLAS_REPLICA_MONOFS_ROUTER</code> or <code>ATLAS_REPLICA_DIR</code></td>
+            </tr>
+            <tr>
+              <td><strong>Atlas fail-static plan &amp; Tier-1 route cache</strong></td>
+              <td><code>atlas-agent</code> local disk / Envoy Gateway objects</td>
+              <td><code>last-plan.json</code> + <code>tier1-route.json</code>; <code>HTTPRoute</code>, <code>Backend</code>, <code>BackendTLSPolicy</code></td>
+              <td>Monotonic epoch fence; observe or active mode; cached plan reconciles during <code>atlasd</code> outage with optional gossip fallback</td>
+            </tr>
+            <tr>
+              <td><strong>Atlas gateway keys, limiter &amp; usage</strong></td>
+              <td>MonoFS <code>/atlas/v1/keys/</code> + gateway memory</td>
+              <td>SHA-256 virtual-key hashes; RPM/TPM/concurrency/USD sliding windows; async usage batches</td>
+              <td>Keys durable in MonoFS; limiter/cooldown state in memory; failed usage batches requeued to <code>atlasd</code></td>
+            </tr>
+            <tr>
               <td><strong>Traces, logs &amp; metrics</strong></td>
               <td>MonoFS logengine</td>
               <td>Parquet chunks + Bluge index + manifest</td>
@@ -477,7 +775,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow reveal">Interfaces &amp; protocols</p>
-        <h2 class="reveal">Wire Surfaces &amp; Ports</h2>
+        <h2 class="reveal">Wire Surfaces</h2>
       </div>
 
       <div class="table-wrap reveal">
@@ -486,7 +784,7 @@
             <tr>
               <th>Component</th>
               <th>Surface</th>
-              <th>Port / Path</th>
+              <th>Surface / Endpoint</th>
               <th>Protocol &amp; Auth Contract</th>
             </tr>
           </thead>
@@ -494,41 +792,60 @@
             <tr>
               <td><strong>MonoFS Router</strong></td>
               <td>Cluster control, ingest, SQL</td>
-              <td><code>:9090</code> / <code>:8080</code></td>
+              <td>gRPC control · HTTP UI</td>
               <td>gRPC + HTTP UI; OIDC / break-glass / <code>pkg/authz</code> + <code>tlsx</code> mTLS</td>
             </tr>
             <tr>
               <td><strong>MonoFS Server / Fetcher / Search</strong></td>
               <td>Shards, archives, Zoekt</td>
-              <td><code>:9000</code> / <code>:9200</code> / <code>:9100</code></td>
-              <td>gRPC + SPIFFE URI SAN peer allowlists; OCI v2 <code>:5000</code>; Bazel <code>:9092</code></td>
+              <td>gRPC node · archive fetch · search API</td>
+              <td>gRPC + SPIFFE URI SAN peer allowlists; OCI v2 registry; Bazel cache</td>
             </tr>
             <tr>
               <td><strong>Guardian Daemon &amp; Pushers</strong></td>
               <td>UI/API &amp; observed read APIs</td>
-              <td><code>:18090</code> / <code>:19090</code> / <code>:19091</code></td>
+              <td>UI/API · observed read APIs</td>
               <td>OIDC + <code>/api/m2m/*</code>; AWS/GCP read APIs require TLS on non-loopback</td>
             </tr>
             <tr>
               <td><strong>Doctor Ingest / Query / Rules</strong></td>
-              <td>OTLP, Prom/Loki/Tempo/SQL, Alerts</td>
-              <td><code>:4317</code> / <code>:4318</code> / <code>:18080</code> / <code>:18081</code></td>
-              <td>OTLP gRPC (256 MB cap) + HTTP; OIDC + partition access enforcement</td>
+              <td>OTLP, Prom/Loki/Tempo/SQL, Alerts, Atlas UI proxy/timeline</td>
+              <td>OTLP gRPC/HTTP · query API · alerts · <code>/v1/atlas/*</code>, <code>/v1/cost/rates</code></td>
+              <td>OTLP gRPC (256 MB cap) + HTTP; OIDC + partition access enforcement; server-side Atlas bearer proxy</td>
+            </tr>
+            <tr>
+              <td><strong>Atlas Control Plane</strong></td>
+              <td>REST API, gRPC supply/plan, timeline</td>
+              <td><code>/v1/*</code> REST · gRPC <code>AtlasControl</code></td>
+              <td>OIDC / static-token ACL scopes; agent supply + gateway usage streams; MonoFS <code>/atlas/v1</code> CAS store</td>
+            </tr>
+            <tr>
+              <td><strong>Atlas Agent &amp; Tier-1 Routing</strong></td>
+              <td>Supply/plan stream, Envoy Gateway objects, health</td>
+              <td><code>gRPC AtlasControl</code> stream · health endpoint</td>
+              <td>Bidirectional agent stream with monotonic epochs; SPIFFE SAN mTLS via <code>tlsx</code>; <code>X-Strata-Atlas-Hop: 1</code>; separate from Guardian Tier-2 routes</td>
+            </tr>
+            <tr>
+              <td><strong>Atlas Gateway (L7 API/LLM)</strong></td>
+              <td>Provider proxy, virtual-key auth, usage</td>
+              <td><code>/v1/chat/completions</code> · <code>/v1/messages</code></td>
+              <td><code>Authorization: Bearer sk-strata-...</code> virtual keys; poolSet/model ACL, RPM/TPM/concurrency/USD limits, SSE failover</td>
             </tr>
             <tr>
               <td><strong>LB-Edge</strong></td>
               <td>DiscoveryRegistry, sync, metrics</td>
-              <td><code>:15051</code> / <code>:18081</code> / <code>:19090</code></td>
+              <td>gRPC registry · HTTP <code>/services</code> snapshot · Prometheus <code>/metrics</code></td>
               <td>gRPC registry, HTTP <code>/services</code> snapshot, Prometheus metrics, dynamic TCP ports</td>
             </tr>
             <tr>
               <td><strong>Agent &amp; Nightwatch</strong></td>
               <td>Chat WS/HTTP, React UI, Nightwatch</td>
-              <td><code>:8090</code> / <code>:3000</code> / <code>:8091</code></td>
+              <td>Chat WS/HTTP · React UI · Nightwatch API</td>
               <td>PKCE OIDC + device flow; internal bearer tokens; Nightwatch API not public</td>
             </tr>
           </tbody>
         </table>
+        <p class="fine-print reveal" style="margin-top: 14px;">Listen addresses and ports are deployment configuration (flags, environment variables, or Helm values), not mandatory mappings. The surfaces above describe protocols and endpoints owned by each component; the local bootstrap example uses the chart defaults.</p>
       </div>
     </div>
   </section>
@@ -593,6 +910,26 @@
               <td>Fetcher creates revert commits (never force-pushes) and reports exact per-repository status back to the session</td>
             </tr>
             <tr>
+              <td><strong>Atlas control plane (<code>atlasd</code>) unreachable</strong></td>
+              <td>New placement plans, timeline events and gateway cooldown updates pause</td>
+              <td>Agents stay fail-static on local <code>last-plan.json</code> and reject stale/duplicate epochs; optional gossip/<code>ATLAS_FALLBACK_CONFIG</code> recomputes local plans; gateway keeps serving stored keys and requeues failed usage; agents re-sync when <code>atlasd</code> returns</td>
+            </tr>
+            <tr>
+              <td><strong>Capacity pool unreachable, stockout or spot preemption</strong></td>
+              <td>A candidate cluster/provider pool cannot accept replicas or is being drained/preempted</td>
+              <td>Optimizer records explicit <code>RejectionReason</code> + detail in <code>DecisionTrace</code>; emergency triggers bypass steady hysteresis; cooldown escalates 2m → 5m → 15m ± jitter; Guardian marks unreachable pools <code>OUT_OF_SYNC</code> and continues partial fan-out</td>
+            </tr>
+            <tr>
+              <td><strong>Atlas gateway upstream <code>429</code>/<code>502</code>/<code>503</code></strong></td>
+              <td>One API/LLM capacity pool is throttled or unavailable</td>
+              <td>Pre-flush waterfall fails over to another provider pool allowed by the virtual key's <code>allowedPoolSets</code>/models; <code>APIPoolPlan</code> cooldowns suppress bad pools; SSE token accounting and per-key budgets stay enforced</td>
+            </tr>
+            <tr>
+              <td><strong>Atlas region or decision-epoch contention</strong></td>
+              <td>Multiple <code>atlasd</code> instances or a region outage threaten split-brain plans</td>
+              <td>Regional leadership is CAS-leased at <code>/atlas/v1/.lease/atlasd-leader.json</code>; <code>Recreate</code> rollout prevents overlapping single-writer pods; <code>/atlas/v1</code> mirrors to the peer region; agents enforce monotonic epochs</td>
+            </tr>
+            <tr>
               <td><strong>LB-Edge registry restarts empty</strong></td>
               <td>Proxy receives an empty valid snapshot and drains routes</td>
               <td><code>k8s-agent</code> informer resync (30s) re-registers all annotated Endpoints; edge static routes re-seed on process start</td>
@@ -619,11 +956,12 @@
           <li><strong>Guardian rollbacks &amp; CDK units:</strong> Failed applies record <code>rollbackTo</code>/<code>rollbackReason</code> and preserve the pushed desired manifest for retry — restoring an older archive tag is an explicit operator command. CDK-expressible intents collapse into one stack asset unit.</li>
           <li><strong>LB-Edge is L4 TCP only:</strong> No HTTP path routing, SNI termination, or active health probes beyond the 3-dial-failure passive circuit breaker.</li>
           <li><strong>Observability access control scope:</strong> Logs, traces, and federated SQL enforce per-partition compiled ACLs; metrics remain intentionally platform-visible without per-tenant row filtering.</li>
+          <li><strong>Atlas rollout defaults &amp; scope:</strong> Atlas is dark-shipped in Helm (<code>atlas.enabled=false</code>; <code>strata up</code> opts it in) and defaults to <code>ATLAS_MODE=observe</code>; active scaling and Tier-1 spillover are opt-in. Envoy Gateway is optional — only Tier-1 route reconciliation needs it when <code>ATLAS_GATEWAY_NAME</code>/<code>atlas.gatewayName</code> is set; LB-Edge remains the default L4 traffic plane and is not required by Atlas either. Node autoscaling is delegated to Karpenter / Cluster Autoscaler / GKE Autopilot; provider adapters cover OpenAI, Anthropic, Gemini and OpenAI-compatible APIs; cross-region sync is a one-way mirror per configured peer, not multi-writer consensus.</li>
         </ul>
       </div>
 
       <div class="cta-actions reveal" style="margin-top: 40px; justify-content: flex-start;">
-        <a class="btn btn-primary" href="/systems/">Explore All 17 Repositories <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="/systems/">Explore Systems &amp; Coverage <span class="btn-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/benchmarks/">Inspect Benchmark Numbers <span class="btn-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/security/">Read Security Hardening <span class="btn-arrow" aria-hidden="true">→</span></a>
       </div>
@@ -642,7 +980,7 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 17 public repositories · 5 connected planes · 8,459 tests.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 17 public repositories · 6 connected planes · 8,459 tests.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
@@ -678,8 +1016,8 @@
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-14">last updated 14 Dec 2026</time></span>
-    <span class="footer-status"><i></i> Built in public · 17 repos · @radryc</span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-15">last updated 15 Dec 2026</time></span>
+    <span class="footer-status"><i></i> Built in public · 6 planes · @radryc</span>
   </div>
 </footer>
 
