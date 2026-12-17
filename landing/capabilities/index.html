@@ -4,37 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Core Product Capabilities — Strata</title>
-<meta name="description" content="Feature-level inventory of the five Strata core planes — MonoFS, Guardian, Doctor, LB-Edge, and Agent — plus Kestrel's decision workspace and the FCB on-call console.">
+<meta name="description" content="Feature-level inventory of the Strata platform — MonoFS + Keg VCS, Guardian, Doctor (OTLP metrics/logs/traces, PromQL/LogQL/TraceQL/SQL, SLOs, Sentinel, RUM, multi-cloud AWS/GCP federation, errors, profiles, FinOps), LB-Edge, Agent, Atlas, Backup & Recovery, Kestrel, FCB on-call, and shared primitives (access, kvs, packager, cfg, sqlagregator, prefetcher, tlsx, compressor, sse, k8s-top, aws, strata).">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf1f7">
 <link rel="canonical" href="https://stratasre.com/capabilities/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Strata">
 <meta property="og:url" content="https://stratasre.com/capabilities/">
 <meta property="og:title" content="Core Product Capabilities — Strata">
 <meta property="og:description" content="What each Strata product actually ships: MonoFS, Guardian, Doctor, LB-Edge, Agent, Kestrel decisions, and the FCB on-call console.">
-<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-17a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Core Product Capabilities — Strata">
-<meta name="twitter:description" content="5 core planes, one capability surface: MonoFS tracing backend, Guardian image builds, Doctor SLOs + probers, LB-Edge L4 routing, Agent's two modes.">
-<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
+<meta name="twitter:description" content="Six planes plus Keg VCS, RUM, backup & recovery, capacity management, Kestrel, FCB on-call, and shared primitives.">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-17a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/theme.js?v=2026-12-14a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-12-14a">
+<script src="/assets/theme.js?v=2026-12-17b"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2026-12-17l">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Strata Core Product Capabilities — Feature Inventory Across Five Planes",
-  "description": "Feature-level inventory of Strata: MonoFS, Guardian, Doctor, LB-Edge, Agent, Kestrel human decisions, and the FCB on-call console.",
+  "headline": "Strata Core Product Capabilities — Feature Inventory Across Six Planes and Expanded Capabilities",
+  "description": "Feature-level inventory of Strata: MonoFS + Keg VCS, Guardian, Doctor (metrics, logs, traces, SLOs, alerts, AWS/GCP federation, RUM, backups), LB-Edge, Agent, Atlas capacity, Kestrel decisions, FCB on-call, and shared primitives.",
   "url": "https://stratasre.com/capabilities/",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-17",
   "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
   "publisher": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" }
 }
@@ -65,7 +65,7 @@
       <a href="/capabilities/" aria-current="page">Capabilities</a>
       <a href="/benchmarks/">Benchmarks</a>
       <a href="/security/">Security</a>
-      <a href="/#about">About</a>
+      <a href="/about/">About</a>
       <a href="/#contact">Contact</a>
     </nav>
 
@@ -95,25 +95,25 @@
         <a href="/">Overview</a><span aria-hidden="true">/</span><span>Capabilities</span>
       </nav>
       <p class="eyebrow"><span class="pulse-dot"></span> Core-plane capability inventory</p>
-      <h1>What each core product<br><span class="grad">actually ships.</span></h1>
-      <p class="subhero-lead">Five core planes — store, deploy, observe, traffic, and assist — described by capability rather than intent. Every card ends with the boundary that makes the claim falsifiable.</p>
+      <h1>What each plane<br><span class="grad">actually ships.</span></h1>
+      <p class="subhero-lead">Six planes — store, deploy, observe, traffic, assist, and capacity — plus the new RUM, backup &amp; recovery, and FinOps capability sets. Every card ends with the boundary and default that make the claim falsifiable.</p>
 
       <div class="subhero-stats">
         <div class="subhero-stat">
-          <b>5</b>
-          <span>Core products</span>
-        </div>
-        <div class="subhero-stat">
-          <b>5</b>
+          <b>6</b>
           <span>Connected planes</span>
         </div>
         <div class="subhero-stat">
-          <b>5</b>
-          <span>Guardian pushers</span>
+          <b>17</b>
+          <span>Public Apache-2.0 repos</span>
         </div>
         <div class="subhero-stat">
-          <b>53</b>
-          <span>Agent tools</span>
+          <b>3</b>
+          <span>New capability sets</span>
+        </div>
+        <div class="subhero-stat">
+          <b>8,459</b>
+          <span>Tests in snapshot</span>
         </div>
       </div>
     </div>
@@ -123,12 +123,17 @@
     <div class="wrap">
       <nav class="subnav" aria-label="Capability sections">
         <a href="#matrix" class="is-active">Matrix</a>
+        <a href="#rum">RUM</a>
+        <a href="#backup">Backup</a>
+        <a href="#capacity">Capacity</a>
         <a href="#monofs">MonoFS</a>
+        <a href="#keg">Keg VCS</a>
         <a href="#guardian">Guardian</a>
         <a href="#doctor">Doctor</a>
         <a href="#lb-edge">LB-Edge</a>
         <a href="#agent">Agent</a>
-        <a href="#collab">Kestrel &amp; On-Call</a>
+        <a href="#collab">Kestrel &amp; FCB</a>
+        <a href="#primitives">Primitives</a>
       </nav>
     </div>
   </div>
@@ -139,7 +144,7 @@
       <div class="section-head split">
         <div>
           <p class="eyebrow reveal">Core-plane inventory</p>
-          <h2 class="reveal">Five planes.<br><span class="dim">One surface.</span></h2>
+          <h2 class="reveal">Six planes.<br><span class="dim">One surface.</span></h2>
         </div>
         <p class="section-lead reveal">Each row names the primary deliverable, what runs without an operator, what it exposes for diagnosis, and the control that constrains it. Deep dives below add the concrete commands and formats.</p>
       </div>
@@ -191,6 +196,48 @@
               <td>OTLP traces, evidence ledger, incident correlation</td>
               <td><code>confirm=true</code> approval, shadow-only Nightwatch, OIDC scopes</td>
             </tr>
+            <tr class="is-highlight">
+              <td><strong>Atlas</strong><br><span class="repo-loc">Capacity</span></td>
+              <td>Multi-cloud capacity brokerage &amp; placement; optional Tier-1 gateway</td>
+              <td>5s optimizer tick, proactive pre-scale, guardrails, drain/restore</td>
+              <td>Decision timeline, placement plans, cost forecasts, 429/5xx signals</td>
+              <td>MonoFS <code>/atlas/v1</code> CAS, OIDC/ACL, Guardian pool-set bindings</td>
+            </tr>
+            <tr>
+              <td><strong>RUM</strong><br><span class="repo-loc">Doctor add-on</span></td>
+              <td>Browser Core Web Vitals, JS error issues, Resource Timing</td>
+              <td>Batch flush via sendBeacon, origin allowlist, per-tenant rate limit</td>
+              <td>Doctor <code>/rum</code> p50/p75/p95 vitals, page views, error rate</td>
+              <td>DNT, session id only, stripped query/fragment, opt-in <code>DOCTOR_RUM_ENABLED</code></td>
+            </tr>
+            <tr>
+              <td><strong>Backup</strong><br><span class="repo-loc">MonoFS + state</span></td>
+              <td>Content-addressed manifests + ordered restore for MonoFS/Guardian/Kestrel state</td>
+              <td>Scheduled worker, verify, signed weekly drill, quarterly game day</td>
+              <td>Doctor <code>/backups</code> catalog, restore reports, Sentinel alerts</td>
+              <td>Default off, SHA-256 chain, safe-path validation, signed production approvals</td>
+            </tr>
+            <tr>
+              <td><strong>Capacity / FinOps</strong><br><span class="repo-loc">Atlas + Doctor</span></td>
+              <td>Headroom forecasting, cost waterfall, rightsizing proposals</td>
+              <td>5s placement loop, EWMA spend forecast, Guardrails &amp; budget alerts</td>
+              <td>Doctor <code>/atlas</code> + <code>/v1/cost/*</code>, <code>atlasctl</code> explain/simulate</td>
+              <td>Observe mode default, opt-in active scaling, manual approval for rightsizing</td>
+            </tr>
+            <tr>
+              <td><strong>Keg</strong><br><span class="repo-loc">MonoFS VCS CLI</span></td>
+              <td>Git-familiar VCS for MonoFS mounts: scoped status/diff/add/commit/log, branches, shelves, undo, push/pull/clone</td>
+              <td>SSO device/PKCE login, per-user mount lifecycle, auto-stage commit, lightweight delta branches</td>
+              <td>status/summary, log/show, remote -v, refs, op log, conflicts, blame/tags</td>
+              <td>Not bit-for-bit git replacement; push/pull are MonoFS workspace sync; <code>monofs-session</code> stays for low-level tooling</td>
+            </tr>
+            <tr>
+              <td><strong>Kestrel &amp; FCB</strong><br><span class="repo-loc">Decide + On-call</span></td>
+              <td>Issues, unified reviews, evidence links; mobile pages, escalation, schedules, overrides, ack/nack</td>
+              <td>Sentinel routing (Kestrel non-critical / FCB critical), rotation fairness, OOO skip, auto escalation</td>
+              <td>Inbox/review board, activity timelines, page/ack timeline, current on-call, <code>fcb.strata.local</code> console</td>
+              <td>OIDC/static-token/dev auth; Kestrel SQLite + optional ledger; FCB admin console behind SSO; FCM HTTP v1 service account server-side</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -240,6 +287,26 @@
         </article>
       </div>
 
+      <article class="spec-card reveal" data-accent="green" id="keg" style="margin-top: 22px;">
+        <span class="spec-kicker">Developer workflow · keg VCS CLI</span>
+        <h3>Keg — a git-familiar VCS for MonoFS mounts</h3>
+        <p><code>keg</code> is the human-friendly version control CLI for MonoFS. It keeps git-familiar commands and MonoFS-native semantics: SSO-authenticated per-user mounts, local virtual commits, lightweight delta branches, shelving, undo, and content-addressed snapshot blobs. The legacy <code>monofs-session</code> binary remains for low-level session/socket tools and MonoFS extras.</p>
+        <div class="two-col" style="margin-top: 14px;">
+          <ul class="spec-list">
+            <li><strong>Auth &amp; mount lifecycle:</strong> <code>keg login --issuer URL</code> (device flow or PKCE loopback fallback) stores refreshable credentials under <code>~/.config/keg/credentials.json</code> (0600); <code>keg init &lt;path&gt;</code> starts/registers an isolated per-user writable mount; <code>keg unmount</code>/<code>keg mounts</code> manage them.</li>
+            <li><strong>Daily VCS:</strong> scoped <code>status</code>/<code>summary</code>/<code>diff</code>/<code>add</code>/<code>rm</code>/<code>mv</code>/<code>restore</code>/<code>unstage</code>; <code>commit</code> auto-stages workspace changes by default and supports <code>--amend</code>, explicit paths, and <code>--no-stage</code>; <code>log</code>/<code>show</code>/<code>blame</code>/<code>tags</code>.</li>
+            <li><strong>Branches &amp; recovery:</strong> lightweight delta branches (<code>branch create</code>, <code>switch -c</code>, <code>switch -</code>), shelves (<code>shelve</code>/<code>unshelve</code>), operation log, <code>undo</code>, <code>op prune</code>, and <code>gc</code> for unreferenced blobs; dirty-change carry/refusal and base-drift detection.</li>
+            <li><strong>Sync &amp; forges:</strong> <code>pull</code> refreshes managed repos and merges local changes/branch deltas with conflict records; <code>push [--push-mode squash|preserve]</code> publishes local commits; <code>clone</code> ingests via router and creates a workspace symlink; <code>resolve</code> handles merge conflicts.</li>
+          </ul>
+          <ul class="spec-list">
+            <li><strong>MonoFS extras:</strong> <code>keg monofs search|setup|blobs-info|push-deps|push-blobs|list|stat|read|write|mkdir</code>; dependency files remain visible and writable for builds.</li>
+            <li><strong>Auto-discovery &amp; verification:</strong> managed system namespaces (<code>doctor</code>, <code>guardian</code>, <code>guardian-system</code>, <code>atlas</code>) are hidden from the user virtual monorepo; access-policy enforcement keeps <code>atlas</code>/<code>guardian-system</code> admin-only. End-to-end test: <code>make test-keg-e2e</code> / <code>TestKegE2EWorkflow</code>.</li>
+            <li><strong>Compatibility:</strong> <code>keg</code> and <code>monofs-session</code> can alternate on the same mount; <code>monofs-session</code> does not understand keg-only metadata, so prefer keg for branches/shelves/undo.</li>
+            <li><strong>Boundary (v1):</strong> not a bit-for-bit git replacement — no plumbing commands, hooks, submodules, refspecs, or IDE/libgit2 <code>.git</code> compatibility; push/pull are MonoFS workspace sync jobs; <code>clone</code> is a symlink shortcut; <code>remote -v</code> is synthesized read-only. Source: <code>monofs/docs/keg.md</code>, <code>monofs/cmd/keg</code>.</li>
+          </ul>
+        </div>
+      </article>
+
       <p class="fine-print reveal">Boundary: the mounted client needs FUSE support on the host; the headless session is the fallback where it is unavailable. The Bazel cache is a separate component and is not part of the default local stack. The registry listener has no application authentication by default, so read <a href="/security/">the security page</a> before exposing it. Repo map: <a href="/systems/#monofs">MonoFS</a> · numbers: <a href="/benchmarks/#throughput">throughput</a>.</p>
     </div>
   </section>
@@ -274,6 +341,7 @@
           <h3>Typed assets with drift and rollback</h3>
           <p>Describe the desired state in YAML; Guardian works out the dependency order, applies it under a lease, and archives every change.</p>
           <ul class="spec-list">
+            <li><strong>Deploy syntax:</strong> HCL/Terraform-, OpenTofu (GCP)-, Helm-, and AWS CDK-compatible manifests.</li>
             <li><strong>Asset catalog:</strong> Compute, ImageBuild, CDKStack, SQLDatabase, Volume, Config, Network, Secret, LoadBalancer, TraefikRoute, ObjectStore, Observability, Probe, K8sResource.</li>
             <li><strong>Safe changes:</strong> standard intents check the target before applying; observed intents report AWS state without ever mutating it.</li>
             <li><strong>Pushers:</strong> GCP (OpenTofu + Cloud Asset Inventory), AWS (CDK/CloudFormation), Kubernetes, Docker, and the in-process local driver.</li>
@@ -294,9 +362,9 @@
       <div class="section-head split">
         <div>
           <p class="eyebrow reveal">03 · Doctor · Observe plane</p>
-          <h2 class="reveal">Automated SLOs,<br><span class="dim">probers &amp; delivery.</span></h2>
+          <h2 class="reveal">Metrics, logs, traces,<br><span class="dim">SLOs &amp; multi-cloud federation.</span></h2>
         </div>
-        <p class="section-lead reveal">Doctor turns telemetry into objectives, objectives into burn-rate alerts, and alerts into notifications through a receiver system you can extend without forking.</p>
+        <p class="section-lead reveal">Doctor is the observability data plane and query gateway: OTLP ingest with a pre-WAL privacy funnel, Prometheus/Loki/Tempo-compatible APIs, DuckDB SQL, recording rules, SLOs, Sentinel alerting/incidents, and scoped AWS/GCP federation.</p>
       </div>
 
       <div class="two-col">
@@ -328,6 +396,24 @@
           </ul>
         </article>
         <article class="spec-card reveal" data-accent="amber" style="grid-column: 1 / -1;">
+          <span class="spec-kicker">Telemetry query, alerting &amp; multi-cloud federation</span>
+          <h3>Logs, metrics, traces, alerts, and AWS/GCP cloud data in one gateway</h3>
+          <div class="two-col" style="margin-top: 14px;">
+            <ul class="spec-list">
+              <li><strong>Metrics (Prometheus-compatible):</strong> <code>/api/v1/*</code> PromQL instant/range queries over MonoFS Parquet chunks; leader-leased <code>doctor-rules</code> recording-rule scheduler/evaluator; Grafana datasource; partition metrics ACLs dark by default — <code>DOCTOR_METRICS_ACL=enforce</code> rewrites selectors to allowed <code>guardian_partition</code> values and returns <code>403</code> for unscopable queries.</li>
+              <li><strong>Logs (Loki-compatible):</strong> <code>/loki/api/v1/*</code> LogQL plus native <code>/v1/logs/search</code> and <code>/v1/logs/services</code>; secrets redacted and identity/PII/PCI fields HMAC-SHA256-tokenized before WAL fsync/MonoFS storage; partition-scoped log access.</li>
+              <li><strong>Traces (Tempo-compatible):</strong> trace search, recent traces, <code>/v1/spans/search</code>, <code>trace_id</code> lookup, and W3C/X-Ray wire helpers; partition-scoped trace ACLs; services link traces to logs, errors, and SLO evidence.</li>
+              <li><strong>SQL &amp; proxying:</strong> DuckDB SQL console (<code>POST /v1/sql/query</code>) with budgets/guards; <code>doctor-query</code> can proxy other observability backends and expose the Alertmanager v2 subset for Grafana.</li>
+            </ul>
+            <ul class="spec-list">
+              <li><strong>Alert sources:</strong> Sentinel PromQL rules, Guardian partition health/error source, AWS CloudWatch alarms via <code>guardian-pusher-aws</code>, GCP Cloud Monitoring alert policies via <code>guardian-pusher-gcp</code>; native CloudWatch SNS/Alertmanager can own delivery while Sentinel imports and presents alerts.</li>
+              <li><strong>Alert workflow:</strong> normalized/fingerprinted alerts, silences, per-partition routing, outbox retries, ack/nack callbacks, incidents with ack/mitigate/resolve, agent-assisted postmortems, on-call schedules/overrides, and status pages.</li>
+              <li><strong>Multi-cloud federation:</strong> federates AWS CloudWatch/X-Ray and GCP Cloud Monitoring/Trace from Guardian-managed pushers; designed for <strong>50k pushers / 150k scoped targets</strong> with 500-target SHA-256 catalog shards, 256 AES-256-GCM token shards, 90s leader lease, and atomic pointer hot-swaps. Live fan-out caps at 32 targets/query and 64 global inflight; unscoped queries return <code>422</code>.</li>
+              <li><strong>Boundaries:</strong> metrics remain platform-visible without per-tenant ACLs by default (<code>DOCTOR_METRICS_ACL=enforce</code> opts in); scope enforcement and legacy proxy gates are documented in <a href="/security/">security posture</a>.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="spec-card reveal" data-accent="amber" style="grid-column: 1 / -1;">
           <span class="spec-kicker">Predictive query cache · prefetcher</span>
           <h3>Warm the next query before it arrives</h3>
           <p>Doctor’s query path can run behind <code>prefetcher</code>, a standalone Go library plus Python planner that learns from query audit logs and pre-populates metric caches ahead of demand.</p>
@@ -340,6 +426,167 @@
       </div>
 
       <p class="fine-print reveal">Boundary: delivery is at-least-once, not exactly-once. Alertmanager-managed silences are read-only through Doctor. <code>delivery: native</code> means CloudWatch SNS or Alertmanager owns delivery and Sentinel only imports and presents the alert. Private or loopback webhook targets are rejected unless explicitly allowed. Repo map: <a href="/systems/#doctor">Doctor</a> · <a href="/systems/#prefetcher">prefetcher</a> · numbers: <a href="/benchmarks/#throughput">query &amp; ingest</a>.</p>
+    </div>
+  </section>
+
+  <!-- REAL USER MONITORING -->
+  <section class="section" id="rum">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">New capability · Doctor · Real User Monitoring</p>
+          <h2 class="reveal">RUM with privacy<br><span class="dim">before storage.</span></h2>
+        </div>
+        <p class="section-lead reveal">A dependency-free browser SDK captures page views, Core Web Vitals, grouped JavaScript errors, and Resource Timing. Events are batched to Doctor's controlled intake path and stored on MonoFS — opt-in and privacy-bounded by design.</p>
+      </div>
+
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="amber">
+          <span class="spec-kicker">Capture &amp; privacy by design</span>
+          <h3>What the browser SDK records — and what it refuses to</h3>
+          <ul class="spec-list">
+            <li><strong>Vitals &amp; views:</strong> page views; LCP, CLS, FCP, TTFB, INP; Resource Timing counts/durations; optional partition label and <code>traceparent</code> (captured, not yet trace-linked).</li>
+            <li><strong>Errors:</strong> <code>error</code> / <code>unhandledrejection</code> events normalized into grouped Doctor error issues.</li>
+            <li><strong>Privacy:</strong> respects Do Not Track; stores only a random session id in <code>sessionStorage</code> (never a user id); strips URL query strings/fragments; caps URL/message/stack/session fields; rejects request bodies; no DOM text.</li>
+            <li><strong>SDK delivery:</strong> browser loads <code>/rum.js</code> from <code>doctor-query</code>; <code>window.STRATA_RUM = {tenant, partition?, endpoint?}</code>; flushes batches of up to 50 via <code>navigator.sendBeacon</code> (fallback <code>fetch</code> keepalive) on <code>pagehide</code>.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="amber">
+          <span class="spec-kicker">Ingestion · storage · query</span>
+          <h3>One controlled intake path, daily MonoFS batches</h3>
+          <ul class="spec-list">
+            <li><strong>Ingress controls:</strong> <code>/rum.js</code> and <code>POST /v1/rum/ingest</code> are auth-exempt for browser submission; origin allowlist when <code>DOCTOR_RUM_ALLOWED_ORIGINS</code> is set; per-tenant fixed-window rate limit (default 600/min); body capped at 1 MiB / 200 events.</li>
+            <li><strong>Storage:</strong> daily JSON batches under MonoFS <code>/doctor/v1/rum/&lt;tenant&gt;/&lt;YYYY-MM-DD&gt;/&lt;batch-id&gt;.json</code>; tenant names sanitized; retention prunes whole day directories older than <code>DOCTOR_RUM_RETENTION_DAYS</code> (default 30), at most hourly.</li>
+            <li><strong>Query &amp; UI:</strong> <code>GET /v1/rum/summary?from=&amp;to=</code> returns page views, error count/rate, resource count, web-vital p50/p75/p95, and top pages; Doctor UI route <code>/rum</code> renders percentiles, views, and JS error rate.</li>
+            <li><strong>Defaults:</strong> disabled unless <code>DOCTOR_RUM_ENABLED=true</code>; no separate RUM ingest service; browser errors can feed Doctor's grouped error-issue store.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="table-wrap reveal" style="margin-top: 22px;">
+        <table class="spec-table">
+          <thead><tr><th>When to use RUM</th><th>What it gives you</th><th>Boundary / caveat</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Frontend performance regressions</strong></td><td>p50/p75/p95 LCP, CLS, FCP, TTFB, INP and top pages from real browsers</td><td>Summary query currently scans day JSON batches; add caching/rollups for high-rate dashboards</td></tr>
+            <tr><td><strong>Client-side JavaScript health</strong></td><td>Grouped error issues with first/last seen, count, release, status</td><td>No request bodies or DOM text captured; not a session-replay product</td></tr>
+            <tr><td><strong>Resource / asset diagnosis</strong></td><td>Resource Timing counts and durations with partition label</td><td><code>traceparent</code> is captured but not yet joined to trace search</td></tr>
+            <tr><td><strong>Privacy-sensitive sites</strong></td><td>DNT respected, session id only, stripped URL query/fragment, field caps</td><td>Opt-in flag required; origin allowlist and rate limit apply at ingress</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="fine-print reveal"><span class="prov-badge prov-badge-lab">Synthetic lab benchmark</span> 2026-12-17 · doctor <code>e3a630d</code>: ingest 10.03 batches/s × 50 events = <strong>501.7 events/s</strong>, p50 20.9 ms / p95 30.4 ms / p99 36.9 ms, 0 errors/0 dropped. Summary caveat: 2 RPS → p95 712.5 ms (over 500 ms budget); 20 RPS offered saturates at ~16.5 req/s (p95 2.89 s, 46 dropped). Source: <code>doctor/docs/rum.md</code>, <code>P0-07-profiling-rum-error-tracking.md</code> · numbers: <a href="/benchmarks/#rum-backup">RUM &amp; backup lab</a>.</p>
+    </div>
+  </section>
+
+  <!-- BACKUP & DISASTER RECOVERY -->
+  <section class="section" id="backup">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">New capability · MonoFS + Guardian/Kestrel state</p>
+          <h2 class="reveal">Backup &amp; recovery,<br><span class="dim">verified in dependency order.</span></h2>
+        </div>
+        <p class="section-lead reveal"><code>monofs-backup</code> CLI/worker and Helm CronJobs produce content-addressed manifests with per-object SHA-256 checksums and a previous-hash chain. Verify, restore, weekly signed drills, and quarterly game days are built in; defaults are deliberately off.</p>
+      </div>
+
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="green">
+          <span class="spec-kicker">Targets, consistency &amp; verification</span>
+          <h3>What is captured and how restore proves it</h3>
+          <ul class="spec-list">
+            <li><strong>Supported units:</strong> MonoFS metadata checkpoint (live Pebble checkpoint via node <code>POST /admin/checkpoint</code>, flushed WAL); MonoFS content/object manifest; prefix snapshots (e.g. <code>guardian/</code>, <code>guardian-system/</code> NDJSON); Kestrel SQLite via <code>VACUUM INTO</code>; extra configured <code>--unit name=path</code> units.</li>
+            <li><strong>Not backed up:</strong> Agent state is an emptyDir with no durable unit in the current chart; telemetry is retention-only by policy.</li>
+            <li><strong>Consistency:</strong> content-addressed manifest per run; per-object SHA-256; units record method (<code>checkpoint</code>, <code>prefix</code>, <code>sqlite</code>, <code>wal</code>), counts, and revision; manifests chain via <code>previousId</code> / <code>previousHash</code>.</li>
+            <li><strong>Verify:</strong> re-reads every recorded checksum and fails on mismatch; scheduler builds, verifies, and prunes on cadence.</li>
+            <li><strong>Restore:</strong> re-verifies, restores in order <code>object-store → metadata → logengine → guardian-state → app-stores</code>, re-hashes files, refuses non-empty targets without <code>--force</code>, writes a restore report.</li>
+            <li><strong>Drills:</strong> weekly signed drill measures RTO and fails the CronJob on failure; quarterly game day restores into a throw-away target; production restore requires <code>backup.restore</code> scope + Plan-13 approval + <code>--force-production</code> and a signed expiring manifest-scoped approval.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="green">
+          <span class="spec-kicker">Retention · encryption · cadence · alerts</span>
+          <h3>Boring defaults that fail closed</h3>
+          <ul class="spec-list">
+            <li><strong>Retention:</strong> default daily 7 / weekly 4 / monthly 6; scheduler <code>--keep=10</code> prunes oldest manifests but never deletes the newest verified manifest.</li>
+            <li><strong>Immutability:</strong> optional S3 Object Lock upload (<code>--object-lock-mode GOVERNANCE|COMPLIANCE --object-lock-until 8760h</code>); past retention rejected.</li>
+            <li><strong>Encryption:</strong> <code>age</code>, KMS, and <code>pq-mlkem</code>; metadata never stores keys; key-unavailable restore fails closed.</li>
+            <li><strong>Helm cadence (default off):</strong> daily backup <code>0 2 * * *</code>; weekly drill <code>0 3 * * 0</code>; quarterly game day <code>0 4 1 */3 *</code>; <code>backup.enabled=false</code>; <code>--once</code> worker invoked by CronJob.</li>
+            <li><strong>Alerts &amp; UI:</strong> worker posts <code>BackupFailed</code> to Alertmanager/Sentinel when <code>--notify-url</code> is set; drill failure fails the CronJob; Doctor <code>/backups</code> renders the catalog, cadence, and restore order via <code>GET /v1/backup/catalog</code>.</li>
+            <li><strong>Boundary:</strong> v1 is same-region with optional Object Lock; no cross-region backup; RPO/RTO catalog values are design targets from synthetic/lab drills, not production SLAs.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="table-wrap reveal" style="margin-top: 22px;">
+        <table class="spec-table">
+          <thead><tr><th>Component</th><th style="text-align:right;">RPO target</th><th style="text-align:right;">RTO target</th><th>Method</th><th>Drill cadence</th></tr></thead>
+          <tbody>
+            <tr><td><code>monofs-metadata</code></td><td class="num">15 min</td><td class="num">1 h</td><td>checkpoint + replica</td><td>monthly</td></tr>
+            <tr><td><code>monofs-content</code></td><td class="num">0 (content-addressed)</td><td class="num">2 h</td><td>object store + manifest</td><td>quarterly</td></tr>
+            <tr><td><code>guardian-state</code></td><td class="num">15 min</td><td class="num">1 h</td><td>prefix snapshot</td><td>monthly</td></tr>
+            <tr><td><code>kestrel</code></td><td class="num">1 h</td><td class="num">30 min</td><td>sqlite backup + ledger</td><td>quarterly</td></tr>
+            <tr><td><code>agent</code></td><td class="num">24 h</td><td class="num">1 h</td><td>sqlite backup</td><td>quarterly</td></tr>
+            <tr><td><code>audit</code></td><td class="num">0 (anchored)</td><td class="num">4 h</td><td>WAL + anchor</td><td>quarterly</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine-print reveal">Design-target catalog from synthetic/lab drills — not production SLAs. <span class="prov-badge prov-badge-lab">Synthetic lab benchmark</span> 2026-12-17 · monofs <code>33f0000</code>: 901 files / 3.9 MB → worker avg 42.9 ms (~91 MB/s), verify 14.8 ms, restore 35.8 ms, signed drill RTO 11.3 ms, max RSS ~26 MB. 9,001 files / 33.7 MB → worker avg 254.9 ms (~132 MB/s), verify 105.7 ms, restore 381.3 ms, signed drill RTO 81.3 ms, max RSS ~33 MB. Local filesystem CLI benchmark only — not cloud upload or payload-encryption throughput. Source: <code>monofs/pkg/backup</code>, <code>P0-10-backup-dr.md</code>, <code>strata/deploy/helm/strata/values.yaml</code> · numbers: <a href="/benchmarks/#rum-backup">RUM &amp; backup lab</a>.</p>
+    </div>
+  </section>
+
+  <!-- CAPACITY MANAGEMENT -->
+  <section class="section" id="capacity">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">New capability · Atlas + Doctor FinOps</p>
+          <h2 class="reveal">Capacity management:<br><span class="dim">brokerage plus FinOps.</span></h2>
+        </div>
+        <p class="section-lead reveal">Atlas evaluates multi-cloud supply and workload pressure on a 5s optimizer tick; Doctor adds spend forecasts, rightsizing proposals, and budget alerts. Atlas is dark-shipped in Helm and observe-mode in <code>strata up</code>; active scaling and Tier-1 spillover are opt-in.</p>
+      </div>
+
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="violet">
+          <span class="spec-kicker">Atlas · active capacity brokerage &amp; routing</span>
+          <h3>Locality-first placement with a cost waterfall</h3>
+          <ul class="spec-list">
+            <li><strong>Binaries:</strong> <code>atlasd</code> control plane, <code>atlas-agent</code> per-cluster daemon, <code>atlas-gateway</code> L7 API/LLM proxy, <code>atlasctl</code> CLI.</li>
+            <li><strong>Signals:</strong> Kubernetes Nodes/Pods (incl. Pending age)/Metrics; Karpenter NodeClaim and Cluster Autoscaler events; spot termination notices; RTT; <code>WorkloadCapacity</code> desired/ready/pending replicas, queue depth, utilization, p99 latency, 429 rate; <code>PoolRate</code>/<code>Commitment</code> and fresh (&lt;48h) <code>doctor-cost</code> rates.</li>
+            <li><strong>Optimizer:</strong> 5s tick (immediate on stockout/preemption/429); tier order <code>reserved → on-prem → spot → on-demand → api</code>; proactive pre-scale at <code>utilizationWatermark</code> 0.70; <code>minWarmPerSpillPool</code>; hysteresis 15% / 15m; drain back below watermark−0.15.</li>
+            <li><strong>Guardrails:</strong> saturation triggers (utilization/queue/p99/429), <code>PendingTimeout</code>, stockout/preemption bypass, <code>STOCKOUT_COOLDOWN</code> 2m→5m→15m ± jitter, <code>maxHourlySpendUsd</code>, <code>maxScaleStepPerMin</code>, freeze/unfreeze, two-window 5xx breaker, Guardian health join gate.</li>
+            <li><strong>Scaling / placement:</strong> Atlas sits above K8s and delegates node scaling to Karpenter/Cluster Autoscaler/GKE Autopilot; Guardian <code>defaults.capacity.poolSet</code> (gated <code>GUARDIAN_ATLAS_POOLS_ENABLED</code>) fans manifests and marks unreachable pools <code>OUT_OF_SYNC</code>; optional Tier-1 Envoy Gateway routes use SPIFFE mTLS + <code>X-Strata-Atlas-Hop: 1</code>.</li>
+            <li><strong>Gateway &amp; state:</strong> virtual keys with model/pool ACLs, RPM/TPM/concurrency/USD budgets, SSE token accounting and 429/502/503 failover across OpenAI/Anthropic/Gemini/OpenAI-compatible providers; durable state under MonoFS <code>/atlas/v1</code> CAS with lease, fail-static cache, peer gossip, one-way region mirror.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="violet">
+          <span class="spec-kicker">Doctor FinOps · forecast · rightsizing · guardrails</span>
+          <h3>Turn spend and headroom into reviewed proposals</h3>
+          <ul class="spec-list">
+            <li><strong>Forecast:</strong> EWMA(alpha=0.4) × weekday factor 30/90-day spend forecast with ±1.96σ band; stale rate fallback is marked.</li>
+            <li><strong>Rightsizing:</strong> p95 utilization with 1.2× headroom produces a Guardian <code>ChangeProposal</code> requiring manual approval — never auto-applied.</li>
+            <li><strong>Budgets:</strong> alerts at 50/80/100% of configured budget; <code>/v1/cost/rates</code> feeds Atlas blending when <code>ATLAS_COST_BLEND</code> is enabled.</li>
+            <li><strong>Surfaces:</strong> <code>atlasctl pools|plan|explain|simulate|drain|restore|freeze|unfreeze|keys</code>; Doctor <code>/atlas</code> page proxies <code>/v1/atlas/*</code>; Agent exposes read-only <code>atlas_explain</code> and <code>atlas_simulate</code>.</li>
+            <li><strong>Rollout boundaries:</strong> Helm <code>atlas.enabled=false</code> and <code>atlas.gatewayEnabled=false</code> by default; <code>strata up</code> opts in with <code>atlas.mode=observe</code>; active scaling/Tier-1 spillover opt-in; Envoy Gateway optional and not installed by chart; LB-Edge remains default stateless L4; <code>ATLAS_COST_BLEND</code>/<code>ATLAS_JOINS_GATE</code> default false.</li>
+            <li><strong>Docs:</strong> <code>docs/products/atlas.md</code>, <code>atlas/README.md</code>, <code>P0-32-atlas-capacity-management.md</code>, <code>P0-09-finops-capacity.md</code>.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="table-wrap reveal" style="margin-top: 22px;">
+        <table class="spec-table">
+          <thead><tr><th>When to use Capacity Management</th><th>What it does</th><th>Default / boundary</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Headroom &amp; spillover planning</strong></td><td>5s placement loop, pre-scale at 0.70, warm spill pool headroom, drain-back</td><td>Atlas observe mode by default; active scaling opt-in</td></tr>
+            <tr><td><strong>Spot / stockout resilience</strong></td><td>Emergency triggers bypass hysteresis; cooldown; fail-static cached plan</td><td>No cross-region multi-writer consensus; one-way mirror per peer</td></tr>
+            <tr><td><strong>Cost accountability</strong></td><td>EWMA spend forecast, p95 rightsizing proposals, 50/80/100% budget alerts</td><td>Rightsizing requires manual approval via Guardian ChangeProposal</td></tr>
+            <tr><td><strong>LLM / API pool governance</strong></td><td>Virtual keys, model/pool ACLs, RPM/TPM/concurrency/USD budgets, failover</td><td>Gateway off by default; Envoy Gateway optional for Tier-1 routes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine-print reveal">Signals, placement plans, decision traces, and cost views are inspectable under MonoFS <code>/atlas/v1</code> and Doctor <code>/v1/atlas/*</code> + <code>/v1/cost/*</code>. No production-scale capacity claim is made; observe mode lets operators inspect decision traces before opting into active placement. Architecture: <a href="/architecture/#atlas">Atlas topology</a> · review: <a href="/security/">security posture</a>.</p>
     </div>
   </section>
 
@@ -420,9 +667,9 @@
       <div class="section-head split">
         <div>
           <p class="eyebrow reveal">Beyond the core planes</p>
-          <h2 class="reveal">Decisions and on-call,<br><span class="dim">on the same fabric.</span></h2>
+          <h2 class="reveal">Kestrel decisions and FCB on-call,<br><span class="dim">on the same fabric.</span></h2>
         </div>
-        <p class="section-lead reveal">Two product surfaces sit beside the five runtime planes: Kestrel turns alerts, deploys, and reviews into traceable human decisions, while FCB and the DoctorNotify console deliver pages, escalation, schedules, and overrides to the on-call phone.</p>
+        <p class="section-lead reveal">Two product surfaces sit beside the six runtime planes: <strong>Kestrel</strong> turns alerts, deploys, and reviews into traceable human decisions, while <strong>FCB</strong> (<code>fcm-bridge</code>) is Doctor's Android push delivery backend and on-call console at <code>http://fcb.strata.local</code> — pages, escalation, schedules, overrides, and ack/nack callbacks.</p>
       </div>
       <div class="two-col">
         <article class="spec-card reveal" data-accent="green">
@@ -433,7 +680,10 @@
             <li><strong>Unified review model:</strong> votes, checks, risk, subject references, and decision history for code, deploy, incident, and design reviews.</li>
             <li><strong>Evidence with permissions:</strong> typed links into MonoFS, Guardian, Doctor traces, incidents, repos, and docs; a link is a reference, never a permission grant.</li>
             <li><strong>Workspace UI:</strong> sidebar navigation with inbox triage, readiness-first decision panels, dense track rows, filterable review board, inline property editing, unified activity timelines, and a <code>⌘K</code> command palette.</li>
-            <li><strong>Machine-ready:</strong> REST API with dev, static-token, and OIDC auth; inbox projection answers “what needs me?” for humans and agents.</li>
+            <li><strong>Doctor Sentinel integration:</strong> non-critical alerts can be filed as Kestrel issues via a machine API token while critical alerts page on-call through FCB; when Kestrel is enabled, FCB receivers are reserved for critical pages.</li>
+            <li><strong>Persistence &amp; auth:</strong> self-contained Go + React binary with SQLite, optional append-only NDJSON ledger + Markdown projection, and dev/static-token/OIDC browser login (Authentik-compatible).</li>
+            <li><strong>Machine-ready:</strong> REST API; inbox projection answers “what needs me?” for humans and agents; CI enforces a 90% Tier-A coverage gate.</li>
+            <li><strong>Try it:</strong> <a href="/demo/kestrel/" target="_blank" rel="noopener">open the Kestrel sandbox demo ↗</a> — a real Kestrel React frontend running on synthetic in-browser API fixtures.</li>
           </ul>
         </article>
         <article class="spec-card reveal" data-accent="amber">
@@ -441,14 +691,103 @@
           <h3>Pages, escalation, schedules, and overrides for DoctorNotify</h3>
           <p>FCB is Doctor's Android push delivery backend and on-call control plane. It accepts signed <code>doctor.android/v1</code> webhooks, routes them to partitions or notification targets, and tracks acknowledgements end to end.</p>
           <ul class="spec-list">
-            <li><strong>Paging &amp; escalation:</strong> primary/secondary policies, broadcast targets, ack/nack responses, and automatic escalation on nack or timeout.</li>
+            <li><strong>Paging &amp; escalation:</strong> primary/secondary policies, broadcast targets, signed <code>doctor.android/v1</code> webhooks, ack/nack responses, and automatic escalation on nack or timeout; Doctor receives signed <code>doctor.android.ack/v1</code> callbacks.</li>
             <li><strong>Schedules &amp; fairness:</strong> weekly/daily/custom shift rotations with fair or round-robin strategies that skip out-of-office users.</li>
             <li><strong>Coverage &amp; calendars:</strong> manual and per-shift overrides plus Google/Outlook/ICS OOO sync with a manual OOO fallback.</li>
-            <li><strong>Operator console:</strong> overview with current on-call and shift progress, filterable page/acknowledgement timeline, device and target management, and live theme support.</li>
+            <li><strong>Operator console:</strong> <code>fcb.strata.local</code> behind Authentik SSO; overview with current on-call and shift progress, filterable page/acknowledgement timeline, device and target management, receiver config/test alert, and live theme support.</li>
+            <li><strong>Deployment:</strong> built-in default Doctor notification receiver; Helm <code>fcb.enabled</code>, <code>fcb.host</code>, <code>fcb.externalPort</code> (default 8082), state PVC; FCM HTTP v1 service-account JSON is supplied server-side via <code>STRATA_FCB_SERVICE_ACCOUNT_JSON</code> / <code>--set-file</code> and never exposed in public copy.</li>
+            <li><strong>Try it:</strong> <a href="/demo/fcb/" target="_blank" rel="noopener">open the FCB sandbox demo ↗</a> — the real embedded Go/HTML on-call console running on synthetic in-browser API fixtures (pages, devices, targets, rotations, overrides, calendars).</li>
           </ul>
         </article>
       </div>
-      <p class="fine-print reveal">Boundaries: Kestrel does not host code or run CI; it links to external systems and records decisions. FCB stores no FCM device tokens on behalf of Doctor beyond registered device records, and its console is an admin surface — keep it behind SSO or an admin token. Repo map: <a href="/systems/#repos">Kestrel in the repository directory</a> · alerts: <a href="/capabilities/#doctor">Doctor delivery</a>.</p>
+      <p class="fine-print reveal">Boundaries: Kestrel does not host code or run CI; it links to external systems and records decisions. FCB’s console is an admin surface — keep it behind SSO or an admin token; FCM credentials stay server-side. Repo/partition references: <a href="/systems/#kestrel">Kestrel</a> · <code>stratatools/partitions/fcm-bridge</code> · alerts: <a href="/capabilities/#doctor">Doctor delivery</a>.</p>
+    </div>
+  </section>
+
+  <!-- SHARED PRIMITIVES & TOOLING -->
+  <section class="section" id="primitives">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">Shared primitives · supporting repositories</p>
+          <h2 class="reveal">Small libraries, explicit contracts,<br><span class="dim">one platform.</span></h2>
+        </div>
+        <p class="section-lead reveal">These focused components sit beneath the six planes and adjacent workflows. They are where storage guarantees, identity, federation, compression, encryption, and cloud bootstrap are implemented once instead of duplicated per service.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card" data-accent="cyan">
+          <div class="feature-head"><span class="cap-kicker">Policy · Identity</span><span class="arch-role">access</span></div>
+          <h3>Repo-managed default-deny ACL</h3>
+          <p>Guardian compiles <code>access</code> policy files into a versioned bundle that filters visibility across the platform.</p>
+          <ul class="cap-list">
+            <li><strong>Scopes:</strong> <code>partitions</code>, <code>logs</code>, <code>traces</code>, <code>metrics</code> (<code>DOCTOR_METRICS_ACL=enforce</code>), <code>sql</code> (fail-closed), and <code>monofs</code> repository/display-path reads.</li>
+            <li><strong>Roles &amp; scoping:</strong> <code>viewer</code>, <code>ingester</code>, <code>maintainer</code>, <code>admin</code>; admin is scope-aware and does not implicitly open undeclared signals.</li>
+            <li><strong>Metrics guardrail:</strong> PromQL selectors are rewritten to allowed <code>guardian_partition</code> values; unscopable queries return 403; one shared policy contract feeds Guardian, Doctor, MonoFS, and SQL.</li>
+          </ul>
+          <div class="cap-links"><a href="https://github.com/radryc/access" target="_blank" rel="noopener">access repository ↗</a></div>
+        </article>
+
+        <article class="feature-card" data-accent="green">
+          <div class="feature-head"><span class="cap-kicker">Storage · Config</span><span class="arch-role">kvs · packager · cfg</span></div>
+          <h3>Raft KV, range archives, versioned config</h3>
+          <p><code>kvs</code> is a Raft-replicated versioned key-value store with optimistic concurrency, watches, and hot/cold offload. <code>packager</code> packs files into encrypted <code>PKGRv2</code> content-addressed archives with O(1) two-request S3/GCS range reads.</p>
+          <ul class="cap-list">
+            <li><strong>cfg:</strong> two-tier versioned config store keeping the newest 5 SHAs in KVS and compacting cold revisions into encrypted packager archives, with a virtual <code>current</code> pointer and optimistic concurrency.</li>
+            <li><strong>packager details:</strong> zstd + per-file nonce ChaCha20-Poly1305, WORM/Indexed-Tail layout, PathIndex prefix dedup, S3/GCS/local stores.</li>
+            <li><strong>kvs details:</strong> batch revisions, prefix-indexed <code>ListDir</code>, watch streams, fail-closed audit logging, hybrid <code>pqtls</code> TLS.</li>
+          </ul>
+          <div class="cap-links"><a href="https://github.com/radryc/kvs" target="_blank" rel="noopener">kvs ↗</a><a href="https://github.com/radryc/packager" target="_blank" rel="noopener">packager ↗</a><a href="https://github.com/radryc/cfg" target="_blank" rel="noopener">cfg ↗</a></div>
+        </article>
+
+        <article class="feature-card" data-accent="cyan">
+          <div class="feature-head"><span class="cap-kicker">Query · Federation</span><span class="arch-role">sqlagregator · prefetcher</span></div>
+          <h3>Federated SQL and predictive cache</h3>
+          <p><code>sqlagregator</code> plans restricted two-phase SQL across CloudWatch Omni, Logs Insights, BigQuery, ClickHouse, and MonoFS DuckDB with dialect pushdown and pure-Go merge. <code>prefetcher</code> learns query patterns ahead of demand.</p>
+          <ul class="cap-list">
+            <li><strong>sqlagregator:</strong> endpoint selector with coverage-gap validation, tenant RBAC/OAuth context preserved, six sub-modules, fail-closed policy requirement.</li>
+            <li><strong>prefetcher:</strong> zero-dependency Go habit engine (time-of-day, Markov next-click, recency decay) plus closed-menu Python Event-LLM planner, drift watcher, byte-bounded L1 + Valkey RESP2 L2 tiers.</li>
+            <li><strong>Boundaries:</strong> prefetcher fails open to normal queries; SQL only supports the restricted SELECT grammar and reports coverage gaps explicitly.</li>
+          </ul>
+          <div class="cap-links"><a href="https://github.com/radryc/sqlagregator" target="_blank" rel="noopener">sqlagregator ↗</a><a href="https://github.com/radryc/prefetcher" target="_blank" rel="noopener">prefetcher ↗</a></div>
+        </article>
+
+        <article class="feature-card" data-accent="violet">
+          <div class="feature-head"><span class="cap-kicker">Transport · Crypto</span><span class="arch-role">tlsx · sse</span></div>
+          <h3>SPIFFE mTLS, hybrid PQ TLS, encrypted search</h3>
+          <p><code>tlsx</code> is the shared TLS/mTLS toolkit: hot-reloading leaf certs without restarts, SPIFFE URI SAN verification, hybrid ML-KEM TLS 1.3 key exchange, and gRPC credentials across Go and Python services.</p>
+          <ul class="cap-list">
+            <li><strong>tlsx:</strong> <code>STRATA_TLS_MODE=off|optional|required</code>, <code>STRATA_TLS_PQC=required</code> (X25519MLKEM768 / SecP256r1MLKEM768 / SecP384r1MLKEM1024), mtime leaf rotation, <code>tlsx</code> CLI.</li>
+            <li><strong>sse:</strong> per-tenant HKDF/HMAC-SHA256 token index for encrypted telemetry search candidate generation, exact words + optional 3-grams, regex candidate planning, immutable checksummed segments, safe scan fallback; final regex verification stays with the caller holding the message key.</li>
+            <li><strong>Boundaries:</strong> sse leaks token equality/term frequency/access patterns; X.509 leaf certs remain classical while hybrid app-layer signatures cover commit/backup authentication.</li>
+          </ul>
+          <div class="cap-links"><a href="https://github.com/radryc/tlsx" target="_blank" rel="noopener">tlsx ↗</a><a href="https://github.com/radryc/sse" target="_blank" rel="noopener">sse ↗</a></div>
+        </article>
+
+        <article class="feature-card" data-accent="amber">
+          <div class="feature-head"><span class="cap-kicker">Telemetry · Compression</span><span class="arch-role">compressor · k8s-top</span></div>
+          <h3>Neural telemetry compression and K8s metrics</h3>
+          <p><code>compressor</code> (<code>nzip</code>) is deterministic integer-only neural compression for telemetry: a Python/PyTorch trainer plus a zero-dependency Go codec built for cross-architecture decode years later.</p>
+          <ul class="cap-list">
+            <li><strong>nzip:</strong> byte-level GRU + match model + bit-tree mixer + binary arithmetic coder; parallel <code>blocks</code>, resumable <code>session</code> keyframes, dictionary priming; <code>NGR3</code> frames with crc32c/model hash; content-addressed model publish/promote.</li>
+            <li><strong>k8s-top:</strong> zero-persistence cluster-wide <code>metrics.k8s.io</code> poller exporting OTLP/gRPC pod/container CPU/memory gauges and scrape spans/logs tagged with Guardian partition, intent, and asset labels; no Kubernetes write access.</li>
+            <li><strong>Boundary:</strong> compressor is a codec/library for telemetry schemas, not a general-purpose archive replacement; k8s-top requires the Kubernetes metrics API.</li>
+          </ul>
+          <div class="cap-links"><a href="https://github.com/radryc/compressor" target="_blank" rel="noopener">compressor ↗</a><a href="https://github.com/radryc/k8s-top" target="_blank" rel="noopener">k8s-top ↗</a></div>
+        </article>
+
+        <article class="feature-card" data-accent="green">
+          <div class="feature-head"><span class="cap-kicker">Cloud · Bootstrap</span><span class="arch-role">aws · strata</span></div>
+          <h3>AWS deployment and umbrella bootstrap</h3>
+          <p><code>strata</code> is the umbrella front door: portable CLI, Helm chart, bootstrap/teardown, docs, onboarding examples, and the guided tour. <code>aws</code> deploys MonoFS and Guardian to ECS Fargate via CDK/CloudFormation.</p>
+          <ul class="cap-list">
+            <li><strong>strata CLI:</strong> <code>make strata</code> and <code>./bin/strata up</code> for kind/k3d; <code>status</code>, <code>down</code>, <code>--cluster existing</code>, <code>--local</code>; <code>scripts/strata-demo.py</code> guided tour; production hardening and install guides.</li>
+            <li><strong>aws CDK:</strong> ALB, NLB, ECS Fargate services, EFS data, S3 blobs, Secrets Manager, IAM, VPC/private subnets/NAT, Service Connect DNS, Cognito SSO, observed pushers.</li>
+            <li><strong>Legacy add-on:</strong> optional Grafana + Prometheus observability partitions; boundaries: CDK deployment is AWS-specific; local kind is for evaluation, not production.</li>
+          </ul>
+          <div class="cap-links"><a href="https://github.com/radryc/strata" target="_blank" rel="noopener">strata ↗</a><a href="https://github.com/radryc/aws" target="_blank" rel="noopener">aws ↗</a></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -474,7 +813,7 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 17 public repositories · 5 connected planes · 8,459 tests.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 17 public repositories · 6 connected planes · 8,459 tests.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
@@ -485,8 +824,9 @@
         <a href="/systems/">Systems &amp; Coverage</a>
         <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
-        <a href="/security/">Security &amp; Privacy</a>
-        <a href="/#quickstart">Local Bootstrap</a>
+        <a href="/security/">Security &amp; Hardening</a>
+        <a href="/about/">About @radryc</a>
+        <a href="/#quickstart">Local Quickstart</a>
       </div>
       <div>
         <span class="footer-head">Core Planes</span>
@@ -496,6 +836,7 @@
         <a href="https://github.com/radryc/doctor" target="_blank" rel="noopener">Doctor</a>
         <a href="https://github.com/radryc/lb" target="_blank" rel="noopener">LB-Edge</a>
         <a href="https://github.com/radryc/agent" target="_blank" rel="noopener">Agent</a>
+        <a href="https://github.com/radryc/atlas" target="_blank" rel="noopener">Atlas</a>
       </div>
       <div>
         <span class="footer-head">Primitives &amp; Tools</span>
@@ -510,11 +851,11 @@
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-14">last updated 14 Dec 2026</time></span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-17">last updated 17 Dec 2026</time></span>
     <span class="footer-status"><i></i> Built in public · 17 repos · @radryc</span>
   </div>
 </footer>
 
-<script src="/assets/app.js?v=2026-12-14a" defer></script>
+<script src="/assets/app.js?v=2026-12-17d" defer></script>
 </body>
 </html>

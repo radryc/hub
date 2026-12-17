@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-17",
+  "brief": "ai_agent_discovery_data_collection_brief.md",
+  "handoff_spec": "web_design_handoff_specification.md",
+  "artifacts": {
+    "capabilities_inventory": "capabilities_inventory.md",
+    "load_test_metrics": "load_test_metrics.json",
+    "security_posture": "security_posture.md",
+    "demo_and_asset_audit": "demo_and_asset_audit.md",
+    "author_profile_brief": "author_profile_brief.md",
+    "benchmark_test_guide": "benchmark_test_guide.md"
+  },
+  "safety_status": {
+    "employer_ip_safe": true,
+    "synthetic_lab_provenance_only": true,
+    "no_commercial_saas_framing": true,
+    "no_exploit_payloads_or_secrets": true,
+    "notes": [
+      "All metrics are from synthetic/local kind/kind-strata lab runs and tagged source=synthetic-lab with date and commit reference.",
+      "No employer, customer, production, or confidential identifiers were found in the reviewed Strata repositories/artifacts.",
+      "Mock fixtures contain synthetic identifiers; flagged cleanups are .internal placeholder hostnames and the personal first name 'radek' used as mock owner/actor.",
+      "No live third-party penetration-test report exists in the workspace; security content is code-derived review + remediation tests and must be labeled accordingly."
+    ]
+  },
+  "capabilities_summary": {
+    "rum": {
+      "plane": "Doctor observability plane",
+      "captures": [
+        "page views",
+        "LCP",
+        "CLS",
+        "FCP",
+        "TTFB",
+        "INP",
+        "JS errors (error/unhandledrejection -> grouped issues)",
+        "Resource Timing counts/durations",
+        "optional partition + traceparent (captured, not trace-linked)"
+      ],
+      "privacy": "DNT respected; session id only (no user id); URL query/fragment stripped; field caps; no request bodies/DOM text",
+      "ingestion": "Browser loads /rum.js from doctor-query; batches up to 50 events sent via sendBeacon (fetch keepalive fallback) to auth-exempt POST /v1/rum/ingest; origin allowlist; per-tenant rate limit default 600/min; body cap 1 MiB / 200 events",
+      "storage": "Daily JSON batches under MonoFS /doctor/v1/rum/<tenant>/<date>/; retention DOCTOR_RUM_RETENTION_DAYS default 30, pruned at most hourly",
+      "query_ui": "GET /v1/rum/summary?from=&to= (page views, error count/rate, p50/p75/p95 vitals, top pages); Doctor UI /rum",
+      "overhead_notes": "Dependency-free SDK; separate public intake path; synthetic lab 2026-12-17: ingest 10.03 batches/s x 50 events (501.7 events/s), p50 20.9ms/p95 30.4ms/p99 36.9ms, 0 errors; summary query scans day JSON batches per request: 2 RPS p95 712ms (over 500ms budget) and ~16.5 req/s saturation at 20 RPS offered. Needs caching/daily rollups before high-rate summaries.",
+      "opt_in_flag": "DOCTOR_RUM_ENABLED=true",
+      "docs": [
+        "doctor/docs/rum.md",
+        "docs/design/sre-gaps/implementation/P0-07-profiling-rum-error-tracking.md"
+      ],
+      "benchmark": {
+        "source": "synthetic-lab",
+        "date": "2026-12-17",
+        "ingest_p95_ms": 30.39,
+        "ingest_p99_ms": 36.92,
+        "ingest_events_s": 501.67,
+        "summary_2rps_p95_ms": 712.54,
+        "summary_overload_achieved_rps": 16.48,
+        "summary_overload_p95_ms": 2893.17
+      }
+    },
+    "backup": {
+      "plane": "MonoFS storage fabric + Guardian/Kestrel state, surfaced in Doctor",
+      "tooling": "monofs-backup CLI/worker, Helm backup CronJobs + backup partition bundle",
+      "targets": [
+        "MonoFS metadata checkpoint (live Pebble checkpoint, flushed WAL)",
+        "MonoFS content/object manifest",
+        "Guardian state prefix snapshots (guardian/ + guardian-system/ NDJSON)",
+        "Kestrel SQLite via VACUUM INTO",
+        "configured prefix/SQLite units; Agent emptyDir has no durable unit; telemetry is retention-only"
+      ],
+      "consistency": "Content-addressed manifest per run with per-object SHA-256 checksums and previousId/previousHash chain; units record method/count/revision",
+      "verification": "verify re-hashes all objects; restore re-verifies, restores in order object-store -> metadata -> logengine -> guardian-state -> app-stores, re-hashes, refuses non-empty target without --force, writes report; weekly signed drill measures RTO; quarterly game-day restore; production restore requires backup.restore + approval + --force-production",
+      "retention": "Default daily 7 / weekly 4 / monthly 6; scheduler keep default 10 and never deletes newest verified manifest; optional S3 Object Lock GOVERNANCE/COMPLIANCE; encryption age/KMS/pq-mlkem; keys never stored with backup",
+      "cadence_defaults_helm": {
+        "backup": "0 2 * * *",
+        "drill": "0 3 * * 0",
+        "game_day": "0 4 1 */3 *",
+        "enabled_default": false
+      },
+      "rpo_rto_catalog_design_targets": [
+        {
+          "component": "monofs-metadata",
+          "rpo": "15m",
+          "rto": "1h",
+          "method": "checkpoint + replica",
+          "cadence": "monthly"
+        },
+        {
+          "component": "monofs-content",
+          "rpo": "0 (content-addressed)",
+          "rto": "2h",
+          "method": "object store + manifest",
+          "cadence": "quarterly"
+        },
+        {
+          "component": "guardian-state",
+          "rpo": "15m",
+          "rto": "1h",
+          "method": "prefix snapshot",
+          "cadence": "monthly"
+        },
+        {
+          "component": "kestrel",
+          "rpo": "1h",
+          "rto": "30m",
+          "method": "sqlite backup + ledger",
+          "cadence": "quarterly"
+        },
+        {
+          "component": "agent",
+          "rpo": "24h",
+          "rto": "1h",
+          "method": "sqlite backup",
+          "cadence": "quarterly"
+        },
+        {
+          "component": "audit",
+          "rpo": "0 (anchored)",
+          "rto": "4h",
+          "method": "WAL + anchor",
+          "cadence": "quarterly"
+        }
+      ],
+      "ui_api": "GET /v1/backup/catalog returns {catalog, restoreOrder}; Doctor UI /backups shows targets, methods, cadence, restore order",
+      "boundary": "Design targets from synthetic/lab catalog, not production SLAs; no cross-region backup in v1; backup.enabled=false by default",
+      "docs": [
+        "docs/design/sre-gaps/implementation/P0-10-backup-dr.md",
+        "monofs/pkg/backup/backup.go",
+        "strata/deploy/helm/strata/values.yaml"
+      ],
+      "benchmark": {
+        "source": "synthetic-lab",
+        "date": "2026-12-17",
+        "small": {
+          "files": 901,
+          "bytes": 3922467,
+          "worker_avg_ms": 42.91,
+          "worker_mb_s": 91.4,
+          "verify_ms": 14.78,
+          "restore_ms": 35.82,
+          "drill_rto_ms": 11.29,
+          "max_rss_mb": 26.0
+        },
+        "large": {
+          "files": 9001,
+          "bytes": 33736717,
+          "worker_avg_ms": 254.91,
+          "worker_mb_s": 132.3,
+          "verify_ms": 105.68,
+          "restore_ms": 381.31,
+          "drill_rto_ms": 81.25,
+          "max_rss_mb": 33.0
+        },
+        "note": "Local filesystem synthetic CLI benchmark; not cloud upload throughput or payload encryption throughput."
+      }
+    },
+    "capacity_management": {
+      "planes": [
+        "Atlas active multi-cloud capacity brokerage & routing (atlas/)",
+        "Doctor FinOps/cost & capacity forecasting (doctor/internal/cost, /v1/cost/*)"
+      ],
+      "signals": [
+        "K8s Nodes/Pods/Pending age/Metrics",
+        "Karpenter NodeClaim / Cluster Autoscaler events",
+        "spot termination notices",
+        "RTT",
+        "WorkloadCapacity desired/ready/pending replicas, queue depth, utilization, p99 latency, 429 rate",
+        "PoolRate/Commitment YAML + doctor-cost amortized rates <48h fresh",
+        "Doctor SLO/error health via Guardian joins gate"
+      ],
+      "headroom_forecast": "Atlas 5s optimizer tick; Locality-First + Cost Waterfall reserved -> on-prem -> spot -> on-demand -> api; proactive pre-scale at utilizationWatermark default 0.70; minWarmPerSpillPool warm headroom; MinSavingsRatio/DwellSeconds hysteresis (15% / 15m); drain-back below watermark-0.15; Doctor FinOps EWMA(alpha=0.4) x weekday 30/90d spend forecast +/-1.96 sigma; p95 rightsizing with 1.2x headroom and manual-approval Guardian ChangeProposal; budget alerts 50/80/100%",
+      "saturation_guardrails": [
+        "utilization >= watermark",
+        "queueDepth >= watermark",
+        "p99LatencyMs > threshold",
+        "error429Rate > threshold",
+        "PendingTimeout",
+        "stockout/preemption emergency triggers bypass hysteresis",
+        "STOCKOUT_COOLDOWN 2m->5m->15m +/- jitter",
+        "maxHourlySpendUsd",
+        "maxScaleStepPerMin",
+        "freeze/unfreeze",
+        "5xx negative-feedback breaker over two 15s windows",
+        "Guardian joins downstream-health gate"
+      ],
+      "scaling_placement": "Atlas sits above K8s and delegates node scaling to Karpenter/Cluster Autoscaler/GKE Autopilot; Guardian Partition defaults.capacity.poolSet gated GUARDIAN_ATLAS_POOLS_ENABLED; Guardian fans manifests to reachable pools, marks OUT_OF_SYNC, ignores spec.replicas for atlas-managed workloads; atlas-agent applies monotonic epochs to Deployments and optional Tier-1 Envoy Gateway HTTPRoute/Backend/BackendTLSPolicy with SPIFFE mTLS + X-Strata-Atlas-Hop; atlas-gateway virtual keys/RPM/TPM/concurrency/USD budgets/SSE accounting/429-502-503 failover across OpenAI/Anthropic/Gemini/OpenAI-compatible",
+      "ui_cli_agent": [
+        "atlasctl pools/plan/explain/simulate/drain/restore/freeze/unfreeze/keys",
+        "Doctor /atlas page proxies /v1/atlas/*",
+        "Agent read-only atlas_explain + atlas_simulate"
+      ],
+      "defaults_boundaries": "Helm atlas.enabled=false and atlas.gatewayEnabled=false by default; strata up opts in with atlas.mode=observe; active scaling/Tier-1 spillover opt-in; Envoy Gateway optional and not installed by chart; LB-Edge remains default stateless L4 plane; state in MonoFS /atlas/v1 CAS with lease + one-way region mirror; fail-static cache + peer gossip fallback; ATLAS_COST_BLEND/ATLAS_JOINS_GATE default false",
+      "docs": [
+        "docs/products/atlas.md",
+        "atlas/README.md",
+        "docs/design/sre-gaps/implementation/P0-32-atlas-capacity-management.md",
+        "docs/design/sre-gaps/implementation/P0-09-finops-capacity.md"
+      ]
+    },
+    "core_planes_and_primitives": [
+      {
+        "name": "Agent",
+        "repo": "agent",
+        "license": "Apache-2.0 LICENSE present",
+        "commit": "78621ce",
+        "tests_snapshot": 940,
+        "summary": "Approval-gated platform assistant (Otto/Steve personas, scoped tool loop over Guardian/Doctor/MonoFS/Atlas, proposals, shadow-mode Nightwatch)."
+      },
+      {
+        "name": "LB-Edge",
+        "repo": "lb",
+        "license": "Apache-2.0 LICENSE present",
+        "commit": "8bc7082",
+        "tests_snapshot": 178,
+        "summary": "L4 load balancer: decoupled registry control plane + TCP proxy data plane, K8s endpoints/static bootstrap/Guardian intent, passive breaker, drains."
+      },
+      {
+        "name": "Doctor",
+        "repo": "doctor",
+        "license": "Apache-2.0 LICENSE present",
+        "commit": "e3a630d",
+        "tests_snapshot": 2171,
+        "summary": "Privacy-first OTLP observability backend/query gateway with Prometheus/Loki/Tempo APIs, UI, SLO/alerting, RUM, profiles, errors, backups catalog, cost/Atlas views."
+      },
+      {
+        "name": "Guardian",
+        "repo": "guardian",
+        "license": "Apache-2.0 LICENSE present (added 2026-12-17)",
+        "commit": "d6e4fa2",
+        "tests_snapshot": 2203,
+        "summary": "Zero-DB declarative deployment control plane compiling desired state to typed assets and DIFF -> CHECK -> APPLY across K8s/AWS/GCP/Docker/local via MonoFS store + queue."
+      },
+      {
+        "name": "MonoFS",
+        "repo": "monofs",
+        "license": "Apache-2.0 LICENSE present",
+        "commit": "33f0000",
+        "tests_snapshot": 2028,
+        "summary": "Distributed filesystem/workspace service separating metadata/content/coordination; virtual monorepo, platform state, OCI images, telemetry chunks."
+      },
+      {
+        "name": "kvs",
+        "repo": "kvs",
+        "license": "Apache-2.0 LICENSE present",
+        "commit": "9da840f",
+        "tests_snapshot": 173,
+        "summary": "Raft-replicated versioned KV store with optimistic concurrency, watches, and hot/cold archive offload."
+      },
+      {
+        "name": "packager",
+        "repo": "packager",
+        "license": "Apache-2.0 LICENSE present",
+        "commit": "72b226e",
+        "tests_snapshot": 117,
+        "summary": "Encrypted compressed Indexed-Tail archive library for object storage with O(1) random access and per-file ChaCha20-Poly1305."
+      },
+      {
+        "name": "sqlagregator",
+        "repo": "sqlagregator",
+        "license": "Apache-2.0 LICENSE present",
+        "commit": "aad54dc",
+        "tests_snapshot": 221,
+        "summary": "Federated SQL coordinator + drivers over CloudWatch Omni, Logs Insights, BigQuery, ClickHouse, and MonoFS DuckDB."
+      },
+      {
+        "name": "prefetcher",
+        "repo": "prefetcher",
+        "license": "Apache-2.0 LICENSE present",
+        "commit": "905c4d0",
+        "tests_snapshot": 41,
+        "summary": "Self-learning two-brain predictive query cache (Go habit engine + Python Event LLM planner + drift watcher + L1/Valkey caches)."
+      },
+      {
+        "name": "tlsx",
+        "repo": "tlsx",
+        "license": "Apache-2.0 LICENSE present",
+        "commit": "b3b312e",
+        "tests_snapshot": 0,
+        "summary": "Shared TLS/mTLS toolkit: hot-reload certs, SPIFFE SAN verification, hybrid ML-KEM TLS 1.3, gRPC creds, CLI."
+      },
+      {
+        "name": "Atlas",
+        "repo": "atlas",
+        "license": "Apache-2.0 LICENSE present (added 2026-12-17)",
+        "commit": "914a1cb",
+        "tests_snapshot": null,
+        "summary": "Active multi-cloud capacity brokerage and routing plane (atlasd/agent/gateway/ctl)."
+      },
+      {
+        "name": "Kestrel",
+        "repo": "kestrel",
+        "license": "Apache-2.0 LICENSE present",
+        "commit": "588d1ce",
+        "tests_snapshot": 57,
+        "summary": "Human decision layer: issues, conversations, unified review board with platform evidence."
+      }
+    ],
+    "coverage_snapshot": {
+      "generated_at": "2026-12-14T22:19:26Z",
+      "commit": "e0ec4625a628",
+      "tests": 8459,
+      "modules": 15,
+      "tier_a_pct": 92.5,
+      "tier_a_covered": 69258,
+      "tier_a_statements": 74872
+    }
+  },
+  "benchmarks_summary": {
+    "artifact": "load_test_metrics.json",
+    "full_stack_k6_2026_12_16": {
+      "source": "synthetic-lab",
+      "commit_sha": "c0ace759ccdd3e3a6e9ff3b9e7e2d52101dfe166",
+      "composite_baseline": {
+        "rate_iters_s": 40.03,
+        "iterations": 1201,
+        "p95_ms": 53.89,
+        "p99_ms": 71.68,
+        "error_rate": 0
+      },
+      "composite_soak_30s": {
+        "rate_iters_s": 80.0,
+        "iterations": 2400,
+        "p95_ms": 58.67,
+        "p99_ms": 73.34,
+        "error_rate": 0
+      },
+      "doctor_query_postfix_100rps": {
+        "doctor_query_p95_ms": 5.87,
+        "doctor_query_p99_ms": 13.51,
+        "doctor_sql_p95_ms": 233.2,
+        "doctor_sql_p99_ms": 309.82,
+        "error_rate": 0
+      }
+    },
+    "in_cluster_perf_matrix_2026_11_12": {
+      "source": "synthetic-lab",
+      "commit_sha": "4f9f472",
+      "environment": "kind-strata 3 nodes, 32-vCPU host",
+      "headline": {
+        "monofs_read_4k_c128_ops_s": 15123,
+        "monofs_metadata_c64_ops_s": 56329,
+        "monofs_ingest_batch1000_files_s": 284000,
+        "lb_edge_read_c64_ops_s": 14270,
+        "doctor_ingest_saturation_records_s": 43800,
+        "doctor_query_1000rps_postfix_p95_ms": 22
+      }
+    },
+    "guide": "benchmark_test_guide.md",
+    "badges": "Use SYNTHETIC LAB BENCHMARK on all metrics; no production SLA wording.",
+    "rum_backup_2026_12_17": {
+      "source": "synthetic-lab",
+      "date": "2026-12-17",
+      "commits": {
+        "doctor": "e3a630d",
+        "monofs": "33f0000"
+      },
+      "rum_ingest": {
+        "batches_s": 10.03,
+        "batch_events": 50,
+        "events_s": 501.67,
+        "p50_ms": 20.91,
+        "p95_ms": 30.39,
+        "p99_ms": 36.92,
+        "error_rate": 0
+      },
+      "rum_summary": {
+        "low_rate_2rps_p95_ms": 712.54,
+        "overload_achieved_rps": 16.48,
+        "overload_p95_ms": 2893.17,
+        "overload_dropped": 46,
+        "note": "Summary scans day JSON batches per request; caching/rollups needed."
+      },
+      "backup_small": {
+        "files": 901,
+        "mb": 3.92,
+        "worker_avg_ms": 42.91,
+        "worker_mb_s": 91.4,
+        "verify_ms": 14.78,
+        "restore_ms": 35.82,
+        "drill_rto_ms": 11.29
+      },
+      "backup_large": {
+        "files": 9001,
+        "mb": 33.74,
+        "worker_avg_ms": 254.91,
+        "worker_mb_s": 132.3,
+        "verify_ms": 105.68,
+        "restore_ms": 381.31,
+        "drill_rto_ms": 81.25
+      },
+      "go_verify_manifest": {
+        "ns_op": 227,
+        "bytes_op": 128,
+        "allocs_op": 2
+      }
+    }
+  },
+  "security_summary": {
+    "artifact": "security_posture.md",
+    "provenance_note": "Code-derived static security reviews + remediation test suites + CI/supply-chain gates; no live third-party penetration-test report found.",
+    "safe_claims": [
+      "fail-closed compiled RBAC",
+      "pre-WAL secret redaction + HMAC tokenization",
+      "hot-reload SPIFFE mTLS + hybrid ML-KEM TLS 1.3",
+      "SSRF netguard + path/input validation",
+      "approval-gated mutations and production restores",
+      "supply-chain policy/SBOM/signature gates",
+      "42 Agent security remediation tests"
+    ],
+    "avoid_claims": [
+      "pen-tested/certified",
+      "zero vulnerabilities",
+      "production SLA guarantees"
+    ],
+    "redaction_check_passed": true
+  },
+  "demo_and_assets": {
+    "artifact": "demo_and_asset_audit.md",
+    "out_of_date": [
+      "demo/doctor",
+      "demo/guardian",
+      "demo/agent",
+      "demo/grafana",
+      "demo/mock/doctor-mock.js",
+      "demo/mock/guardian-mock.js",
+      "demo/mock/agent-mock.js",
+      "assets/screens/doctor.webp",
+      "assets/screens/guardian.webp",
+      "assets/screens/grafana.webp"
+    ],
+    "likely_current": [
+      "demo/lb-edge",
+      "assets/screens/lbedge.webp",
+      "assets/screens/kestrel.webp",
+      "coverage/data.json"
+    ],
+    "missing_views_to_add": [
+      "RUM vitals/errors",
+      "Backups RTO/RPO catalog + restore order",
+      "Atlas Capacity/Cost/FinOps",
+      "Profiles/Errors/On-call (Demo Doctor)"
+    ],
+    "required_banner": "DONE: persistent 'SANDBOX / MOCK DATA' pill/banner added in demo-shell.js for top pages and iframes; style pass by designer pending.",
+    "mock_findings": {
+      "live_secrets_found": false,
+      "employer_customer_leaks_found": false,
+      "recommended_cleanups": [
+        "DONE: replace .internal placeholder hostnames with .example/.test",
+        "DONE: replace mock actor/owner 'radek' with operator",
+        "DONE: neutralize provider URL/model to api.example.com/demo-model",
+        "PENDING bundle rebuild: replace local dev authentik.authentik.svc.cluster.local placeholders in demo Agent build",
+        "keep personal Gmail in contact-worker config server-side only"
+      ]
+    },
+    "quickstart": {
+      "verified_command": "git clone https://github.com/radryc/strata.git && cd strata && make strata && ./bin/strata up",
+      "stale_commands_to_replace": [
+        "./scripts/bootstrap.sh up",
+        "./scripts/bootstrap.sh k8s --build --push",
+        "./scripts/bootstrap.sh aws --with-pusher -y",
+        "./start.sh",
+        "old localhost ports 28090/28080/28081/29020"
+      ],
+      "current_local_endpoints": "http://<service>.strata.local (see strata/docs/getting-started.md hosts list; includes atlas, atlas-gateway, agent, lb, fcb, kestrel, doctor, guardian, monofs, grafana, prometheus, authentik)",
+      "verified_aux_commands": [
+        "./bin/strata --help",
+        "./bin/strata up --dry-run --cluster kind --skip-build",
+        "cd strata && python3 scripts/strata-demo.py --list",
+        "cd hub/landing && python3 -m http.server 8000"
+      ],
+      "prereq_note": "CLI go.mod declares go 1.24; sibling doctor/monofs require go 1.26.12 for local sibling builds."
+    }
+  },
+  "author_profile": {
+    "artifact": "author_profile_brief.md",
+    "headline": "Senior / Tech Lead SRE \u2014 20+ years in distributed systems, reliability engineering, and infrastructure.",
+    "name": "Rados\u0142aw Ryckowski (@radryc)",
+    "principles": [
+      "first-principles systems design",
+      "low-overhead deterministic systems",
+      "fail-closed safety & practical security",
+      "observability-driven operations",
+      "AI-agentic build workflows with human approval gates",
+      "evidence over marketing"
+    ],
+    "safe_links": {
+      "github": "https://github.com/radryc",
+      "repos": "https://github.com/radryc?tab=repositories",
+      "umbrella": "https://github.com/radryc/strata",
+      "linkedin": "https://www.linkedin.com/in/radek-ryckowski/",
+      "site": "https://stratasre.com/",
+      "hub": "https://sretoolhub.com/",
+      "contact_form": "https://stratasre.com/#contact",
+      "public_email": "radryc@sretoolhub.com"
+    },
+    "do_not_mention": [
+      "employer names/brands/logos",
+      "confidential projects or internal programs",
+      "internal hostnames/domains/topologies/SLAs",
+      "real customer/user identifiers or internal scale numbers",
+      "SaaS pricing/enterprise sales/consulting funnels",
+      "unverified pen-test/certification/production-scale claims"
+    ]
+  },
+  "validation_checklist": {
+    "every_metric_has_commit_date_and_synthetic_lab_source": true,
+    "capabilities_documents_rum_backup_capacity": true,
+    "security_posture_defensive_only_no_pocs": true,
+    "demo_assets_cleared_of_employer_personal_leaks": true,
+    "author_profile_frames_20_plus_years_independently": true,
+    "required_banner_implemented_in_demo_shell": true,
+    "stale_quickstart_copy_fixed_in_landing": true,
+    "guardian_and_atlas_license_files_added": true,
+    "benchmark_test_guide_added": true,
+    "demo_bundle_screenshot_refresh_pending_designer": true
+  }
+}

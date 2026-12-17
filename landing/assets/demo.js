@@ -21,9 +21,11 @@
   const lbEdgeFrame = $("#lbEdgeFrame");
   const agentFrame = $("#agentFrame");
   const grafanaFrame = $("#grafanaFrame");
-  const frames = [doctorFrame, guardianFrame, lbEdgeFrame, agentFrame, grafanaFrame].filter(Boolean);
+  const kestrelFrame = $("#kestrelFrame");
+  const fcbFrame = $("#fcbFrame");
+  const frames = [doctorFrame, guardianFrame, lbEdgeFrame, agentFrame, kestrelFrame, fcbFrame, grafanaFrame].filter(Boolean);
 
-  const EXACT = new Set(["doctor", "guardian", "lb-edge", "agent"]);
+  const EXACT = new Set(["doctor", "guardian", "kestrel", "fcb", "lb-edge", "agent"]);
 
   function currentThemePreference() {
     if (window.StrataTheme) return window.StrataTheme.read();
@@ -93,6 +95,14 @@
       lbEdgeFrame.src = lbEdgeFrame.dataset.src;
       lbEdgeFrame.addEventListener("load", () => postTheme(lbEdgeFrame), { once: true });
     }
+    if (id === "kestrel" && kestrelFrame && !kestrelFrame.src) {
+      kestrelFrame.src = kestrelFrame.dataset.src;
+      kestrelFrame.addEventListener("load", () => postTheme(kestrelFrame), { once: true });
+    }
+    if (id === "fcb" && fcbFrame && !fcbFrame.src) {
+      fcbFrame.src = fcbFrame.dataset.src;
+      fcbFrame.addEventListener("load", () => postTheme(fcbFrame), { once: true });
+    }
     if (id === "agent" && agentFrame && !agentFrame.src) {
       agentFrame.src = agentFrame.dataset.src;
       agentFrame.addEventListener("load", () => postTheme(agentFrame), { once: true });
@@ -106,7 +116,7 @@
     const exact = EXACT.has(id);
     modePill.classList.toggle("is-sim", !exact);
     modeText.textContent = exact
-      ? "Exact UI · mock data"
+      ? "Sandbox / mock data · exact UI"
       : id === "grafana"
         ? "Grafana mockup · canned data"
         : "Simulated surface";
@@ -115,9 +125,13 @@
         ? "/demo/guardian/?partition=checkout"
         : id === "lb-edge"
           ? "/demo/lb-edge/"
-          : id === "agent"
-            ? "/demo/agent/"
-            : id === "grafana"
+          : id === "kestrel"
+            ? "/demo/kestrel/"
+            : id === "fcb"
+              ? "/demo/fcb/"
+              : id === "agent"
+              ? "/demo/agent/"
+              : id === "grafana"
               ? "/demo/grafana/"
               : "/demo/doctor/";
     if (exact || id === "grafana") {
@@ -157,6 +171,7 @@
   if (doctorFrame) doctorFrame.addEventListener("load", () => postTheme(doctorFrame));
   if (guardianFrame) guardianFrame.addEventListener("load", () => postTheme(guardianFrame));
   if (grafanaFrame) grafanaFrame.addEventListener("load", () => postTheme(grafanaFrame));
+  if (fcbFrame) fcbFrame.addEventListener("load", () => postTheme(fcbFrame));
 
   const themeObserver = new MutationObserver(syncThemes);
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -703,6 +718,8 @@
       if (guardianFrame && guardianFrame.getAttribute("src")) reloadFrame(guardianFrame);
       if (lbEdgeFrame && lbEdgeFrame.getAttribute("src")) reloadFrame(lbEdgeFrame);
       if (agentFrame && agentFrame.getAttribute("src")) reloadFrame(agentFrame);
+      if (kestrelFrame && kestrelFrame.getAttribute("src")) reloadFrame(kestrelFrame);
+      if (fcbFrame && fcbFrame.getAttribute("src")) reloadFrame(fcbFrame);
       resetHydration();
       resetLb();
       resetAgent();

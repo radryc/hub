@@ -4,45 +4,39 @@ date = 2026-06-30T12:00:00Z
 draft = false
 +++
 
-The Strata platform bundles a distributed filesystem, control plane, telemetry pipeline, AI agent, and L4 load balancer — all orchestrated through a single startup command.
+The Strata platform bundles storage, deployment control, privacy-first telemetry, L4 traffic routing, capacity management, an approval-gated AI agent, and shared primitives — bootstrapped through the portable `strata` CLI.
 
 ## Prerequisites
 
 - **Docker** — running daemon
-- **Go** — >=1.22
 - **kubectl** — Kubernetes CLI
-- **kind** — local Kubernetes clusters
-- **uv** — Python package manager (for st-image)
+- **Helm** — 3.12+
+- **kind** (or **k3d**) — local Kubernetes cluster
+- **Go** — 1.26.12+ for local sibling image builds (the `strata` CLI module itself declares Go 1.24)
 
 ## Quick Start
 
 ```bash
-# Clone the monorepo
-git clone https://github.com/your-org/strata.git && cd strata
+# Clone and build the portable CLI
+git clone https://github.com/radryc/strata.git && cd strata
+make strata
 
-# Start everything
-./start.sh
+# Create a local kind cluster and install the platform (Atlas enabled by default)
+./bin/strata up
 ```
 
-This one command will:
-
-1. Build `guardianctl` from the `guardian/` directory
-2. Create a local kind cluster named `strata`
-3. Generate a MonoFS encryption key
-4. Build Docker images for MonoFS, Guardian, LB-Edge, and BuildKit
-5. Deploy all components into the cluster
-6. Release all 11 managed partitions
+`strata up` creates the `strata-dev` kind cluster, installs ingress-nginx and the Helm release, enables Atlas capacity defaults in observe mode, deploys Authentik SSO, and waits for workloads. Add the `*.strata.local` hostnames listed in `strata/docs/getting-started.md` to `/etc/hosts`.
 
 ## Accessing Services
 
-After startup, the following endpoints are available:
-
 | Service | URL | Description |
 |---------|-----|-------------|
-| Guardian UI | `http://localhost:18090` | Control plane dashboard |
-| Container Registry | `http://localhost:5000` | Local OCI image registry |
-| MonoFS HTTP | `http://localhost:8080` | Filesystem browser and API |
-| MonoFS gRPC | `localhost:9090` | gRPC ingest/query endpoint |
+| Guardian UI | `http://guardian.strata.local` | Deployment control plane |
+| Doctor UI | `http://doctor.strata.local` | Observability, RUM, backups, Atlas views |
+| MonoFS UI | `http://monofs.strata.local` | Workspace storage and telemetry fabric |
+| Kestrel UI | `http://kestrel.strata.local` | Issues and unified review |
+| Atlas API | `http://atlas.strata.local` | Capacity management control plane |
+| Authentik SSO | `http://authentik.strata.local` | Local identity provider |
 
 ## Key Concepts
 

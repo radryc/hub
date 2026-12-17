@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Keg VCS flow: developer runs keg login and keg init, keg commands operate on a per-user MonoFS overlay session socket, local commits and snapshots stay content-addressed, and keg push/pull syncs with MonoFS upstream forge integration; legacy monofs-session remains for low-level tools.">
+  <title>Keg VCS workflow</title>
+  <desc>Keg gives a git-familiar workflow over a per-user writable MonoFS mount with SSO, lightweight branches, shelves, undo, and push/pull through the session socket.</desc>
+  <style>
+    :root { --bg:#060a14; --panel:#0d1220; --ink:#e5ecf4; --muted:#9bb0cf; --faint:#7c8fa3; --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16); --accent:#00ade4; --green:#00c369; --amber:#fcb519; --violet:#8b7cf6; }
+    @media (prefers-color-scheme: light) { :root { --bg:#f4f6fa; --panel:#ffffff; --ink:#111827; --muted:#4b5563; --faint:#5f6b7a; --line:rgba(15,23,42,.12); --line-strong:rgba(15,23,42,.2); --accent:#0284c7; --green:#059669; --amber:#d97706; --violet:#7c3aed; } }
+    text { font-family: "Space Grotesk","Manrope",sans-serif; }
+  </style>
+  <defs>
+    <marker id="kegArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green)"/></marker>
+    <marker id="kegArrowAccent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/></marker>
+  </defs>
+  <rect x="24" y="26" width="236" height="252" rx="12" fill="var(--bg)" stroke="var(--green)" stroke-opacity=".55"/>
+  <text x="40" y="50" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">DEVELOPER · WORKSPACE</text>
+  <text x="40" y="76" fill="var(--ink)" font-size="17" font-weight="600">Keg VCS</text>
+  <text x="40" y="98" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">keg login --issuer idp.example</text>
+  <text x="40" y="116" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">keg init ~/strata-workspace</text>
+  <text x="40" y="134" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">device flow / PKCE loopback</text>
+  <text x="40" y="148" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">refreshable creds · 0600</text>
+  <line x1="40" y1="162" x2="244" y2="162" stroke="var(--line)"/>
+  <text x="40" y="182" fill="var(--muted)" font-size="12">• git-familiar commands</text>
+  <text x="40" y="200" fill="var(--muted)" font-size="12">• scoped to cwd/repo</text>
+  <text x="40" y="218" fill="var(--muted)" font-size="12">• lightweight delta branches</text>
+  <text x="40" y="236" fill="var(--muted)" font-size="12">• shelves · undo · op log</text>
+  <text x="40" y="262" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">not a bit-for-bit git replacement</text>
+
+  <path d="M 262 150 L 308 150" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#kegArrow)"/>
+  <text x="285" y="134" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">commands</text>
+  <text x="285" y="168" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">overlay</text>
+
+  <rect x="312" y="26" width="244" height="252" rx="12" fill="var(--bg)" stroke="var(--line-strong)"/>
+  <text x="328" y="50" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">CLI · OPERATIONS</text>
+  <text x="328" y="76" fill="var(--ink)" font-size="16" font-weight="600">Keg + monofs-session</text>
+  <text x="328" y="100" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">status · diff · add · commit</text>
+  <text x="328" y="118" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">log · show · branch · switch</text>
+  <text x="328" y="136" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">shelve / unshelve · undo · gc</text>
+  <text x="328" y="154" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">pull · push · clone · resolve</text>
+  <line x1="328" y1="168" x2="540" y2="168" stroke="var(--line)"/>
+  <text x="328" y="188" fill="var(--muted)" font-size="12">commit auto-stages in scope</text>
+  <text x="328" y="206" fill="var(--muted)" font-size="12">--amend · --no-stage · paths</text>
+  <text x="328" y="224" fill="var(--muted)" font-size="12">legacy monofs-session:</text>
+  <text x="328" y="240" fill="var(--faint)" font-size="12">low-level socket + MonoFS extras</text>
+  <text x="328" y="262" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">same mount · shared overlay</text>
+
+  <path d="M 558 150 L 604 150" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#kegArrowAccent)"/>
+  <text x="581" y="134" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12">session</text>
+  <text x="581" y="168" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">socket</text>
+
+  <rect x="608" y="26" width="236" height="252" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-opacity=".5"/>
+  <text x="624" y="50" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">LOCAL · OVERLAY</text>
+  <text x="624" y="76" fill="var(--ink)" font-size="16" font-weight="600">Per-user mount</text>
+  <text x="624" y="100" fill="var(--muted)" font-size="12">• $XDG_STATE_HOME/keg/mounts</text>
+  <text x="624" y="118" fill="var(--muted)" font-size="12">• NutsDB write overlay</text>
+  <text x="624" y="136" fill="var(--muted)" font-size="12">• local virtual commits</text>
+  <text x="624" y="154" fill="var(--muted)" font-size="12">• content-addressed snapshots</text>
+  <text x="624" y="172" fill="var(--muted)" font-size="12">• branch/shelf records in undo</text>
+  <line x1="624" y1="186" x2="828" y2="186" stroke="var(--line)"/>
+  <text x="624" y="206" fill="var(--faint)" font-size="12">conflicts recorded on branch</text>
+  <text x="624" y="222" fill="var(--faint)" font-size="12">base-drift detection on switch</text>
+  <text x="624" y="238" fill="var(--faint)" font-size="12">gc removes unreferenced blobs</text>
+  <text x="624" y="262" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">isolated per user · 0600 creds</text>
+
+  <path d="M 846 150 L 892 150" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#kegArrow)"/>
+  <text x="869" y="134" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">push /</text>
+  <text x="869" y="146" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">pull</text>
+
+  <rect x="896" y="26" width="200" height="252" rx="12" fill="var(--bg)" stroke="var(--green)" stroke-opacity=".55"/>
+  <text x="912" y="50" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">MONOFS · UPSTREAM</text>
+  <text x="912" y="76" fill="var(--ink)" font-size="16" font-weight="600">Workspace sync</text>
+  <text x="912" y="100" fill="var(--muted)" font-size="12">• router :9090 · shards</text>
+  <text x="912" y="118" fill="var(--muted)" font-size="12">• HRW read path</text>
+  <text x="912" y="136" fill="var(--muted)" font-size="12">• GitHub / GitLab mirror</text>
+  <text x="912" y="154" fill="var(--muted)" font-size="12">• grouped PR / MR pushback</text>
+  <text x="912" y="172" fill="var(--muted)" font-size="12">• search / OCI / Bazel cache</text>
+  <line x1="912" y1="186" x2="1080" y2="186" stroke="var(--line)"/>
+  <text x="912" y="206" fill="var(--faint)" font-size="12">push: squash | preserve</text>
+  <text x="912" y="222" fill="var(--faint)" font-size="12">clone = workspace symlink</text>
+  <text x="912" y="238" fill="var(--faint)" font-size="12">remote -v = synthesized</text>
+  <text x="912" y="262" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">hidden system namespaces</text>
+
+  <rect x="24" y="298" width="1072" height="26" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="38" y="315" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">BOUNDARY v1  ·  no hooks / submodules / refspecs / libgit2 .git compatibility  ·  push/pull are MonoFS workspace sync jobs  ·  make test-keg-e2e</text>
+</svg>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="flow-diagram-svg" viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RUM ingestion diagram: browser SDK sends batches of up to 50 events to doctor-query, which rate-limits and stores daily JSON batches in MonoFS under /doctor/v1/rum/ for Doctor /rum summary queries and grouped error issues.">
+<style>
+  :root { --bg:#060a14; --panel:#0d1220; --ink:#e5ecf4; --muted:#9bb0cf; --faint:#7c8fa3; --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16); --accent:#00ade4; --green:#00c369; --amber:#fcb519; --violet:#8b7cf6; --red:#ee5f54; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f4f6fa; --panel:#ffffff; --ink:#111827; --muted:#4b5563; --faint:#5f6b7a; --line:rgba(15,23,42,.12); --line-strong:rgba(15,23,42,.2); --accent:#0284c7; --green:#059669; --amber:#d97706; --violet:#7c3aed; --red:#dc2626; } }
+  text { font-family: "Space Grotesk","Manrope",sans-serif; }
+</style>
+            <title>RUM ingest and query flow</title>
+            <desc>Browser SDK posts to /v1/rum/ingest on doctor-query with origin allowlist and tenant limits; batches land in MonoFS daily JSON directories; the authenticated summary endpoint powers Doctor /rum.</desc>
+            <defs>
+              <marker id="rumArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--amber)"/>
+              </marker>
+              <marker id="rumArrowSoft" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="1120" height="340" fill="none"/>
+
+            <!-- Column 1: Browser SDK -->
+            <rect x="24" y="26" width="236" height="256" rx="12" fill="var(--bg)" stroke="var(--amber)" stroke-opacity=".55"/>
+            <text x="40" y="50" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">BROWSER · SDK</text>
+            <text x="40" y="76" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600">RUM SDK</text>
+            <text x="40" y="96" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">/rum.js · dependency-free</text>
+            <rect x="40" y="112" width="204" height="34" rx="7" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="127" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">window.STRATA_RUM =</text>
+            <text x="50" y="140" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="12">{ tenant, partition?, endpoint? }</text>
+            <text x="40" y="172" fill="var(--muted)" font-size="12">• page views · LCP · CLS</text>
+            <text x="40" y="190" fill="var(--muted)" font-size="12">• FCP · TTFB · INP</text>
+            <text x="40" y="208" fill="var(--muted)" font-size="12">• JS errors (error / rejection)</text>
+            <text x="40" y="226" fill="var(--muted)" font-size="12">• Resource Timing counts</text>
+            <line x1="40" y1="242" x2="244" y2="242" stroke="var(--line)"/>
+            <text x="40" y="260" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">DNT · session id only</text>
+            <text x="40" y="274" fill="var(--faint)" font-size="12">query + fragment stripped</text>
+
+            <!-- Arrow 1 -->
+            <path d="M 260 156 L 306 156" stroke="var(--amber)" stroke-width="1.8" fill="none" marker-end="url(#rumArrow)"/>
+            <text x="283" y="128" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">batch ≤ 50</text>
+            <text x="283" y="141" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">sendBeacon /</text>
+            <text x="283" y="152" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">keepalive</text>
+
+            <!-- Column 2: doctor-query -->
+            <rect x="310" y="26" width="258" height="256" rx="12" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="326" y="50" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">DOCTOR-QUERY · :18080</text>
+            <text x="326" y="76" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Controlled intake</text>
+            <text x="326" y="98" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">POST /v1/rum/ingest</text>
+            <text x="326" y="113" fill="var(--faint)" font-size="12">auth-exempt browser path</text>
+            <line x1="326" y1="124" x2="552" y2="124" stroke="var(--line)"/>
+            <text x="326" y="143" fill="var(--muted)" font-size="12">• origin allowlist (optional)</text>
+            <text x="326" y="161" fill="var(--muted)" font-size="12">• 600/min per-tenant limit</text>
+            <text x="326" y="179" fill="var(--muted)" font-size="12">• 1 MiB / 200 event cap</text>
+            <text x="326" y="197" fill="var(--muted)" font-size="12">• sanitized fields &amp; batch</text>
+            <line x1="326" y1="212" x2="552" y2="212" stroke="var(--line)"/>
+            <text x="326" y="232" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12">GET /v1/rum/summary</text>
+            <text x="326" y="247" fill="var(--faint)" font-size="12">authenticated · partition-scoped</text>
+            <text x="326" y="268" fill="var(--muted)" font-size="12">separate from OTLP pipeline</text>
+
+            <!-- Arrow 2 -->
+            <path d="M 568 156 L 614 156" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#rumArrow)"/>
+            <path d="M 568 156 L 614 156" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#rumArrow)"/>
+            <text x="591" y="128" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">sanitize</text>
+            <text x="591" y="141" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">rate-limit</text>
+            <text x="591" y="152" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">write batch</text>
+
+            <!-- Column 3: MonoFS -->
+            <rect x="618" y="26" width="230" height="256" rx="12" fill="var(--bg)" stroke="var(--green)" stroke-opacity=".55"/>
+            <text x="634" y="50" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">MONOFS · STORAGE</text>
+            <text x="634" y="76" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Daily RUM batches</text>
+            <rect x="634" y="90" width="198" height="54" rx="7" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="644" y="108" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="12">/doctor/v1/rum/</text>
+            <text x="644" y="122" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">&lt;tenant&gt;/&lt;YYYY-MM-DD&gt;/</text>
+            <text x="644" y="136" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">&lt;batch-id&gt;.json</text>
+            <text x="634" y="168" fill="var(--muted)" font-size="12">• daily JSON batches</text>
+            <text x="634" y="186" fill="var(--muted)" font-size="12">• retention prune 30d</text>
+            <text x="634" y="204" fill="var(--muted)" font-size="12">• at most hourly</text>
+            <text x="634" y="222" fill="var(--muted)" font-size="12">• sanitized tenant dirs</text>
+            <text x="634" y="252" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">no side database</text>
+            <text x="634" y="268" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">no separate RUM service</text>
+
+            <!-- Arrow 3 -->
+            <path d="M 848 156 L 894 156" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#rumArrowSoft)"/>
+            <text x="871" y="128" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12">summary</text>
+            <text x="871" y="141" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">scans day</text>
+            <text x="871" y="152" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">batches</text>
+
+            <!-- Column 4: Doctor UI -->
+            <rect x="898" y="26" width="198" height="256" rx="12" fill="var(--bg)" stroke="var(--amber)" stroke-opacity=".45"/>
+            <text x="914" y="50" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">DOCTOR UI</text>
+            <text x="914" y="76" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">/rum + errors</text>
+            <text x="914" y="104" fill="var(--muted)" font-size="12">p50 / p75 / p95</text>
+            <text x="914" y="122" fill="var(--muted)" font-size="12">page views</text>
+            <text x="914" y="140" fill="var(--muted)" font-size="12">JS error rate</text>
+            <text x="914" y="158" fill="var(--muted)" font-size="12">top pages</text>
+            <line x1="914" y1="176" x2="1080" y2="176" stroke="var(--line)"/>
+            <text x="914" y="196" fill="var(--faint)" font-size="12">Browser errors also</text>
+            <text x="914" y="211" fill="var(--muted)" font-size="12">feed grouped error</text>
+            <text x="914" y="226" fill="var(--muted)" font-size="12">issues</text>
+            <rect x="914" y="242" width="166" height="28" rx="6" fill="color-mix(in oklab, var(--amber) 9%, transparent)" stroke="color-mix(in oklab, var(--amber) 32%, var(--line))"/>
+            <text x="922" y="260" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">2 RPS p95 712 ms caveat</text>
+
+            <!-- Footer strip -->
+            <rect x="24" y="300" width="1072" height="26" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="38" y="317" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">OPT-IN  DOCTOR_RUM_ENABLED=true   ·   traceparent captured (not trace-linked)   ·   no DOM text / no session replay   ·   summary rollups pending</text>
+          </svg>

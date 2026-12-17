@@ -20,7 +20,7 @@
     { id: 'graphite', label: 'Graphite', bg: '#0a0b0d', fg: '#f59e0b' },
     { id: 'ocean', label: 'Ocean', bg: '#031019', fg: '#22d3ee' },
     { id: 'forest', label: 'Forest', bg: '#07120c', fg: '#34d399' },
-    { id: 'daylight', label: 'Daylight', bg: '#edf1f7', fg: '#0284c7' },
+    { id: 'daylight', label: 'Daylight', bg: '#edf1f7', fg: '#0369a1' },
   ];
 
   if (themeToggle) {
@@ -132,6 +132,7 @@
     window.addEventListener('strata:themechange', syncThemeUI);
     window.addEventListener('storage', (event) => {
       if (!event.key || event.key === 'strata.theme' || event.key === 'strata-theme') {
+        if (themeStore) themeStore.apply(themeStore.read(), false);
         syncThemeUI();
       }
     });
@@ -650,4 +651,22 @@
       setTimeout(() => { btn.textContent = orig; }, 1600);
     });
   });
+})();
+
+// Keep horizontally scrollable tables keyboard-focusable for accessibility.
+(function () {
+  function markScrollableTables() {
+    document.querySelectorAll(".table-wrap").forEach(function (el) {
+      if (!el.hasAttribute("tabindex")) {
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "region");
+        if (!el.getAttribute("aria-label")) el.setAttribute("aria-label", "Scrollable table");
+      }
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", markScrollableTables, { once: true });
+  } else {
+    markScrollableTables();
+  }
 })();

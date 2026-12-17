@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="flow-diagram-svg" viewBox="0 0 1120 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atlas capacity signal loop: per-cluster atlas-agent supply snapshots feed atlasd optimizer on a 5 second tick, plans persist to MonoFS /atlas/v1 CAS, atlas-agent applies plans to Deployments and optional Tier-1 routes, Doctor exposes timeline and FinOps forecasts, Agent explains or simulates, and Guardian binds pool sets and health joins.">
+<style>
+  :root { --bg:#060a14; --panel:#0d1220; --ink:#e5ecf4; --muted:#9bb0cf; --faint:#7c8fa3; --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16); --accent:#00ade4; --green:#00c369; --amber:#fcb519; --violet:#8b7cf6; --red:#ee5f54; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f4f6fa; --panel:#ffffff; --ink:#111827; --muted:#4b5563; --faint:#5f6b7a; --line:rgba(15,23,42,.12); --line-strong:rgba(15,23,42,.2); --accent:#0284c7; --green:#059669; --amber:#d97706; --violet:#7c3aed; --red:#dc2626; } }
+  text { font-family: "Space Grotesk","Manrope",sans-serif; }
+</style>
+            <title>Atlas capacity signal loop</title>
+            <desc>Supply and pressure signals flow from atlas-agent to atlasd; persisted plans under MonoFS /atlas/v1 drive agent execution, optional gateway routing, Doctor timeline and FinOps proposals, and Agent read-only tools; Guardian pool sets and health joins close the loop.</desc>
+            <defs>
+              <marker id="capArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--violet)"/>
+              </marker>
+              <marker id="capArrowAccent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
+              </marker>
+              <marker id="capArrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green)"/>
+              </marker>
+            </defs>
+
+            <!-- Row 1: Supply -> Optimizer -> MonoFS -->
+            <rect x="24" y="22" width="248" height="154" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-opacity=".55"/>
+            <text x="40" y="46" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">SUPPLY · PER CLUSTER</text>
+            <text x="40" y="68" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">atlas-agent snapshots</text>
+            <text x="40" y="92" fill="var(--muted)" font-size="12">• Nodes / Pods / Pending / Metrics</text>
+            <text x="40" y="110" fill="var(--muted)" font-size="12">• Karpenter NodeClaim / CA events</text>
+            <text x="40" y="128" fill="var(--muted)" font-size="12">• spot termination notices</text>
+            <text x="40" y="146" fill="var(--muted)" font-size="12">• measured RTT · workload pressure</text>
+            <text x="40" y="164" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">gRPC SupplySnapshot stream</text>
+
+            <path d="M 276 98 L 314 98" stroke="var(--violet)" stroke-width="1.8" fill="none" marker-end="url(#capArrow)"/>
+            <text x="295" y="88" text-anchor="middle" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12">gRPC</text>
+
+            <rect x="320" y="22" width="318" height="154" rx="12" fill="var(--bg)" stroke="var(--violet)" stroke-opacity=".75"/>
+            <text x="336" y="46" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">OPTIMIZER · atlasd · 5s TICK</text>
+            <text x="336" y="68" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Locality-First + Cost Waterfall</text>
+            <text x="336" y="92" fill="var(--muted)" font-size="12">• reserved → on-prem → spot → on-demand → api</text>
+            <text x="336" y="110" fill="var(--muted)" font-size="12">• proactive pre-scale at utilizationWatermark 0.70</text>
+            <text x="336" y="128" fill="var(--muted)" font-size="12">• hysteresis 15% / 15m · drain-back watermark −0.15</text>
+            <text x="336" y="146" fill="var(--muted)" font-size="12">• stockout / preemption bypass · cooldown 2m→5m→15m</text>
+            <text x="336" y="164" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">guardrails: maxHourlySpendUsd · maxScaleStepPerMin · freeze · 5xx breaker</text>
+
+            <path d="M 642 98 L 680 98" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#capArrowGreen)"/>
+            <text x="661" y="88" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">CAS</text>
+
+            <rect x="686" y="22" width="410" height="154" rx="12" fill="var(--bg)" stroke="var(--green)" stroke-opacity=".65"/>
+            <text x="702" y="46" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">STATE · MONOFS /atlas/v1 CAS</text>
+            <text x="702" y="68" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Monotonic plans, keys, traces</text>
+            <text x="702" y="92" fill="var(--muted)" font-size="12">• pools · poolsets · rates · commitments · workloads</text>
+            <text x="702" y="110" fill="var(--muted)" font-size="12">• plans/ · decisions/ · keys/ · drains/ · freeze.yaml</text>
+            <text x="702" y="128" fill="var(--muted)" font-size="12">• optimistic CAS versions + MutationContext audit</text>
+            <text x="702" y="146" fill="var(--muted)" font-size="12">• single-writer atlasd lease · one-way region mirror</text>
+            <text x="702" y="164" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">fail-static local plan cache + peer gossip fallback during outage</text>
+
+            <!-- Row 2: Outputs -->
+            <rect x="24" y="226" width="326" height="164" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-opacity=".55"/>
+            <text x="40" y="250" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">EXECUTION · atlas-agent</text>
+            <text x="40" y="272" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Apply plans within epoch</text>
+            <text x="40" y="296" fill="var(--muted)" font-size="12">• Deployments (monotonic epoch fence)</text>
+            <text x="40" y="314" fill="var(--muted)" font-size="12">• optional Tier-1 Envoy Gateway:</text>
+            <text x="54" y="330" fill="var(--muted)" font-size="12">HTTPRoute · Backend · BackendTLSPolicy</text>
+            <text x="54" y="346" fill="var(--muted)" font-size="12">SPIFFE mTLS · X-Strata-Atlas-Hop: 1</text>
+            <text x="40" y="368" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">optional atlas-gateway: virtual keys · RPM/TPM/USD budgets · SSE failover</text>
+
+            <rect x="374" y="226" width="348" height="164" rx="12" fill="var(--bg)" stroke="var(--amber)" stroke-opacity=".55"/>
+            <text x="390" y="250" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">SURFACE · DOCTOR + FINOPS</text>
+            <text x="390" y="272" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Timeline, forecasts, proposals</text>
+            <text x="390" y="296" fill="var(--muted)" font-size="12">• /atlas UI + /v1/atlas/* proxy · decision timeline</text>
+            <text x="390" y="314" fill="var(--muted)" font-size="12">• /v1/cost/rates · doctor-cost amortized rates (&lt;48h fresh)</text>
+            <text x="390" y="332" fill="var(--muted)" font-size="12">• EWMA(alpha=0.4) × weekday 30/90d forecast ±1.96σ</text>
+            <text x="390" y="350" fill="var(--muted)" font-size="12">• p95 rightsizing + 1.2× headroom → manual Guardian ChangeProposal</text>
+            <text x="390" y="368" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">budget alerts 50/80/100% · cost batch ingestion</text>
+
+            <rect x="746" y="226" width="350" height="164" rx="12" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="762" y="250" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">CONTROL · GUARDIAN + AGENT</text>
+            <text x="762" y="272" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Slow loop and read-only tools</text>
+            <text x="762" y="296" fill="var(--muted)" font-size="12">• Guardian defaults.capacity.poolSet (gated)</text>
+            <text x="762" y="314" fill="var(--muted)" font-size="12">• fans manifests · marks unreachable pools OUT_OF_SYNC</text>
+            <text x="762" y="332" fill="var(--muted)" font-size="12">• skips replicas diff for atlas-managed workloads</text>
+            <text x="762" y="350" fill="var(--muted)" font-size="12">• joins downstream-health gate · SLO/error health</text>
+            <text x="762" y="368" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">Agent: read-only atlas_explain · atlas_simulate</text>
+
+            <!-- Connectors from state to outputs -->
+            <path d="M 706 178 L 706 198 L 188 198 L 188 222" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#capArrowAccent)"/>
+            <path d="M 790 178 L 790 204 L 548 204 L 548 222" stroke="var(--violet)" stroke-width="1.5" fill="none" marker-end="url(#capArrow)"/>
+            <path d="M 900 178 L 900 222" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#capArrow)"/>
+
+            <!-- Feedback connectors -->
+            <path d="M 40 226 L 40 190 L 300 190 L 300 140 L 340 140" stroke="var(--green)" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#capArrowGreen)"/>
+            <text x="60" y="207" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">pressure signals ← applied state</text>
+            <path d="M 700 390 L 700 416 L 480 416 L 480 178" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#capArrow)"/>
+            <text x="540" y="409" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">amortized rates + forecast signals → optimizer</text>
+            <path d="M 920 390 L 920 416 L 610 416 L 610 178" stroke="var(--line-strong)" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
+            <text x="930" y="408" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">SLO / error health joins gate</text>
+
+            <!-- Footer strip -->
+            <rect x="24" y="438" width="1072" height="44" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="40" y="456" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12">DEFAULTS · Helm atlas.enabled=false · atlas.gatewayEnabled=false · strata up opts into observe mode</text>
+            <text x="40" y="472" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">active scaling + Tier-1 spillover opt-in   ·   LB-Edge remains default L4   ·   Envoy Gateway optional   ·   ATLAS_COST_BLEND / ATLAS_JOINS_GATE default false</text>
+          </svg>

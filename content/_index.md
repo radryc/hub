@@ -10,7 +10,7 @@ Strata is a self-hosted distributed infrastructure platform. Every component wor
 | Component | Role |
 |-----------|------|
 | **[MonoFS](/tools/#monofs)** | Distributed filesystem — FUSE client, router, 5-node storage cluster, full-text search, OCI registry proxy |
-| **[Guardian](/tools/#guardian)** | Control plane — async reconciliation, multi-runtime pushers (Docker, K8s, AWS CDK), partition intent model |
+| **[Guardian](/tools/#guardian)** | Control plane — async reconciliation, HCL/Terraform, OpenTofu (GCP), Helm, and AWS CDK-compatible deployment syntax, multi-runtime pushers (Docker, K8s, AWS CDK), partition intent model |
 | **[Doctor](/tools/#doctor)** | Telemetry service — OTLP ingest, backpressure pipeline, Grafana-compatible query API |
 | **[Agent](/tools/#agent)** | AI agent — FastAPI backend, React 19 frontend, llama.cpp LLM runtime, tool execution |
 | **[LB-Edge](/tools/#lb-edge)** | L4 TCP load balancer — registry-backed discovery, K8s agent, circuit breaking, multi-backend proxy |
@@ -47,21 +47,23 @@ Strata is a self-hosted distributed infrastructure platform. Every component wor
 ## Quick Start
 
 ```bash
-# Clone and setup
+# Clone and build the portable strata CLI
 git clone https://github.com/radryc/strata.git && cd strata
+make strata
 
-# Start the full platform
-./start.sh
+# Create a local kind cluster and install the full platform (Atlas enabled by default)
+./bin/strata up
 ```
 
-Access points after startup:
+Add the `*.strata.local` hostnames from `strata/docs/getting-started.md` to `/etc/hosts`. Access points after startup:
 
 | Service | URL |
 |---------|-----|
-| Guardian UI | `http://localhost:8090` |
-| Container Registry | `registry.strata.local:5000` (in-cluster) |
-| MonoFS HTTP | `http://localhost:8080` |
-| MonoFS gRPC | `localhost:9090` |
+| Guardian UI | `http://guardian.strata.local` |
+| Doctor UI | `http://doctor.strata.local` |
+| MonoFS UI | `http://monofs.strata.local` |
+| Atlas API | `http://atlas.strata.local` |
+| Authentik SSO | `http://authentik.strata.local` |
 
 ## Quick Links
 

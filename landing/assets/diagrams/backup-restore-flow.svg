@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg class="flow-diagram-svg" viewBox="0 0 1120 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Backup and restore flow diagram: monofs-backup worker snapshots MonoFS metadata and content, Guardian prefixes, Kestrel SQLite, and configured units into a chained SHA-256 manifest, then verifies and restores in order object-store, metadata, logengine, guardian-state, app-stores, with signed drills and production restore gates.">
+<style>
+  :root { --bg:#060a14; --panel:#0d1220; --ink:#e5ecf4; --muted:#9bb0cf; --faint:#7c8fa3; --line:rgba(255,255,255,.09); --line-strong:rgba(255,255,255,.16); --accent:#00ade4; --green:#00c369; --amber:#fcb519; --violet:#8b7cf6; --red:#ee5f54; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f4f6fa; --panel:#ffffff; --ink:#111827; --muted:#4b5563; --faint:#5f6b7a; --line:rgba(15,23,42,.12); --line-strong:rgba(15,23,42,.2); --accent:#0284c7; --green:#059669; --amber:#d97706; --violet:#7c3aed; --red:#dc2626; } }
+  text { font-family: "Space Grotesk","Manrope",sans-serif; }
+</style>
+            <title>Backup, verify, restore, and drill flow</title>
+            <desc>monofs-backup builds chained manifests from MonoFS, Guardian, Kestrel and configured units; verify and restore enforce dependency order, path safety and key checks; weekly signed drills, quarterly game days, Doctor catalog and Sentinel alerts complete the loop.</desc>
+            <defs>
+              <marker id="bakArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green)"/>
+              </marker>
+              <marker id="bakArrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--violet)"/>
+              </marker>
+            </defs>
+
+            <!-- Sources -->
+            <rect x="24" y="24" width="248" height="276" rx="12" fill="var(--bg)" stroke="var(--green)" stroke-opacity=".55"/>
+            <text x="40" y="48" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">SOURCES · UNITS</text>
+            <text x="40" y="72" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">What is captured</text>
+            <rect x="40" y="86" width="216" height="30" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="105" fill="var(--muted)" font-size="12">MonoFS metadata checkpoint</text>
+            <rect x="40" y="122" width="216" height="30" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="141" fill="var(--muted)" font-size="12">MonoFS content manifest</text>
+            <rect x="40" y="158" width="216" height="30" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="177" fill="var(--muted)" font-size="12">Guardian prefix snapshots</text>
+            <rect x="40" y="194" width="216" height="30" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="213" fill="var(--muted)" font-size="12">Kestrel SQLite VACUUM INTO</text>
+            <rect x="40" y="230" width="216" height="30" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="249" fill="var(--muted)" font-size="12">configured --unit name=path</text>
+            <text x="40" y="278" fill="var(--faint)" font-size="12">Agent emptyDir: no durable unit</text>
+            <text x="40" y="291" fill="var(--faint)" font-size="12">Telemetry: retention-only</text>
+
+            <!-- Arrow 1 -->
+            <path d="M 276 162 L 314 162" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#bakArrow)"/>
+            <text x="295" y="146" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">--once</text>
+            <text x="295" y="180" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">units</text>
+
+            <!-- Worker / manifest -->
+            <rect x="320" y="24" width="240" height="276" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-opacity=".55"/>
+            <text x="336" y="48" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">WORKER · MANIFEST</text>
+            <text x="336" y="72" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">monofs-backup</text>
+            <text x="336" y="94" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">Helm CronJobs / --once</text>
+            <line x1="336" y1="106" x2="544" y2="106" stroke="var(--line)"/>
+            <text x="336" y="127" fill="var(--muted)" font-size="12">• content-addressed manifest</text>
+            <text x="336" y="146" fill="var(--muted)" font-size="12">• per-object SHA-256</text>
+            <text x="336" y="165" fill="var(--muted)" font-size="12">• previousId / previousHash</text>
+            <text x="336" y="184" fill="var(--muted)" font-size="12">• unit method / count / revision</text>
+            <line x1="336" y1="198" x2="544" y2="198" stroke="var(--line)"/>
+            <text x="336" y="218" fill="var(--muted)" font-size="12">Encryption: age · KMS · pq-mlkem</text>
+            <text x="336" y="237" fill="var(--muted)" font-size="12">Target: backup PVC or S3 Object Lock</text>
+            <text x="336" y="262" fill="var(--faint)" font-size="12">scheduler keep=10 · never deletes</text>
+            <text x="336" y="275" fill="var(--faint)" font-size="12">newest verified manifest</text>
+            <text x="336" y="291" fill="var(--faint)" font-size="12">keys never stored with backup</text>
+
+            <!-- Arrow 2 -->
+            <path d="M 564 162 L 602 162" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#bakArrow)"/>
+            <text x="583" y="146" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">verify</text>
+            <text x="583" y="180" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">restore</text>
+
+            <!-- Verify & Restore -->
+            <rect x="608" y="24" width="254" height="276" rx="12" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="624" y="48" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">VERIFY · RESTORE</text>
+            <text x="624" y="72" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Dependency-ordered restore</text>
+            <text x="624" y="94" fill="var(--muted)" font-size="12">1 · verify: re-hash every object</text>
+            <text x="624" y="113" fill="var(--muted)" font-size="12">2 · restore in order:</text>
+            <rect x="632" y="122" width="206" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="642" y="137" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">object-store → metadata → logengine</text>
+            <rect x="632" y="148" width="206" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="642" y="163" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">→ guardian-state → app-stores</text>
+            <text x="624" y="190" fill="var(--muted)" font-size="12">3 · re-hash files + write report</text>
+            <line x1="624" y1="204" x2="846" y2="204" stroke="var(--line)"/>
+            <text x="624" y="224" fill="var(--amber)" font-size="12">Refuses traversal and non-empty targets</text>
+            <text x="624" y="238" fill="var(--amber)" font-size="12">without --force</text>
+            <text x="624" y="257" fill="var(--muted)" font-size="12">Missing key → fails closed</text>
+            <text x="624" y="275" fill="var(--faint)" font-size="12">restore report persisted as artifact</text>
+            <text x="624" y="290" fill="var(--faint)" font-size="12">manifest validation + safe paths</text>
+
+            <!-- Arrow 3 -->
+            <path d="M 864 162 L 902 162" stroke="var(--violet)" stroke-width="1.8" fill="none" marker-end="url(#bakArrowViolet)"/>
+            <text x="883" y="146" text-anchor="middle" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12">drill</text>
+            <text x="883" y="180" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">report</text>
+
+            <!-- Operations & proofs -->
+            <rect x="908" y="24" width="188" height="276" rx="12" fill="var(--bg)" stroke="var(--violet)" stroke-opacity=".5"/>
+            <text x="924" y="48" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">PROOFS · SURFACES</text>
+            <text x="924" y="72" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="600">Drills &amp; catalog</text>
+            <text x="924" y="96" fill="var(--muted)" font-size="12">Weekly signed drill</text>
+            <text x="924" y="110" fill="var(--muted)" font-size="12">measures RTO</text>
+            <text x="924" y="130" fill="var(--muted)" font-size="12">Quarterly game day</text>
+            <text x="924" y="144" fill="var(--faint)" font-size="12">throw-away target</text>
+            <line x1="924" y1="158" x2="1080" y2="158" stroke="var(--line)"/>
+            <text x="924" y="176" fill="var(--amber)" font-size="12">Production restore gate</text>
+            <text x="924" y="191" fill="var(--muted)" font-size="12">scope + approval</text>
+            <text x="924" y="205" fill="var(--muted)" font-size="12">--force-production</text>
+            <text x="924" y="219" fill="var(--muted)" font-size="12">signed expiring approval</text>
+            <line x1="924" y1="232" x2="1080" y2="232" stroke="var(--line)"/>
+            <text x="924" y="251" fill="var(--muted)" font-size="12">Doctor /backups catalog</text>
+            <text x="924" y="266" fill="var(--muted)" font-size="12">/v1/backup/catalog</text>
+            <text x="924" y="284" fill="var(--red)" font-family="JetBrains Mono, monospace" font-size="12">BackupFailed alert</text>
+
+            <!-- Schedule & policy strip -->
+            <rect x="24" y="318" width="1072" height="44" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="40" y="337" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">HELM DEFAULTS · backup.enabled=false (off)</text>
+            <text x="40" y="352" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">backup 0 2 * * *   ·   drill 0 3 * * 0   ·   game-day 0 4 1 */3 *</text>
+            <text x="540" y="337" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">RETENTION &amp; SCOPE</text>
+            <text x="540" y="352" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">daily 7 / weekly 4 / monthly 6 · same-region v1 · RPO/RTO are design targets</text>
+            <text x="24" y="386" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">LAB 2026-12-17 · 9,001 files / 33.7 MB → worker avg 254.9 ms (~132 MB/s) · verify 105.7 ms · restore 381.3 ms · signed drill RTO 81.3 ms · local CLI only</text>
+            <text x="24" y="410" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">NOT MEASURED HERE: cloud object-store upload throughput · payload encryption-at-rest throughput · cross-region replication</text>
+          </svg>

@@ -8,24 +8,24 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf1f7">
 <link rel="canonical" href="https://stratasre.com/security/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Strata">
 <meta property="og:url" content="https://stratasre.com/security/">
 <meta property="og:title" content="Security, Privacy &amp; Hardening — Strata">
 <meta property="og:description" content="Pre-WAL HMAC privacy funnel, SPIFFE mTLS leaf hot-reloading, ChaCha20-Poly1305 &amp; AES-256-GCM encryption, fail-closed SQL/RBAC, and SSRF protection.">
-<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-17a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Security, Privacy &amp; Hardening — Strata">
 <meta name="twitter:description" content="Pre-WAL PII/PCI redaction, SPIFFE mTLS, ChaCha20 archives, compiled RBAC, and tamper-evident audit ledgers.">
-<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-17a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/theme.js?v=2026-12-14a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-12-14a">
+<script src="/assets/theme.js?v=2026-12-17b"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2026-12-17l">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -34,7 +34,7 @@
   "headline": "Strata Security, Privacy & Production Hardening Architecture",
   "description": "Pre-WAL privacy funnel, tlsx SPIFFE mTLS, ChaCha20/AES-256-GCM encryption at rest, compiled access policy, SSRF netguard, and audit trails.",
   "url": "https://stratasre.com/security/",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-17",
   "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
   "publisher": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" }
 }
@@ -65,7 +65,7 @@
       <a href="/capabilities/">Capabilities</a>
       <a href="/benchmarks/">Benchmarks</a>
       <a href="/security/" aria-current="page">Security</a>
-      <a href="/#about">About</a>
+      <a href="/about/">About</a>
       <a href="/#contact">Contact</a>
     </nav>
 
@@ -98,7 +98,7 @@
       <h1>Post-quantum encryption.<br><span class="grad">Privacy before disk. SPIFFE mTLS on every plane.</span></h1>
       <p class="subhero-lead">Strata ships native post-quantum and fail-closed security contracts across all planes: hybrid <strong>ML-KEM-768/1024</strong> TLS 1.3 (<code>STRATA_TLS_PQC</code>), <strong>ML-KEM-768</strong> at-rest DEK wrapping, <strong>Ed25519 + ML-DSA-65</strong> hybrid commit and backup signatures, pre-WAL PII/PCI HMAC tokenization, hot-reloading SPIFFE mTLS, ChaCha20 &amp; AES-256-GCM envelopes, compiled RBAC, and tamper-evident audit chains.</p>
 
-      <div class="subhero-stats">
+      <div class="subhero-stats subhero-stats--five">
         <div class="subhero-stat">
           <b>ML-KEM · ML-DSA</b>
           <span>FIPS 203/204 hybrid TLS, DEKs &amp; sigs</span>
@@ -126,7 +126,8 @@
   <div class="subnav-wrap">
     <div class="wrap">
       <nav class="subnav" aria-label="Security sections">
-        <a href="#post-quantum" class="is-active">Post-Quantum</a>
+        <a href="#review" class="is-active">Security Review</a>
+        <a href="#post-quantum">Post-Quantum</a>
         <a href="#privacy">Pre-WAL Privacy</a>
         <a href="#mtls">SPIFFE mTLS</a>
         <a href="#encryption">Encryption at Rest</a>
@@ -137,6 +138,58 @@
       </nav>
     </div>
   </div>
+
+  <!-- SECURITY REVIEW & HARDENING -->
+  <section class="section" id="review">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">Security review &amp; hardening</p>
+          <h2 class="reveal">Code-derived reviews,<br><span class="dim">remediation tests, fail-closed defaults.</span></h2>
+        </div>
+        <p class="section-lead reveal">This section summarizes defensive scope, boundary checks, remediation categories, and verified mitigations across the Strata stack. It is <strong>not</strong> a third-party penetration-test report, fuzzing campaign, or certification, and it makes no “zero vulnerabilities” claim.</p>
+      </div>
+
+      <div class="callout-honest reveal" data-tone="amber" style="margin-bottom: 22px;">
+        <span class="callout-kicker">Provenance note</span>
+        <h3>Code-derived review + remediation tests — not a live pen-test</h3>
+        <p>Material is derived from repository security architecture documents, source review, checked-in remediation test suites, and CI/supply-chain workflow definitions. <code>monofs/docs/security-architecture.md</code> explicitly states its assessment is static/code-derived and that no penetration test or dynamic analysis was performed at the time of that document. Residual-risk registers are maintained in repository docs for maintainers and are intentionally not reproduced here with exploit details or unpatched advisory IDs.</p>
+      </div>
+
+      <div class="two-col">
+        <article class="spec-card reveal" data-accent="cyan">
+          <span class="spec-kicker">Boundary review checklist</span>
+          <h3>Attack surfaces reviewed with verified controls</h3>
+          <ul class="spec-list">
+            <li><strong>Human &amp; machine auth:</strong> OIDC Authorization Code + PKCE (state/verifier, HttpOnly/SameSite/Secure cookies, issuer/audience/expiry/algorithm checks); JWT allowlisted RS/ES/PS algorithms; constant-time break-glass; Guardian UI auth required by default and anonymous mutations rejected; MonoFS router/search require bearer tokens by default; Agent validates OIDC ID tokens (nonce, <code>alg=none</code> rejection, signature, issuer/audience, expiry) and sets Secure SSO cookies on forwarded HTTPS.</li>
+            <li><strong>mTLS / transport:</strong> shared <code>tlsx</code> contract (<code>STRATA_TLS_MODE=off|optional|required</code>) wired across MonoFS, Guardian, Doctor, LB-Edge, KVS, Atlas, Kestrel, and Python Agent; hot-reloaded leaf certs with SPIFFE URI SAN allowlists; non-loopback pusher read APIs reject plaintext HTTP even with a bearer token unless explicit allow-plaintext is set; HTTP server timeouts; LB TCP proxy 5-minute idle deadline and Host sanitization.</li>
+            <li><strong>Input / API validation:</strong> restricted SQL parser and allowlists; label-name validation before ES|QL/BigQuery generation; CloudWatch delimiter escaping; query body limits/timeouts and 5xx envelope with requestId; Doctor sample/series/record budgets and broad-selector guard; RUM body capped at 1 MiB / 200 events with field caps; backup manifest validation and safe-path checks.</li>
+            <li><strong>SSRF / path / egress:</strong> Doctor <code>netguard</code> requires HTTPS by default and rejects loopback, link-local/cloud-metadata, private, and non-allowlisted hosts unless opted in; Sentinel webhook allow-private defaults false; Agent <code>web_fetch</code> re-validates each redirect hop; Guardian path traversal rejection at CLI/UI/repo/result boundaries plus checked root joins; MonoFS native gateway token enforcement, input bounds, read-only namespace, traversal rejection; SQL federation endpoints are catalog-scoped rather than caller-supplied.</li>
+            <li><strong>Privilege separation:</strong> compiled default-deny RBAC bundle shared by Guardian, Doctor, MonoFS, SQL router; partition-scoped reads/writes; Agent tools scoped with <code>mutating</code>/<code>confirm=true</code> approval gates bound to <code>session_id</code>; Nightwatch shadow-only; Guardian AWS/GCP read APIs bind to loopback by default with scoped tokens, rate/body limits, optional TLS/mTLS; pushers run non-root.</li>
+            <li><strong>Secret redaction / privacy:</strong> Doctor redacts secret-looking keys and values and HMAC-SHA256 tokenizes identity/PII/PCI keys before WAL fsync/MonoFS storage; query PII/PCI tokenization; external-LLM guard strips private keys, Bearer tokens, provider-style keys, SSNs, and PANs; tests verify redaction only applies for external LLM URLs.</li>
+            <li><strong>Backup / restore safety:</strong> manifest validation; verify re-hashes all objects; restore verifies, orders dependencies, re-hashes, refuses traversal and non-empty targets without <code>--force</code>; absent encryption key fails closed; production restore requires signed expiring manifest-scoped approval + <code>backup.restore</code> + <code>--force-production</code>; pruning never deletes newest verified manifest; Object Lock rejects past retention.</li>
+            <li><strong>Supply chain / CI gates:</strong> <code>govulncheck</code> and PR dependency review (actions pinned to commit SHAs in MonoFS); tests/vet/UI build/test/typecheck; Kestrel coverage gate; hub nightly coverage aggregation + Tier A gate; compressor vet/race/pure-Go/fuzz; Guardian Trivy + Syft + cosign (keyless or KMS), gitleaks, SBOM digest match, signature verification in CHECK/APPLY, report/warn/enforce modes, expiring waivers, Kyverno <code>verifyImages</code> admission policy.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card reveal" data-accent="green">
+          <span class="spec-kicker">Findings &amp; verified remediation categories</span>
+          <h3>What was fixed, tested, and bounded</h3>
+          <ul class="spec-list">
+            <li><strong>Doctor (14 grouped items fixed):</strong> ingest auth + tenant allowlisting; rules-API mutation authorization; federation token encryption + stale-shard revocation; break-glass identity bypass handling; observe-mode would-filter counting; HTTP timeouts + localhost pprof + configurable TLS; <code>/metrics</code> + dependency-aware <code>/ready</code>; telemetry endpoint TLS inference + non-root runtime; Prometheus label stripping/dedupe; TraceQL routing; AWS dimension-only partition canonicalization; label-name validation + CloudWatch delimiter escaping; ACL case normalization + OIDC partial-config failure; Guardian topology concurrency bound/trace-cache cap/scheduler catch-up/501 handling/dashboard-store error handling. Residual-risk register: 7 items (2 High, 1 Accepted, 2 Medium, 2 Low) documented in the source repo without public exploit details.</li>
+            <li><strong>Guardian:</strong> threat model register covers 18 threats (T1–T18) with controls and residual gaps; verified controls include UI auth with Origin/Referer + CSP checks, fail-closed mutation policy, MonoFS token over TLS with explicit plaintext escape hatch, pusher result provenance validation, secret redaction, path validation, scoped read APIs, webhook replay protection (<code>X-Guardian-Timestamp</code> + HMAC <code>X-Guardian-Signature-V2</code>), signed production approvals, KMS signing, audit anchors with Object Lock, non-root images.</li>
+            <li><strong>MonoFS:</strong> categories/counts documented as 8 critical (C1–C8) and 18 high (H1–H18) findings plus medium/low hardening items across router, fetcher, search, registry, pipeline, Bazel cache, native gateway, FUSE client, and deployment defaults. Implemented/verified in current tree: router/search bearer auth by default; compiled access policy enforcement/fail-closed; native gateway shared-token enforcement + input bounds + read-only semantics; pipeline executor token auth + body cap; release workflow checksum verification restored; sourceguard URL/path containment tests; backup/restore safety; new security tests in router/server/authz/logengine. Local/compose defaults remain permissive unless TLS/policy/auth are required (<code>STRATA_TLS_MODE=required</code>).</li>
+            <li><strong>Agent remediation suite:</strong> 42 test functions across 8 classes verifying CORS safe defaults, cookie security, OIDC ID-token validation (incl. <code>alg=none</code>, tampered signature, unknown kid, nonce/issuer/audience/azp/expiry), approval session binding, external LLM redaction, API/WS auth &amp; RBAC, Dockerfile hardening (no passwordless sudo, pinned installer, non-root containers), and OTLP TLS defaults.</li>
+            <li><strong>Supply-chain P0-05:</strong> policy/evaluation/attestation layout keyed by image digest; gitleaks/Syft/Trivy/cosign stages; <code>guardianctl supplychain verify|policy|waiver|attestation</code>; CHECK/APPLY signature + SBOM digest + policy verification; report/warn/enforce modes; per-partition override; expired waivers ignored; Kyverno admission policy rendering; KMS signing; malformed policy fails closed in enforce mode.</li>
+            <li><strong>Automated checks observed:</strong> MonoFS security.yml + ci-go.yml; Doctor tests.yml; Guardian tests.yml; Agent tests.yml/secrets scanning; Kestrel coverage gate; hub nightly coverage; compressor fuzz/race CI; strata CLI + helm lint/template. Some repositories still use tag references for actions rather than SHA pins — tracked as a hardening improvement.</li>
+            <li><strong>Operational defaults to surface:</strong> TLS/mTLS available everywhere but <code>STRATA_TLS_MODE</code> defaults to <code>off</code> for zero-friction local dev; <code>STRATA_TLS_PQC=required</code> rejects classical-only handshakes; production must enable policy enforcement, auth, TLS, and audit settings via <code>strata/docs/hardening.md</code>. RUM is opt-in; backup is off by default; Atlas is observe-mode by default.</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="fine-print reveal">Redaction check: no live credentials, bearer tokens, API keys, kubeconfigs, or private keys; no exploit payloads, PoCs, weaponized requests, raw vulnerability reproduction steps, unpatched advisory IDs, or sensitive residual-risk details are reproduced here. Source docs retain the detailed registers for maintainers. See <a href="/capabilities/#backup">backup safety</a> and <a href="/benchmarks/">reproducible benchmarks</a>.</p>
+    </div>
+  </section>
 
   <!-- POST-QUANTUM CRYPTOGRAPHY -->
   <section class="section" id="post-quantum">
@@ -399,7 +452,7 @@
           <h3>Session-bound confirmation &amp; read-only shadow mode</h3>
           <p>Interactive mutations require <code>confirm=true</code> via <code>resolve_approval</code> bound strictly to the active <code>session_id</code>. Steve is excluded from all infrastructure mutation tools at prompt-build and execution time.</p>
           <ul class="spec-list">
-            <li>Nightwatch has zero Guardian/Doctor/Sentinel write tools and zero shell tool; telemetry payloads are treated strictly as untrusted data.</li>
+            <li>Nightwatch has zero Guardian/Doctor/Sentinel write tools and no shell tool; telemetry payloads are treated strictly as untrusted data.</li>
             <li>CORS restricts credentials whenever wildcard origins are absent; <code>lagent_sso</code> sets <code>Secure=True</code> behind TLS ingress.</li>
           </ul>
         </article>
@@ -465,7 +518,7 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 17 public repositories · 5 connected planes · 8,459 tests.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 17 public repositories · 6 connected planes · 8,459 tests.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
@@ -476,8 +529,9 @@
         <a href="/systems/">Systems &amp; Coverage</a>
         <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
-        <a href="/security/">Security &amp; Privacy</a>
-        <a href="/#quickstart">Local Bootstrap</a>
+        <a href="/security/">Security &amp; Hardening</a>
+        <a href="/about/">About @radryc</a>
+        <a href="/#quickstart">Local Quickstart</a>
       </div>
       <div>
         <span class="footer-head">Core Planes</span>
@@ -487,6 +541,7 @@
         <a href="https://github.com/radryc/doctor" target="_blank" rel="noopener">Doctor</a>
         <a href="https://github.com/radryc/lb" target="_blank" rel="noopener">LB-Edge</a>
         <a href="https://github.com/radryc/agent" target="_blank" rel="noopener">Agent</a>
+        <a href="https://github.com/radryc/atlas" target="_blank" rel="noopener">Atlas</a>
       </div>
       <div>
         <span class="footer-head">Primitives &amp; Tools</span>
@@ -501,11 +556,11 @@
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-14">last updated 14 Dec 2026</time></span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-17">last updated 17 Dec 2026</time></span>
     <span class="footer-status"><i></i> Built in public · 17 repos · @radryc</span>
   </div>
 </footer>
 
-<script src="/assets/app.js?v=2026-12-14a" defer></script>
+<script src="/assets/app.js?v=2026-12-17d" defer></script>
 </body>
 </html>

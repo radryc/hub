@@ -56,8 +56,8 @@ html = re.sub(
 )
 
 inject = (
-    '    <script src="/demo/assets/demo-shell.js?v=2026-12-06a"></script>\n'
-    '    <script src="/demo/mock/agent-mock.js?v=2026-12-04b"></script>\n'
+    '    <script src="/demo/assets/demo-shell.js?v=2026-12-17d"></script>\n'
+    '    <script src="/demo/mock/agent-mock.js?v=2026-12-17a"></script>\n'
 )
 marker = '    <script type="module" crossorigin src="/demo/agent/assets/'
 if marker not in html:
@@ -65,4 +65,19 @@ if marker not in html:
 html = html.replace(marker, inject + marker, 1)
 index.write_text(html, encoding="utf-8")
 print(f"patched {index}")
+
+# Normalize local-lab/dev placeholder hostnames and provider examples in the
+# built demo bundle so public sandbox assets never reference real third-party
+# provider hosts or cluster-local DNS names.
+for js in out.rglob("*.js"):
+    text = js.read_text(encoding="utf-8", errors="ignore")
+    original = text
+    text = text.replace("http://authentik.authentik.svc.cluster.local:9000", "https://auth.example.com")
+    text = text.replace("authentik.authentik.svc.cluster.local", "auth.example.com")
+    text = text.replace("api.deepseek.com", "api.example.com")
+    text = text.replace("deepseek-chat", "demo-model")
+    text = text.replace("deepseek", "example")
+    if text != original:
+        js.write_text(text, encoding="utf-8")
+        print(f"normalized demo placeholders in {js}")
 PY

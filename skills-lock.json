@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "beautiful-article": {
+      "commit": "bd5d426380cf7cded41104f271a819be55c6068b",
+      "computedHash": "f35e7327a335a7301b9ab0981a18bb8502a9eefe8e704c99d420a8f83d4fe727",
+      "skillPath": "skills/beautiful-article/SKILL.md",
+      "source": "ConardLi/garden-skills",
+      "sourceType": "github"
+    },
+    "web-design-engineer": {
+      "commit": "bd5d426380cf7cded41104f271a819be55c6068b",
+      "computedHash": "1d3f366508b8684f44a647c80c7396c766f9ea896fba63ab64016def2d279de5",
+      "skillPath": "skills/web-design-engineer/SKILL.md",
+      "source": "ConardLi/garden-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

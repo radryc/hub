@@ -27,6 +27,7 @@ Everycomponent in the Strata platform. Each is independently buildable and testa
 **Controlplane** — async reconciliation loop, declarative partition intents, multi-runtime pushers.
 
 -Partition intent model: declare desired state, Guardian converges reality
+-Deployment syntax: HCL/Terraform, OpenTofu (GCP), Helm, and AWS CDK compatible
 -Pusher runtimes: Kubernetes, Docker, AWS CDK, local
 -Image build pipeline: source builds or pre-built OCI tar push
 -OpenTelemetry instrumentation: traces, metrics, structured logs

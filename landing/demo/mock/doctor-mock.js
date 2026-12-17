@@ -670,7 +670,7 @@
       name: "auto-http-catalog-api",
       type: "http",
       mode: "auto",
-      target: "http://catalog-api.internal:8080/healthz",
+      target: "http://catalog-api.example:8080/healthz",
       path: "/healthz",
       status: "up",
       success: true,
@@ -767,7 +767,7 @@
       name: "auto-http-doctor-ingest",
       type: "http",
       mode: "auto",
-      target: "http://doctor-ingest.internal:18080/healthz",
+      target: "http://doctor-ingest.example:18080/healthz",
       path: "/healthz",
       status: "up",
       success: true,
@@ -838,7 +838,7 @@
       title: "Edge upstream unhealthy",
       severity: "critical",
       state: "acknowledged",
-      owner: "radek",
+      owner: "operator",
       openedAt: iso(7),
       acknowledgedAt: iso(5),
       mitigatedAt: null,
@@ -849,7 +849,7 @@
       ],
       timeline: [
         { seq: 1, at: iso(7), kind: "opened", actor: "sentinel", message: "Incident opened from EdgeUpstreamDown." },
-        { seq: 2, at: iso(5), kind: "acknowledged", actor: "radek", message: "Acknowledged; checking LB-Edge route table." },
+        { seq: 2, at: iso(5), kind: "acknowledged", actor: "operator", message: "Acknowledged; checking LB-Edge route table." },
       ],
       seq: 2,
       createdAt: iso(7),
@@ -928,6 +928,125 @@
 
   const profiles = [{ id: "canonical", name: "Canonical labels" }];
 
+  const errorIssues = [
+    { id: "err-7f3a", tenant: "default", partition: "checkout", service: "checkout-web", type: "TypeError: Cannot read properties of undefined (reading 'total')", fingerprint: "sha256:7f3a91", firstSeen: iso(1840), lastSeen: iso(3), count: 42, status: "open", owner: "payments", assignee: "operator", release: "web@2026.12.16", regression: true },
+    { id: "err-2b81", tenant: "default", partition: "catalog", service: "catalog-web", type: "ChunkLoadError: Loading chunk 14 failed", fingerprint: "sha256:2b81c4", firstSeen: iso(640), lastSeen: iso(12), count: 17, status: "open", owner: "commerce", assignee: "operator", release: "web@2026.12.15" },
+    { id: "err-9c04", tenant: "default", partition: "checkout", service: "checkout-web", type: "UnhandledRejection: payment intent timeout", fingerprint: "sha256:9c04d2", firstSeen: iso(4320), lastSeen: iso(90), count: 9, status: "resolved", owner: "payments", release: "web@2026.12.14" },
+  ];
+
+  const rumSummary = {
+    from: iso(1440),
+    to: iso(0),
+    summary: {
+      pageViews: 18420,
+      errorCount: 42,
+      errorRate: 0.0023,
+      vitals: {
+        LCP: { count: 18204, p50: 1840, p75: 2420, p95: 3680 },
+        CLS: { count: 17980, p50: 0.03, p75: 0.06, p95: 0.12 },
+        FCP: { count: 18310, p50: 920, p75: 1280, p95: 1960 },
+        TTFB: { count: 18420, p50: 240, p75: 410, p95: 760 },
+        INP: { count: 16840, p50: 84, p75: 148, p95: 312 },
+      },
+      topPages: [
+        { url: "/checkout", count: 6410 },
+        { url: "/cart", count: 4020 },
+        { url: "/catalog", count: 3280 },
+        { url: "/orders", count: 2140 },
+        { url: "/account", count: 1120 },
+      ],
+    },
+  };
+
+  const backupCatalog = {
+    catalog: [
+      { component: "monofs-metadata", rpo: 900e9, rto: 3600e9, method: "checkpoint + replica", cadence: "monthly" },
+      { component: "monofs-content", rpo: 0, rto: 7200e9, method: "object store + manifest", cadence: "quarterly" },
+      { component: "guardian-state", rpo: 900e9, rto: 3600e9, method: "prefix snapshot", cadence: "monthly" },
+      { component: "kestrel", rpo: 3600e9, rto: 1800e9, method: "sqlite backup + ledger", cadence: "quarterly" },
+      { component: "agent", rpo: 86400e9, rto: 3600e9, method: "sqlite backup", cadence: "quarterly" },
+      { component: "audit", rpo: 0, rto: 14400e9, method: "WAL + anchor", cadence: "quarterly" },
+    ],
+    restoreOrder: ["object-store", "metadata", "logengine", "guardian-state", "app-stores"],
+  };
+
+  const profileRecords = [
+    { id: "prof-001", partition: "checkout", bytes: 248320, createdAt: iso(18), meta: { service: "checkout-api", type: "cpu", at: iso(20), pod: "checkout-api-7d9f", version: "1.14.2" } },
+    { id: "prof-002", partition: "checkout", bytes: 241104, createdAt: iso(1440), meta: { service: "checkout-api", type: "cpu", at: iso(1460), pod: "checkout-api-6c8e", version: "1.14.1" } },
+    { id: "prof-003", partition: "catalog", bytes: 188410, createdAt: iso(42), meta: { service: "catalog-api", type: "cpu", at: iso(44), pod: "catalog-api-5f7c", version: "1.14.2" } },
+    { id: "prof-004", partition: "payments", bytes: 154220, createdAt: iso(70), meta: { service: "payments-worker", type: "memory", at: iso(72), pod: "payments-worker-3a1d", version: "1.14.2" } },
+  ];
+
+  const profileSummary = [
+    { service: "checkout-api", type: "cpu", partition: "checkout", date: iso(0).slice(0, 10), count: 184, bytes: 2140000 },
+    { service: "catalog-api", type: "cpu", partition: "catalog", date: iso(0).slice(0, 10), count: 96, bytes: 1180000 },
+    { service: "payments-worker", type: "memory", partition: "payments", date: iso(0).slice(0, 10), count: 72, bytes: 840000 },
+  ];
+
+  const profileStacks = [
+    { stack: "checkout-api;main.handleCheckout;redis.Get;0", value: 1840 },
+    { stack: "checkout-api;main.handleCheckout;payments.Authorize;0", value: 1260 },
+    { stack: "checkout-api;runtime.mcall;gcBgMarkWorker;0", value: 620 },
+    { stack: "checkout-api;main.(*Server).ServeHTTP;json.Unmarshal;0", value: 410 },
+    { stack: "checkout-api;main.track;otlpexporter.Export;0", value: 240 },
+  ];
+
+  const atlasPools = [
+    { apiVersion: "atlas.strata.io/v1alpha1", kind: "CapacityPool", metadata: { name: "aws-eu-home", labels: { cloud: "aws", region: "eu-west-1" } }, spec: { kind: "kubernetes", cloud: "aws", region: "eu-west-1", marketTier: "reserved", enabled: true, kubernetes: { pusherRef: "aws-pusher", clusterName: "aws-eu-1", nodePool: "general", ingressEndpoint: "https://api.aws-eu-1.acme.example", tlsSAN: "spiffe://strata/aws-eu-1" } } },
+    { apiVersion: "atlas.strata.io/v1alpha1", kind: "CapacityPool", metadata: { name: "gcp-eu-spill", labels: { cloud: "gcp", region: "europe-west1" } }, spec: { kind: "kubernetes", cloud: "gcp", region: "europe-west1", marketTier: "spot", enabled: true, kubernetes: { pusherRef: "gcp-pusher", clusterName: "gcp-eu-1", nodePool: "burst", ingressEndpoint: "https://api.gcp-eu-1.acme.example", tlsSAN: "spiffe://strata/gcp-eu-1" } } },
+    { apiVersion: "atlas.strata.io/v1alpha1", kind: "CapacityPool", metadata: { name: "llm-api-pool", labels: { provider: "api", region: "eu" } }, spec: { kind: "api", cloud: "api", region: "eu", marketTier: "ondemand", enabled: true, api: { provider: "openai-compatible", baseUrl: "https://api.example.com/v1", models: ["demo-model"], rpmLimit: 600, tpmLimit: 120000, maxConcurrency: 16 } } },
+  ];
+
+  const atlasPoolSets = [
+    { apiVersion: "atlas.strata.io/v1alpha1", kind: "CapacityPoolSet", metadata: { name: "prod-eu" }, spec: { tenant: "default", pools: ["aws-eu-home", "gcp-eu-spill", "llm-api-pool"], poolPriority: ["aws-eu-home", "gcp-eu-spill", "llm-api-pool"] } },
+  ];
+
+  const atlasWorkloads = [
+    { apiVersion: "atlas.strata.io/v1alpha1", kind: "WorkloadCapacity", metadata: { name: "checkout-api" }, spec: { tenant: "default", partition: "checkout", service: "checkout-api", namespace: "checkout", deploymentName: "checkout-api", poolSet: "prod-eu", homePool: "aws-eu-home", strategy: "locality-first", versionSkewPolicy: "two", shape: { cpuMillicores: 500, memoryBytes: 536870912, estEgressGbPerHr: 2.4 }, bounds: { minReplicas: 3, maxReplicas: 18, maxHourlySpendUsd: 120, maxScaleStepPerMin: 4 } } },
+    { apiVersion: "atlas.strata.io/v1alpha1", kind: "WorkloadCapacity", metadata: { name: "catalog-api" }, spec: { tenant: "default", partition: "catalog", service: "catalog-api", namespace: "catalog", deploymentName: "catalog-api", poolSet: "prod-eu", homePool: "aws-eu-home", strategy: "locality-first", shape: { cpuMillicores: 400, memoryBytes: 402653184, estEgressGbPerHr: 1.8 }, bounds: { minReplicas: 2, maxReplicas: 12, maxHourlySpendUsd: 80, maxScaleStepPerMin: 3 } } },
+  ];
+
+  const atlasKeys = [
+    { keyId: "vk-checkout-01", tenant: "default", partition: "checkout", keyHashSha256: "9f2c9a6d4b1e", allowedPoolSets: ["prod-eu"], allowedModels: ["demo-model"], rpmLimit: 60, tpmLimit: 100000, maxConcurrency: 4, dailyBudgetUsd: 25, monthlyBudgetUsd: 500, enabled: true },
+  ];
+
+  const atlasEvents = [
+    { id: 3, kind: "placement", workloadKey: "default/checkout/checkout-api", tenant: "default", partition: "checkout", service: "checkout-api", epoch: 42, trigger: "utilization", state: "PRE_SCALING_SPILL", summary: "Home pool at 0.74 utilization; warming one replica in gcp-eu-spill", timestamp: iso(2), receivedAt: iso(2), allocations: [{ pool: "aws-eu-home", targetReplicas: 6, trafficWeight: 0.8, state: "ACTIVE", estHourlyUsd: 12.4 }, { pool: "gcp-eu-spill", targetReplicas: 1, trafficWeight: 0.2, state: "WARMING", estHourlyUsd: 3.1 }] },
+    { id: 2, kind: "placement", workloadKey: "default/checkout/checkout-api", tenant: "default", partition: "checkout", service: "checkout-api", epoch: 41, trigger: "steady", state: "STEADY_LOCAL", summary: "All traffic on home pool", timestamp: iso(82), receivedAt: iso(82), allocations: [{ pool: "aws-eu-home", targetReplicas: 6, trafficWeight: 1, state: "ACTIVE", estHourlyUsd: 12.4 }] },
+    { id: 1, kind: "guardrail", workloadKey: "default/catalog/catalog-api", tenant: "default", partition: "catalog", service: "catalog-api", epoch: 18, trigger: "steady", state: "STEADY_LOCAL", summary: "Capacity guardrails clear", timestamp: iso(140), receivedAt: iso(140) },
+  ];
+
+  const atlasPlan = {
+    epoch: 42,
+    workloadKey: "default/checkout/checkout-api",
+    generatedAt: iso(1),
+    dwellUntil: iso(-14),
+    state: "PRE_SCALING_SPILL",
+    allocations: [{ pool: "aws-eu-home", targetReplicas: 6, trafficWeight: 0.8, state: "ACTIVE", estHourlyUsd: 12.4 }, { pool: "gcp-eu-spill", targetReplicas: 1, trafficWeight: 0.2, state: "WARMING", estHourlyUsd: 3.1 }],
+    trace: {
+      epoch: 42,
+      timestamp: iso(1),
+      trigger: "utilization",
+      summary: "Home pool at 0.74 utilization; proactive spill warm-up",
+      estimatedSpendUsd: 15.5,
+      candidates: [
+        { pool: "aws-eu-home", accepted: true, computeCostUsd: 12.4, egressCostUsd: 0.4, rttPenalty: 0.02, coldStartPenalty: 0, commitmentBonus: 2.1, totalScore: 10.84 },
+        { pool: "gcp-eu-spill", accepted: true, computeCostUsd: 3.1, egressCostUsd: 0.6, rttPenalty: 0.18, coldStartPenalty: 0.3, commitmentBonus: 0, totalScore: 4.18 },
+        { pool: "llm-api-pool", accepted: false, rejectionReason: "not-applicable", rejectionDetail: "API pool serves gateway workloads only", totalScore: 0 },
+      ],
+    },
+  };
+
+  const onCallSchedules = [
+    { version: 1, id: "primary", name: "Primary on-call", tenant: "default", partition: "checkout", timezone: "UTC", teams: ["payments"], rotations: [{ id: "primary", users: ["operator"], start: iso(360), duration: "168h", handoff: "Slack" }] },
+  ];
+  const onCallOverrides = [
+    { version: 1, id: "ov-104", tenant: "default", partition: "checkout", schedule: "primary", user: "operator", from: iso(-120), to: iso(-480), reason: "Conference coverage swap", createdBy: "operator", createdAt: iso(900) },
+  ];
+  const onCallEscalations = [
+    { version: 1, id: "critical-default", tenant: "default", partition: "checkout", match: { severity: "critical" }, steps: [{ delay: "0m", target: { schedule: "primary", channel: "pager", runbook: "docs/runbooks/checkout.md" } }, { delay: "10m", target: { schedule: "primary", notify: ["secondary"] } }], repeat: "15m", until: "acknowledged" },
+  ];
+
   const routes = [
     ["/v1/ui/config", () => ({ default_tenant: "default", guardian_url: "", default_partition: "checkout", accessible_partitions: ["checkout", "catalog", "payments", "edge"] })],
     ["/v1/ui/user", () => ({ authenticated: true, subject: "demo", email: "oncall@strata.demo", display: "on-call · demo", groups: ["platform", "oncall"] })],
@@ -984,6 +1103,22 @@
     ["/api/v1/label/__name__/values", () => ({ status: "success", data: metricNames })],
     ["/api/v1/labels", () => ({ status: "success", data: ["__name__", "service", "partition", "intent", "asset", "severity"] })],
     ["/api/v1/metadata", () => ({ status: "success", data: {} })],
+    ["/v1/rum/summary", () => rumSummary],
+    ["/v1/backup/catalog", () => backupCatalog],
+    ["/v1/errors", () => ({ tenant: "default", partition: "checkout", issues: errorIssues })],
+    ["/v1/profiles/services", () => ({ services: ["checkout-api", "catalog-api", "payments-worker"] })],
+    ["/v1/profiles/summary", () => ({ summary: profileSummary })],
+    ["/v1/profiles/query", () => ({ profiles: profileRecords })],
+    ["/v1/atlas/pools", () => atlasPools],
+    ["/v1/atlas/poolsets", () => atlasPoolSets],
+    ["/v1/atlas/workloads", () => atlasWorkloads],
+    ["/v1/atlas/keys", () => atlasKeys],
+    ["/v1/atlas/events", () => ({ events: atlasEvents, count: atlasEvents.length })],
+    ["/v1/oncall/resolve", () => ({ tenant: "default", partition: "checkout", schedule: "primary", user: "operator", rotation: "primary", source: "schedule", at: iso(0) })],
+    ["/v1/oncall/schedules", () => ({ schedules: onCallSchedules })],
+    ["/v1/oncall/overrides", () => ({ overrides: onCallOverrides })],
+    ["/v1/oncall/escalations", () => ({ escalations: onCallEscalations })],
+    ["/v1/access/metrics/rejected", () => ({ rejected: [] })],
   ];
 
   const routeMap = new Map(routes);
@@ -1188,7 +1323,73 @@
       });
     }
 
+    // New capability views: RUM, backups, errors, profiles, on-call, Atlas.
+    if (method === "GET" && path.startsWith("/v1/atlas/plans/")) return json(atlasPlan);
+    if (method === "GET" && path.startsWith("/v1/atlas/decisions/")) return json(atlasPlan.trace);
+    if (method === "POST" && path === "/v1/atlas/simulate") {
+      let body = {};
+      try { body = JSON.parse(init?.body || "{}"); } catch { /* ignore */ }
+      return json({ ...atlasPlan, workloadKey: `${body.tenant || "default"}/${body.partition || "checkout"}/${body.service || "checkout-api"}`, state: body.freeze ? "FROZEN_GUARDRAIL" : atlasPlan.state });
+    }
+    if (method === "POST" && path === "/v1/atlas/freeze") return json({ status: "frozen", reason: "operator action" });
+    if (method === "POST" && path === "/v1/atlas/unfreeze") return json({ status: "unfrozen" });
+    if (method === "POST" && path.includes("/v1/atlas/pools/") && path.endsWith("/drain")) return json({ status: "draining" });
+    if (method === "POST" && path.includes("/v1/atlas/pools/") && path.endsWith("/restore")) return json({ status: "restored" });
+    if (method === "POST" && path === "/v1/atlas/keys") {
+      let body = {};
+      try { body = JSON.parse(init?.body || "{}"); } catch { /* ignore */ }
+      return json({ keyId: body.keyId || "vk-demo-new", tenant: body.tenant || "default", partition: body.partition || "checkout", keyHashSha256: "demo-hash", allowedPoolSets: body.allowedPoolSets || ["prod-eu"], allowedModels: body.allowedModels || ["*"], rpmLimit: body.rpmLimit || 60, tpmLimit: body.tpmLimit || 100000, maxConcurrency: body.maxConcurrency || 4, dailyBudgetUsd: body.dailyBudgetUsd || 0, monthlyBudgetUsd: body.monthlyBudgetUsd || 0, enabled: true });
+    }
+    if (method === "DELETE" && path.startsWith("/v1/atlas/keys/")) return json({ status: "revoked" });
+    if (method === "GET" && path === "/v1/errors") {
+      const params = new URL(url, location.origin).searchParams;
+      const partition = params.get("partition");
+      const status = params.get("status");
+      let issues = errorIssues.slice();
+      if (partition) issues = issues.filter((i) => i.partition === partition || i.partition === undefined);
+      if (status) issues = issues.filter((i) => i.status === status);
+      return json({ tenant: "default", partition: partition || "checkout", issues });
+    }
+    if (method === "GET" && path.startsWith("/v1/errors/")) {
+      const id = decodeURIComponent(path.slice("/v1/errors/".length));
+      return json(errorIssues.find((i) => i.id === id) || errorIssues[0]);
+    }
+    if (method === "POST" && /^\/v1\/errors\/[^/]+\/status$/.test(path)) {
+      let body = {};
+      try { body = JSON.parse(init?.body || "{}"); } catch { /* ignore */ }
+      const id = decodeURIComponent(path.split("/")[3]);
+      const found = errorIssues.find((i) => i.id === id) || errorIssues[0];
+      return json({ ...found, status: body.status || found.status, assignee: body.assignee ?? found.assignee, release: body.release ?? found.release });
+    }
+    if (method === "GET" && path === "/v1/profiles/flamegraph") {
+      const params = new URL(url, location.origin).searchParams;
+      const id = params.get("id") || "prof-001";
+      const diff = params.get("diff");
+      if (diff) {
+        return json({ currentId: id, baselineId: diff, currentTotal: 4370, baselineTotal: 3820, stacks: profileStacks.map((row, i) => ({ stack: row.stack, current: row.value, baseline: Math.round(row.value * (i % 2 ? 0.72 : 1.08)), delta: Math.round(row.value * (i % 2 ? 0.28 : -0.08)) })) });
+      }
+      return json({ id, total: 4370, stacks: profileStacks });
+    }
     if (method !== "GET" && method !== "HEAD") {
+      if (path.startsWith("/v1/oncall/schedules") && method === "PUT") {
+        let body = {};
+        try { body = JSON.parse(init?.body || "{}"); } catch { /* ignore */ }
+        return json({ ...body, tenant: "default", partition: "checkout", id: body.id || "primary" });
+      }
+      if (path.startsWith("/v1/oncall/schedules") && method === "DELETE") return json({ ok: true, id: "primary" });
+      if (path === "/v1/oncall/import" && method === "POST") return json({ provider: "pagerduty", dryRun: true, imported: [], skipped: [], schedules: onCallSchedules });
+      if (path.startsWith("/v1/oncall/overrides") && method === "POST") {
+        let body = {};
+        try { body = JSON.parse(init?.body || "{}"); } catch { /* ignore */ }
+        return json({ ...body, tenant: "default", partition: "checkout", id: body.id || "ov-demo" });
+      }
+      if (path.startsWith("/v1/oncall/overrides") && method === "DELETE") return json({ ok: true, id: "ov-demo" });
+      if (path.startsWith("/v1/oncall/escalations") && (method === "PUT" || method === "POST")) {
+        let body = {};
+        try { body = JSON.parse(init?.body || "{}"); } catch { /* ignore */ }
+        return json({ ...body, tenant: "default", partition: "checkout", id: body.id || "esc-demo" });
+      }
+      if (path.startsWith("/v1/oncall/escalations") && method === "DELETE") return json({ ok: true, id: "esc-demo" });
       if (path === "/v1/slos" && method === "POST") {
         let body = {};
         try { body = JSON.parse(init?.body || "{}"); } catch { /* ignore */ }

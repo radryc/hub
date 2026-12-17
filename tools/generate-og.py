@@ -112,25 +112,25 @@ def build_og() -> Image.Image:
     tracked(d, (118, 76), "/ OSS · APACHE-2.0", f_tiny, MUTED, 2)
 
     f_title = ImageFont.truetype(str(BOLD), 68)
-    d.text((78, 160), "Infrastructure", font=f_title, fill=INK)
-    gradient_text(img, (78, 246), "engineered from scratch.", f_title, (125, 211, 240), (139, 124, 246))
+    d.text((78, 160), "SRE infrastructure,", font=f_title, fill=INK)
+    gradient_text(img, (78, 246), "self-hosted & verified.", f_title, (125, 211, 240), (139, 124, 246))
 
     d = ImageDraw.Draw(img)
     f_sub = ImageFont.truetype(str(REG), 24)
     d.text(
         (80, 352),
-        "14 Public Repos · 5 Connected Planes · 748 Test Files · Go / TS / Python / C",
+        "17 Public Repos · 6 Planes · RUM · Backup & DR · Capacity · 8,459 Tests",
         font=f_sub,
         fill=MUTED,
     )
 
     f_pill = ImageFont.truetype(str(MONO_BOLD if MONO_BOLD.exists() else MONO), 13)
     pills = (
-        ("MONOFS 15.1K OPS/S", GREEN),
+        ("RUM 501.7 EV/S", AMBER),
+        ("BACKUP VERIFY+DRILL", GREEN),
+        ("ATLAS CAPACITY", VIOLET),
+        ("MONOFS 15.1K/S", GREEN),
         ("GUARDIAN ZERO-DB", CYAN),
-        ("DOCTOR 150K FED", AMBER),
-        ("SQLAGREGATOR", CYAN_LIGHT),
-        ("LB-EDGE 14.3K/S", VIOLET),
     )
     px = 80
     py = 418
@@ -143,7 +143,7 @@ def build_og() -> Image.Image:
     d.line([(80, 502), (1120, 502)], fill=(38, 50, 72), width=1)
     f_small = ImageFont.truetype(str(MONO_BOLD if MONO_BOLD.exists() else MONO), 15)
     tracked(d, (80, 530), "STRATASRE.COM · GITHUB.COM/RADRYC/STRATA", f_small, CYAN, 2)
-    tracked(d, (925, 532), "BUILT BY @RADRYC", f_tiny, FAINT, 2)
+    tracked(d, (805, 532), "BY @RADRYC · SENIOR / TECH LEAD SRE · 20+ YRS", f_tiny, FAINT, 1)
 
     for x1, y1, x2, y2 in (
         (40, 40, 40, 70),

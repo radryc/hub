@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benchmark Lab — Strata</title>
-<meta name="description" content="Measured performance across Strata: 15.1k read &amp; 56.3k metadata ops/s on MonoFS, 14.3k ops/s LB-Edge TCP proxy, 43.8k rec/s Doctor OTLP ingest, 150k-target chaos budgets, plus reproducible Go micro-benchmarks and verified scale budgets.">
+<meta name="description" content="Synthetic lab benchmarks across Strata: full-stack k6 baselines, RUM ingest/summary, backup/restore/drill CLI, MonoFS 15.1k read &amp; 56.3k metadata ops/s, LB-Edge 14.3k ops/s, Doctor OTLP ingest, 150k-target chaos budgets, plus reproducible micro-benchmarks. All metrics tagged SYNTHETIC LAB BENCHMARK.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf1f7">
 <link rel="canonical" href="https://stratasre.com/benchmarks/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Strata">
 <meta property="og:url" content="https://stratasre.com/benchmarks/">
 <meta property="og:title" content="Benchmark Lab — Strata">
 <meta property="og:description" content="Measured throughput and latency matrices, 2.18M-op soak results, 150k-target chaos budgets, and reproducible in-process Go micro-benchmarks.">
-<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-17a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Benchmark Lab — Strata">
 <meta name="twitter:description" content="15.1k read &amp; 56.3k meta ops/s, 14.3k ops/s LB-Edge, 43.8k rec/s OTLP ingest, and 150k-target federation chaos.">
-<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-17a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/theme.js?v=2026-12-14a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-12-14a">
+<script src="/assets/theme.js?v=2026-12-17b"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2026-12-17l">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -34,7 +34,7 @@
   "headline": "Strata Benchmark Lab — Measured Throughput, Latency & Saturation Numbers",
   "description": "Measured performance results across MonoFS, KVS, LB-Edge, Doctor, Agent, prefetcher, 150k-target federation chaos suites, and reproducible in-process Go micro-benchmarks.",
   "url": "https://stratasre.com/benchmarks/",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-17",
   "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
   "publisher": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" }
 }
@@ -65,7 +65,7 @@
       <a href="/capabilities/">Capabilities</a>
       <a href="/benchmarks/" aria-current="page">Benchmarks</a>
       <a href="/security/">Security</a>
-      <a href="/#about">About</a>
+      <a href="/about/">About</a>
       <a href="/#contact">Contact</a>
     </nav>
 
@@ -94,9 +94,9 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Overview</a><span aria-hidden="true">/</span><span>Benchmarks</span>
       </nav>
-      <p class="eyebrow"><span class="pulse-dot"></span> Measured performance lab</p>
+      <p class="eyebrow"><span class="pulse-dot"></span> Synthetic lab performance · small deployment baseline</p>
       <h1>Measured throughput,<br><span class="grad">latency &amp; saturation.</span></h1>
-      <p class="subhero-lead">Direct numbers from in-cluster <code>monofs-loadgen</code> and <code>doctor-loadgen</code> runs on a 3-node Kubernetes cluster (32-vCPU host), gated <code>DOCTOR_LOADTEST=1</code> 150k-target chaos suites, plus reproducible in-process <code>go test -bench</code> micro-benchmarks.</p>
+      <p class="subhero-lead">Baseline numbers from a <strong>small synthetic-lab deployment</strong>: a single local 3-node <code>kind-strata</code> cluster on a 32-vCPU host, short 30-second runs, and local CLI benchmarks — plus reproducible in-process <code>go test -bench</code> micro-benchmarks. <strong>These are not production ceilings or SLAs.</strong> Throughput, concurrency, and supported scale should grow with more nodes, larger storage/compute, production networking, longer soak windows, and tuning. Use these figures as a reproducible starting point and sanity check.</p>
 
       <div class="subhero-stats">
         <div class="subhero-stat">
@@ -119,14 +119,24 @@
     </div>
   </section>
 
+  <div class="wrap" style="padding-top: 4px;">
+    <div class="callout-honest reveal" data-tone="amber" style="margin-bottom: 8px;">
+      <span class="callout-kicker">How to read these numbers · small deployment baseline</span>
+      <h3>These figures come from a small single-host lab, not a production-scale deployment.</h3>
+      <p>Unless noted, measurements are from a local 3-node <code>kind-strata</code> cluster on a 32-vCPU host with short runs, or synthetic local CLI workloads. They demonstrate that the components work and expose current bottlenecks — <strong>not the maximum capacity of the architecture</strong>. Expect throughput and scale to increase with a larger cluster, more MonoFS shards/routers, more Doctor query/ingest replicas, faster disks/network, and longer warm-up/soak periods. Every figure is tagged <span class="prov-badge prov-badge-lab">Synthetic lab benchmark</span> with date, commit, and environment notes; rerun on your own hardware using the methodology below.</p>
+    </div>
+  </div>
+
   <div class="subnav-wrap">
     <div class="wrap">
       <nav class="subnav" aria-label="Benchmark sections">
-        <a href="#throughput" class="is-active">Subsystem Summary</a>
+        <a href="#rum-backup" class="is-active">Full-stack · RUM · Backup</a>
+        <a href="#throughput">Subsystem Summary</a>
         <a href="#matrix">Cluster Matrix</a>
         <a href="#federation">150k Chaos</a>
         <a href="#micro">Micro-benchmarks</a>
-        <a href="#hotspots">Ceilings &amp; Limits</a>
+        <a href="#methodology">Run It Yourself</a>
+        <a href="#hotspots">Scale Constraints</a>
       </nav>
     </div>
   </div>
@@ -139,7 +149,7 @@
           <p class="eyebrow reveal">Per-plane measured numbers</p>
           <h2 class="reveal">Throughput &amp; tail latency<br><span class="dim">across every plane.</span></h2>
         </div>
-        <p class="section-lead reveal">Measured on a 3-node <code>kind-strata</code> cluster (32-vCPU host) with direct gRPC and LB-Edge proxy paths active and OTLP instrumentation enabled.</p>
+        <p class="section-lead reveal">Small-deployment baseline on a 3-node <code>kind-strata</code> cluster (32-vCPU host) with direct gRPC and LB-Edge proxy paths active and OTLP instrumentation enabled. More nodes, shards, replicas, and faster hardware should raise these numbers — treat them as a floor and a comparison baseline, not a ceiling.</p>
       </div>
 
       <div class="bench-card reveal" style="margin-bottom: 24px;">
@@ -263,9 +273,152 @@
               <td class="num">p50 9.3 ms / 3.6 ms</td>
               <td>p95 25.9 ms on cached health endpoint</td>
             </tr>
+            <tr>
+              <td><strong>RUM ingest</strong></td>
+              <td>HTTP batch, 50 events/batch (10 batches/s)</td>
+              <td class="num">501.7 events/s</td>
+              <td class="num">p50 20.9 ms · p95 30.4 ms · p99 36.9 ms</td>
+              <td>0 errors/dropped; default 600 req/min per-tenant limiter</td>
+            </tr>
+            <tr>
+              <td><strong>Backup / restore</strong></td>
+              <td>9,001 files · 33.7 MB (prefix + SQLite VACUUM INTO)</td>
+              <td class="num">~132 MB/s</td>
+              <td class="num">worker 254.9 ms · verify 105.7 ms · restore 381.3 ms</td>
+              <td>Signed drill RTO 81.3 ms · 3-manifest chain verified · ~33 MB RSS</td>
+            </tr>
           </tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <!-- FULL-STACK K6 + RUM + BACKUP LAB (2026-12-16/17) -->
+  <section class="section" id="rum-backup">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal"><span class="prov-badge prov-badge-lab">Synthetic lab benchmark</span></p>
+          <h2 class="reveal">Full-stack k6, RUM,<br><span class="dim">and backup benchmarks.</span></h2>
+        </div>
+        <p class="section-lead reveal">Latest reproducible lab runs with explicit environment, workload, and caveats. All figures are tagged <code>source: synthetic-lab</code> with date and commit references — never production SLAs.</p>
+      </div>
+
+      <div class="callout-honest reveal" data-tone="cyan" style="margin-bottom: 20px;">
+        <span class="callout-kicker">Full-stack k6 · 2026-12-16 · commit c0ace759ccdd</span>
+        <h3>Open-model k6 v1.4.0 against local kind strata-dev</h3>
+        <p><strong>Environment:</strong> local kind cluster installed via <code>./bin/strata up</code>; Helm defaults deploy 3 MonoFS storage nodes, 2 routers, 2 fetchers, and the full service stack. External k6 v1.4.0 with Prometheus remote-write enabled; HTTP/JSON composite mix (Guardian 28%, Doctor 30%, MonoFS 18%, Kestrel 8%, Atlas 6%, LB-Edge 5%, Agent 5%, Doctor SQL 5% approximate). Host CPU/RAM not recorded in run metadata; resource peaks not recorded for passing composite runs (<code>recorded=false</code>, do not infer). Results dirs are local-only and gitignored.</p>
+      </div>
+
+      <div class="table-wrap reveal" style="margin-bottom: 22px;">
+        <table class="spec-table">
+          <thead>
+            <tr><th>Scenario</th><th>Workload</th><th style="text-align:right;">Throughput</th><th style="text-align:right;">p95 / p99</th><th>Errors / notes</th></tr></thead>
+          <tbody>
+            <tr class="is-highlight">
+              <td><strong>Composite baseline</strong></td>
+              <td>Weighted full-stack mix · 30s · RATE=40 · max 20 VUs</td>
+              <td class="num">40.03 iter/s</td>
+              <td class="num">53.89 / 71.68 ms</td>
+              <td>1,201 iterations · 0 errors · 0 dropped · 2,402 checks passed</td>
+            </tr>
+            <tr class="is-highlight">
+              <td><strong>Composite soak</strong></td>
+              <td>Same weighted mix · 30s local run (scenario default 30m) · 80 iter/s offered</td>
+              <td class="num">80.0 iter/s</td>
+              <td class="num">58.67 / 73.34 ms</td>
+              <td>2,400 iterations · 0 errors · 0 dropped · 4,800 checks passed</td>
+            </tr>
+            <tr>
+              <td><strong>Doctor query post-fix</strong></td>
+              <td>Mixed PromQL/logs/traces/SQL · 30s · 100 RPS offered</td>
+              <td class="num">100.02 iter/s</td>
+              <td class="num">Query 5.87 / 13.51 ms<br>SQL 233.2 / 309.82 ms</td>
+              <td>3,001 iterations · 0 errors · budget query p95&lt;150 ms, SQL p95&lt;1000 ms · DuckDB pool CPU 1,047/774/622 m across 3 nodes</td>
+            </tr>
+            <tr>
+              <td><strong>Pre-fix note</strong></td>
+              <td>Same 100 RPS mixed baseline before SQL worker-pool fix</td>
+              <td class="num">failed thresholds</td>
+              <td class="num">15s SQL timeouts</td>
+              <td>434 failed checks · 7.7% HTTP failures · 183 dropped iterations; fixed with bounded pre-warmed DuckDB worker pool (2 workers, queue 8, 2s timeout, 429/504 admission mapping)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-head" style="margin-top: 30px;">
+        <p class="eyebrow reveal"><span class="prov-badge prov-badge-lab">Synthetic lab benchmark</span> 2026-12-17 · doctor <code>e3a630d</code> · monofs <code>33f0000</code></p>
+        <h3 class="reveal" style="font-family:var(--display);font-size:22px;margin:6px 0 0;">RUM ingest &amp; summary</h3>
+      </div>
+      <div class="table-wrap reveal" style="margin-top: 14px;">
+        <table class="spec-table">
+          <thead>
+            <tr><th>Probe</th><th>Workload</th><th style="text-align:right;">Throughput</th><th style="text-align:right;">Latency</th><th>Result / caveat</th></tr></thead>
+          <tbody>
+            <tr class="is-highlight">
+              <td><strong>RUM ingest baseline</strong></td>
+              <td>POST <code>/v1/rum/ingest</code>, Origin <code>http://doctor.strata.local</code>, 50 events/batch (5 page, 10 LCP, 5 INP, 5 CLS, 5 FCP, 5 TTFB, 5 resource, 10 error; synthetic <code>*.acme.example</code>), 30s, 10 batches/s, max 10 VUs</td>
+              <td class="num">10.03 batches/s<br>= 501.67 events/s</td>
+              <td class="num">p50 20.91 ms<br>p95 30.39 ms<br>p99 36.92 ms</td>
+              <td>301 batches / 15,050 events · 0 errors · 0 dropped · 602 checks passed · request body ~65.5 KB/s · stayed under default 600 req/min tenant limiter · server CPU/RAM not sampled</td>
+            </tr>
+            <tr>
+              <td><strong>RUM summary low rate</strong></td>
+              <td>GET <code>/v1/rum/summary?tenant=default</code> with break-glass bearer, 2 RPS offered, 15s, against 301 synthetic batches / ~15,050 events in one day directory</td>
+              <td class="num">2.02 req/s</td>
+              <td class="num">p50 581.66 ms<br>p95 712.54 ms<br>p99 739.18 ms</td>
+              <td><strong>Failed threshold p95&lt;500 ms.</strong> Summary scans day JSON batches per request; caching or pre-aggregated daily rollups needed before high-rate dashboard use.</td>
+            </tr>
+            <tr>
+              <td><strong>RUM summary overload</strong></td>
+              <td>Same query, 20 RPS offered, 20s, 56 max VUs</td>
+              <td class="num">16.48 req/s achieved</td>
+              <td class="num">p50 2,557.96 ms<br>p95 2,893.17 ms<br>p99 2,963.07 ms</td>
+              <td>Saturates near ~16.5 req/s with p95 ~2.9 s and 46 dropped iterations; 0 HTTP errors. Known scaling boundary — add caching/rollups.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-head" style="margin-top: 30px;">
+        <p class="eyebrow reveal"><span class="prov-badge prov-badge-lab">Synthetic lab benchmark</span> 2026-12-17 · monofs <code>33f0000</code></p>
+        <h3 class="reveal" style="font-family:var(--display);font-size:22px;margin:6px 0 0;">Backup / verify / restore / drill CLI</h3>
+      </div>
+      <div class="table-wrap reveal" style="margin-top: 14px;">
+        <table class="spec-table">
+          <thead>
+            <tr><th>Dataset</th><th style="text-align:right;">Files / size</th><th style="text-align:right;">Worker avg</th><th style="text-align:right;">Throughput</th><th style="text-align:right;">Verify</th><th style="text-align:right;">Restore</th><th style="text-align:right;">Signed drill RTO</th><th style="text-align:right;">Max RSS</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Small</strong></td>
+              <td class="num">901 files / 3.92 MB</td>
+              <td class="num">42.91 ms</td>
+              <td class="num">91.4 MB/s</td>
+              <td class="num">14.78 ms</td>
+              <td class="num">35.82 ms</td>
+              <td class="num">11.29 ms</td>
+              <td class="num">26 MB</td>
+            </tr>
+            <tr class="is-highlight">
+              <td><strong>Large</strong></td>
+              <td class="num">9,001 files / 33.74 MB</td>
+              <td class="num">254.91 ms</td>
+              <td class="num">132.3 MB/s</td>
+              <td class="num">105.68 ms</td>
+              <td class="num">381.31 ms</td>
+              <td class="num">81.25 ms</td>
+              <td class="num">33 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="spec-list reveal" style="margin-top: 14px;">
+        <li><strong>Workload:</strong> monofs-backup local build (go1.26.4) on synthetic local filesystem; 600/6,000 meta files + 300/3,000 guardian files + 1 Kestrel SQLite VACUUM INTO snapshot; 3 chained <code>worker --once</code> manifests (<code>--keep=10</code>, <code>--encryption=age</code>), verify-chain, verify, restore-plan, isolated restore, signed drill. 3-manifest chain verified and all 901 / 9,001 objects restored; drill passed and signed.</li>
+        <li><strong>Micro-benchmark:</strong> manifest checksum verification ~227 ns/op, 128 B/op, 2 allocs/op (i9-13900KF).</li>
+        <li><strong>Scope caveat:</strong> measures local backup/restore/drill CLI behavior and manifest/checksum/chain integrity — not cloud object-store upload throughput or full payload encryption-at-rest throughput. RPO/RTO catalog values on <a href="/capabilities/#backup">Capabilities</a> are design targets, not production SLAs.</li>
+      </ul>
+      <p class="fine-print reveal">Source: <code>load_test_metrics.json</code> · <code>benchmark_test_guide.md</code> · scenario scripts in <code>strata/e2e/load/scenarios/{rum,rum-summary}.js</code> and <code>strata/e2e/load/scripts/bench-backup.py</code>. Rerun with the commands in <a href="#methodology">Run it yourself</a>.</p>
     </div>
   </section>
 
@@ -277,7 +430,7 @@
           <p class="eyebrow reveal">Full-stack matrix · kind-strata</p>
           <h2 class="reveal">Load, Soak &amp;<br><span class="dim">Recovery Matrix.</span></h2>
         </div>
-        <p class="section-lead reveal">Warm-up 5s, measurement window 10s per point, plus a 3-minute continuous mixed soak (2.18M ops) and post-failover recovery check.</p>
+        <p class="section-lead reveal">Warm-up 5s, measurement window 10s per point, plus a 3-minute continuous mixed soak (2.18M ops) and post-failover recovery check — all on the small 3-node lab cluster. Scale-out and tuning should improve these results.</p>
       </div>
 
       <div class="table-wrap reveal" style="margin-bottom: 24px;">
@@ -644,22 +797,97 @@
     </div>
   </section>
 
+  <!-- RUN IT YOURSELF -->
+  <section class="section" id="methodology">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">Synthetic lab · reproducible</p>
+          <h2 class="reveal">Run the benchmarks<br><span class="dim">yourself.</span></h2>
+        </div>
+        <p class="section-lead reveal">Open-model k6 profiles and gRPC load generators ship with the source. Use only local kind/k3d or lab clusters you control, and tag published numbers with <code>SYNTHETIC LAB BENCHMARK</code>, date, commit SHA, and environment.</p>
+      </div>
+      <div class="table-wrap reveal">
+        <pre tabindex="0"><code># 1. Local quickstart + hosts (prereqs: Docker, kubectl, Helm 3.12+, kind/k3d; k6 v1.4.0)
+git clone https://github.com/radryc/strata.git
+cd strata
+make strata &amp;&amp; ./bin/strata up
+
+# 2. Smoke, then timed open-model profiles from the strata/ root
+make load-smoke
+make load-baseline SCENARIO=doctor-query RATE=100 DURATION_SECONDS=30
+make load-composite PROFILE=baseline RATE=40 DURATION_SECONDS=30
+make load-soak SCENARIO=composite DURATION_SECONDS=30
+
+# 3. RUM ingest + summary probes (scenarios added 2026-12-17)
+PROFILE=baseline SCENARIO=rum RATE=10 DURATION_SECONDS=30 \
+  STRATA_E2E_DOMAIN=strata.local k6 run e2e/load/scenarios/rum.js
+PROFILE=baseline SCENARIO=rum-summary RATE=2 DURATION_SECONDS=15 \
+  DOCTOR_BREAK_GLASS_TOKEN="$DOCTOR_BREAK_GLASS_TOKEN" \
+  k6 run e2e/load/scenarios/rum-summary.js
+
+# 4. Backup/restore/drill CLI benchmark (synthetic local filesystem; go + sqlite3)
+python3 e2e/load/scripts/bench-backup.py --json-out /tmp/backup-bench.json
+python3 e2e/load/scripts/bench-backup.py --meta-files 6000 --guardian-files 3000 \
+  --json-out /tmp/backup-bench-large.json
+
+# 5. Optional: correlate a run with metrics/traces (when remote-write enabled)
+make load-correlate RUN=e2e/load/results/&lt;timestamp&gt;-&lt;scenario&gt;</code></pre>
+      </div>
+
+      <div class="two-col" style="margin-top: 18px;">
+        <article class="spec-card reveal" data-accent="amber">
+          <span class="spec-kicker">Methodology &amp; provenance rules</span>
+          <h3>What every published run must carry</h3>
+          <ul class="spec-list">
+            <li><strong>Safe target only:</strong> run against local kind/k3d or lab clusters you control; never shared, customer, or production systems.</li>
+            <li><strong>Provenance tag:</strong> <code>SYNTHETIC LAB BENCHMARK</code>, <code>source: "synthetic-lab"</code>, date, commit SHA, scenario/workload profile, and environment (cluster type, nodes, host CPU/RAM where recorded, single-node vs cluster).</li>
+            <li><strong>Capture fields:</strong> scenario/profile; protocol, read/write mix, payload size, arrival rate and duration; throughput/requests/errors/dropped; p50/p95/p99; resource footprint or explicitly <code>recorded: false</code>; environment; notes and non-claims.</li>
+            <li><strong>Acceptance:</strong> <code>make load-smoke</code> passes with zero unexpected 5xx; thresholds pass; <code>http_req_failed == 0</code> and <code>dropped_iterations == 0</code>; per-endpoint thresholds hold; new numbers added to <code>load_test_metrics.json</code>.</li>
+            <li><strong>Publishing hygiene:</strong> <code>e2e/load/results/</code> is local-only and gitignored; publish sanitized summaries only — never raw logs, tokens, kubeconfigs, or internal hostnames.</li>
+          </ul>
+        </article>
+        <article class="spec-card reveal" data-accent="cyan">
+          <span class="spec-kicker">Reproduction notes &amp; caveats</span>
+          <h3>What the numbers do not claim</h3>
+          <ul class="spec-list">
+            <li><strong>Short lab runs:</strong> full-stack k6 runs are 30-second local baselines/soaks on developer hardware, not long-duration production capacity proofs.</li>
+            <li><strong>Wrapper caveat:</strong> <code>run-load.sh</code> can break if a secret value in <code>strata-secrets</code> is multiline (e.g. <code>FCM_SERVICE_ACCOUNT_JSON</code>); run those scenarios directly with <code>k6</code> and explicit env vars.</li>
+            <li><strong>RUM summary:</strong> scans day JSON batches per request — expect p95 &gt; 500 ms at 2 RPS until caching/pre-aggregation lands.</li>
+            <li><strong>Backup benchmark:</strong> local synthetic filesystem, manifest encryption=age; not cloud upload or payload encryption throughput.</li>
+            <li><strong>Perf matrix:</strong> 3-node kind-strata on a 32-vCPU host; absolute numbers are not production SLAs. Some full-stack runs have resource fields marked <code>recorded=false</code> rather than estimated.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="fine-print reveal">Full methodology, recording fields, acceptance checks, and safety rules: <a href="https://github.com/radryc/hub/blob/main/benchmark_test_guide.md" target="_blank" rel="noopener">benchmark_test_guide.md</a> · <a href="https://github.com/radryc/strata/blob/main/docs/testing/load-runbook.md" target="_blank" rel="noopener">strata load runbook</a> · <a href="https://github.com/radryc/strata/blob/main/docs/testing/functional-and-load-testing-plan.md" target="_blank" rel="noopener">functional &amp; load testing plan</a>. Environment prerequisites: Docker, kubectl, Helm 3.12+, kind/k3d, k6 v1.4.0, Node.js for correlation scripts; add <code>*.strata.local</code> hostnames from <code>strata/docs/getting-started.md</code>.</p>
+    </div>
+  </section>
+
   <!-- MEASURED CEILINGS & KNOWN HOTSPOTS -->
   <section class="section" id="hotspots">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow reveal">Operational honesty</p>
-        <h2 class="reveal">Measured ceilings &amp;<br><span class="dim">open hotspots.</span></h2>
+        <p class="eyebrow reveal">Operational honesty · scale constraints · continuously improving</p>
+        <h2 class="reveal">Current scale constraints &amp;<br><span class="dim">what I am improving.</span></h2>
       </div>
 
       <div class="callout-honest reveal" data-tone="amber">
-        <span class="callout-kicker">Current Bottlenecks &amp; Saturation Limits</span>
-        <h3>Where the stack currently hits physical ceilings</h3>
+        <span class="callout-kicker">Current scale constraints &amp; saturation limits — actively being improved</span>
+        <h3>Where this small deployment hits real scale constraints — and what I am continuously improving</h3>
+        <div class="prov-badge-row" style="margin: 10px 0 12px;">
+          <span class="prov-badge prov-badge-soft">Continuously improving</span>
+          <span class="prov-badge prov-badge-soft">Active pre-1.0 project</span>
+          <span class="prov-badge prov-badge-lab">Synthetic lab baseline</span>
+        </div>
+        <p>The constraints below are real limits observed on the current small single-host synthetic lab deployment — they are where this configuration runs out of capacity today, not hypothetical growth notes or ideal-case targets. <strong>I am continuously profiling, benchmarking, and improving these paths</strong> — through caching/rollups, worker-pool and admission tuning, storage/network optimization, and larger-cluster reruns — and will publish updated numbers as changes land.</p>
         <ul>
-          <li><strong>Doctor OTLP ingest ceiling (~43.8k rec/s):</strong> Sustains 20,000 rec/s at p95 34 ms and saturates near 43,800 rec/s (p95 210.7 ms) bound by downstream ClickHouse write throughput.</li>
-          <li><strong>1 MiB large-blob tail latency:</strong> Range-cached 1 MiB reads run at 192 ops/s (192 MB/s, p95 149 ms), while stale missing <code>.state</code> blobs can still produce p99 outliers on cold S3 lookups.</li>
-          <li><strong>Scoped federation cap (32 targets/query):</strong> Live multi-account fan-out caps at 32 targets per query and 64 global inflight requests; broad unscoped fleet queries return HTTP <code>422</code> by design.</li>
+          <li><strong>Doctor OTLP ingest ceiling (~43.8k rec/s):</strong> Sustains 20,000 rec/s at p95 34 ms and saturates near 43,800 rec/s (p95 210.7 ms) bound by downstream ClickHouse write throughput. <em>Ongoing improvement: write-path/admission tuning, bounded worker pools, and larger-cluster reruns.</em></li>
+          <li><strong>1 MiB large-blob tail latency:</strong> Range-cached 1 MiB reads run at 192 ops/s (192 MB/s, p95 149 ms), while stale missing <code>.state</code> blobs can still produce p99 outliers on cold S3 lookups. <em>Ongoing improvement: cache/range tuning, stale-state cleanup, and cold-read measurement.</em></li>
+          <li><strong>RUM summary scaling:</strong> Ingest is fast (p95 30.4 ms at 10 batches/s), but <code>/v1/rum/summary</code> scans daily JSON batches per request: 2 RPS gives p95 712 ms and 20 RPS offered saturates near 16.5 req/s (p95 ~2.9 s, 46 dropped iterations). <em>Ongoing improvement: daily rollups and caching are the planned next optimization before high-rate dashboard use.</em></li>
+          <li><strong>Backup benchmark scope:</strong> The local-filesystem synthetic CLI benchmark measures manifest/checksum/chain/restore/drill behavior (no real cloud upload or payload-encryption throughput claim); RPO/RTO catalog values remain design targets from synthetic/lab drills. <em>Ongoing improvement: expanding benchmark coverage to cloud object-store and encryption paths.</em></li>
+          <li><strong>Scoped federation cap (32 targets/query):</strong> Live multi-account fan-out caps at 32 targets per query and 64 global inflight requests; broad unscoped fleet queries return HTTP <code>422</code> by design. <em>Ongoing improvement: planner/fan-out efficiency and safe concurrency tuning.</em></li>
         </ul>
+        <p class="fine-print" style="margin-top: 12px;">This page is updated as improvements land. Every published number keeps its date, commit, environment, and <span class="prov-badge prov-badge-lab">Synthetic lab benchmark</span> provenance.</p>
       </div>
 
       <div class="cta-actions reveal" style="margin-top: 40px; justify-content: flex-start;">
@@ -682,7 +910,7 @@
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">/ OSS</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 17 public repositories · 5 connected planes · 8,459 tests.</p>
+      <p>Open-source (Apache-2.0) systems infrastructure engineered in the open by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>. 17 public repositories · 6 connected planes · 8,459 tests.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
@@ -693,8 +921,9 @@
         <a href="/systems/">Systems &amp; Coverage</a>
         <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
-        <a href="/security/">Security &amp; Privacy</a>
-        <a href="/#quickstart">Local Bootstrap</a>
+        <a href="/security/">Security &amp; Hardening</a>
+        <a href="/about/">About @radryc</a>
+        <a href="/#quickstart">Local Quickstart</a>
       </div>
       <div>
         <span class="footer-head">Core Planes</span>
@@ -704,6 +933,7 @@
         <a href="https://github.com/radryc/doctor" target="_blank" rel="noopener">Doctor</a>
         <a href="https://github.com/radryc/lb" target="_blank" rel="noopener">LB-Edge</a>
         <a href="https://github.com/radryc/agent" target="_blank" rel="noopener">Agent</a>
+        <a href="https://github.com/radryc/atlas" target="_blank" rel="noopener">Atlas</a>
       </div>
       <div>
         <span class="footer-head">Primitives &amp; Tools</span>
@@ -718,11 +948,11 @@
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-14">last updated 14 Dec 2026</time></span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-17">last updated 17 Dec 2026</time></span>
     <span class="footer-status"><i></i> Built in public · 17 repos · @radryc</span>
   </div>
 </footer>
 
-<script src="/assets/app.js?v=2026-12-14a" defer></script>
+<script src="/assets/app.js?v=2026-12-17d" defer></script>
 </body>
 </html>

@@ -1,0 +1,1116 @@
+{
+  "schema_version": 1,
+  "collected_at": "2026-12-17",
+  "description": "Verified, reproducible lab load/performance metrics extracted from Strata repositories and synthetic lab artifacts. Every scenario is provenance-tagged source=synthetic-lab with date and commit reference.",
+  "provenance_policy": {
+    "source": "synthetic-lab",
+    "rules": [
+      "All numbers are from local kind/kind-strata clusters on developer hardware, not production environments or SLAs.",
+      "Full-stack k6 result directories are gitignored/local-only by policy; scripts and scenarios are in the public strata repository.",
+      "A/B baseline and fix images were built locally by the perf harness.",
+      "No employer, customer, or production data is present."
+    ]
+  },
+  "suites": [
+    {
+      "id": "full-stack-k6-2026-12-16",
+      "name": "Full-stack open-model k6 load suite",
+      "tool": "k6 v1.4.0 (external load generator)",
+      "date": "2026-12-16",
+      "source": "synthetic-lab",
+      "commit_sha": "c0ace759ccdd3e3a6e9ff3b9e7e2d52101dfe166",
+      "commit_note": "Nearest committed baseline in radryc/strata (2026-12-16 12:05 UTC). e2e/load/results is gitignored/local-only and run-metadata.json does not record the working-tree SHA; the last same-day commit after the final run was 992be16 (13:50 UTC).",
+      "repository": "https://github.com/radryc/strata",
+      "reproducible_script": "https://github.com/radryc/strata/blob/main/e2e/load/scripts/run-load.sh",
+      "runbook": "https://github.com/radryc/strata/blob/main/docs/testing/load-runbook.md",
+      "results_visibility": "local-only (e2e/load/results/ is gitignored; not published on the site)",
+      "environment": {
+        "cluster": "local kind cluster strata-dev installed via ./bin/strata up",
+        "platform_spec_from_repo": "strata/deploy/kind/cluster.yaml defines one control-plane node with host ports 80/443; Helm defaults deploy 3 MonoFS storage nodes, 2 routers, 2 fetchers, and the full service stack.",
+        "os": "Linux containers on a local Docker/kind host (exact kernel/host hardware not recorded in run-metadata.json)",
+        "host_cpu_ram": "not recorded in run-metadata.json for this suite",
+        "load_generator": "external k6 v1.4.0; Prometheus remote-write enabled during the 2026-12-16 runs",
+        "workload_profile": "HTTP/JSON only for composite and service scenarios; agent-ws also exercises WebSocket ping/pong with a mock LLM (never a real external LLM).",
+        "warm_up": "open-model constant-arrival-rate / ramping-arrival-rate; no trailing sleeps. Measured durations are in each scenario."
+      },
+      "scenarios": [
+        {
+          "id": "composite-baseline-20261216T134929Z",
+          "name": "Composite weighted full-stack baseline",
+          "profile": "baseline",
+          "source": "synthetic-lab",
+          "date": "2026-12-16",
+          "commit_sha": "c0ace759ccdd3e3a6e9ff3b9e7e2d52101dfe166",
+          "commit_note": "See suite commit_note.",
+          "reproducible_script": "https://github.com/radryc/strata/blob/main/e2e/load/scenarios/composite.js",
+          "result_file": "strata/e2e/load/results/20261216T134929Z-composite/summary.json (local-only)",
+          "workload": {
+            "protocol": "HTTP/JSON",
+            "mix": "weighted MIX in composite.js: Guardian 18% overview + 10% partition (28); Doctor 20% PromQL vector(1) + 10% logs search (30); MonoFS 10% status + 8% repositories (18); Kestrel 8% inbox; Atlas 6% pools; LB-Edge 5% overview; Agent 5% Nightwatch overview; Doctor SQL 5% SELECT 1 (weights out of 105 total; approximate percentages).",
+            "executor": "constant-arrival-rate",
+            "duration_seconds": 30,
+            "target_rate": "40 iterations/s observed (run RATE=40; profile baseline default in scenario is 80)",
+            "max_vus": 20
+          },
+          "throughput": {
+            "iterations": 1201,
+            "iterations_per_second": 40.03,
+            "http_requests": 1201,
+            "error_rate": 0.0,
+            "dropped_iterations": 0,
+            "checks": "2402 passed / 0 failed"
+          },
+          "latency_ms": {
+            "overall": {
+              "avg": 15.04,
+              "p50": 1.46,
+              "p95": 53.89,
+              "p99": 71.68,
+              "max": 92.38
+            },
+            "by_endpoint": {
+              "guardian": {
+                "p50": 43.12,
+                "p95": 67.24,
+                "p99": 77.81
+              },
+              "doctor_query": {
+                "p50": 1.09,
+                "p95": 1.56,
+                "p99": 2.31
+              },
+              "monofs": {
+                "p50": 0.94,
+                "p95": 23.93,
+                "p99": 27.97
+              },
+              "kestrel_read": {
+                "p50": 1.29,
+                "p95": 1.98,
+                "p99": 2.24
+              },
+              "atlas": {
+                "p50": 9.94,
+                "p95": 13.63,
+                "p99": 19.17
+              },
+              "lb_edge": {
+                "p50": 1.26,
+                "p95": 2.76,
+                "p99": 3.36
+              },
+              "agent": {
+                "p50": 36.79,
+                "p95": 44.06,
+                "p99": 48.7
+              }
+            }
+          },
+          "resource_footprint": {
+            "recorded": false,
+            "note": "Passing composite summary does not include resource peaks; run metadata reports Prometheus remote-write enabled, but no bottleneck-report.md was generated for this passing run. Do not infer CPU/RAM."
+          },
+          "passed_thresholds": true
+        },
+        {
+          "id": "composite-soak-20261216T134852Z",
+          "name": "Composite weighted full-stack soak profile (30s local run)",
+          "profile": "soak",
+          "source": "synthetic-lab",
+          "date": "2026-12-16",
+          "commit_sha": "c0ace759ccdd3e3a6e9ff3b9e7e2d52101dfe166",
+          "commit_note": "See suite commit_note.",
+          "reproducible_script": "https://github.com/radryc/strata/blob/main/e2e/load/scenarios/composite.js",
+          "result_file": "strata/e2e/load/results/20261216T134852Z-composite/summary.json (local-only)",
+          "workload": {
+            "protocol": "HTTP/JSON; same weighted composite mix as baseline",
+            "executor": "constant-arrival-rate",
+            "duration_seconds": 30,
+            "note": "Local verification run used DURATION_SECONDS=30; the scenario's default soak duration is 30m.",
+            "target_rate": "80 iterations/s observed",
+            "max_vus": 40
+          },
+          "throughput": {
+            "iterations": 2400,
+            "iterations_per_second": 80.0,
+            "http_requests": 2400,
+            "error_rate": 0.0,
+            "dropped_iterations": 0,
+            "checks": "4800 passed / 0 failed"
+          },
+          "latency_ms": {
+            "overall": {
+              "avg": 14.76,
+              "p50": 1.55,
+              "p95": 58.67,
+              "p99": 73.34,
+              "max": 100.98
+            },
+            "by_endpoint": {
+              "guardian": {
+                "p50": 45.08,
+                "p95": 70.54,
+                "p99": 81.24
+              },
+              "doctor_query": {
+                "p50": 1.16,
+                "p95": 1.73,
+                "p99": 2.24
+              },
+              "monofs": {
+                "p50": 0.96,
+                "p95": 2.32,
+                "p99": 28.58
+              },
+              "kestrel_read": {
+                "p50": 1.44,
+                "p95": 2.19,
+                "p99": 2.54
+              },
+              "atlas": {
+                "p50": 10.53,
+                "p95": 16.24,
+                "p99": 18.02
+              },
+              "lb_edge": {
+                "p50": 1.64,
+                "p95": 2.93,
+                "p99": 3.55
+              },
+              "agent": {
+                "p50": 39.27,
+                "p95": 53.61,
+                "p99": 58.36
+              }
+            }
+          },
+          "resource_footprint": {
+            "recorded": false,
+            "note": "No resource peaks in passing summary; Prometheus remote-write enabled; no bottleneck report for this passing run."
+          },
+          "passed_thresholds": true
+        },
+        {
+          "id": "doctor-query-baseline-postfix-20261216T111411Z",
+          "name": "Doctor query + SQL mixed baseline after SQL worker-pool fix",
+          "profile": "baseline",
+          "source": "synthetic-lab",
+          "date": "2026-12-16",
+          "commit_sha": "c0ace759ccdd3e3a6e9ff3b9e7e2d52101dfe166",
+          "commit_note": "Nearest committed baseline; run window 11:14:11Z-11:14:41Z. Investigation recorded in docs/testing/doctor-query-baseline-100rps-investigation.md.",
+          "reproducible_script": "https://github.com/radryc/strata/blob/main/e2e/load/scenarios/doctor-query.js",
+          "result_file": "strata/e2e/load/results/20261216T111411Z-doctor-query/summary.json (local-only)",
+          "workload": {
+            "protocol": "HTTP/JSON",
+            "mix": "Doctor weighted endpoints: 20% API /api/v1/query vector(1), 10% API /api/v1/query sum(up), 10% API query_range vector(1), 25% /v1/logs/search, 20% /v1/traces/recent, 10% POST /v1/sql/query SELECT 1, 5% /v1/services/discover.",
+            "executor": "constant-arrival-rate",
+            "duration_seconds": 30,
+            "target_rate": "100 iterations/s offered, 100.02/s achieved",
+            "max_vus": 50
+          },
+          "throughput": {
+            "iterations": 3001,
+            "iterations_per_second": 100.02,
+            "http_requests": 3001,
+            "error_rate": 0.0,
+            "dropped_iterations": 0,
+            "checks": "6002 passed / 0 failed"
+          },
+          "latency_ms": {
+            "overall": {
+              "avg": 10.86,
+              "p50": 1.52,
+              "p95": 57.44,
+              "p99": 159.74,
+              "max": 338.56
+            },
+            "by_endpoint": {
+              "doctor_query": {
+                "avg": 2.91,
+                "p50": 1.44,
+                "p95": 5.87,
+                "p99": 13.51,
+                "max": 273.02
+              },
+              "doctor_sql": {
+                "avg": 78.68,
+                "p50": 53.78,
+                "p95": 233.2,
+                "p99": 309.82,
+                "max": 338.56
+              }
+            },
+            "budgets": {
+              "doctor_query": "p95 < 150 ms, p99 < 300 ms",
+              "doctor_sql": "p95 < 1000 ms, p99 < 1500 ms"
+            }
+          },
+          "resource_footprint": {
+            "recorded": true,
+            "source_note": "Observed during post-fix verification in strata/docs/testing/doctor-query-baseline-100rps-investigation.md",
+            "logquery_cpu_millicores_across_3_nodes": [
+              1047,
+              774,
+              622
+            ],
+            "logquery_cpu_limit": "2 CPU per sidecar",
+            "logquery_memory_mib_across_3_nodes": [
+              471,
+              231,
+              254
+            ],
+            "before_fix_memory_mib_node_a": 1440,
+            "note": "Pre-fix 100 RPS mixed baseline failed thresholds with 434 failed checks, 7.7% HTTP failures, 183 dropped iterations, and 15s SQL timeouts; fixed with bounded pre-warmed isolated DuckDB worker pool (2 workers, queue 8, 2s timeout) and 429/504 admission mapping."
+          },
+          "passed_thresholds": true
+        },
+        {
+          "id": "doctor-query-knee-20261216T125006Z",
+          "name": "Doctor query knee profile (ramping arrival)",
+          "profile": "knee",
+          "source": "synthetic-lab",
+          "date": "2026-12-16",
+          "commit_sha": "c0ace759ccdd3e3a6e9ff3b9e7e2d52101dfe166",
+          "commit_note": "See suite commit_note.",
+          "reproducible_script": "https://github.com/radryc/strata/blob/main/e2e/load/scenarios/doctor-query.js",
+          "result_file": "strata/e2e/load/results/20261216T125006Z-doctor-query/summary.json (local-only)",
+          "workload": {
+            "protocol": "HTTP/JSON; same Doctor weighted mix as baseline",
+            "executor": "ramping-arrival-rate",
+            "duration_seconds": 30,
+            "throughput_summary": "4124 iterations over 30s (137.46 iters/s average), 0 HTTP failures, 0 dropped iterations, 8248 checks passed"
+          },
+          "latency_ms": {
+            "overall": {
+              "avg": 7.77,
+              "p50": 1.4,
+              "p95": 50.67,
+              "p99": 83.96,
+              "max": 199.09
+            }
+          },
+          "resource_footprint": {
+            "recorded": false,
+            "note": "Not in summary; Prometheus remote-write enabled."
+          },
+          "passed_thresholds": true
+        },
+        {
+          "id": "doctor-query-stress-20261216T125037Z",
+          "name": "Doctor query stress profile (ramping arrival beyond baseline)",
+          "profile": "stress",
+          "source": "synthetic-lab",
+          "date": "2026-12-16",
+          "commit_sha": "c0ace759ccdd3e3a6e9ff3b9e7e2d52101dfe166",
+          "commit_note": "See suite commit_note.",
+          "reproducible_script": "https://github.com/radryc/strata/blob/main/e2e/load/scenarios/doctor-query.js",
+          "result_file": "strata/e2e/load/results/20261216T125037Z-doctor-query/summary.json (local-only)",
+          "workload": {
+            "protocol": "HTTP/JSON; same Doctor weighted mix as baseline",
+            "executor": "ramping-arrival-rate",
+            "duration_seconds": 30,
+            "throughput_summary": "7624 iterations over 30s (254.12 iters/s average), 0 HTTP failures, 0 dropped iterations, 15248 checks passed"
+          },
+          "latency_ms": {
+            "overall": {
+              "avg": 20.86,
+              "p50": 1.68,
+              "p95": 178.97,
+              "p99": 273.56,
+              "max": 430.74
+            }
+          },
+          "resource_footprint": {
+            "recorded": false,
+            "note": "Not in summary; Prometheus remote-write enabled."
+          },
+          "passed_thresholds": true
+        },
+        {
+          "id": "guardian-spike-20261216T125113Z",
+          "name": "Guardian API spike profile",
+          "profile": "spike",
+          "source": "synthetic-lab",
+          "date": "2026-12-16",
+          "commit_sha": "c0ace759ccdd3e3a6e9ff3b9e7e2d52101dfe166",
+          "commit_note": "See suite commit_note.",
+          "reproducible_script": "https://github.com/radryc/strata/blob/main/e2e/load/scenarios/guardian.js",
+          "result_file": "strata/e2e/load/results/20261216T125113Z-guardian/summary.json (local-only)",
+          "workload": {
+            "protocol": "HTTP/JSON",
+            "executor": "ramping-arrival-rate",
+            "duration_seconds": 30,
+            "throughput_summary": "1799 iterations over 30s (59.96 iters/s average), 0 HTTP failures, 0 dropped iterations, 3598 checks passed"
+          },
+          "latency_ms": {
+            "guardian": {
+              "avg": 27.18,
+              "p50": 5.91,
+              "p95": 73.03,
+              "p99": 91.41,
+              "max": 140.16
+            }
+          },
+          "resource_footprint": {
+            "recorded": false,
+            "note": "Not in summary; Prometheus remote-write enabled."
+          },
+          "passed_thresholds": true
+        }
+      ]
+    },
+    {
+      "id": "in-cluster-perf-matrix-2026-11-12",
+      "name": "In-cluster gRPC/OTLP perf matrix and fast-path harness",
+      "tool": "in-cluster monofs-loadgen and doctor-loadgen over a 3-node kind-strata cluster; Prometheus/cAdvisor snapshots",
+      "date": "2026-11-12",
+      "source": "synthetic-lab",
+      "commit_sha": "4f9f472",
+      "commit_note": "Controlled A/B report in perf/AB_REPORT.md states baseline and fix images were built from the same source commit 4f9f472; matrix images are tagged perf-matrix1. The perf harness lives in local /home/rydzu/strata/perf (not confirmed as a public repository).",
+      "reproducible_script": "perf/scripts/run-fastpath.sh and direct kubectl exec commands documented in perf/README.md and perf/results/matrix-20261112-115245/report.md (local workspace; not confirmed public)",
+      "public_script_url": null,
+      "report_paths": [
+        "perf/results/matrix-20261112-115245/report.md",
+        "perf/results/fastpath-20261112-110257/report.md",
+        "perf/AB_REPORT.md",
+        "perf/README.md"
+      ],
+      "environment": {
+        "cluster": "kind-strata, 3 Kubernetes nodes on a 32-vCPU host, Linux containers on amd64",
+        "os": "Linux (kind nodes)",
+        "single_node_or_cluster": "3-node cluster; MonoFS 3 storage nodes, 2 routers, 2 fetchers, MinIO, Doctor query/ingest, Agent, LB-Edge, KVS Raft leader",
+        "images": "MonoFS server/fetcher/router perf-matrix1 (top-3 fixes + application histograms); KVS leader during matrix node-e",
+        "workload_method": "In-cluster monofs-loadgen on strata-control-plane, direct node gRPC unless noted; warm-up 5s, measurement 10s unless noted; LB-Edge proxy path measured separately.",
+        "instrumentation": "Prometheus scrape every 5s of MonoFS router/nodes/search/fetchers, Doctor query/ingest/rules, Guardian UI, Agent, LB-Edge metrics, loadgen; cAdvisor CPU/memory/throttling.",
+        "loadgen_overhead": "loadgen pinned to strata-control-plane, peaked at 0.82 cores and was not throttled (not the bottleneck)."
+      },
+      "resource_footprint": {
+        "recorded": true,
+        "baseline_fastpath": {
+          "fetcher_b_cpu_cores_peak": 4.502,
+          "fetcher_b_memory_rss_gb": 5.9,
+          "node_a_throttled_cores_per_second": 8.372,
+          "minio_throttled_cores_per_second": 4.197,
+          "ote_collector_memory_limit_mib": 512,
+          "ote_collector_restarts": 3,
+          "note": "Fast-path baseline suffered missing-blob S3 retry storm and CPU-limit throttling; fixed before matrix."
+        },
+        "post_fix_ab": {
+          "node_a_throttled_cores_per_second": "8.372 -> 0.004",
+          "minio_throttled_cores_per_second": "4.20 -> ~0",
+          "cpu_limits": "node 3 -> 8 CPU; minio 1 -> 4 CPU; fetcher 8 CPU / 8 GiB; OTel collector memory 512 MiB -> 2 GiB",
+          "read_errors_at_c64": "128 -> 0",
+          "p99_system_wide_ms": "24.3 -> 16.8",
+          "per_node_p99_ms": "21-26 -> 8-10"
+        },
+        "matrix_residual_throttling_cores_per_second": {
+          "minio": "~1.0",
+          "doctor_ingest": "~0.68",
+          "otel_collector": "~0.42",
+          "note": "Matrix report: node containers clean after fixes; these are documented remaining hotspots."
+        },
+        "memory_peaks_fastpath_bytes": {
+          "fetcher_b": 5897412608,
+          "agent_lagent_llm": 4532244480,
+          "monofs_node_a": 1303224320,
+          "minio": 1072947200,
+          "router": 821489664
+        }
+      },
+      "scenarios": [
+        {
+          "id": "monofs-read-4k",
+          "name": "MonoFS read 4 KiB sweep",
+          "source": "synthetic-lab",
+          "date": "2026-11-12",
+          "commit_sha": "4f9f472",
+          "workload": "Direct node gRPC read, 4 KiB payload, clean materialized dataset, warm-up 5s + 10s measurement.",
+          "protocol": "gRPC",
+          "metrics": [
+            {
+              "name": "direct-read-c1",
+              "concurrency": 1,
+              "throughput_ops_s": 582,
+              "p50_ms": 1.62,
+              "p95_ms": 2.62,
+              "p99_ms": 3.31,
+              "errors": 0
+            },
+            {
+              "name": "direct-read-c4",
+              "concurrency": 4,
+              "throughput_ops_s": 2041,
+              "p50_ms": 1.88,
+              "p95_ms": 2.76,
+              "p99_ms": 3.78,
+              "errors": 0
+            },
+            {
+              "name": "direct-read-c16",
+              "concurrency": 16,
+              "throughput_ops_s": 6712,
+              "p50_ms": 2.18,
+              "p95_ms": 4.0,
+              "p99_ms": 5.81,
+              "errors": 3
+            },
+            {
+              "name": "direct-read-c64",
+              "concurrency": 64,
+              "throughput_ops_s": 11628,
+              "p50_ms": 4.31,
+              "p95_ms": 10.27,
+              "p99_ms": 15.02,
+              "errors": 0
+            },
+            {
+              "name": "direct-read-c128",
+              "concurrency": 128,
+              "throughput_ops_s": 15123,
+              "p50_ms": 7.02,
+              "p95_ms": 16.18,
+              "p99_ms": 22.34,
+              "errors": 0
+            },
+            {
+              "name": "lb-edge-proxy-read-c64",
+              "concurrency": 64,
+              "throughput_ops_s": 14270,
+              "p50_ms": 4.05,
+              "p95_ms": 8.15,
+              "p99_ms": 11.46,
+              "errors": 0,
+              "note": "LB-Edge L4 TCP proxy path; matched or beat direct path at c=64."
+            }
+          ]
+        },
+        {
+          "id": "monofs-metadata",
+          "name": "MonoFS metadata operations (lookup/getattr/readdir mix)",
+          "source": "synthetic-lab",
+          "date": "2026-11-12",
+          "commit_sha": "4f9f472",
+          "workload": "Direct node gRPC metadata mix, c=16 and c=64",
+          "protocol": "gRPC",
+          "metrics": [
+            {
+              "name": "metadata-c16",
+              "concurrency": 16,
+              "throughput_ops_s": 29686,
+              "p50_ms": 0.51,
+              "p95_ms": 0.95,
+              "p99_ms": 1.53,
+              "errors": 0
+            },
+            {
+              "name": "metadata-c64",
+              "concurrency": 64,
+              "throughput_ops_s": 56329,
+              "p50_ms": 0.87,
+              "p95_ms": 2.74,
+              "p99_ms": 4.39,
+              "errors": 1
+            }
+          ],
+          "notes": "Server histograms observed getattr p95 0.69 ms, readdir p95 0.47 ms; KVS list_dir p95 improved 45 ms -> 0.27-0.72 ms after directory index."
+        },
+        {
+          "id": "monofs-ingest",
+          "name": "MonoFS synthetic ingest batches",
+          "source": "synthetic-lab",
+          "date": "2026-11-12",
+          "commit_sha": "4f9f472",
+          "workload": "IngestFileBatch via router, synthetic files, varying batch size",
+          "protocol": "gRPC",
+          "metrics": [
+            {
+              "name": "ingest-batch10",
+              "batch_size": 10,
+              "throughput_batches_s": 1047,
+              "derived_files_s": 10500,
+              "p50_ms": 8.36,
+              "p95_ms": 11.99,
+              "p99_ms": 20.13,
+              "errors": 8
+            },
+            {
+              "name": "ingest-batch100",
+              "batch_size": 100,
+              "throughput_batches_s": 808,
+              "derived_files_s": 80800,
+              "p50_ms": 8.96,
+              "p95_ms": 18.11,
+              "p99_ms": 41.28,
+              "errors": 8
+            },
+            {
+              "name": "ingest-batch1000",
+              "batch_size": 1000,
+              "throughput_batches_s": 284,
+              "derived_files_s": 284000,
+              "p50_ms": 27.22,
+              "p95_ms": 42.11,
+              "p99_ms": 54.07,
+              "errors": 8
+            }
+          ]
+        },
+        {
+          "id": "monofs-large-blob-and-mixed",
+          "name": "MonoFS 1 MiB reads, mixed 80/20, soak and failover",
+          "source": "synthetic-lab",
+          "date": "2026-11-12",
+          "commit_sha": "4f9f472",
+          "workload": "Large blob read 1 MiB c=16; mixed 80/20 c=64; 3-minute mixed soak; kill node-c failover and recovery",
+          "protocol": "gRPC",
+          "metrics": [
+            {
+              "name": "read-1mib-c16",
+              "concurrency": 16,
+              "throughput_ops_s": 87,
+              "p50_ms": 8.06,
+              "p95_ms": 962.79,
+              "p99_ms": 3773,
+              "errors": 11,
+              "error_rate_pct": 1.26,
+              "note": "Before range-fetch/cache fix; after fix report shows 192 ops/s (192 MB/s), p95 149 ms."
+            },
+            {
+              "name": "mixed-80-20-c64",
+              "concurrency": 64,
+              "throughput_ops_s": 15164,
+              "p50_ms": 3.77,
+              "p95_ms": 9.29,
+              "p99_ms": 13.25,
+              "errors": 371,
+              "error_rate_pct": 0.25
+            },
+            {
+              "name": "mixed-soak-3m",
+              "duration_seconds": 180,
+              "throughput_ops_s": 12135,
+              "p50_ms": 2.31,
+              "p95_ms": 5.14,
+              "p99_ms": 8.19,
+              "errors": 1,
+              "note": "2.18M ops over 3 minutes; flat latency."
+            },
+            {
+              "name": "failover-kill-node-c",
+              "throughput_ops_s": 14286,
+              "p50_ms": 2.25,
+              "p95_ms": 4.4,
+              "p99_ms": 6.34,
+              "errors": 68075,
+              "error_rate_pct": 15.9,
+              "note": "Errors are the share of requests assigned to the killed node because the load generator does not reroute; not a backend error rate."
+            },
+            {
+              "name": "recovery-after-node-c",
+              "throughput_ops_s": 13016,
+              "p50_ms": 2.27,
+              "p95_ms": 4.12,
+              "p99_ms": 5.72,
+              "errors": 0
+            }
+          ]
+        },
+        {
+          "id": "doctor-query-matrix",
+          "name": "Doctor query PromQL API offered-rate sweep",
+          "source": "synthetic-lab",
+          "date": "2026-11-12",
+          "commit_sha": "4f9f472",
+          "workload": "doctor-loadgen query against Prometheus-compatible /api/v1/query (up), warm-up 5s + 10s measurement",
+          "protocol": "HTTP/PromQL",
+          "metrics": [
+            {
+              "name": "offered-50rps",
+              "offered_rps": 50,
+              "achieved_rps": 50,
+              "p50_ms": 3.6,
+              "p95_ms": 8.19,
+              "p99_ms": 13.26,
+              "errors": 0
+            },
+            {
+              "name": "offered-200rps",
+              "offered_rps": 200,
+              "achieved_rps": 186,
+              "p50_ms": 11.67,
+              "p95_ms": 145.76,
+              "p99_ms": 241.53,
+              "errors": 0,
+              "note": "Outlier run attributed to variance/background load."
+            },
+            {
+              "name": "offered-500rps",
+              "offered_rps": 500,
+              "achieved_rps": 501,
+              "p50_ms": 2.01,
+              "p95_ms": 18.35,
+              "p99_ms": 89.25,
+              "errors": 0
+            },
+            {
+              "name": "offered-1000rps",
+              "offered_rps": 1000,
+              "achieved_rps": 665,
+              "p50_ms": 96.21,
+              "p95_ms": 170.46,
+              "p99_ms": 201.87,
+              "errors": 0
+            }
+          ],
+          "follow_up_fix": {
+            "source": "synthetic-lab",
+            "date": "2026-11-12",
+            "commit_sha": "4f9f472",
+            "note": "Post-matrix quick wins in matrix report: query singleflight/admission control.",
+            "metrics": [
+              {
+                "name": "identical-1000rps",
+                "offered_rps": 1000,
+                "achieved_ops_s": 1005,
+                "p95_ms": 22
+              },
+              {
+                "name": "identical-2000rps",
+                "offered_rps": 2000,
+                "achieved_ops_s": 1888,
+                "p95_ms": 54
+              },
+              {
+                "name": "five-varied-queries",
+                "achieved_ops_s": 716,
+                "p95_ms": 187
+              }
+            ]
+          }
+        },
+        {
+          "id": "doctor-ingest-matrix",
+          "name": "Doctor OTLP logs ingest batch-200 sweep",
+          "source": "synthetic-lab",
+          "date": "2026-11-12",
+          "commit_sha": "4f9f472",
+          "workload": "doctor-loadgen ingest, OTLP gRPC logs, batch 200, tenant default, warm-up 2s + 10s measurement",
+          "protocol": "OTLP/gRPC",
+          "metrics": [
+            {
+              "name": "offered-1k",
+              "offered_records_s": 1000,
+              "achieved_records_s": 800,
+              "p50_ms": 9.11,
+              "p95_ms": 13.39,
+              "p99_ms": 15.32,
+              "errors": 0
+            },
+            {
+              "name": "offered-5k",
+              "offered_records_s": 5000,
+              "achieved_records_s": 4800,
+              "p50_ms": 14.9,
+              "p95_ms": 39.93,
+              "p99_ms": 57.34,
+              "errors": 0
+            },
+            {
+              "name": "offered-20k",
+              "offered_records_s": 20000,
+              "achieved_records_s": 20000,
+              "p50_ms": 26.84,
+              "p95_ms": 51.72,
+              "p99_ms": 108.15,
+              "errors": 0
+            },
+            {
+              "name": "offered-50k",
+              "offered_records_s": 50000,
+              "achieved_records_s": 43800,
+              "p50_ms": 113.02,
+              "p95_ms": 210.66,
+              "p99_ms": 306.59,
+              "errors": 0,
+              "note": "Saturates near 43.8k records/s; report attributes bottleneck to ClickHouse write throughput. Coalescing experiment regressed ingest (~44k -> 28-38k rec/s) and was reverted."
+            }
+          ]
+        },
+        {
+          "id": "agent-health-soak-failover",
+          "name": "Agent HTTP health/status, soak and failover",
+          "source": "synthetic-lab",
+          "date": "2026-11-12",
+          "commit_sha": "4f9f472",
+          "workload": "Agent HTTP endpoints; mixed soak and failover scenarios from matrix report",
+          "protocol": "HTTP",
+          "metrics": [
+            {
+              "name": "agent-status",
+              "throughput_ops_s": 99,
+              "p50_ms": 6.39,
+              "p95_ms": 13.63,
+              "p99_ms": 33.73,
+              "errors": 0
+            },
+            {
+              "name": "agent-health-pre-fix",
+              "throughput_ops_s": 55,
+              "p50_ms": 287.13,
+              "p95_ms": 318.87,
+              "p99_ms": 380.45,
+              "errors": 0,
+              "note": "Synchronously checked external LLM; fixed by health cache/split."
+            }
+          ],
+          "follow_up_fix": {
+            "source": "synthetic-lab",
+            "date": "2026-11-12",
+            "commit_sha": "4f9f472",
+            "metrics": [
+              {
+                "name": "agent-health-post-fix",
+                "throughput_ops_s": 499,
+                "p50_ms": 9.3,
+                "p95_ms": 25.9
+              },
+              {
+                "name": "agent-ready-post-fix",
+                "throughput_ops_s": 50,
+                "p50_ms": 3.6
+              }
+            ]
+          }
+        },
+        {
+          "id": "controlled-ab-top3-fixes",
+          "name": "Controlled A/B of top-3 MonoFS fixes (same commit/dataset/leader)",
+          "source": "synthetic-lab",
+          "date": "2026-11-12",
+          "commit_sha": "4f9f472",
+          "workload": "Baseline vs fix images from same source commit 4f9f472, same leader node-b, same CPU limits, same dataset, same loadgen; only code fixes differ.",
+          "protocol": "gRPC",
+          "metrics": [
+            {
+              "name": "read-c16",
+              "baseline_ops_s": 444,
+              "fix_ops_s": 5550,
+              "change": "12.5x"
+            },
+            {
+              "name": "read-c64",
+              "baseline_ops_s": 2283,
+              "fix_ops_s": 11266,
+              "change": "4.9x"
+            },
+            {
+              "name": "read-c64-per-node",
+              "baseline_ops_s": 1800,
+              "fix_ops_s": 17000,
+              "change": "~10x"
+            },
+            {
+              "name": "metadata-c64",
+              "baseline_ops_s": 31124,
+              "fix_ops_s": 43467,
+              "change": "1.40x"
+            },
+            {
+              "name": "ingest-batch100",
+              "baseline_batches_s": 518,
+              "fix_batches_s": 612,
+              "change": "1.18x"
+            },
+            {
+              "name": "read-deadline-exceeded-errors-c64",
+              "baseline": 128,
+              "fix": 0
+            }
+          ],
+          "resource_footprint": {
+            "node_a_throttled_cores_s": "8.37 -> 0.004",
+            "minio_throttled_cores_s": "4.20 -> ~0",
+            "p99_system_wide_ms": "24.3 -> 16.8",
+            "per_node_p99_ms": "21-26 -> 8-10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rum-backup-2026-12-17",
+      "name": "RUM and Backup/DR synthetic lab benchmarks",
+      "tool": "k6 v1.4.0 (RUM HTTP), monofs-backup CLI (backup/restore/drill), Go benchmark (manifest verify micro)",
+      "date": "2026-12-17",
+      "source": "synthetic-lab",
+      "commit_sha": "e3a630d (doctor RUM); 33f0000 (monofs backup); 5c79481 (strata harness baseline)",
+      "commit_note": "Benchmark harness scenarios/scripts were added 2026-12-17 in the workspace (strata/e2e/load/scenarios/rum.js, rum-summary.js, scripts/bench-backup.py) and are not yet committed to a public SHA. Doctor commit e3a630d is the RUM implementation; monofs commit 33f0000 is the backup implementation.",
+      "reproducible_script": "strata/e2e/load/scenarios/rum.js; strata/e2e/load/scenarios/rum-summary.js; strata/e2e/load/scripts/bench-backup.py (local workspace paths; commit before public linking)",
+      "environment": {
+        "cluster": "existing local kind cluster strata-dev with full Strata stack (doctor-query, MonoFS, guardian, atlas, kestrel, etc.)",
+        "host": "32 vCPU host, 70 GiB RAM (worker nodes are Linux containers on local Docker/kind host)",
+        "go": "go1.26.4 linux/amd64",
+        "k6": "k6 v1.4.0 external load generator",
+        "rum_config": "DOCTOR_RUM_ENABLED=true; DOCTOR_RUM_ALLOWED_ORIGINS includes http://doctor.strata.local; default DOCTOR_RUM_RATE_PER_MINUTE=600; tenant=default; retention default 30d",
+        "backup_environment": "local temp directory on host filesystem; monofs-backup built from monofs current commit; sqlite3 3.44.2 via musl wrapper from monofs-backup container because host lacks sqlite3 CLI; manifest encryption=age metadata; synthetic HMAC drill secret"
+      },
+      "scenarios": [
+        {
+          "id": "rum-ingest-baseline-20261217T083652Z",
+          "name": "RUM browser batch ingest baseline",
+          "source": "synthetic-lab",
+          "date": "2026-12-17",
+          "commit_sha": "e3a630d",
+          "reproducible_script": "strata/e2e/load/scenarios/rum.js",
+          "result_file": "strata/e2e/load/results/20261217T083652Z-rum/summary.json (local-only)",
+          "workload": {
+            "protocol": "HTTP/JSON POST /v1/rum/ingest (auth-exempt, Origin http://doctor.strata.local)",
+            "batch_size_events": 50,
+            "event_mix_per_batch": "5 page, 10 LCP, 5 INP, 5 CLS, 5 FCP, 5 TTFB, 5 resource, 10 error (synthetic acme.example URLs/messages; no partition; tenant default)",
+            "executor": "constant-arrival-rate",
+            "target_rate_batches_s": 10,
+            "duration_seconds": 30,
+            "max_vus": 10,
+            "rate_limit_note": "Run stayed under default 600 req/min per-tenant limiter: 301 requests in 30s (10.03/s)."
+          },
+          "throughput": {
+            "iterations": 301,
+            "batches_per_second": 10.03,
+            "events": 15050,
+            "events_per_second": 501.67,
+            "error_rate": 0.0,
+            "dropped_iterations": 0,
+            "checks": "602 passed / 0 failed",
+            "request_body_rate_bytes_s": 65553.69,
+            "response_rate_bytes_s": 8211.51
+          },
+          "latency_ms": {
+            "rum_ingest": {
+              "avg": 22.36,
+              "p50": 20.91,
+              "p95": 30.39,
+              "p99": 36.92,
+              "max": 46.59
+            }
+          },
+          "resource_footprint": {
+            "recorded": false,
+            "note": "Server-side pod CPU/RAM peaks were not sampled for this short run; loadgen external k6 on host. Request body ~6.5 KB/batch."
+          },
+          "passed_thresholds": true
+        },
+        {
+          "id": "rum-summary-lowrate-20261217T083752Z",
+          "name": "RUM summary query at low steady rate (2 RPS)",
+          "source": "synthetic-lab",
+          "date": "2026-12-17",
+          "commit_sha": "e3a630d",
+          "reproducible_script": "strata/e2e/load/scenarios/rum-summary.js",
+          "result_file": "strata/e2e/load/results/20261217T083752Z-rum-summary/summary.json (local-only)",
+          "workload": {
+            "protocol": "HTTP GET /v1/rum/summary?tenant=default with Doctor break-glass bearer token",
+            "executor": "constant-arrival-rate",
+            "target_rate_rps": 2,
+            "duration_seconds": 15,
+            "max_vus": 10,
+            "data_state": "301 synthetic RUM batches (~15,050 events) across one day directory for tenant default"
+          },
+          "throughput": {
+            "iterations": 31,
+            "iterations_per_second": 2.02,
+            "error_rate": 0.0,
+            "dropped_iterations": 0,
+            "checks": "62 passed / 0 failed"
+          },
+          "latency_ms": {
+            "rum_summary": {
+              "avg": 563.22,
+              "p50": 581.66,
+              "p95": 712.54,
+              "p99": 739.18,
+              "max": 741.96
+            }
+          },
+          "resource_footprint": {
+            "recorded": false,
+            "note": "Not sampled; each summary call lists and reads daily JSON batches from MonoFS (no cache/pre-aggregation in current code)."
+          },
+          "passed_thresholds": false,
+          "failed_thresholds": [
+            "endpoint_duration p95<500"
+          ],
+          "finding": "Summary scans day batch files per request; at 2 RPS p95 712 ms exceeds 500 ms budget. Needs caching or pre-aggregated daily rollups before high-rate dashboard use."
+        },
+        {
+          "id": "rum-summary-overload-20261217T083726Z",
+          "name": "RUM summary query overload probe (20 RPS)",
+          "source": "synthetic-lab",
+          "date": "2026-12-17",
+          "commit_sha": "e3a630d",
+          "reproducible_script": "strata/e2e/load/scenarios/rum-summary.js",
+          "result_file": "strata/e2e/load/results/20261217T083726Z-rum-summary/summary.json (local-only)",
+          "workload": {
+            "protocol": "HTTP GET /v1/rum/summary?tenant=default with auth token",
+            "executor": "constant-arrival-rate",
+            "target_rate_rps": 20,
+            "duration_seconds": 20,
+            "max_vus": 56,
+            "data_state": "same 301 synthetic RUM batches / ~15,050 events"
+          },
+          "throughput": {
+            "iterations": 354,
+            "iterations_per_second": 16.48,
+            "offered_rps": 20,
+            "error_rate": 0.0,
+            "dropped_iterations": 46,
+            "checks": "708 passed / 0 failed"
+          },
+          "latency_ms": {
+            "rum_summary": {
+              "avg": 2393.19,
+              "p50": 2557.96,
+              "p95": 2893.17,
+              "p99": 2963.07,
+              "max": 3014.35
+            }
+          },
+          "resource_footprint": {
+            "recorded": false,
+            "note": "Not sampled; ~355 concurrent summary scans caused saturation/drops."
+          },
+          "passed_thresholds": false,
+          "failed_thresholds": [
+            "endpoint_duration p95<500",
+            "endpoint_duration p99<1000",
+            "dropped_iterations count==0"
+          ],
+          "finding": "At 20 RPS offered the summary path saturates at ~16.5 req/s with p95 ~2.9 s and 46 dropped iterations; no HTTP errors. Treat as a known scaling boundary and add caching/rollups."
+        },
+        {
+          "id": "backup-cli-small-20261217",
+          "name": "Backup/restore/drill CLI benchmark \u2014 901 files, 3.9 MB",
+          "source": "synthetic-lab",
+          "date": "2026-12-17",
+          "commit_sha": "33f0000",
+          "reproducible_script": "strata/e2e/load/scripts/bench-backup.py",
+          "result_file": "/tmp/opencode/backup-bench-result.json (local-only synthetic run)",
+          "workload": {
+            "dataset": "901 files including SQLite DB; 3,922,467 bytes total; units monofs-meta (600 files), guardian-state (300 files), kestrel (SQLite VACUUM INTO, 1 snapshot object)",
+            "operations": "3 worker --once runs (chained manifests, --keep=10, --encryption=age), verify-chain, verify manifest, restore-plan, isolated restore, signed drill",
+            "tool": "monofs-backup local build (go1.26.4)"
+          },
+          "metrics": {
+            "worker_ms_runs": [
+              39.21,
+              51.51,
+              38.0
+            ],
+            "worker_avg_ms": 42.91,
+            "worker_throughput_mb_s": 91.4,
+            "worker_max_rss_kb": [
+              25940,
+              25940,
+              26124
+            ],
+            "verify_chain_ms": 8.65,
+            "verify_manifest_ms": 14.78,
+            "restore_plan_ms": 5.18,
+            "restore_ms": 35.82,
+            "restore_report_ms": 30.51,
+            "drill_ms": 16.7,
+            "drill_rto_ms": 11.29,
+            "drill_passed": true,
+            "drill_signed": true,
+            "manifests_chain_verified": 3,
+            "objects_restored": 901
+          },
+          "resource_footprint": {
+            "recorded": true,
+            "max_rss_mb": 26.0,
+            "cpu_user_s": "~0.01-0.02",
+            "cpu_sys_s": "~0.01-0.03"
+          },
+          "passed": true
+        },
+        {
+          "id": "backup-cli-large-20261217",
+          "name": "Backup/restore/drill CLI benchmark \u2014 9,001 files, 33.7 MB",
+          "source": "synthetic-lab",
+          "date": "2026-12-17",
+          "commit_sha": "33f0000",
+          "reproducible_script": "strata/e2e/load/scripts/bench-backup.py --meta-files 6000 --guardian-files 3000",
+          "result_file": "/tmp/opencode/backup-bench-large-result.json (local-only synthetic run)",
+          "workload": {
+            "dataset": "9,001 files including SQLite DB; 33,736,717 bytes total; units monofs-meta (6,000 files), guardian-state (3,000 files), kestrel (SQLite VACUUM INTO, 1 snapshot object)",
+            "operations": "3 worker --once runs (chained manifests, --keep=10, --encryption=age), verify-chain, verify manifest, restore-plan, isolated restore, signed drill",
+            "tool": "monofs-backup local build (go1.26.4)"
+          },
+          "metrics": {
+            "worker_ms_runs": [
+              252.08,
+              233.74,
+              278.91
+            ],
+            "worker_avg_ms": 254.91,
+            "worker_throughput_mb_s": 132.3,
+            "worker_max_rss_kb": [
+              32984,
+              33860,
+              32800
+            ],
+            "verify_chain_ms": 42.83,
+            "verify_manifest_ms": 105.68,
+            "restore_plan_ms": 16.48,
+            "restore_ms": 381.31,
+            "restore_report_ms": 367.1,
+            "drill_ms": 97.85,
+            "drill_rto_ms": 81.25,
+            "drill_passed": true,
+            "drill_signed": true,
+            "manifests_chain_verified": 3,
+            "objects_restored": 9001
+          },
+          "resource_footprint": {
+            "recorded": true,
+            "max_rss_mb": 33.0,
+            "cpu_user_s": "~0.0-0.02",
+            "cpu_sys_s": "~0.03-0.05"
+          },
+          "passed": true
+        },
+        {
+          "id": "backup-go-microbench-20261217",
+          "name": "Go micro-benchmark \u2014 VerifyManifest checksum verification",
+          "source": "synthetic-lab",
+          "date": "2026-12-17",
+          "commit_sha": "33f0000",
+          "reproducible_script": "cd monofs && go test -run '^$' -bench BenchmarkVerifyManifest -benchmem -benchtime=1s -count=3 ./pkg/backup",
+          "workload": "Single object manifest checksum verify in memory",
+          "metrics": {
+            "ns_per_op_runs": [
+              232.1,
+              227.8,
+              221.2
+            ],
+            "bytes_per_op": 128,
+            "allocs_per_op": 2,
+            "cpu": "13th Gen Intel(R) Core(TM) i9-13900KF, 32 threads"
+          },
+          "resource_footprint": {
+            "recorded": true,
+            "note": "Go benchmark allocs/op and bytes/op captured; host CPU listed."
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Full-stack k6 runs are short 30-second local baselines/soaks on developer hardware, not long-duration production capacity proofs.",
+    "Perf matrix numbers are from a 3-node kind cluster on a 32-vCPU host; absolute numbers are not production SLAs.",
+    "The matrix large-blob and mixed runs include stale/missing guardian/*/.state blobs on the first pass; follow-up fixes and clean-dataset numbers are called out separately.",
+    "Some full-stack passing runs do not have recorded Prometheus resource peaks; fields explicitly say recorded=false rather than estimating.",
+    "RUM and backup features do not have dedicated throughput/latency benchmarks in the checked-in artifacts.",
+    "RUM summary query currently scans daily JSON batches per request: ingest is fast (p95 ~30 ms at 10 batches/s), but summary at 2 RPS has p95 ~712 ms and saturates by ~20 RPS offered. Add caching/daily rollups before claiming high-rate summaries.",
+    "Backup benchmark uses synthetic local filesystem data and manifest metadata encryption=age; it verifies manifest/checksum/chain/restore/drill behavior, not cloud object-store upload throughput or full encryption-at-rest payload throughput."
+  ]
+}

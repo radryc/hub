@@ -10,15 +10,36 @@
   const KEY = 'strata.theme';
   const LEGACY_KEY = 'strata-theme';
   const THEMES = ['system', 'midnight', 'daylight', 'graphite', 'ocean', 'forest'];
+  const THEME_COLORS = {
+    midnight: '#060a14',
+    graphite: '#0a0b0d',
+    ocean: '#031019',
+    forest: '#07120c',
+    daylight: '#edf1f7',
+  };
   const isTheme = (value) => THEMES.indexOf(value) !== -1;
+
+  let lightQuery = null;
+  try {
+    lightQuery = window.matchMedia('(prefers-color-scheme: light)');
+  } catch {
+    lightQuery = null;
+  }
 
   const resolve = (preference) => {
     if (preference && preference !== 'system' && isTheme(preference)) return preference;
     try {
-      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'daylight' : 'midnight';
+      return lightQuery && lightQuery.matches ? 'daylight' : 'midnight';
     } catch {
       return 'midnight';
     }
+  };
+
+  const syncMeta = (resolved) => {
+    const color = THEME_COLORS[resolved] || THEME_COLORS.midnight;
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.setAttribute('content', color);
+    });
   };
 
   const read = () => {
@@ -41,6 +62,7 @@
     const resolved = resolve(next);
     document.documentElement.setAttribute('data-theme', resolved);
     document.documentElement.dataset.themePreference = next;
+    syncMeta(resolved);
     if (persist) {
       try { localStorage.setItem(KEY, next); } catch { /* storage unavailable */ }
     }
@@ -49,11 +71,22 @@
         detail: { preference: next, resolved },
       })
     );
+    return resolved;
   };
 
   const preference = read();
-  document.documentElement.setAttribute('data-theme', resolve(preference));
+  const initialResolved = resolve(preference);
+  document.documentElement.setAttribute('data-theme', initialResolved);
   document.documentElement.dataset.themePreference = preference;
+  syncMeta(initialResolved);
 
-  window.StrataTheme = { KEY, LEGACY_KEY, THEMES, isTheme, resolve, read, apply };
+  if (lightQuery) {
+    const onSchemeChange = () => {
+      if (read() === 'system') apply('system', false);
+    };
+    if (lightQuery.addEventListener) lightQuery.addEventListener('change', onSchemeChange);
+    else if (lightQuery.addListener) lightQuery.addListener(onSchemeChange);
+  }
+
+  window.StrataTheme = { KEY, LEGACY_KEY, THEMES, THEME_COLORS, isTheme, resolve, read, apply };
 })();

@@ -40,9 +40,9 @@
     if (options && options.persist) {
       try { localStorage.setItem(THEME_KEY, next); } catch { /* storage unavailable */ }
     }
-    // Non-React product surfaces (Guardian, LB-Edge) keep their picker as a
-    // plain select. Keep it aligned when the demo shell drives the theme.
-    const select = document.getElementById("themeSelect");
+    // Non-React product surfaces (Guardian, LB-Edge, FCB) keep their picker as
+    // a plain select. Keep it aligned when the demo shell drives the theme.
+    const select = document.getElementById("themeSelect") || document.getElementById("theme-select");
     if (select && select.value !== next) select.value = next;
     return next;
   };
@@ -101,6 +101,22 @@
   const isGuardianDemo = location.pathname.startsWith("/demo/guardian");
   const isLbDemo = location.pathname.startsWith("/demo/lb-edge");
   const isAgentDemo = location.pathname.startsWith("/demo/agent");
+  const demoSurface = location.pathname.startsWith("/demo/doctor")
+    ? "doctor"
+    : isGuardianDemo
+      ? "guardian"
+      : isLbDemo
+        ? "lb-edge"
+        : isAgentDemo
+          ? "agent"
+          : location.pathname.startsWith("/demo/kestrel")
+            ? "kestrel"
+            : location.pathname.startsWith("/demo/fcb")
+              ? "fcb"
+              : location.pathname.startsWith("/demo/grafana")
+                ? "grafana"
+                : "";
+  if (demoSurface) document.documentElement.dataset.strataDemo = demoSurface;
 
   if (isGuardianDemo) {
     // The Guardian builder is a full authoring workbench and is intentionally
@@ -129,30 +145,142 @@
     });
   }
 
-  if (window.top === window) {
-    const badge = document.createElement("a");
-    badge.href = "/demo/";
-    badge.textContent = "STRATA DEMO · simulated data · back to demo";
-    badge.setAttribute("aria-label", "Strata interactive demo. Simulated data. Return to the demo page.");
-    badge.style.cssText = [
-      "position:fixed",
-      "right:14px",
-      "bottom:14px",
-      "z-index:2147483646",
-      "padding:7px 10px",
-      "border:1px solid rgba(148,163,184,.3)",
-      "border-radius:999px",
-      "background:rgba(9,15,28,.88)",
-      "color:#9bb0cf",
-      "font:600 9px/1.2 'JetBrains Mono',ui-monospace,monospace",
-      "letter-spacing:.06em",
-      "text-decoration:none",
-      "backdrop-filter:blur(8px)",
-      "box-shadow:0 12px 30px -18px rgba(0,0,0,.7)",
-    ].join(";");
-    badge.addEventListener("mouseenter", () => { badge.style.color = "#e5ecf4"; });
-    badge.addEventListener("mouseleave", () => { badge.style.color = "#9bb0cf"; });
-    document.addEventListener("DOMContentLoaded", () => document.body.appendChild(badge), { once: true });
+  // Inject sandbox pill styles once. Both dark and light themes are supported
+  // through data-theme on <html> (set above) and prefers-color-scheme fallback.
+  if (!document.getElementById("strata-demo-sandbox-style")) {
+    const style = document.createElement("style");
+    style.id = "strata-demo-sandbox-style";
+    style.textContent = `
+      /* A slim, non-overlapping bottom status strip. Each demo surface reserves
+         the 30px strip height below so the badge never covers console content. */
+      .strata-sandbox-pill {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2147483646;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 12px;
+        border: 0;
+        border-top: 1px solid rgba(148, 163, 184, .26);
+        border-radius: 0;
+        background: rgba(9, 15, 28, .97);
+        color: #9bb0cf;
+        font: 700 10.5px/1 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        box-shadow: 0 -10px 24px -20px rgba(0, 0, 0, .75);
+        pointer-events: auto;
+        transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+      }
+      .strata-sandbox-pill::before {
+        content: "";
+        flex: 0 0 auto;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #fcb519;
+        box-shadow: 0 0 0 2px rgba(252, 181, 25, .18);
+      }
+      .strata-sandbox-pill:hover {
+        color: #e5ecf4;
+        border-top-color: rgba(0, 173, 228, .55);
+      }
+      html[data-theme="daylight"] .strata-sandbox-pill {
+        border-top-color: rgba(15, 23, 42, .14);
+        background: rgba(255, 255, 255, .97);
+        color: #4b5563;
+      }
+      html[data-theme="daylight"] .strata-sandbox-pill:hover {
+        color: #111827;
+        border-top-color: rgba(2, 132, 199, .55);
+      }
+      @media (prefers-color-scheme: light) {
+        html[data-theme-preference="system"] .strata-sandbox-pill {
+          border-top-color: rgba(15, 23, 42, .14);
+          background: rgba(255, 255, 255, .97);
+          color: #4b5563;
+        }
+      }
+      @media (max-width: 520px) {
+        .strata-sandbox-pill { height: 26px; padding: 0 8px; font-size: 9.5px; letter-spacing: .03em; }
+      }
+      /* Reserve the strip so it never covers controls or table rows. */
+      html[data-strata-demo="doctor"] .app,
+      html[data-strata-demo="kestrel"] .app {
+        height: calc(100vh - 30px) !important;
+      }
+      html[data-strata-demo="doctor"] .sidebar,
+      html[data-strata-demo="kestrel"] .sidebar,
+      html[data-strata-demo="fcb"] .sidebar {
+        height: calc(100vh - 30px) !important;
+      }
+      html[data-strata-demo="agent"] .h-screen {
+        height: calc(100vh - 30px) !important;
+      }
+      html[data-strata-demo="fcb"] .app-shell,
+      html[data-strata-demo="guardian"] .app-shell,
+      html[data-strata-demo="lb-edge"] .s-app {
+        min-height: calc(100vh - 30px) !important;
+      }
+      html[data-strata-demo="guardian"] #sidebar {
+        bottom: 30px !important;
+      }
+      html[data-strata-demo="lb-edge"] .s-sidebar {
+        min-height: calc(100vh - 30px) !important;
+      }
+      html[data-strata-demo="guardian"] body,
+      html[data-strata-demo="lb-edge"] body,
+      html[data-strata-demo="fcb"] body,
+      html[data-strata-demo="grafana"] body {
+        padding-bottom: 30px !important;
+        box-sizing: border-box;
+      }
+      @media (max-width: 520px) {
+        html[data-strata-demo="doctor"] .app,
+        html[data-strata-demo="kestrel"] .app,
+        html[data-strata-demo="agent"] .h-screen { height: calc(100vh - 26px) !important; }
+        html[data-strata-demo="doctor"] .sidebar,
+        html[data-strata-demo="kestrel"] .sidebar,
+        html[data-strata-demo="fcb"] .sidebar { height: calc(100vh - 26px) !important; }
+        html[data-strata-demo="fcb"] .app-shell,
+        html[data-strata-demo="guardian"] .app-shell,
+        html[data-strata-demo="lb-edge"] .s-app { min-height: calc(100vh - 26px) !important; }
+        html[data-strata-demo="guardian"] #sidebar { bottom: 26px !important; }
+        html[data-strata-demo="guardian"] body,
+        html[data-strata-demo="lb-edge"] body,
+        html[data-strata-demo="fcb"] body,
+        html[data-strata-demo="grafana"] body { padding-bottom: 26px !important; }
+      }
+    `;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  const isTopWindow = window.top === window;
+  const badge = document.createElement(isTopWindow ? "a" : "div");
+  badge.className = "strata-sandbox-pill";
+  const fullLabel = "SANDBOX / MOCK DATA · simulated local data";
+  badge.textContent = isTopWindow ? `${fullLabel} · back to demo` : fullLabel;
+  badge.setAttribute(
+    "aria-label",
+    isTopWindow
+      ? "Strata sandbox demo. Mock data only. Return to the demo page."
+      : "Strata sandbox demo. Mock data only."
+  );
+  if (isTopWindow) badge.href = "/demo/";
+  const mountBadge = () => document.body.appendChild(badge);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountBadge, { once: true });
+  } else {
+    mountBadge();
   }
 
   document.addEventListener(

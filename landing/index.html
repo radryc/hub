@@ -3,37 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Strata — open-source infrastructure stack engineered from scratch</title>
-<meta name="description" content="Open-source SRE &amp; infrastructure platform across 17 public Apache-2.0 repositories. Five connected planes (MonoFS, Guardian, Doctor, LB-Edge, Agent) plus Kestrel (issues and unified review), FCB on-call delivery, Raft KVS, ChaCha20 archives, federated SQL, a predictive query cache, and 150k-target federation.">
+<title>Strata — open-source self-hosted SRE platform for deploy, telemetry, capacity and recovery</title>
+<meta name="description" content="Strata is an open-source, Apache-2.0, self-hosted SRE platform architected independently by @radryc across 17 public repositories. Six planes — MonoFS (+ Keg VCS), Guardian, Doctor, LB-Edge, Agent, and Atlas — with RUM, backup & recovery, capacity management, Kestrel decisions, FCB on-call, and shared primitives.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
-<meta name="keywords" content="Strata, SRE platform, distributed systems, MonoFS, Guardian, Doctor, LB-Edge, Agent, Nightwatch, Kestrel, FCB, fcm-bridge, on-call console, sqlagregator, kvs, packager, prefetcher, tlsx, OTLP, Kubernetes, GCP, AWS, Apache-2.0">
+<meta name="keywords" content="Strata, SRE platform, Keg, VCS, RUM, real user monitoring, backup, disaster recovery, capacity management, FinOps, Atlas, MonoFS, Guardian, Doctor, LB-Edge, Agent, Nightwatch, Kestrel, FCB, fcm-bridge, access, compressor, sse, k8s-top, sqlagregator, kvs, packager, cfg, prefetcher, tlsx, Apache-2.0, self-hosted">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf1f7">
 <link rel="canonical" href="https://stratasre.com/">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Strata">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://stratasre.com/">
-<meta property="og:title" content="Strata — open-source infrastructure engineered from scratch">
-<meta property="og:description" content="17 public repos · 5 connected planes · 8,459 tests. Distributed FUSE monorepo, zero-DB CAS deploy control plane, 150k-target OTLP federation, federated SQL, a predictive query cache, and ChaCha20 indexed archives.">
-<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
+<meta property="og:title" content="Strata — open-source self-hosted SRE platform">
+<meta property="og:description" content="17 public Apache-2.0 repositories. Six planes. RUM, backup & recovery, and capacity management on one storage fabric. Built and maintained by @radryc in his free time.">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-17a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Strata — Infrastructure engineered from scratch across 17 public Apache-2.0 repositories.">
+<meta property="og:image:alt" content="Strata — open-source self-hosted SRE platform by @radryc. Six planes on one storage fabric.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Strata — open-source infrastructure engineered from scratch">
-<meta name="twitter:description" content="17 public Apache-2.0 repos · 5 connected planes · predictive query cache · 15.1k read / 56.3k meta ops/s · 43.8k rec/s OTLP ingest · 150k federated targets.">
-<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
-<meta name="twitter:image:alt" content="Strata — Infrastructure engineered from scratch across 17 public Apache-2.0 repositories.">
+<meta name="twitter:title" content="Strata — open-source self-hosted SRE platform">
+<meta name="twitter:description" content="17 public Apache-2.0 repos · 6 planes · RUM · Backup & DR · Capacity Management · 8,459 tests. Self-hosted and independent.">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-17a">
+<meta name="twitter:image:alt" content="Strata — open-source self-hosted SRE platform by @radryc.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/theme.js?v=2026-12-14a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-12-14a">
+<script src="/assets/theme.js?v=2026-12-17b"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2026-12-17l">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -44,7 +44,7 @@
       "@id": "https://stratasre.com/#website",
       "url": "https://stratasre.com/",
       "name": "Strata",
-      "description": "Open-source, self-hosted infrastructure platform connecting source, deployment, traffic, telemetry, and assistance on one storage fabric.",
+      "description": "Open-source, self-hosted SRE platform connecting source, deployment, traffic, telemetry, capacity, and recovery on one storage fabric.",
       "inLanguage": "en",
       "publisher": { "@id": "https://stratasre.com/#person" }
     },
@@ -52,17 +52,17 @@
       "@type": "WebPage",
       "@id": "https://stratasre.com/#webpage",
       "url": "https://stratasre.com/",
-      "name": "Strata — open-source infrastructure stack engineered from scratch",
-      "description": "Open-source infrastructure platform across 17 public Apache-2.0 repositories: MonoFS, Guardian, Doctor, LB-Edge, Agent, Kestrel, sqlagregator, kvs, packager, cfg, prefetcher, tlsx, compressor, sse, aws, k8s-top, and strata.",
+      "name": "Strata — open-source self-hosted SRE platform",
+      "description": "Open-source infrastructure platform across 17 public Apache-2.0 repositories: MonoFS, Guardian, Doctor, LB-Edge, Agent, Atlas, Kestrel, sqlagregator, kvs, packager, prefetcher, tlsx, cfg, compressor, sse, aws, k8s-top, and strata.",
       "isPartOf": { "@id": "https://stratasre.com/#website" },
       "about": { "@id": "https://stratasre.com/#software" },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://stratasre.com/assets/og.png?v=2026-12-14a",
+        "url": "https://stratasre.com/assets/og.png?v=2026-12-17a",
         "width": 1200,
         "height": 630
       },
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-17",
       "inLanguage": "en"
     },
     {
@@ -70,7 +70,7 @@
       "@id": "https://stratasre.com/#software",
       "name": "Strata",
       "alternateName": "Strata Platform",
-      "description": "Strata is an open-source, self-hosted infrastructure platform spanning 17 public repositories and 5 connected planes. MonoFS, Guardian, Doctor, LB-Edge, and Agent share one storage and control fabric with native GCP, AWS, and on-prem Kubernetes support, joined by Kestrel for human decisions, FCB for on-call delivery, and a self-learning prefetcher for predictive query caching.",
+      "description": "Strata is an open-source, self-hosted SRE platform spanning 17 public repositories and six planes. MonoFS, Guardian, Doctor, LB-Edge, Agent, and Atlas share one storage and control fabric, including Keg VCS, RUM, backup and disaster recovery, capacity management, Kestrel decisions, FCB on-call delivery, and shared primitives with native GCP, AWS, and on-prem Kubernetes support.",
       "url": "https://stratasre.com/",
       "codeRepository": "https://github.com/radryc/strata",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -79,21 +79,19 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux, macOS, Kubernetes",
       "isAccessibleForFree": true,
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "dateModified": "2026-12-14",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "dateModified": "2026-12-17",
       "author": { "@id": "https://stratasre.com/#person" },
       "maintainer": { "@id": "https://stratasre.com/#person" },
-      "keywords": "open source infrastructure, SRE platform, MonoFS, Guardian, Doctor, LB-Edge, Agent, Nightwatch, Kestrel, FCB, on-call console, sqlagregator, kvs, packager, compressor, sse, tlsx, OTLP, GCP, AWS, on-prem Kubernetes"
+      "keywords": "open source infrastructure, SRE platform, Keg, VCS, RUM, real user monitoring, backup, disaster recovery, capacity management, Atlas, FinOps, MonoFS, Guardian, Doctor, LB-Edge, Agent, Nightwatch, Kestrel, FCB, fcm-bridge, access, compressor, sse, k8s-top, sqlagregator, kvs, packager, cfg, prefetcher, tlsx, OTLP, GCP, AWS, on-prem Kubernetes"
     },
     {
       "@type": "Person",
       "@id": "https://stratasre.com/#person",
-      "name": "Radosław Ryckowski",
+      "name": "Radek Ryckowski",
       "alternateName": "radryc",
+      "jobTitle": "Site Reliability Engineer",
+      "description": "SRE with 20+ years in distributed systems, reliability engineering, and infrastructure. Builds and maintains Strata in his free time as an independent open-source project.",
       "url": "https://github.com/radryc",
       "sameAs": [
         "https://github.com/radryc",
@@ -106,115 +104,58 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What problem does Strata solve?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Strata solves state fragmentation across infrastructure workflows. Instead of splitting source, deployment state, traffic policy, telemetry, and incident tooling across disconnected systems, it keeps them on one shared storage and control fabric so diagnosis and rollout decisions use the same ground truth."
-          }
+          "name": "What is Strata?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Strata is an open-source, self-hosted SRE platform across 17 Apache-2.0 repositories. Six planes — MonoFS, Guardian, Doctor, LB-Edge, Agent, and Atlas — share one storage and control fabric for deployment, observability, traffic, capacity, and recovery." }
         },
         {
           "@type": "Question",
-          "name": "How is Strata different from a typical stitched stack?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Typical stacks stitch separate tools with glue scripts and eventually drift between systems of record. Strata keeps deploy intent, runtime traffic state, telemetry evidence, and assistant context on one fabric, reducing handoff loss and making incident response traceable end-to-end."
-          }
+          "name": "What is new in Strata?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Real User Monitoring (RUM) in Doctor, backup and disaster recovery via monofs-backup and scheduled verify/drill jobs, and capacity management with Atlas capacity brokerage and Doctor FinOps forecasting." }
         },
         {
           "@type": "Question",
-          "name": "Why does Strata use five engines instead of one monolith?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Each engine owns one hard boundary: storage (MonoFS), deployment intent (Guardian), telemetry (Doctor), traffic routing (LB-Edge), and assistance (Agent). They share contracts and state, so teams get isolation between concerns without paying the integration tax of unrelated products."
-          }
+          "name": "Is RUM enabled by default?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. RUM is opt-in with DOCTOR_RUM_ENABLED=true. It respects Do Not Track, stores only a random session id, strips URL query strings and fragments, and captures page views, Core Web Vitals, JS errors, and Resource Timing." }
         },
         {
           "@type": "Question",
-          "name": "Does Strata replace Prometheus, Grafana, and cloud tooling?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Strata replaces the glue layer and fragmented state, not familiar interfaces. Doctor still exposes Prometheus, Loki, Tempo, and SQL query surfaces, while Guardian integrates native GCP, AWS, Kubernetes, Docker, and local workflows."
-          }
+          "name": "What does backup and recovery cover?",
+          "acceptedAnswer": { "@type": "Answer", "text": "monofs-backup covers MonoFS metadata checkpoints and content manifests, Guardian state prefix snapshots, Kestrel SQLite via VACUUM INTO, and configured units. Manifests are content-addressed with SHA-256 checksums and chain previous hashes; verify, restore, signed weekly drills, and quarterly game days are supported. Helm backup defaults are off." }
         },
         {
           "@type": "Question",
-          "name": "Why a zero-DB deployment control plane?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Guardian stores partition state, intents, leases, and deployment archives as versioned CAS files backed by MonoFS and Raft KVS. That removes a separate SQL dependency, avoids hidden control-plane drift, and keeps rollout evidence in the same durability model as source and assets."
-          }
+          "name": "How does capacity management work?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Atlas brokers capacity across Kubernetes pools and API providers using a 5s optimizer tick, locality-first and cost-waterfall placement, proactive pre-scale at 0.70 utilization, and hysteresis. Doctor adds FinOps spend forecasts, p95 rightsizing with manual-approval proposals, and budget alerts. Atlas is dark-shipped in Helm and observe-mode by default in strata up." }
         },
         {
           "@type": "Question",
-          "name": "How does Strata control observability blast radius at multi-cloud scale?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Doctor uses scoped federation catalogs and rejects unscoped broad queries with explicit HTTP 422 responses. Catalog sharding, atomic pointer swaps, and token partitioning are designed to keep large fleets queryable without turning one request into an accidental cross-account fan-out."
-          }
+          "name": "How can I try Strata locally?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Clone https://github.com/radryc/strata.git, run make strata, then ./bin/strata up. Prerequisites are Docker, kubectl, Helm 3.12+, and kind or k3d; local sibling image builds require Go 1.26.12+. Endpoints resolve at http://<service>.strata.local." }
         },
         {
           "@type": "Question",
-          "name": "How is sqlagregator different from a simple SQL proxy?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "sqlagregator performs two-phase AST planning so aggregates and filters can be pushed down to remote engines and merged globally. It is designed for federated correctness with tenant RBAC and OAuth context preserved end-to-end, not just forwarding SQL strings."
-          }
+          "name": "What is Keg?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Keg is the human-friendly version control CLI for MonoFS mounts. It provides SSO login, per-user mounts, git-familiar status/diff/add/commit/log commands, lightweight delta branches, shelves, undo, push/pull/clone, and merge-conflict resolution. It is not a bit-for-bit git replacement; monofs-session remains for low-level session tools." }
         },
         {
           "@type": "Question",
-          "name": "How does Strata keep telemetry private?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Doctor runs a one-way privacy funnel before records touch the write-ahead log or storage. Secret keys, bearer tokens, and JWTs are redacted; identity, PII, and Luhn-validated PCI fields are replaced with per-tenant deterministic HMAC-SHA256 tokens."
-          }
+          "name": "What are Kestrel and FCB?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Kestrel is the human decision layer for issues, conversations, and unified code/deploy/incident/design reviews with typed evidence links. FCB (fcm-bridge) is Doctor's Android push delivery backend and on-call console at fcb.strata.local, handling signed doctor.android/v1 pages, routing, acknowledgement callbacks, escalation, schedules, and overrides." }
         },
         {
           "@type": "Question",
-          "name": "Will Strata lock us into one cloud or runtime?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Guardian ships native pushers for GCP (OpenTofu + Cloud Asset Inventory), AWS (TypeScript CDK + CloudFormation/CloudWatch), on-prem Kubernetes, Docker, and a local server using the same partition and intent model."
-          }
+          "name": "Is the security work pen-tested or certified?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Security content describes code-derived security reviews, remediation test suites, and fail-closed defaults. It is not a third-party penetration-test certificate and makes no zero-vulnerability claim." }
         },
         {
           "@type": "Question",
-          "name": "What is Nightwatch?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nightwatch is a shadow-mode SRE capability inside Agent. It polls Sentinel alerts every 30 seconds, gathers read-only Doctor and Guardian evidence into a hash-chained SQLite ledger, and escalates low-confidence or cross-partition causes without mutating infrastructure."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How can I see Strata in action?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For a local demo, clone https://github.com/radryc/strata.git and run ./scripts/bootstrap.sh up with Docker BuildKit, kind, kubectl, Go 1.26+, and OpenSSL installed. This bootstraps a full local stack for exploration and validation."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I run Strata in production?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use the platform-specific rollout paths (Kubernetes, AWS, or GCP) with Guardian as the deployment control plane, not the one-command local bootstrap path. Start from the production guide at https://github.com/radryc/hub/blob/main/PRODUCTION.md and apply the checklist before exposing workloads."
-          }
+          "name": "Are the benchmark numbers production SLAs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. All numbers are synthetic lab benchmarks from local kind clusters or synthetic local CLI workloads, tagged SYNTHETIC LAB BENCHMARK with dates and commit references. RPO/RTO catalog values are design targets, not production SLAs." }
         },
         {
           "@type": "Question",
           "name": "Is Strata free and self-hosted?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Strata is licensed under Apache-2.0 with no hosted tier, seat pricing, or usage meter. Every component runs in your own kind cluster, Kubernetes environment, or cloud account."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the honest boundaries today?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Strata is pre-1.0 and maintained by one developer (@radryc). FUSE is a practical POSIX subset, LB-Edge is L4 TCP only, failed applies record rollback metadata rather than reversing automatically, and you own upgrades and on-call."
-          }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Strata is licensed under Apache-2.0 with no hosted tier, seat pricing, or usage meter. I build and maintain it in my free time as an independent open-source project." }
         }
       ]
     }
@@ -245,24 +186,17 @@
       <a href="/capabilities/">Capabilities</a>
       <a href="/benchmarks/">Benchmarks</a>
       <a href="/security/">Security</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="/about/">About</a>
+      <a href="/#contact">Contact</a>
     </nav>
 
     <div class="nav-actions">
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
-        <svg class="theme-icon theme-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-        </svg>
-        <svg class="theme-icon theme-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>
-        </svg>
+        <svg class="theme-icon theme-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-icon theme-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
       </button>
-      <a class="btn btn-ghost btn-sm nav-github" href="https://github.com/radryc/strata" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
+      <a class="btn btn-ghost btn-sm nav-github" href="https://github.com/radryc" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
 </header>
@@ -272,85 +206,285 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Open-source infrastructure · Apache-2.0 · maintained by @radryc</p>
-        <h1 class="hero-title">Source, deployments, traffic, and telemetry on one storage fabric.</h1>
-        <p class="hero-lead">Strata is a self-hosted systems stack written primarily in Go across 17 public repositories. Five planes — <strong>MonoFS</strong>, <strong>Guardian</strong>, <strong>Doctor</strong>, <strong>LB-Edge</strong>, and <strong>Agent</strong> — share versioned Raft state, ChaCha20 indexed archives, two-phase federated SQL, SPIFFE mTLS, and <strong>full post-quantum encryption</strong> (hybrid ML-KEM-768/1024 TLS 1.3, ML-KEM DEK wrapping, and ML-DSA-65 hybrid signatures) instead of stitching separate databases and glue scripts across <strong>GCP</strong>, <strong>AWS</strong>, and <strong>on-prem Kubernetes</strong>. <strong>Kestrel</strong> adds the human decision layer and <strong>FCB</strong> delivers on-call pages to Android devices.</p>
+        <div class="prov-badge-row hero-badges">
+          <span class="prov-badge prov-badge-license">Apache-2.0 • self-hosted</span>
+          <span class="prov-badge prov-badge-soft">6 planes · 17 public repos</span>
+        </div>
+        <p class="eyebrow">Open-source SRE platform · architected independently by @radryc</p>
+        <h1 class="hero-title">Deploy, observe, scale, and recover on one self-hosted fabric.</h1>
+        <p class="hero-lead">Strata is an open-source (<strong>Apache-2.0</strong>), self-hosted suite architected independently by <strong>@radryc</strong>. Six planes — <strong>MonoFS</strong>, <strong>Guardian</strong>, <strong>Doctor</strong>, <strong>LB-Edge</strong>, <strong>Agent</strong>, and <strong>Atlas</strong> — share one storage and control fabric across GCP, AWS, and on-prem Kubernetes, with <strong>Keg VCS</strong>, <strong>RUM</strong>, <strong>backup &amp; recovery</strong>, <strong>capacity management</strong>, <strong>Kestrel</strong> decisions, and <strong>FCB</strong> on-call delivery.</p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/demo/">Open console demo <span class="btn-arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="https://github.com/radryc/strata" target="_blank" rel="noopener">github.com/radryc/strata <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-quiet" href="#topology-map">System topology <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-primary" href="#quickstart">Try Quickstart <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/demo/">Explore Live Demos</a>
+          <a class="btn btn-quiet" href="https://github.com/radryc" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
         </div>
 
-        <div class="hero-cmd" role="region" aria-label="Local bootstrap command">
-          <code><span class="tok-comment">$</span> git clone https://github.com/radryc/strata &amp;&amp; strata/scripts/bootstrap.sh up</code>
-          <button class="copy-btn" type="button" data-copy-raw="git clone https://github.com/radryc/strata.git && cd strata && ./scripts/bootstrap.sh up">Copy</button>
+        <div class="hero-cmd" role="region" aria-label="Verified local quickstart command">
+          <code><span class="tok-comment">$</span> git clone https://github.com/radryc/strata.git &amp;&amp; cd strata &amp;&amp; make strata &amp;&amp; ./bin/strata up</code>
+          <button class="copy-btn" type="button" data-copy-raw="git clone https://github.com/radryc/strata.git && cd strata && make strata && ./bin/strata up">Copy</button>
         </div>
+        <p class="endpoint-note">Local endpoints resolve at <code>http://&lt;service&gt;.strata.local</code> — for example <code>http://doctor.strata.local</code> and <code>http://guardian.strata.local</code>.</p>
       </div>
 
-      <div class="hero-schematic" aria-label="Strata five-plane runtime layout">
+      <div class="hero-schematic" aria-label="Strata six-plane runtime layout">
         <div class="schematic-card">
           <div class="schematic-head">
-            <span>Runtime planes</span>
+            <span>Six runtime planes</span>
             <span>mTLS (tlsx) · compiled RBAC</span>
           </div>
           <div class="schematic-rows">
-            <a class="schematic-row" href="#layer-agent">
+            <a class="schematic-row" href="/architecture/#topology">
               <span class="sch-lvl">L5</span>
               <div class="sch-main">
                 <div class="sch-title"><strong>Agent</strong><span>:8090 / :8091</span></div>
-                <p>53 cluster tools · <code>confirm=true</code> gate · Otto &amp; Steve · Nightwatch shadow ledger</p>
+                <p>Otto &amp; Steve · scoped tool loop · Nightwatch shadow ledger · Atlas explain/simulate</p>
               </div>
               <span class="sch-lang">Py / TS</span>
             </a>
-            <a class="schematic-row" href="#layer-lb">
-              <span class="sch-lvl">L4</span>
+            <a class="schematic-row" href="/architecture/#atlas">
+              <span class="sch-lvl">L6</span>
               <div class="sch-main">
-                <div class="sch-title"><strong>LB-Edge</strong><span>:15051 / :18081</span></div>
-                <p>Stateless TCP proxy · 2s K8s Endpoint sync · 3-strike breaker · zero-conn drain</p>
+                <div class="sch-title"><strong>Atlas</strong><span>observe-by-default capacity</span></div>
+                <p>Capacity brokerage + optional Tier-1 gateway · 5s tick · watermark 0.70 · FinOps signals</p>
               </div>
               <span class="sch-lang">Go</span>
             </a>
-            <a class="schematic-row" href="#layer-doctor">
+            <a class="schematic-row" href="/capabilities/#lb-edge">
+              <span class="sch-lvl">L4</span>
+              <div class="sch-main">
+                <div class="sch-title"><strong>LB-Edge</strong><span>:15051 / :18081</span></div>
+                <p>Stateless L4 TCP proxy · 2s Endpoint sync · 3-strike breaker · zero-conn drain</p>
+              </div>
+              <span class="sch-lang">Go</span>
+            </a>
+            <a class="schematic-row" href="/capabilities/#rum">
               <span class="sch-lvl">L3</span>
               <div class="sch-main">
-                <div class="sch-title"><strong>Doctor</strong><span>:4317 / :18080</span></div>
-                <p>Pre-WAL HMAC privacy · 43.8k rec/s OTLP · PromQL / LogQL / TraceQL / SQL</p>
-              </div>
-              <span class="sch-lang">Go / DuckDB</span>
-            </a>
-            <a class="schematic-row" href="#layer-guardian">
-              <span class="sch-lvl">L2</span>
-              <div class="sch-main">
-                <div class="sch-title"><strong>Guardian</strong><span>CAS /.queues/</span></div>
-                <p>Zero-DB DAG compiler · 5m pull leases · GCP, AWS, K8s, Docker &amp; local pushers</p>
+                <div class="sch-title"><strong>Doctor</strong><span>OTLP · RUM · Backups UI</span></div>
+                <p>Privacy-first telemetry · RUM vitals &amp; JS errors · backup catalog · Atlas / FinOps views</p>
               </div>
               <span class="sch-lang">Go / TS</span>
             </a>
-            <a class="schematic-row" href="#layer-monofs">
+            <a class="schematic-row" href="/capabilities/#guardian">
+              <span class="sch-lvl">L2</span>
+              <div class="sch-main">
+                <div class="sch-title"><strong>Guardian</strong><span>CAS /.queues/</span></div>
+                <p>Zero-DB DAG compiler · supply-chain gates · rollouts &amp; flags · Atlas pool-set bindings</p>
+              </div>
+              <span class="sch-lang">Go / TS</span>
+            </a>
+            <a class="schematic-row" href="/capabilities/#monofs">
               <span class="sch-lvl">L1</span>
               <div class="sch-main">
-                <div class="sch-title"><strong>MonoFS</strong><span>:9000 / :9090 · GitHub &amp; GitLab</span></div>
-                <p>HRW shards · Pebble + NutsDB · <code>--git-sync</code> mirror &amp; PR/MR pushback</p>
+                <div class="sch-title"><strong>MonoFS</strong><span>workspace + backup fabric</span></div>
+                <p>HRW shards · metadata checkpoints · content manifests · RUM batch storage · chained backups</p>
               </div>
               <span class="sch-lang">Go / C</span>
             </a>
           </div>
-          <div class="schematic-forges">
-            <span class="sch-forge-badge">
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 8 .2Z"/></svg>
-              GitHub
-            </span>
-            <span class="sch-forge-badge">
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="m15.73 9.39-.86-2.64-1.7-5.23a.44.44 0 0 0-.84 0L10.63 6.75H5.37L3.67 1.52a.44.44 0 0 0-.84 0L1.13 6.75.27 9.39a.89.89 0 0 0 .32 1L8 15.77l7.41-5.38a.89.89 0 0 0 .32-1Z"/></svg>
-              GitLab
-            </span>
-            <span class="sch-forge-copy">⇄ MonoFS <code>--git-sync</code> ingest, <code>CODEOWNERS</code> &amp; atomic multi-repo PR/MRs</span>
-          </div>
           <div class="schematic-foot">
             <span class="sch-foot-label">Shared primitives</span>
-            <span><code>kvs</code> Raft MVCC · <code>packager</code> ChaCha20 · <code>sqlagregator</code> · <code>prefetcher</code> · <code>cfg</code></span>
+            <span><code>kvs</code> Raft MVCC · <code>packager</code> ChaCha20 · <code>sqlagregator</code> · <code>prefetcher</code> · <code>tlsx</code> PQ mTLS</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM CAPABILITY MAP -->
+  <section class="section section-tinted" id="platform-capabilities" aria-labelledby="platform-cap-title">
+    <div class="wrap">
+      <div class="section-head editorial-head">
+        <p class="eyebrow">Capability index · 01</p>
+        <h2 id="platform-cap-title">Everything in Strata, grouped by the job it does.</h2>
+        <p class="section-lead">Six runtime planes, two adjacent workflows, and the shared primitives beneath them — described by what ships and where the boundary is. Explore <strong>Keg VCS</strong>, <strong>RUM</strong>, <strong>backup</strong>, <strong>Atlas capacity</strong>, <strong>Kestrel</strong> decisions, and <strong>FCB</strong> on-call delivery. <a href="/capabilities/">Full capability inventory →</a></p>
+      </div>
+
+      <div class="cap-composition">
+        <article class="cap-lead" data-accent="green">
+          <div class="cap-feature-head">
+            <span class="cap-kicker">Source · storage · VCS</span>
+            <span class="arch-role">MonoFS + Keg</span>
+          </div>
+          <h3>Virtual monorepo and Keg VCS</h3>
+          <p>MonoFS separates metadata, content, and coordination across HRW-sharded Pebble nodes, content-addressed archives, Zoekt search, OCI v2, Bazel cache, and telemetry chunks.</p>
+          <ul class="cap-list">
+            <li><strong>Keg CLI:</strong> git-familiar version control for MonoFS mounts — <code>keg login</code> SSO device/PKCE flow, <code>keg init</code> per-user mount, <code>status</code>/<code>diff</code>/<code>add</code>/<code>commit</code>/<code>log</code>, lightweight delta branches, shelves, undo/op log, push/pull/clone, merge-conflict resolution, and MonoFS extras.</li>
+            <li><strong>Legacy compatible:</strong> <code>monofs-session</code> remains for low-level session/socket and MonoFS utilities.</li>
+            <li><strong>Boundary:</strong> Keg is not a bit-for-bit git replacement (no hooks, submodules, refspecs, or libgit2 <code>.git</code> compatibility); push/pull are MonoFS workspace sync jobs.</li>
+          </ul>
+          <div class="cap-links"><a href="/capabilities/#keg">Keg &amp; MonoFS details →</a><a href="/systems/#monofs">Systems deep dive →</a></div>
+        </article>
+
+        <div class="cap-minor-stack">
+          <article class="cap-minor" data-accent="cyan">
+            <div class="cap-feature-head">
+              <span class="cap-kicker">Deployment · Supply chain</span>
+              <span class="arch-role">Guardian</span>
+            </div>
+            <h3>Zero-DB deploy control and rollouts</h3>
+            <p>Guardian compiles HCL/Terraform partitions and typed intents/assets without external state, then queues audited <code>DIFF → CHECK → APPLY</code> work for pull-based pushers across Kubernetes, AWS, GCP, Docker, and local targets.</p>
+            <ul class="cap-list">
+              <li><strong>Deploy syntax:</strong> HCL/Terraform, OpenTofu (GCP), Helm, and AWS CDK compatible.</li>
+              <li><strong>Rollouts &amp; flags:</strong> canary, blue/green, rolling strategies, health queries, SLO gates, rollback metadata, feature flags/kill switches.</li>
+              <li><strong>Supply chain:</strong> Trivy/Syft/cosign, gitleaks, SBOM digest + signature verification, report/warn/enforce, expiring waivers, Kyverno admission policy; Atlas <code>poolSet</code> bindings.</li>
+            </ul>
+            <div class="cap-links"><a href="/capabilities/#guardian">Guardian →</a><a href="/security/#review">Supply-chain gates →</a></div>
+          </article>
+
+          <article class="cap-minor" data-accent="amber">
+            <div class="cap-feature-head">
+              <span class="cap-kicker">Observability · RUM · Errors</span>
+              <span class="arch-role">Doctor</span>
+            </div>
+            <h3>Privacy-first telemetry and RUM</h3>
+            <p>OTLP traces/logs/metrics enter a pre-WAL privacy funnel that redacts secrets and HMAC-tokenizes PII/PCI before storage; Prometheus-, Loki-, Tempo-compatible APIs and SQL query the same fabric.</p>
+            <ul class="cap-list">
+              <li><strong>Metrics, logs, traces:</strong> PromQL, LogQL, Tempo trace search, native span/log search, recording rules, and DuckDB SQL — plus AWS CloudWatch/X-Ray + GCP Cloud Monitoring/Trace federation.</li>
+              <li><strong>SLOs &amp; alerts:</strong> four SLI kinds, burn-rate alerts, Sentinel alert sources (PromQL, Guardian, AWS/GCP), incidents/postmortems, on-call, status pages, and delivery receivers incl. FCB/Kestrel.</li>
+              <li><strong>RUM (opt-in):</strong> page views, LCP/CLS/FCP/TTFB/INP, JS errors, Resource Timing; DNT respected, session id only, query/fragment stripped. Lab ingest 501.7 ev/s p95 30.4 ms; summary scans day batches (2 RPS p95 712.5 ms) until rollups land. Boundary: <code>DOCTOR_RUM_ENABLED=true</code>; not session replay; trace link pending.</li>
+            </ul>
+            <div class="cap-links"><a href="/capabilities/#doctor">Doctor →</a><a href="#observability-surface">Observability surface ↓</a></div>
+          </article>
+        </div>
+
+        <div class="cap-columns">
+          <div class="cap-col">
+            <article class="cap-entry">
+              <div class="cap-feature-head"><span class="cap-kicker">Recovery · DR</span><span class="arch-role">monofs-backup</span></div>
+              <h3>Verified backup, restore, and drills</h3>
+              <p>Content-addressed manifests with per-object SHA-256 checksums and previous-hash chains cover MonoFS metadata/content, Guardian prefixes, Kestrel SQLite, and configured units.</p>
+              <ul class="cap-list">
+                <li><strong>Proof:</strong> verify re-hashes every object; restore re-verifies in order <code>object-store → metadata → logengine → guardian-state → app-stores</code>; weekly signed drill, quarterly game day.</li>
+                <li><strong>Policy:</strong> daily 7 / weekly 4 / monthly 6 retention, optional S3 Object Lock, <code>age</code>/KMS/<code>pq-mlkem</code>, signed production restore approvals.</li>
+                <li><strong>Boundary:</strong> Helm <code>backup.enabled=false</code>; same-region v1; RPO/RTO are design targets; lab large dataset 9,001 files/33.7 MB → worker avg 254.9 ms, drill RTO 81.3 ms (local CLI only).</li>
+              </ul>
+              <div class="cap-links"><a href="/capabilities/#backup">Backup details →</a><a href="/benchmarks/#rum-backup">Lab numbers →</a></div>
+            </article>
+
+            <article class="cap-entry">
+              <div class="cap-feature-head"><span class="cap-kicker">Traffic · L4 edge</span><span class="arch-role">LB-Edge</span></div>
+              <h3>Stateless L4 registry and TCP proxy</h3>
+              <p>A decoupled registry publishes service intent while the proxy opens listeners on demand and balances TCP connections without a route database or full service mesh.</p>
+              <ul class="cap-list">
+                <li><strong>Discovery:</strong> K8s Endpoints informer 30s resync, 2s proxy snapshot sync, Guardian annotations for external port/service matching, static bootstrap routes.</li>
+                <li><strong>Resilience:</strong> 3 consecutive dial failures trip a passive breaker; drains remove backends at zero connections; optional PROXY protocol v1; <code>lbctl</code>, dashboard, Prometheus metrics.</li>
+                <li><strong>Boundary:</strong> registry auth not fail-closed unless <code>LB_REGISTRY_TOKEN</code> is set.</li>
+              </ul>
+              <div class="cap-links"><a href="/capabilities/#lb-edge">LB-Edge →</a><a href="/architecture/#ports">Wire surfaces →</a></div>
+            </article>
+          </div>
+
+          <div class="cap-col">
+            <article class="cap-entry">
+              <div class="cap-feature-head"><span class="cap-kicker">Capacity · FinOps</span><span class="arch-role">Atlas + Doctor</span></div>
+              <h3>Capacity brokerage and FinOps guardrails</h3>
+              <p>Atlas evaluates cluster and API/LLM pool supply on a 5s optimizer tick using locality-first placement and a cost waterfall, persisting monotonic plans under MonoFS <code>/atlas/v1</code>.</p>
+              <ul class="cap-list">
+                <li><strong>Control loop:</strong> pre-scale at 0.70 watermark, hysteresis 15%/15m, stockout/preemption bypass, spend/scale-step caps, freeze/unfreeze, 5xx breaker, Guardian health joins.</li>
+                <li><strong>Gateway:</strong> optional Tier-1 Envoy routes and <code>atlas-gateway</code> virtual keys with model/pool ACLs, RPM/TPM/concurrency/USD budgets, SSE accounting, provider failover.</li>
+                <li><strong>FinOps:</strong> Doctor EWMA forecast, p95 rightsizing as manual-approval ChangeProposal, budget alerts 50/80/100%. Boundary: Atlas observe mode default; LB-Edge stays default L4.</li>
+              </ul>
+              <div class="cap-links"><a href="/capabilities/#capacity">Capacity →</a><a href="/architecture/#atlas">Atlas topology →</a></div>
+            </article>
+
+            <article class="cap-entry" id="shared-primitives">
+              <div class="cap-feature-head"><span class="cap-kicker">Shared primitives</span><span class="arch-role">Libraries &amp; tools</span></div>
+              <h3>Primitives beneath every plane</h3>
+              <p>Small, focused repositories supply the security, storage, federation, telemetry, compression, and bootstrap contracts reused across Strata.</p>
+              <ul class="cap-list">
+                <li><strong>Data &amp; identity:</strong> <code>kvs</code> Raft MVCC; <code>packager</code> Indexed-Tail ChaCha20 archives; <code>cfg</code> two-tier config; <code>tlsx</code> hot-reload SPIFFE mTLS + hybrid ML-KEM; <code>access</code> default-deny ACL bundle.</li>
+                <li><strong>Telemetry &amp; query:</strong> <code>sqlagregator</code> two-phase federated SQL; <code>prefetcher</code> predictive cache; <code>compressor</code> neural <code>nzip</code>; <code>sse</code> encrypted search candidates; <code>k8s-top</code> K8s metrics exporter.</li>
+                <li><strong>Cloud &amp; bootstrap:</strong> <code>aws</code> CDK ECS Fargate/EFS/S3/Cognito/ALB/NLB; <code>strata</code> umbrella CLI/Helm bootstrap; legacy Grafana/Prometheus add-on and guided tour.</li>
+              </ul>
+              <div class="cap-links"><a href="/capabilities/#primitives">Primitives →</a><a href="/systems/#repos">All repositories →</a></div>
+            </article>
+          </div>
+
+          <div class="cap-col">
+            <article class="cap-entry">
+              <div class="cap-feature-head"><span class="cap-kicker">On-call · Decisions</span><span class="arch-role">FCB + Kestrel</span></div>
+              <h3>Decisions, reviews, and mobile paging</h3>
+              <p><strong>Kestrel</strong> is the human decision layer — issues, conversations, and a unified review board for code/deploy/incident/design with typed evidence links into MonoFS, Guardian, and Doctor, a <code>⌘K</code> workspace, REST API, SQLite, and optional append-only ledger.</p>
+              <ul class="cap-list">
+                <li><strong>FCB (fcm-bridge):</strong> Doctor's Android push backend and on-call console at <code>fcb.strata.local</code> (Authentik SSO); signed <code>doctor.android/v1</code> webhooks, routing to partitions/targets, ack/nack callbacks.</li>
+                <li><strong>Paging workflow:</strong> primary/secondary escalation, broadcast targets, shift rotations with fairness, manual/per-shift overrides, Google/Outlook/ICS OOO sync, devices/targets, filterable page timeline.</li>
+                <li><strong>Routing:</strong> Sentinel files non-critical alerts as Kestrel issues and reserves FCB for critical pages; Helm <code>fcb.enabled</code>, external LB port 8082, server-side FCM HTTP v1 config.</li>
+              </ul>
+              <div class="cap-links"><a href="/demo/kestrel/" target="_blank" rel="noopener">Kestrel sandbox ↗</a><a href="/demo/fcb/" target="_blank" rel="noopener">FCB sandbox ↗</a><a href="/capabilities/#collab">Kestrel &amp; FCB →</a><a href="http://fcb.strata.local" target="_blank" rel="noopener">fcb.strata.local ↗</a></div>
+            </article>
+
+            <article class="cap-entry">
+              <div class="cap-feature-head"><span class="cap-kicker">Assist · Shadow triage</span><span class="arch-role">Agent + Nightwatch</span></div>
+              <h3>Approval-gated assistant and Nightwatch</h3>
+              <p>One image provides Otto/Steve interactive assistance and a shadow-mode Nightwatch worker that investigates alerts without an action executor.</p>
+              <ul class="cap-list">
+                <li><strong>Otto / Steve:</strong> scoped tool loop over Guardian, Doctor, MonoFS, LB-Edge, Atlas (<code>atlas_explain</code>/<code>atlas_simulate</code>), skills/subagents/web tools, persona routing, <code>confirm=true</code> approvals bound to session state; Steve is workspace-only.</li>
+                <li><strong>Nightwatch:</strong> polls Sentinel every 30s, correlates alerts, collects read-only evidence into a hash-chained SQLite ledger, escalates low-confidence or cross-partition causes, proxies reads with Doctor partition scope.</li>
+                <li><strong>Boundaries:</strong> pending approvals are process-local; Nightwatch has no action executor; terminal mode is not approval-gated and must be trusted as a backend boundary.</li>
+              </ul>
+              <div class="cap-links"><a href="/capabilities/#agent">Agent →</a><a href="/demo/#agent">Open Agent sandbox →</a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="obs-band" id="observability-surface" aria-labelledby="obs-band-title">
+        <div class="obs-band-head">
+          <div>
+            <p class="cap-kicker">Doctor · observability plane deep dive</p>
+            <h3 id="obs-band-title">Actually observable: logs, metrics, traces, SLOs, alerts, and multi-cloud federation.</h3>
+          </div>
+          <p>One query plane over OTLP telemetry stored in MonoFS, federated cloud telemetry, browser RUM, profiles, error issues, SLOs, and incident workflow — with partition access and privacy enforced before storage.</p>
+        </div>
+        <div class="obs-grid">
+          <article class="obs-item">
+            <span class="obs-index">01 / Metrics</span>
+            <h4>PromQL + recording rules + metrics ACLs</h4>
+            <p>Prometheus-compatible <code>/api/v1/*</code> queries over MonoFS Parquet chunks, leader-leased recording-rule scheduler/evaluator, and Grafana-ready datasource. Partition metrics ACLs are dark by default; <code>DOCTOR_METRICS_ACL=enforce</code> rewrites selectors to allowed <code>guardian_partition</code> values and rejects unscopable queries with <code>403</code>.</p>
+          </article>
+          <article class="obs-item">
+            <span class="obs-index">02 / Logs</span>
+            <h4>LogQL + native log search + privacy funnel</h4>
+            <p>Loki-compatible <code>/loki/api/v1/*</code> and native <code>/v1/logs/search</code>; secrets are redacted and identity/PII/PCI fields HMAC-SHA256-tokenized <strong>before</strong> WAL fsync and MonoFS storage. Logs, services, and partition access are queryable from the embedded UI and API.</p>
+          </article>
+          <article class="obs-item">
+            <span class="obs-index">03 / Traces</span>
+            <h4>Tempo search + span search + trace lookup</h4>
+            <p>Tempo-compatible search/recent traces, native <code>/v1/spans/search</code>, <code>trace_id</code> lookup, and W3C/X-Ray wire helpers. Trace search is partition-access filtered; services link traces to related logs, errors, and SLO evidence.</p>
+          </article>
+          <article class="obs-item">
+            <span class="obs-index">04 / SLOs</span>
+            <h4>Four SLI kinds + burn-rate alerts</h4>
+            <p><code>probe_availability</code>, <code>http_errors</code>, <code>http_latency</code>, and <code>custom_ratio</code>; default 99% over 28 days with fast-burn <code>1h / 14.4× / 2m → critical</code> and slow-burn <code>6h / 6× / 15m → warning</code>. States include <code>healthy</code>, <code>fast_burn</code>, <code>slow_burn</code>, <code>exhausted</code>, <code>no_data</code>, <code>paused</code>, <code>error</code>; managed via UI, <code>doctor-slo</code> CLI, and API with auto-discovery from probes and request metrics.</p>
+          </article>
+          <article class="obs-item">
+            <span class="obs-index">05 / Alerts &amp; incidents</span>
+            <h4>Sentinel alert engine + delivery + postmortems</h4>
+            <p>Alert sources: PromQL rules, Guardian partition health, AWS CloudWatch alarms, GCP Cloud Monitoring alert policies; Alertmanager v2 read-only subset, silences, routing, outbox retries, incidents/postmortems, on-call schedules, and status pages. Receivers: webhook, Slack, Teams, Zoom, GoAlert, PagerDuty, Android, <strong>FCB</strong>, and Kestrel issue filing.</p>
+          </article>
+          <article class="obs-item">
+            <span class="obs-index">06 / Multi-cloud federation</span>
+            <h4>AWS + GCP telemetry alongside local OTLP</h4>
+            <p>Federates AWS CloudWatch/X-Ray and GCP Cloud Monitoring/Trace via Guardian-managed pushers; designed for <strong>50k pushers / 150k scoped targets</strong> using 500-target SHA-256 catalog shards, 256 AES-256-GCM token shards, 90s leader lease, and atomic pointer hot-swaps. Live fan-out caps at 32 targets/query and 64 global inflight; unscoped fleet queries return <code>422</code> by design.</p>
+          </article>
+          <article class="obs-item">
+            <span class="obs-index">07 / RUM &amp; errors</span>
+            <h4>Browser vitals + grouped JS error issues</h4>
+            <p>Opt-in dependency-free RUM SDK captures page views, LCP/CLS/FCP/TTFB/INP, Resource Timing, and <code>error</code>/<code>unhandledrejection</code> issues with DNT respected, session id only, and query/fragment stripped. Doctor <code>/rum</code> renders p50/p75/p95 vitals, top pages, and error rate; errors also group into first/last seen, count, release, status issues.</p>
+          </article>
+          <article class="obs-item">
+            <span class="obs-index">08 / Profiles &amp; FinOps</span>
+            <h4>pprof flamegraphs, backups catalog, cost views</h4>
+            <p>Profiles page renders pprof chunks, columnar trends, and current-vs-baseline flame-graph diffs; backups page shows RPO/RTO catalog and restore order; cost/FinOps and Atlas views expose spend forecasts, rightsizing proposals, decision timelines, and budget alerts — alongside synthetic probers (HTTP, TCP, DNS, TLS, gRPC, journeys).</p>
+          </article>
+        </div>
+        <div class="obs-band-foot">
+          <a href="/capabilities/#doctor">Doctor capability details →</a>
+          <a href="/capabilities/#rum">RUM details →</a>
+          <a href="/benchmarks/#rum-backup">RUM &amp; query lab numbers →</a>
+          <a href="/security/">Pre-WAL privacy &amp; ACL enforcement →</a>
         </div>
       </div>
     </div>
@@ -361,34 +495,34 @@
     <div class="wrap">
       <div class="metrics-strip">
         <div class="metric-cell">
-          <span class="metric-val">5 Planes</span>
-          <span class="metric-label">Connected stack</span>
-          <span class="metric-sub">MonoFS · Guardian · Doctor · LB · Agent</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-val">8,459</span>
-          <span class="metric-label">Tests</span>
-          <span class="metric-sub">unit · race · chaos · fuzz suites</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-val">56.3k / s</span>
-          <span class="metric-label">Metadata ops/s</span>
-          <span class="metric-sub">15.1k read/s · 0.87 ms p50</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-val">150,000</span>
-          <span class="metric-label">Federated targets</span>
-          <span class="metric-sub">&lt; 5s catalog build · &lt; 5ms plan p99</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-val">43.8k / s</span>
-          <span class="metric-label">OTLP ingest rec/s</span>
-          <span class="metric-sub">81% peak RAM · 150k targets</span>
+          <span class="metric-val">6 Planes</span>
+          <span class="metric-label">Connected platform</span>
+          <span class="metric-sub">MonoFS · Guardian · Doctor · LB · Agent · Atlas</span>
         </div>
         <div class="metric-cell">
           <span class="metric-val">17</span>
           <span class="metric-label">Public Apache-2.0 repos</span>
-          <span class="metric-sub">self-hosted · zero external SaaS</span>
+          <span class="metric-sub">self-hosted · no hosted tier</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">8,459</span>
+          <span class="metric-label">Tests in snapshot</span>
+          <span class="metric-sub">Tier A coverage 92.5% · 15 modules</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">501.7 / s</span>
+          <span class="metric-label">RUM ingest events/s</span>
+          <span class="metric-sub">p95 30.4 ms · <span class="prov-badge prov-badge-lab">Synthetic lab</span></span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">9,001</span>
+          <span class="metric-label">Files verified in backup lab</span>
+          <span class="metric-sub">33.7 MB · drill RTO 81.3 ms · <span class="prov-badge prov-badge-lab">Synthetic lab</span></span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">150,000</span>
+          <span class="metric-label">Federated targets</span>
+          <span class="metric-sub">scoped catalogs · &lt;5s build</span>
         </div>
       </div>
     </div>
@@ -401,508 +535,374 @@
         <div class="answer-main">
           <div class="answer-head">
             <p class="eyebrow">Specification summary</p>
-            <span class="answer-date">Updated <time datetime="2026-12-14">14 Dec 2026</time></span>
+            <span class="answer-date">Updated <time datetime="2026-12-17">17 Dec 2026</time></span>
           </div>
           <h2 id="answer-title">What is Strata?</h2>
-          <p class="answer-lead"><strong>Strata is an open-source, self-hosted infrastructure platform written primarily in Go across 17 public repositories.</strong> Five core engines — <strong>MonoFS</strong>, <strong>Guardian</strong>, <strong>Doctor</strong>, <strong>LB-Edge</strong>, and <strong>Agent</strong> — share one storage and control fabric backed by custom primitives for versioned Raft state (KVS), ChaCha20 archives (Packager), federated SQL (sqlagregator), predictive query caching (prefetcher), and SPIFFE mTLS (tlsx). <strong>Kestrel</strong> adds the human decision layer for issues and unified reviews, while <strong>FCB</strong> (<code>fcm-bridge</code>) handles on-call page delivery, escalation, schedules, and overrides.</p>
-          <p class="answer-note">No hosted tier, no seat pricing, and zero external SaaS dependencies. <a href="/architecture/">Read the system architecture</a> or <a href="/benchmarks/">inspect the benchmark methodology</a>.</p>
+          <p class="answer-lead"><strong>Strata is an open-source, self-hosted SRE platform written primarily in Go across 17 public Apache-2.0 repositories.</strong> Six planes — <strong>MonoFS</strong> (source and storage fabric), <strong>Guardian</strong> (declarative deployment), <strong>Doctor</strong> (privacy-first observability incl. RUM), <strong>LB-Edge</strong> (L4 traffic), <strong>Agent</strong> (approval-gated assistance), and <strong>Atlas</strong> (capacity brokerage) — share one storage and control fabric with backup/recovery and FinOps capacity management. <strong>Keg</strong> is the new VCS CLI for MonoFS, <strong>Kestrel</strong> adds human decisions and reviews, and <strong>FCB</strong> (<code>fcm-bridge</code>) delivers on-call paging and escalation.</p>
+          <p class="answer-note">Built and maintained independently by <a href="/about/">Radek Ryckowski (@radryc)</a>. The code, docs, and reproducible lab evidence are all public. <a href="/architecture/">Read the architecture</a> or <a href="/benchmarks/">inspect the benchmark methodology</a>.</p>
         </div>
         <dl class="answer-facts">
-          <div><dt>License</dt><dd>Apache-2.0</dd></div>
-          <div><dt>Codebase</dt><dd>17 public repos · 8,459 tests</dd></div>
-          <div><dt>Targets</dt><dd>GCP · AWS · on-prem Kubernetes · Docker · local server</dd></div>
-          <div><dt>Bootstrap</dt><dd><code>./scripts/bootstrap.sh up</code></dd></div>
+          <div><dt>License</dt><dd>Apache-2.0 across components</dd></div>
+          <div><dt>Codebase</dt><dd>17 public repos · 6 planes · 8,459 tests</dd></div>
+          <div><dt>Targets</dt><dd>GCP · AWS · on-prem Kubernetes · Docker · local</dd></div>
+          <div><dt>Quickstart</dt><dd><code>make strata &amp;&amp; ./bin/strata up</code></dd></div>
+          <div><dt>Local URLs</dt><dd><code>http://&lt;service&gt;.strata.local</code></dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <!-- VISUAL CONSOLE SHOWCASE -->
-  <section class="section section-tinted showcase-section" id="console-preview" aria-labelledby="showcase-title">
+  <!-- ARCHITECTURE OVERVIEW BAND -->
+  <section class="section" id="architecture" aria-labelledby="arch-title">
     <div class="wrap">
-      <div class="section-head split">
-        <div>
-          <p class="eyebrow">Product interfaces</p>
-          <h2 id="showcase-title">Real operator consoles across telemetry, deploys, decisions, and L4 routing</h2>
-        </div>
-        <p class="section-lead">Doctor, Guardian, LB-Edge, Kestrel, and Grafana-compatible views share the same 5-theme token system (<code>Midnight</code>, <code>Graphite</code>, <code>Ocean</code>, <code>Forest</code>, <code>Daylight</code>). Switch tabs below or launch the live in-browser console.</p>
-      </div>
-
-      <div class="showcase-shell">
-        <div class="showcase-bar">
-          <div class="showcase-tabs" role="tablist" aria-label="Console screenshots">
-            <button class="showcase-tab is-active" type="button" role="tab" aria-selected="true" data-screen="doctor">Doctor · On-Call Triage</button>
-            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-screen="kestrel">Kestrel · Decision Workspace</button>
-            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-screen="guardian">Guardian · Partition DAG</button>
-            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-screen="lbedge">LB-Edge · TCP Routes</button>
-            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-screen="grafana">Grafana · Datasources</button>
-          </div>
-          <a class="btn btn-primary btn-sm" id="showcaseLaunch" href="/demo/">Open interactive demo <span aria-hidden="true">→</span></a>
-        </div>
-
-        <div class="showcase-viewport">
-          <figure class="showcase-pane is-active" data-screen-pane="doctor">
-            <img src="/assets/screens/doctor.webp" width="1360" height="800" alt="Doctor On-Call Triage console showing firing Sentinel alerts, active incidents, and partition health" loading="lazy">
-            <figcaption>
-              <span><strong>Doctor (:18080)</strong> — Sentinel firing alerts, SLO burn correlation, and partition-scoped OTLP traces/logs/SQL.</span>
-              <a href="/demo/?console=1#doctor" target="_blank" rel="noopener">Try Doctor live ↗</a>
-            </figcaption>
-          </figure>
-
-          <figure class="showcase-pane" data-screen-pane="kestrel" hidden>
-            <img src="/assets/screens/kestrel.webp" width="1440" height="900" alt="Kestrel workspace showing Inbox with reviews waiting, assigned issues, failing checks, recent activity, and a redesigned sidebar" loading="lazy">
-            <figcaption>
-              <span><strong>Kestrel</strong> — Human decision layer: inbox triage, review readiness board, unified activity timelines, typed evidence links, and command palette.</span>
-              <a href="https://github.com/radryc/kestrel" target="_blank" rel="noopener">Kestrel repository ↗</a>
-            </figcaption>
-          </figure>
-
-          <figure class="showcase-pane" data-screen-pane="guardian" hidden>
-            <img src="/assets/screens/guardian.webp" width="1354" height="800" alt="Guardian Control Center showing the checkout partition, drift detection, and intent map" loading="lazy">
-            <figcaption>
-              <span><strong>Guardian (:18090)</strong> — Zero-DB partition control center, drift alerts, and pull-leased pusher status across AWS, GCP, and K8s.</span>
-              <a href="/demo/?console=1#guardian" target="_blank" rel="noopener">Try Guardian live ↗</a>
-            </figcaption>
-          </figure>
-
-          <figure class="showcase-pane" data-screen-pane="lbedge" hidden>
-            <img src="/assets/screens/lbedge.webp" width="1360" height="800" alt="LB-Edge Routes console showing live L4 TCP listeners, active connections, and backend health" loading="lazy">
-            <figcaption>
-              <span><strong>LB-Edge (:18081)</strong> — Live L4 TCP listener registry, active connection counts, 3-strike circuit breakers, and zero-conn draining.</span>
-              <a href="/demo/?console=1#lb-edge" target="_blank" rel="noopener">Try LB-Edge live ↗</a>
-            </figcaption>
-          </figure>
-
-          <figure class="showcase-pane" data-screen-pane="grafana" hidden>
-            <img src="/assets/screens/grafana.webp" width="1345" height="800" alt="Grafana Golden Signals dashboard querying Doctor's native Prometheus, Loki, and Tempo HTTP APIs" loading="lazy">
-            <figcaption>
-              <span><strong>Grafana Compatibility</strong> — Stock Prometheus, Loki, and Tempo panels backed directly by Doctor with zero custom plugins.</span>
-              <a href="/demo/?console=1#grafana" target="_blank" rel="noopener">Try Grafana view live ↗</a>
-            </figcaption>
-          </figure>
+      <div class="section-head statement-head">
+        <p class="eyebrow">Architecture · 02</p>
+        <h2 id="arch-title">Every plane owns a boundary. They share one substrate.</h2>
+        <div class="statement-row">
+          <p class="section-lead">Six planes compile to standalone binaries while sharing identity, RBAC, storage, and message contracts. RUM, backup, and capacity management attach at defined integration points rather than as separate silos.</p>
+          <a class="text-action" href="/architecture/">Full topology &amp; failure playbook <span aria-hidden="true">→</span></a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- DEEP-DIVE HUB PORTALS & TOPOLOGY -->
-  <section class="section" id="explore" aria-labelledby="explore-title">
-    <div class="wrap">
-      <div class="section-head split" id="topology-map">
-        <div>
-          <p class="eyebrow">System topology &amp; documentation</p>
-          <h2 id="explore-title">End-to-end data flow from GitHub &amp; GitLab down to cloud pushers</h2>
-        </div>
-        <p class="section-lead">MonoFS mirrors upstream GitHub and GitLab repositories into HRW-sharded storage and pushes multi-repo PRs/MRs back out, while Guardian, Doctor, LB-Edge, and Agent share the same substrate.</p>
-      </div>
-
-      <figure class="arch-diagram-card overview-topology">
-        <svg class="arch-svg" viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strata system topology connecting GitHub and GitLab, Dev CLI, MonoFS, Guardian, Doctor, LB-Edge, Agent, and Cloud Pushers">
-          <defs>
-            <marker id="ov-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
-            </marker>
-            <marker id="ov-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green)"/>
-            </marker>
-            <marker id="ov-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--amber)"/>
-            </marker>
-          </defs>
-
-          <!-- Outer mTLS frame -->
-          <rect x="10" y="10" width="1100" height="320" rx="10" fill="none" stroke="var(--line-strong)" stroke-dasharray="5 4"/>
-          <text x="26" y="31" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">TLSX SPIFFE MTLS + COMPILED RBAC BOUNDARY</text>
-
-          <!-- Col 1: GitHub/GitLab + Dev CLI -->
-          <rect x="26" y="52" width="218" height="118" rx="8" fill="var(--bg)" stroke="var(--green)" stroke-opacity="0.65" stroke-width="1.4"/>
-          <text x="40" y="74" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">UPSTREAM GIT FORGES</text>
-          <text x="40" y="98" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16.5" font-weight="600">GitHub &amp; GitLab</text>
-          <text x="40" y="118" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">--git-sync branch watch</text>
-          <text x="40" y="135" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">PR / MR pushback + reviewers</text>
-          <text x="40" y="152" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">OWNERS / CODEOWNERS sync</text>
-
-          <rect x="26" y="192" width="218" height="116" rx="8" fill="var(--bg)" stroke="var(--line-strong)"/>
-          <text x="40" y="214" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">WORKSPACES &amp; ASSIST</text>
-          <text x="40" y="238" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Dev CLI · Agent (:8090)</text>
-          <text x="40" y="258" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">FUSE / --headless NutsDB</text>
-          <text x="40" y="275" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Otto (confirm=true) · Steve</text>
-          <text x="40" y="292" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">Nightwatch :8091 shadow ledger</text>
-
-          <!-- Col 2: MonoFS Core Substrate -->
-          <rect x="308" y="52" width="256" height="256" rx="8" fill="var(--bg)" stroke="var(--green)" stroke-opacity="0.6" stroke-width="1.5"/>
-          <text x="324" y="75" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">L1 · MONOFS SUBSTRATE</text>
-          <text x="324" y="100" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600">Router :9090 · Shards :9000</text>
-          <text x="324" y="122" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Client HRW → Pebble metadata</text>
-          <text x="324" y="140" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Fetcher :9200 (PKGRv2 S3/GCS)</text>
-          <text x="324" y="158" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Embedded Raft KVS (MVCC/CAS)</text>
-          <text x="324" y="176" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Zoekt :9100 · OCI :5000 · Bazel</text>
-          <line x1="324" y1="194" x2="548" y2="194" stroke="var(--line)"/>
-          <text x="324" y="214" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">Reserved Fabric Namespaces</text>
-          <text x="324" y="234" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">guardian/ (CAS queues &amp; .archive)</text>
-          <text x="324" y="252" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">doctor/ (Parquet + Bluge chunks)</text>
-          <text x="324" y="270" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">sqlagregator (2-phase AST pushdown)</text>
-          <text x="324" y="292" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="9.5">56.3k meta/s · 15.1k read/s</text>
-
-          <!-- Col 3: Guardian + Doctor -->
-          <rect x="622" y="52" width="228" height="118" rx="8" fill="var(--bg)" stroke="var(--accent)" stroke-opacity="0.65" stroke-width="1.4"/>
-          <text x="636" y="74" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">L2 · DEPLOY CONTROL</text>
-          <text x="636" y="98" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16.5" font-weight="600">Guardian (:18090)</text>
-          <text x="636" y="118" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Zero-DB Partition/Intent DAG</text>
-          <text x="636" y="135" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Enqueues /.queues/&lt;pusher&gt;/</text>
-          <text x="636" y="152" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">5m CAS leases · zero inbound RPC</text>
-
-          <rect x="622" y="192" width="228" height="116" rx="8" fill="var(--bg)" stroke="var(--amber)" stroke-opacity="0.65" stroke-width="1.4"/>
-          <text x="636" y="214" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">L3 · OBSERVABILITY</text>
-          <text x="636" y="238" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16.5" font-weight="600">Doctor (:4317 / :18080)</text>
-          <text x="636" y="258" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Pre-WAL HMAC/PCI redaction</text>
-          <text x="636" y="275" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">PromQL · LogQL · TraceQL · SQL</text>
-          <text x="636" y="292" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">Sentinel rules · prefetcher cache</text>
-
-          <!-- Col 4: Targets & LB-Edge -->
-          <rect x="902" y="52" width="192" height="118" rx="8" fill="var(--bg)" stroke="var(--line-strong)"/>
-          <text x="916" y="74" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">PULL PUSHERS</text>
-          <text x="916" y="98" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">GCP · AWS · K8s</text>
-          <text x="916" y="118" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">OpenTofu · CDK · Docker</text>
-          <text x="916" y="135" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">DIFF → CHECK → APPLY</text>
-          <text x="916" y="152" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">150k federated targets</text>
-
-          <rect x="902" y="192" width="192" height="116" rx="8" fill="var(--bg)" stroke="var(--line-strong)"/>
-          <text x="916" y="214" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">L4 · TRAFFIC EDGE</text>
-          <text x="916" y="238" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">LB-Edge (:15051)</text>
-          <text x="916" y="258" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">2s K8s Endpoint sync</text>
-          <text x="916" y="275" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">3-strike passive breaker</text>
-          <text x="916" y="292" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="9.5">Zero-connection TCP drain</text>
-
-          <!-- Connectors -->
-          <!-- GitHub/GitLab <-> MonoFS -->
-          <path d="M 244 96 L 306 96" stroke="var(--green)" stroke-width="1.5" fill="none" marker-end="url(#ov-green)"/>
-          <path d="M 308 124 L 246 124" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#ov-green)"/>
-          <text x="253" y="89" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">sync →</text>
-          <text x="251" y="138" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">← PR/MR</text>
-
-          <!-- Dev/Agent <-> MonoFS -->
-          <path d="M 244 246 L 306 246" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#ov-accent)" marker-start="url(#ov-accent)"/>
-          <text x="252" y="238" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">HRW / RPC</text>
-
-          <!-- MonoFS <-> Guardian -->
-          <path d="M 564 112 L 620 112" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#ov-accent)" marker-start="url(#ov-accent)"/>
-          <!-- MonoFS <-> Doctor -->
-          <path d="M 564 250 L 620 250" stroke="var(--amber)" stroke-width="1.5" fill="none" marker-end="url(#ov-amber)" marker-start="url(#ov-green)"/>
-          <!-- Pushers -> Guardian queue -->
-          <path d="M 902 112 L 852 112" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#ov-accent)"/>
-          <text x="857" y="104" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">CAS pull</text>
-          <!-- Pushers/Workloads -> LB-Edge & Doctor -->
-          <path d="M 998 170 L 998 190" stroke="var(--accent)" stroke-width="1.4" fill="none" marker-end="url(#ov-accent)"/>
-          <path d="M 902 154 L 852 224" stroke="var(--amber)" stroke-width="1.4" fill="none" marker-end="url(#ov-amber)"/>
-        </svg>
-        <figcaption class="arch-caption">
-          <span>GitHub &amp; GitLab repositories sync into MonoFS and receive grouped PRs/MRs on push; Guardian workers pull deployments outbound over CAS leases.</span>
-          <a href="/architecture/#topology">Open full topology &amp; 10-row failure playbook →</a>
-        </figcaption>
-      </figure>
-
-      <div class="portal-grid">
-        <a class="portal-card" href="/architecture/">
-          <div class="portal-top">
-            <span class="portal-kicker">01 / Architecture</span>
-            <span class="portal-stat">Topology + Failure Playbook</span>
-          </div>
-          <h3>How five planes and zero-DB queues fit together</h3>
-          <p>End-to-end topology SVG, six architectural bets, durable state ownership across Pebble, Raft, and Parquet, wire port map, and a 10-row failure recovery table.</p>
-          <ul class="portal-bullets">
-            <li>Client-side HRW routing and headless session socket without FUSE</li>
-            <li>Guardian CAS lease queues with zero inbound ports on pusher workers</li>
-            <li>50k-pusher / 150k-target federation and two-phase federated SQL</li>
-          </ul>
-          <span class="portal-cta">Read architecture guide <span aria-hidden="true">→</span></span>
+      <div class="plane-ladder">
+        <a class="plane-row" data-plane="atlas" href="/architecture/#atlas">
+          <span class="plane-level">L6</span>
+          <span class="plane-name">Atlas<small>Capacity</small></span>
+          <span class="plane-desc">Multi-cloud capacity brokerage and placement plans under MonoFS <code>/atlas/v1</code>, locality-first + cost waterfall, optional Tier-1 gateway.</span>
+          <span class="plane-tag">Go</span>
         </a>
-
-        <a class="portal-card" href="/systems/">
-          <div class="portal-top">
-            <span class="portal-kicker">02 / Repositories &amp; Coverage</span>
-            <span class="portal-stat">17 Repos · 8,459 Tests</span>
-          </div>
-          <h3>Every binary, Go module, and archive layout</h3>
-          <p>Filterable directory of all 17 public repositories with Tier-A test coverage snapshots and subsystem notes for MonoFS, Guardian, Doctor, Agent, Kestrel, <code>sqlagregator</code>, <code>kvs</code>, <code>packager</code>, <code>cfg</code>, <code>compressor</code>, <code>sse</code>, and <code>prefetcher</code>.</p>
-          <ul class="portal-bullets">
-            <li>84.6% Go · 10.4% TypeScript · 4.1% Python · Protobuf &amp; C</li>
-            <li>Indexed-Tail ChaCha20 archives with 2-request O(1) S3/GCS range reads</li>
-            <li>Two-phase AST SQL federation, Raft KVS, predictive cache, and <code>tlsx</code></li>
-          </ul>
-          <span class="portal-cta">Browse all 17 repositories <span aria-hidden="true">→</span></span>
+        <a class="plane-row" data-plane="agent" href="/capabilities/#agent">
+          <span class="plane-level">L5</span>
+          <span class="plane-name">Agent<small>Assist</small></span>
+          <span class="plane-desc">Otto/Steve personas over scoped Guardian/Doctor/MonoFS/Atlas tools, <code>confirm=true</code> approval gates, Nightwatch shadow ledger.</span>
+          <span class="plane-tag">Py / TS</span>
         </a>
-
-        <a class="portal-card" href="/benchmarks/">
-          <div class="portal-top">
-            <span class="portal-kicker">03 / Benchmarks</span>
-            <span class="portal-stat">56.3k Meta/s · 2.18M Soak Ops</span>
-          </div>
-          <h3>Measured throughput, tail latency, and hot-path costs</h3>
-          <p>Cluster runs from <code>monofs-loadgen</code>, Doctor 43.8k rec/s OTLP ingest curves, 150k-target chaos budgets, and reproducible in-process <code>go test -bench</code> numbers.</p>
-          <ul class="portal-bullets">
-            <li>MonoFS 15,123 read/s · 56,329 meta/s · HRW <code>GetNode</code> 137 ns/op</li>
-            <li>Doctor WAL 548k rec/s parallel · 150k-catalog build 849 ms · p99 13 µs</li>
-            <li>2.18M-op / 3-min cluster soak at 12,135 ops/s · 0.004 cores/s CPU</li>
-          </ul>
-          <span class="portal-cta">Inspect benchmark lab <span aria-hidden="true">→</span></span>
+        <a class="plane-row" data-plane="lb" href="/capabilities/#lb-edge">
+          <span class="plane-level">L4</span>
+          <span class="plane-name">LB-Edge<small>Traffic</small></span>
+          <span class="plane-desc">Stateless L4 registry and TCP proxy, 2s Kubernetes Endpoint sync, passive 3-strike breaker, zero-connection draining.</span>
+          <span class="plane-tag">Go</span>
         </a>
-
-        <a class="portal-card" href="/security/">
-          <div class="portal-top">
-            <span class="portal-kicker">04 / Security &amp; Post-Quantum</span>
-            <span class="portal-stat">ML-KEM · ML-DSA · SPIFFE mTLS</span>
-          </div>
-          <h3>Post-quantum encryption, pre-WAL redaction, hot-reload mTLS, fail-closed ACLs</h3>
-          <p>Hybrid <code>X25519MLKEM768</code> / <code>ML-KEM-1024</code> TLS 1.3 across every plane, <code>ML-KEM-768</code> DEK wrapping, <code>Ed25519 + ML-DSA-65</code> commit &amp; backup signatures, deterministic pre-WAL HMAC-SHA256 privacy, and hash-chained audit ledgers.</p>
-          <ul class="portal-bullets">
-            <li>Hybrid <code>ML-KEM</code> transport &amp; <code>ML-DSA-65</code> commit/backup signatures (<code>STRATA_TLS_PQC=required</code>)</li>
-            <li><code>PKGRv2</code> <code>ML-KEM-768</code> + <code>AES-256-GCM</code> envelopes and <code>pq-mlkem</code> backups</li>
-            <li>Secrets, JWTs, emails, IPv4, SSNs, and Luhn PANs scrubbed pre-WAL</li>
-          </ul>
-          <span class="portal-cta">Read post-quantum &amp; security architecture <span aria-hidden="true">→</span></span>
+        <a class="plane-row" data-plane="doctor" href="/capabilities/#doctor">
+          <span class="plane-level">L3</span>
+          <span class="plane-name">Doctor<small>Observe</small></span>
+          <span class="plane-desc">Privacy-first OTLP ingest, PromQL/LogQL/TraceQL/SQL, SLOs, Sentinel, RUM, profiles, errors, backups catalog, cost and Atlas views.</span>
+          <span class="plane-tag">Go / TS</span>
+        </a>
+        <a class="plane-row" data-plane="guardian" href="/capabilities/#guardian">
+          <span class="plane-level">L2</span>
+          <span class="plane-name">Guardian<small>Deploy</small></span>
+          <span class="plane-desc">Zero-DB partition/intent DAG compiler, CAS lease queues, typed assets, supply-chain gates, rollouts/flags, Atlas pool-set bindings.</span>
+          <span class="plane-tag">Go / TS</span>
+        </a>
+        <a class="plane-row" data-plane="monofs" href="/capabilities/#monofs">
+          <span class="plane-level">L1</span>
+          <span class="plane-name">MonoFS<small>Store + VCS</small></span>
+          <span class="plane-desc">HRW-sharded virtual monorepo, metadata/content/coordination separation, OCI v2, telemetry chunks, Keg VCS, and backup snapshot root.</span>
+          <span class="plane-tag">Go / C</span>
         </a>
       </div>
-    </div>
-  </section>
 
-  <!-- SIGNATURE ENGINEERING SPOTLIGHTS -->
-  <section class="section section-tinted" id="highlights" aria-labelledby="highlights-title">
-    <div class="wrap">
-      <div class="section-head split">
-        <div>
-          <p class="eyebrow">Core design choices</p>
-          <h2 id="highlights-title">Three places where Strata drops external state stores</h2>
-        </div>
-        <p class="section-lead">Instead of running Postgres for deployments, downloading full tarballs from object storage, or fanning unscoped queries across cloud accounts, these subsystems enforce tighter contracts at the wire boundary.</p>
+      <div class="arch-primitives" aria-label="Shared primitives">
+        <span>Shared primitives</span>
+        <span class="arch-chip">kvs · Raft MVCC</span>
+        <span class="arch-chip">packager · ChaCha20 archive</span>
+        <span class="arch-chip">sqlagregator · federated SQL</span>
+        <span class="arch-chip">prefetcher · predictive cache</span>
+        <span class="arch-chip">tlsx · SPIFFE mTLS + PQ</span>
+        <span class="arch-chip">cfg · access policy</span>
+        <span class="arch-chip">compressor · sse · aws · k8s-top</span>
       </div>
 
-      <div class="spotlight-grid">
-        <article class="spotlight-card">
-          <div class="spotlight-head">
-            <span class="spotlight-num">01 / Control Plane</span>
-            <span class="spotlight-tag">Guardian · MonoFS · KVS</span>
-          </div>
-          <h3>Zero-DB deployment queues with CAS leases</h3>
-          <p>Pushers across GCP, AWS, and Kubernetes never open inbound deployment sockets. <code>guardiand</code> compiles partition and intent DAGs into <code>/.queues/&lt;pusher&gt;/</code> files; workers claim tasks with a 5-minute CAS lease, run <code>DIFF → CHECK → APPLY</code>, and write immutable deployment archives.</p>
-          <dl class="spotlight-kv">
-            <div><dt>Claim lease</dt><dd>5m CAS · 30m stale</dd></div>
-            <div><dt>State store</dt><dd>MonoFS + Raft KVS</dd></div>
-            <div><dt>Targets</dt><dd>GCP · AWS · K8s · Docker</dd></div>
-            <div><dt>Observed mode</dt><dd>Report-only read APIs</dd></div>
-          </dl>
-          <a class="spotlight-link" href="/architecture/#bets">Zero-DB topology details →</a>
+      <div class="integration-rail">
+        <article class="integration-item">
+          <span class="integration-index">01 · RUM</span>
+          <h4>RUM attach path</h4>
+          <p>Browser → <code>/rum.js</code> + <code>POST /v1/rum/ingest</code> on <code>doctor-query</code> → sanitize/rate-limit → MonoFS <code>/doctor/v1/rum/&lt;tenant&gt;/&lt;date&gt;/</code> → <code>GET /v1/rum/summary</code> / Doctor <code>/rum</code>; JS errors also feed grouped error issues.</p>
         </article>
-
-        <article class="spotlight-card">
-          <div class="spotlight-head">
-            <span class="spotlight-num">02 / Storage &amp; State</span>
-            <span class="spotlight-tag">packager · kvs</span>
-          </div>
-          <h3>Indexed-Tail ChaCha20 archives and Raft KVS</h3>
-          <p><code>packager</code> writes immutable <code>PKGRv2</code> archives with an encrypted, Zstd-compressed footer TOC so S3 or GCS range reads fetch individual files in two HTTP requests without pulling gigabyte tarballs. Paired with <code>kvs</code>, a Raft-backed hierarchical store with MVCC revisions and watch streams.</p>
-          <dl class="spotlight-kv">
-            <div><dt>Remote read</dt><dd>O(1) · 2 HTTP range reqs</dd></div>
-            <div><dt>Cipher</dt><dd>ChaCha20-Poly1305 AEAD</dd></div>
-            <div><dt>KVS list_dir</dt><dd>0.27–0.72 ms p95</dd></div>
-            <div><dt>Consistency</dt><dd>Raft + MVCC revisions</dd></div>
-          </dl>
-          <a class="spotlight-link" href="/systems/#storage-primitives">Storage primitives &amp; byte layout →</a>
+        <article class="integration-item">
+          <span class="integration-index">02 · Backup</span>
+          <h4>Backup attach path</h4>
+          <p><code>monofs-backup</code> / CronJobs → metadata checkpoint + prefix/SQLite/NDJSON snapshots → content-addressed manifest + SHA-256 chain → local PVC or S3 Object Lock → verify / drill / game-day reports → Doctor Backups UI + Sentinel alerts.</p>
         </article>
-
-        <article class="spotlight-card">
-          <div class="spotlight-head">
-            <span class="spotlight-num">03 / Telemetry &amp; SQL</span>
-            <span class="spotlight-tag">Doctor · sqlagregator</span>
-          </div>
-          <h3>Scoped 150k-target federation and two-phase SQL</h3>
-          <p>Doctor scales federation to 50k pushers and 150k account-region targets using 500-target SHA-256 catalog shards, <code>atomic.Pointer</code> hot-swaps, and 256 AES-256-GCM token shards. <code>sqlagregator</code> plans restricted <code>SELECT</code> ASTs into two-phase partial pushdowns across DuckDB, ClickHouse, BigQuery, and CloudWatch.</p>
-          <dl class="spotlight-kv">
-            <div><dt>150k catalog</dt><dd>&lt; 5s build · &lt; 5ms plan</dd></div>
-            <div><dt>Fan-out guard</dt><dd>64 global · 422 unscoped</dd></div>
-            <div><dt>OTLP ingest</dt><dd>43.8k rec/s · pre-WAL PII</dd></div>
-            <div><dt>SQL dialects</dt><dd>5 engines · coverage check</dd></div>
-          </dl>
-          <a class="spotlight-link" href="/benchmarks/#federation">Chaos &amp; scale budgets →</a>
+        <article class="integration-item">
+          <span class="integration-index">03 · Capacity</span>
+          <h4>Capacity signal loop</h4>
+          <p><code>atlas-agent</code> supply snapshots → <code>atlasd</code> optimizer/guard → MonoFS <code>/atlas/v1</code> CAS → plan/scale + optional Tier-1 routes → Doctor <code>/v1/cost/*</code> + <code>/v1/atlas/*</code> timeline → Agent explain/simulate.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- STACK -->
-  <section class="section stack" id="stack">
+  <!-- PROOF BAND: LOAD TESTING & SECURITY -->
+  <section class="section section-tinted" id="proof-band" aria-labelledby="proof-band-title">
     <div class="wrap">
-      <div class="section-head split">
-        <div>
-          <p class="eyebrow">The five planes</p>
-          <h2>How the stack is partitioned from assistance down to storage</h2>
-        </div>
-        <p class="section-lead">Each plane owns a strict failure boundary and compiles to standalone binaries, while sharing identity, RBAC, and storage primitives underneath.</p>
+      <div class="section-head editorial-head">
+        <p class="eyebrow">Evidence over marketing · 03</p>
+        <h2 id="proof-band-title">Measured in a lab. Reviewed in the open.</h2>
+        <p class="section-lead">Numbers are reproducible synthetic-lab results from small local deployments (single 3-node kind cluster or local CLI workloads) with dates and commit references. Throughput and scale should grow with larger clusters, more nodes/replicas, and tuning — these are baselines, not production ceilings or SLAs. Security content is a code-derived review with remediation tests and fail-closed defaults, not a third-party penetration-test certificate.</p>
       </div>
 
-      <ol class="layer-list">
-        <li class="layer-row" id="layer-agent">
-          <div class="layer-index"><span>L5</span><small>Assist</small></div>
-          <div class="layer-copy">
-            <div class="layer-title"><h3>Agent</h3><span class="layer-tag">Python / TS · 940 tests</span></div>
-            <p class="layer-tagline">Operator diagnostics and workspace-scoped diffs behind explicit confirmation gates.</p>
-            <p>FastAPI + React workspace exposing 53 live tools across Guardian, Doctor, MonoFS, LB-Edge, and Nightwatch. Persona routing separates <strong>Otto</strong> (SRE diagnostics and reconciled rollouts) from <strong>Steve</strong> (workspace-confined code diffs in the MonoFS overlay, blocked from mutating infrastructure). Every mutating action requires <code>confirm=true</code> bound to session state.</p>
-            <ul class="layer-chips">
-              <li>Local Gemma / External / Hybrid</li><li>53 live cluster tools</li><li>confirm=true mutation gate</li><li>Nightwatch shadow ledger</li><li>SQLite sessions + OTLP</li>
-            </ul>
-            <div class="layer-links">
-              <a class="layer-link" href="/systems/#agent">Subsystem deep dive <span aria-hidden="true">→</span></a>
-              <a class="layer-link layer-link-muted" href="https://github.com/radryc/agent" target="_blank" rel="noopener">github.com/radryc/agent <span aria-hidden="true">↗</span></a>
+      <div class="proof-band-grid">
+        <article class="proof-panel">
+          <div class="proof-head">
+            <div>
+              <p class="cap-kicker">Full-stack load testing</p>
+              <h3>Open-model k6 lab baselines &amp; probes</h3>
+            </div>
+            <span class="prov-badge prov-badge-lab">Synthetic lab benchmark</span>
+          </div>
+          <p>Small local kind cluster installed with <code>./bin/strata up</code>; external k6 v1.4.0 open-model profiles over short 30s runs. Expect higher throughput with larger clusters and longer runs. Full methodology, environment specs, and reproduction commands live in <a href="/benchmarks/#methodology">Run it yourself</a>.</p>
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">Composite baseline · 30s</span>
+              <span class="kpi-value">40.03 it/s</span>
+              <span class="kpi-sub">1,201 iterations · p95 53.89 ms · p99 71.68 ms · 0 errors</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Composite soak · 30s</span>
+              <span class="kpi-value">80.0 it/s</span>
+              <span class="kpi-sub">2,400 iterations · p95 58.67 ms · p99 73.34 ms · 0 errors</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">RUM ingest · 2026-12-17</span>
+              <span class="kpi-value">501.7 ev/s</span>
+              <span class="kpi-sub">10.03 batches/s × 50 · p95 30.4 ms · p99 36.9 ms · 0 dropped</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Backup CLI large · 2026-12-17</span>
+              <span class="kpi-value">132 MB/s</span>
+              <span class="kpi-sub">9,001 files / 33.7 MB · worker avg 254.9 ms · drill RTO 81.3 ms</span>
             </div>
           </div>
-          <dl class="layer-spec">
-            <div><dt>Ports</dt><dd>:3000 UI · :8090 API · :8091 Nightwatch</dd></div>
-            <div><dt>State</dt><dd>SQLite sessions + hash-chained ledger</dd></div>
-            <div><dt>Safety</dt><dd>Session-bound <code>confirm=true</code></dd></div>
-          </dl>
-        </li>
+          <div class="proof-caveat">
+            <b>Honest caveats · continuously improving.</b> RUM <code>/v1/rum/summary</code> scans daily JSON batches per request: 2 RPS gives p95 712.5 ms and 20 RPS offered saturates near 16.5 req/s (p95 2.89 s, 46 dropped); caching/daily rollups are the planned next improvement. Backup figures measure local-filesystem CLI behavior (manifest, checksums, chain, restore, drill), not cloud upload or payload-encryption throughput — those benchmarks are being expanded.
+          </div>
+          <div class="proof-links">
+            <a href="/benchmarks/">All benchmark tables →</a>
+            <a href="/benchmarks/#methodology">Run it yourself →</a>
+          </div>
+        </article>
 
-        <li class="layer-row" id="layer-lb">
-          <div class="layer-index"><span>L4</span><small>Traffic</small></div>
-          <div class="layer-copy">
-            <div class="layer-title"><h3>LB-Edge</h3><span class="layer-tag">Go · 178 tests</span></div>
-            <p class="layer-tagline">Stateless L4 service registry and TCP proxy tracking Kubernetes Endpoints every 2 seconds.</p>
-            <p>Four Go binaries (<code>registry</code>, <code>proxy</code>, <code>k8s-agent</code>, <code>edge</code>) with zero database in the loop. Services announce external port pins via <code>guardian.intent/*</code> annotations; multi-port Services match the exact backing port; removed backends drain active TCP connections to zero; 3 consecutive dial failures trip a passive circuit breaker.</p>
-            <ul class="layer-chips">
-              <li>gRPC DiscoveryRegistry :15051</li><li>2s snapshot reconciliation</li><li>3-strike passive breaker</li><li>PROXY protocol v1</li><li>14.3k ops/s @ c=64</li>
-            </ul>
-            <div class="layer-links">
-              <a class="layer-link" href="/systems/#lb-edge">Subsystem deep dive <span aria-hidden="true">→</span></a>
-              <a class="layer-link layer-link-muted" href="https://github.com/radryc/lb" target="_blank" rel="noopener">github.com/radryc/lb <span aria-hidden="true">↗</span></a>
+        <article class="proof-panel">
+          <div class="proof-head">
+            <div>
+              <p class="cap-kicker">Security review &amp; hardening</p>
+              <h3>Fail-closed defaults and remediation tests</h3>
             </div>
+            <span class="prov-badge prov-badge-license">Code-derived review</span>
           </div>
-          <dl class="layer-spec">
-            <div><dt>Ports</dt><dd>:15051 gRPC · :18081 HTTP · :19090 metrics</dd></div>
-            <div><dt>State</dt><dd>In-memory Endpoint leases (zero DB)</dd></div>
-            <div><dt>Tail latency</dt><dd>11.46 ms p99 @ 14,270 ops/s</dd></div>
-          </dl>
-        </li>
-
-        <li class="layer-row" id="layer-doctor">
-          <div class="layer-index"><span>L3</span><small>Observe</small></div>
-          <div class="layer-copy">
-            <div class="layer-title"><h3>Doctor</h3><span class="layer-tag">Go / TS · 2,171 tests</span></div>
-            <p class="layer-tagline">Pre-WAL privacy OTLP backend, Sentinel rule engine, federated SQL, and 150k-target cloud federation.</p>
-            <p>Ingests OTLP gRPC (<code>:4317</code>, 256 MB cap) and HTTP (<code>:4318</code>), redacts secrets and HMAC-tokenizes PII/PCI before records touch per-signal <code>fsync</code> WAL buffers, then writes to MonoFS logengine (Parquet + Bluge). Exposes PromQL, LogQL, TraceQL, DuckDB SQL (<code>POST /v1/sql/query</code>), Sentinel alerting, and scoped AWS/GCP federation.</p>
-            <ul class="layer-chips">
-              <li>Pre-WAL HMAC + Luhn PCI</li><li>43.8k rec/s OTLP ingest</li><li>PromQL · LogQL · TraceQL · SQL</li><li>150k-target catalog shards</li><li>Leader-leased Sentinel rules</li>
-            </ul>
-            <div class="layer-links">
-              <a class="layer-link" href="/systems/#doctor">Subsystem deep dive <span aria-hidden="true">→</span></a>
-              <a class="layer-link layer-link-muted" href="https://github.com/radryc/doctor" target="_blank" rel="noopener">github.com/radryc/doctor <span aria-hidden="true">↗</span></a>
-            </div>
+          <p>Defensive, code-derived review across MonoFS, Guardian, Doctor, LB-Edge, Agent, KVS, tlsx, Atlas, packager, and cfg — with checked-in remediation test suites and CI/supply-chain gates. No live third-party pen-test report is claimed.</p>
+          <ul class="check-list tight">
+            <li><strong>Auth &amp; mTLS:</strong> OIDC + PKCE, allowlisted JWT algorithms, constant-time break-glass, compiled default-deny RBAC, hot-reload SPIFFE mTLS and hybrid ML-KEM TLS 1.3.</li>
+            <li><strong>Input &amp; API validation:</strong> restricted SQL parser and allowlists, query budgets, RUM body caps (1 MiB / 200 events), backup manifest safe-path checks.</li>
+            <li><strong>SSRF / path guards:</strong> Doctor <code>netguard</code> and Agent redirect-hop re-validation reject loopback, link-local, cloud metadata, private and non-allowlisted targets.</li>
+            <li><strong>Redaction / privacy:</strong> pre-WAL secret redaction and HMAC-SHA256 tokenization of identity/PII/PCI fields; external-LLM redaction guard.</li>
+            <li><strong>Backup / restore safety:</strong> re-hash verify, ordered restore, fail-closed key handling, signed production approval + <code>backup.restore</code> + <code>--force-production</code>.</li>
+            <li><strong>Supply-chain gates:</strong> Trivy + Syft + cosign, gitleaks, SBOM digest and signature verification in CHECK/APPLY, expiring waivers, report/warn/enforce modes.</li>
+            <li><strong>Remediation suites:</strong> 42 Agent security remediation tests across CORS, cookies, OIDC, approvals, redaction, API/WS auth, Dockerfile hardening, and OTLP TLS.</li>
+          </ul>
+          <div class="proof-note">Scope note: this page documents code-derived security reviews, remediation test suites, and fail-closed defaults — not a third-party pen-test, certification, or “zero vulnerabilities” claim.</div>
+          <div class="proof-links">
+            <a href="/security/">Security review &amp; hardening →</a>
+            <a href="/security/#checklist">Hardening baseline →</a>
           </div>
-          <dl class="layer-spec">
-            <div><dt>Ports</dt><dd>:4317/:4318 OTLP · :18080 query API</dd></div>
-            <div><dt>State</dt><dd>fsync WAL → MonoFS Parquet + Bluge</dd></div>
-            <div><dt>Federation</dt><dd>50k pushers / 150k scoped targets</dd></div>
-          </dl>
-        </li>
-
-        <li class="layer-row" id="layer-guardian">
-          <div class="layer-index"><span>L2</span><small>Deploy</small></div>
-          <div class="layer-copy">
-            <div class="layer-title"><h3>Guardian</h3><span class="layer-tag">Go / TS · 2,203 tests</span></div>
-            <p class="layer-tagline">Zero-DB intent compiler and DAG reconciler with pull-based CAS worker pushers.</p>
-            <p><code>guardiand</code> compiles <code>Partition</code> and <code>Intent</code> DAGs, resolves <code>${intent.X.outputs.KEY}</code>, detects drift, and writes <code>CHECK</code>/<code>DIFF</code>/<code>APPLY</code> tasks into MonoFS queues. Native pushers for <strong>GCP</strong> (OpenTofu + Cloud Asset Inventory), <strong>AWS</strong> (CDK + CloudFormation), <strong>on-prem Kubernetes</strong>, <strong>Docker</strong>, and <strong>local server</strong> claim tasks on 5-minute CAS leases.</p>
-            <ul class="layer-chips">
-              <li>Filesystem-as-database (CAS)</li><li>Intent + asset DAG compiler</li><li>GCP · AWS · K8s · Docker · local</li><li>Locked &amp; observed modes</li><li>Immutable rollout archives</li>
-            </ul>
-            <div class="layer-links">
-              <a class="layer-link" href="/systems/#guardian">Subsystem deep dive <span aria-hidden="true">→</span></a>
-              <a class="layer-link layer-link-muted" href="https://github.com/radryc/guardian" target="_blank" rel="noopener">github.com/radryc/guardian <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <dl class="layer-spec">
-            <div><dt>Queues</dt><dd><code>/.queues/&lt;pusher&gt;/</code> 5m CAS lease</dd></div>
-            <div><dt>State</dt><dd>Versioned CAS files on MonoFS + KVS</dd></div>
-            <div><dt>Workers</dt><dd>Outbound-only · zero inbound RPCs</dd></div>
-          </dl>
-        </li>
-
-        <li class="layer-row" id="layer-monofs">
-          <div class="layer-index"><span>L1</span><small>Store</small></div>
-          <div class="layer-copy">
-            <div class="layer-title"><h3>MonoFS</h3><span class="layer-tag">Go / C / TS · 2,028 tests</span></div>
-            <p class="layer-tagline">HRW-sharded virtual monorepo with GitHub &amp; GitLab sync, OCI v2 registry, Zoekt search, and telemetry substrate.</p>
-            <p>Mirrors upstream <strong>GitHub</strong> and <strong>GitLab</strong> repositories via <code>--git-sync</code> while separating metadata (<code>Pebble</code> on <code>monofs-server</code>), encrypted content (<code>ChaCha20-Poly1305</code> <code>packager</code> archives via <code>monofs-fetcher</code>), and coordination (<code>monofs-router</code>). Clients compute weighted Rendezvous hashing locally to read straight from storage nodes, edit in a NutsDB overlay, and open grouped GitHub PRs or GitLab MRs via <code>monofs-session push</code>.</p>
-            <ul class="layer-chips">
-              <li>GitHub &amp; GitLab sync + PR/MRs</li><li>Client-computed HRW reads</li><li>FUSE &amp; --headless NutsDB</li><li>Zoekt + CODEOWNERS</li><li>OCI v2 + Raft KVS + DuckDB</li>
-            </ul>
-            <div class="layer-links">
-              <a class="layer-link" href="/systems/#monofs">Subsystem deep dive <span aria-hidden="true">→</span></a>
-              <a class="layer-link layer-link-muted" href="https://github.com/radryc/monofs" target="_blank" rel="noopener">github.com/radryc/monofs <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <dl class="layer-spec">
-            <div><dt>Forges</dt><dd>GitHub &amp; GitLab (<code>--git-sync</code> + PR/MR)</dd></div>
-            <div><dt>Ports</dt><dd>:9090 router · :9000 shards · :9200 fetcher</dd></div>
-            <div><dt>Throughput</dt><dd>56,329 meta/s · 15,123 4KiB read/s</dd></div>
-          </dl>
-        </li>
-      </ol>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- FLOW -->
+  <!-- INTERACTIVE DEMO SHOWCASE -->
+  <section class="section" id="demos" aria-labelledby="demos-title">
+    <div class="wrap">
+      <div class="section-head editorial-head demo-head">
+        <div>
+          <p class="eyebrow">Interactive sandbox · 04</p>
+          <h2 id="demos-title">Open the console.<br>Nothing leaves your browser.</h2>
+        </div>
+        <div class="demo-head-aside">
+          <p class="section-lead">Real product frontends built from current source with in-browser mock fixtures. Every surface carries a persistent <span class="prov-badge prov-badge-sandbox">Sandbox / mock data</span> indicator.</p>
+          <a class="text-action" href="/demo/">Launch the full console <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <article class="demo-feature-card">
+        <a class="demo-feature-media" href="/demo/#doctor" aria-label="Open Doctor interactive demo">
+          <img src="/assets/screens/doctor.webp?v=2026-12-17b" width="1440" height="666" alt="Doctor console showing RUM vitals and updated observability sidebar" loading="lazy">
+          <span class="prov-badge prov-badge-sandbox">Sandbox / mock data</span>
+        </a>
+        <div class="demo-feature-copy">
+          <div class="cap-feature-head">
+            <span class="cap-kicker">Featured console</span>
+            <span class="arch-role">Exact React frontend</span>
+          </div>
+          <h3>Doctor</h3>
+          <p>Explorer, SLOs, alerts, RUM vitals &amp; errors, backups RPO/RTO catalog, profiles, on-call, cost/FinOps, and Atlas Capacity — the current product UI running against a local mock API.</p>
+          <div class="demo-feature-links">
+            <a href="/demo/doctor/#/rum" target="_blank" rel="noopener">RUM <span aria-hidden="true">↗</span></a>
+            <a href="/demo/doctor/#/backups" target="_blank" rel="noopener">Backups <span aria-hidden="true">↗</span></a>
+            <a href="/demo/doctor/#/atlas" target="_blank" rel="noopener">Atlas <span aria-hidden="true">↗</span></a>
+            <a href="/demo/doctor/#/oncall" target="_blank" rel="noopener">On-call <span aria-hidden="true">↗</span></a>
+          </div>
+          <a class="demo-card-cta" href="/demo/#doctor">Open Doctor demo <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="demo-kestrel-band">
+        <div class="demo-kestrel-copy">
+          <div class="cap-feature-head">
+            <span class="cap-kicker">Human decision layer</span>
+            <span class="arch-role">Kestrel · exact React UI</span>
+          </div>
+          <h3>Kestrel — decide with the evidence attached.</h3>
+          <p>An issue tracker, unified review board, and work-item conversation system in one self-contained Go + React binary. Code, deploy, incident, and design reviews share the same decision model, with typed evidence links into MonoFS, Guardian, and Doctor.</p>
+          <div class="kestrel-points">
+            <div><strong>Inbox</strong><span>What needs me: assigned issues, review queue, failing checks, recent activity.</span></div>
+            <div><strong>Track</strong><span>Issue states, priority, labels, assignee, comments, and project keys.</span></div>
+            <div><strong>Review</strong><span>Votes, checks, risk, subject refs, and recorded decisions.</span></div>
+            <div><strong>Evidence</strong><span><code>monofs://</code> <code>guardian://</code> <code>deploy://</code> <code>trace://</code> <code>incident://</code> <code>repo://</code> <code>doc://</code></span></div>
+          </div>
+          <p class="kestrel-boundary">SQLite live store + optional append-only NDJSON ledger and Markdown mirror · dev/token/OIDC auth · Doctor Sentinel files non-critical alerts as Kestrel issues while critical pages go to FCB. Kestrel links to evidence; it does not host code, run CI, or store telemetry.</p>
+          <div class="cap-links">
+            <a href="/demo/kestrel/" target="_blank" rel="noopener">Open Kestrel sandbox ↗</a>
+            <a href="/demo/#kestrel">Open in console demo →</a>
+            <a href="/capabilities/#collab">Kestrel capability details →</a>
+            <a href="https://github.com/radryc/kestrel" target="_blank" rel="noopener">kestrel repo ↗</a>
+          </div>
+        </div>
+        <a class="demo-kestrel-media" href="/demo/kestrel/" target="_blank" rel="noopener" aria-label="Open Kestrel interactive demo">
+          <img src="/assets/screens/kestrel.webp" width="1440" height="900" alt="Kestrel workspace showing Inbox, Track, and Review views with decision readiness and evidence" loading="lazy">
+          <span class="prov-badge prov-badge-sandbox">Sandbox / mock data</span>
+        </a>
+      </article>
+
+      <div class="demo-compact-grid">
+        <a class="demo-showcase-card" href="/demo/#guardian">
+          <div class="demo-thumb">
+            <img src="/assets/screens/guardian.webp?v=2026-12-17b" width="1440" height="668" alt="Guardian control center showing partitions, rollouts, and drift states" loading="lazy">
+          </div>
+          <div class="demo-card-body">
+            <span class="cap-kicker">Deploy · exact UI</span>
+            <h3>Guardian</h3>
+            <p>Partitions, intent maps, rollout timelines, history, scan/import, and pushers/repos.</p>
+            <span class="demo-card-cta">Open Guardian demo →</span>
+          </div>
+        </a>
+
+        <a class="demo-showcase-card" href="/demo/#agent">
+          <div class="demo-thumb">
+            <img src="/assets/screens/agent.webp?v=2026-12-17b" width="1440" height="666" alt="Agent Nightwatch console showing shadow-mode incident investigation and causal chain" loading="lazy">
+          </div>
+          <div class="demo-card-body">
+            <span class="cap-kicker">Assist · exact UI</span>
+            <h3>Agent</h3>
+            <p>Otto/Steve personas, scoped tools, sessions, approvals, Nightwatch findings, and Atlas explain/simulate.</p>
+            <span class="demo-card-cta">Open Agent demo →</span>
+          </div>
+        </a>
+
+        <a class="demo-showcase-card" href="/demo/#lb-edge">
+          <div class="demo-thumb">
+            <img src="/assets/screens/lbedge.webp?v=2026-12-17b" width="1440" height="666" alt="LB-Edge routes dashboard showing L4 listeners and backend health" loading="lazy">
+          </div>
+          <div class="demo-card-body">
+            <span class="cap-kicker">Traffic · exact UI</span>
+            <h3>LB-Edge</h3>
+            <p>L4 listener registry, active connections, passive breakers, and zero-connection drains.</p>
+            <span class="demo-card-cta">Open LB-Edge demo →</span>
+          </div>
+        </a>
+
+        <a class="demo-showcase-card" href="/demo/#fcb">
+          <div class="demo-thumb">
+            <img src="/assets/screens/fcb.svg?v=2026-12-17b" width="1440" height="900" alt="FCB on-call console showing current on-call shift, active pages, targets, and rotations" loading="lazy">
+          </div>
+          <div class="demo-card-body">
+            <span class="cap-kicker">On-call · exact UI</span>
+            <h3>FCB (fcm-bridge)</h3>
+            <p>Current on-call shift, page/ack timeline, devices, targets, rotations, overrides, and OOO calendars.</p>
+            <span class="demo-card-cta">Open FCB demo →</span>
+          </div>
+        </a>
+
+        <a class="demo-showcase-card" href="/demo/#grafana">
+          <div class="demo-thumb">
+            <img src="/assets/screens/grafana.webp?v=2026-12-17b" width="1440" height="672" alt="Grafana-style dashboard mockup showing signals backed by Doctor-compatible APIs" loading="lazy">
+          </div>
+          <div class="demo-card-body">
+            <span class="cap-kicker">Simulated surface</span>
+            <h3>Grafana-style view</h3>
+            <p>Doctor-compatible PromQL/Loki/Tempo query shapes with illustrative RUM, backup, and capacity panels.</p>
+            <span class="demo-card-cta">Open Grafana view →</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="demo-local-strip" aria-label="Local lab endpoints">
+        <strong>Local lab after <code>./bin/strata up</code>:</strong>
+        <a class="local-endpoint" href="http://doctor.strata.local" target="_blank" rel="noopener">doctor.strata.local</a>
+        <a class="local-endpoint" href="http://guardian.strata.local" target="_blank" rel="noopener">guardian.strata.local</a>
+        <a class="local-endpoint" href="http://monofs.strata.local" target="_blank" rel="noopener">monofs.strata.local</a>
+        <a class="local-endpoint" href="http://agent.strata.local" target="_blank" rel="noopener">agent.strata.local</a>
+        <a class="local-endpoint" href="http://lb.strata.local" target="_blank" rel="noopener">lb.strata.local</a>
+        <a class="local-endpoint" href="http://atlas.strata.local" target="_blank" rel="noopener">atlas.strata.local</a>
+        <a class="local-endpoint" href="http://atlas-gateway.strata.local" target="_blank" rel="noopener">atlas-gateway.strata.local</a>
+        <a class="local-endpoint" href="http://kestrel.strata.local" target="_blank" rel="noopener">kestrel.strata.local</a>
+        <a class="local-endpoint" href="http://fcb.strata.local" target="_blank" rel="noopener">fcb.strata.local</a>
+      </div>
+      <p class="endpoint-note">Add the <code>*.strata.local</code> hostnames from <code>strata/docs/getting-started.md</code> to <code>/etc/hosts</code>. Local defaults: RUM and Helm backup off; <code>strata up</code> enables Atlas in observe mode.</p>
+    </div>
+  </section>
+
+  <!-- HOW THE STACK FITS TOGETHER (compact flow + code) -->
   <section class="section section-tinted flow" id="flow">
     <div class="wrap">
       <div class="section-head split">
         <div>
-          <p class="eyebrow">Execution lifecycle</p>
-          <h2>Tracing a change from workspace overlay to production</h2>
+          <p class="eyebrow">Operator workflow</p>
+          <h2>Tracing a change from workspace to recovery evidence</h2>
         </div>
-        <p class="section-lead">Select any stage in the rollout loop to see the exact CLI invocations, ports, and durable state left behind on disk.</p>
+        <p class="section-lead">Select a stage to see the concrete CLI, API, and durable state left behind. Each stage uses standard interfaces — no proprietary agent protocol required.</p>
       </div>
 
       <div class="flow-shell">
         <div class="flow-steps" role="tablist" aria-label="The Strata flow">
-          <button class="flow-step is-active" id="flow-tab-write" role="tab" aria-selected="true" aria-controls="flow-panel-write" data-flow="write" type="button">
-            <span class="flow-num">01</span><span class="flow-name">Write</span><span class="flow-engine">MonoFS</span>
-          </button>
-          <button class="flow-step" id="flow-tab-plan" role="tab" aria-selected="false" aria-controls="flow-panel-plan" data-flow="plan" type="button">
-            <span class="flow-num">02</span><span class="flow-name">Plan</span><span class="flow-engine">Guardian</span>
-          </button>
-          <button class="flow-step" id="flow-tab-route" role="tab" aria-selected="false" aria-controls="flow-panel-route" data-flow="route" type="button">
-            <span class="flow-num">03</span><span class="flow-name">Route</span><span class="flow-engine">LB-Edge</span>
-          </button>
-          <button class="flow-step" id="flow-tab-observe" role="tab" aria-selected="false" aria-controls="flow-panel-observe" data-flow="observe" type="button">
-            <span class="flow-num">04</span><span class="flow-name">Observe</span><span class="flow-engine">Doctor</span>
-          </button>
-          <button class="flow-step" id="flow-tab-ask" role="tab" aria-selected="false" aria-controls="flow-panel-ask" data-flow="ask" type="button">
-            <span class="flow-num">05</span><span class="flow-name">Ask</span><span class="flow-engine">Agent</span>
-          </button>
-          <button class="flow-step" id="flow-tab-watch" role="tab" aria-selected="false" aria-controls="flow-panel-watch" data-flow="watch" type="button">
-            <span class="flow-num">06</span><span class="flow-name">Watch</span><span class="flow-engine">Nightwatch</span>
-          </button>
+          <button class="flow-step is-active" id="flow-tab-write" role="tab" aria-selected="true" aria-controls="flow-panel-write" data-flow="write" type="button"><span class="flow-num">01</span><span class="flow-name">Write</span><span class="flow-engine">MonoFS</span></button>
+          <button class="flow-step" id="flow-tab-plan" role="tab" aria-selected="false" aria-controls="flow-panel-plan" data-flow="plan" type="button"><span class="flow-num">02</span><span class="flow-name">Plan</span><span class="flow-engine">Guardian</span></button>
+          <button class="flow-step" id="flow-tab-observe" role="tab" aria-selected="false" aria-controls="flow-panel-observe" data-flow="observe" type="button"><span class="flow-num">03</span><span class="flow-name">Observe</span><span class="flow-engine">Doctor</span></button>
+          <button class="flow-step" id="flow-tab-capacity" role="tab" aria-selected="false" aria-controls="flow-panel-capacity" data-flow="capacity" type="button"><span class="flow-num">04</span><span class="flow-name">Scale</span><span class="flow-engine">Atlas</span></button>
+          <button class="flow-step" id="flow-tab-recover" role="tab" aria-selected="false" aria-controls="flow-panel-recover" data-flow="recover" type="button"><span class="flow-num">05</span><span class="flow-name">Recover</span><span class="flow-engine">Backup</span></button>
+          <button class="flow-step" id="flow-tab-ask" role="tab" aria-selected="false" aria-controls="flow-panel-ask" data-flow="ask" type="button"><span class="flow-num">06</span><span class="flow-name">Ask</span><span class="flow-engine">Agent</span></button>
         </div>
 
         <div class="flow-stage">
           <div class="flow-panel is-active" id="flow-panel-write" role="tabpanel" aria-labelledby="flow-tab-write">
-            <div class="flow-panel-head"><span class="flow-kicker">Stage 01 / Write</span><h3>Direct HRW reads with a local NutsDB write overlay</h3></div>
-            <p><code>monofs-client</code> computes HRW shard keys locally to read straight from Pebble storage nodes (<code>:9000</code>), while isolating edits in a local NutsDB overlay — including <code>--headless</code> mode for containers without <code>/dev/fuse</code> or <code>SYS_ADMIN</code>.</p>
-            <pre tabindex="0"><code><span class="tok-cmd">monofs-client</span> --headless --router monofs:9090 \
-  --overlay /var/lib/monofs/overlay --virtual-monorepo --writable
+            <div class="flow-panel-head"><span class="flow-kicker">Stage 01 / Write</span><h3>Keg VCS over a per-user MonoFS overlay</h3></div>
+            <p><code>keg</code> is the human VCS CLI for MonoFS mounts. It handles SSO login, starts a writable per-user mount, and gives git-familiar status/diff/commit/log, lightweight delta branches, shelves, undo, and push/pull — with <code>monofs-session</code> kept for low-level socket tooling.</p>
+            <pre tabindex="0"><code><span class="tok-cmd">keg</span> login --issuer https://idp.example
+<span class="tok-cmd">keg</span> init ~/strata-workspace --client-binary monofs-client
 
-<span class="tok-cmd">monofs-session</span> diff
-<span class="tok-cmd">monofs-session</span> commit -m <span class="tok-str">"feat: ship payments service"</span>
-<span class="tok-cmd">monofs-session</span> push   <span class="tok-comment"># opens GitHub PRs / GitLab MRs; reverts on partial failure</span></code></pre>
-            <p class="flow-out"><span>Durable artifacts:</span> ChaCha20 packager bundle, GitHub PR / GitLab MR per touched repo, and Zoekt index delta.</p>
+<span class="tok-cmd">cd</span> ~/strata-workspace/github.com/acme/repo
+<span class="tok-cmd">keg</span> status &amp;&amp; <span class="tok-cmd">keg</span> diff
+<span class="tok-cmd">keg</span> commit -m <span class="tok-str">"feat: ship payments service"</span>
+<span class="tok-cmd">keg</span> push
+
+<span class="tok-comment"># or keep working with the low-level session CLI</span>
+<span class="tok-cmd">monofs-session</span> push</code></pre>
+            <p class="flow-out"><span>Durable artifacts:</span> Keg local commits/branches/shelves + content-addressed snapshot blobs; ChaCha20 packager bundle, grouped GitHub PR / GitLab MR, and Zoekt index delta on push.</p>
           </div>
 
           <div class="flow-panel" id="flow-panel-plan" role="tabpanel" aria-labelledby="flow-tab-plan" hidden>
-            <div class="flow-panel-head"><span class="flow-kicker">Stage 02 / Plan</span><h3>Compile intent DAGs and enqueue pull-only CAS tasks</h3></div>
-            <p>Guardian validates intents and asset joins, writes desired state via CAS into MonoFS <code>guardian/</code>, and queues tasks under <code>/.queues/&lt;pusher&gt;/</code>. Pushers poll, claim a 5-minute lease, and execute <code>DIFF → CHECK → APPLY</code>.</p>
+            <div class="flow-panel-head"><span class="flow-kicker">Stage 02 / Plan</span><h3>Compile intents and enqueue pull-only CAS tasks</h3></div>
+            <p>Guardian validates intents and asset joins, writes desired state via CAS into MonoFS <code>guardian/</code>, and queues tasks under <code>/.queues/&lt;pusher&gt;/</code>. Pushers claim 5-minute leases and run <code>DIFF → CHECK → APPLY</code>.</p>
             <pre tabindex="0"><code><span class="tok-key">apiVersion:</span> guardian/v1alpha1
 <span class="tok-key">kind:</span> Partition
 <span class="tok-key">metadata:</span>
-  <span class="tok-key">name:</span> production
+  <span class="tok-key">name:</span> checkout
 <span class="tok-key">spec:</span>
+  <span class="tok-key">defaults:</span>
+    <span class="tok-key">capacity:</span>
+      <span class="tok-key">poolSet:</span> prod-eu
   <span class="tok-key">intents:</span>
     - <span class="tok-key">name:</span> database
       <span class="tok-key">targetPusher:</span> k8s-prod
@@ -910,63 +910,60 @@
       <span class="tok-key">targetPusher:</span> k8s-prod
       <span class="tok-key">joins:</span> [database]
 
-<span class="tok-cmd">guardianctl</span> partition reconcile --partition production</code></pre>
+<span class="tok-cmd">guardianctl</span> partition reconcile --partition checkout</code></pre>
             <p class="flow-out"><span>Durable artifacts:</span> versioned <code>.state/intents/*.json</code>, release logs, and immutable <code>/.archive/</code> records.</p>
           </div>
 
-          <div class="flow-panel" id="flow-panel-route" role="tabpanel" aria-labelledby="flow-tab-route" hidden>
-            <div class="flow-panel-head"><span class="flow-kicker">Stage 03 / Route</span><h3>Sync Kubernetes Endpoints and drain old TCP backends</h3></div>
-            <p>LB-Edge <code>k8s-agent</code> watches Kubernetes Endpoints with 30s informer resyncs, matching pinned external ports against multi-port Services. The TCP proxy polls <code>:18081/services</code> every 2s and drains removed backends to zero active connections.</p>
-            <pre tabindex="0"><code><span class="tok-key">metadata:</span>
-  <span class="tok-key">annotations:</span>
-    guardian.intent/expose: <span class="tok-str">"true"</span>
-    guardian.intent/service-name: <span class="tok-str">"api-server"</span>
-    guardian.intent/external-port: <span class="tok-str">"8090"</span>
+          <div class="flow-panel" id="flow-panel-observe" role="tabpanel" aria-labelledby="flow-tab-observe" hidden>
+            <div class="flow-panel-head"><span class="flow-kicker">Stage 03 / Observe</span><h3>Telemetry, RUM, and SLOs with privacy before WAL</h3></div>
+            <p>OTLP traces/logs/metrics ingest through Doctor, redacting secrets and HMAC-tokenizing PII/PCI before fsync WAL. The opt-in RUM SDK streams browser vitals and JS errors over a separate controlled intake path.</p>
+            <pre tabindex="0"><code><span class="tok-comment"># opt-in RUM browser SDK (served by doctor-query)</span>
+&lt;script&gt;window.STRATA_RUM={tenant:<span class="tok-str">"default"</span>,endpoint:<span class="tok-str">"https://doctor.strata.local"</span>}&lt;/script&gt;
+&lt;script src=<span class="tok-str">"/rum.js"</span> defer&gt;&lt;/script&gt;
 
-<span class="tok-comment"># proxy syncs :18081/services every 2s · 3 dial errors trip breaker</span>
-<span class="tok-cmd">curl</span> -s http://lb-edge:18081/services | jq <span class="tok-str">'.services'</span></code></pre>
-            <p class="flow-out"><span>Durable artifacts:</span> live L4 listener table, passive circuit-breaker state, and Prometheus metrics on <code>:19090</code>.</p>
+<span class="tok-comment"># query vitals summary and inspect backups catalog</span>
+<span class="tok-cmd">curl</span> -s <span class="tok-str">"http://doctor.strata.local/v1/rum/summary?from=-1h&amp;to=now"</span>
+<span class="tok-cmd">curl</span> -s http://doctor.strata.local/v1/backup/catalog | jq</code></pre>
+            <p class="flow-out"><span>Durable artifacts:</span> MonoFS Parquet/Bluge chunks, daily RUM JSON batches under <code>/doctor/v1/rum/</code>, and grouped error issues.</p>
           </div>
 
-          <div class="flow-panel" id="flow-panel-observe" role="tabpanel" aria-labelledby="flow-tab-observe" hidden>
-            <div class="flow-panel-head"><span class="flow-kicker">Stage 04 / Observe</span><h3>Scrub PII before WAL fsync and query across federated SQL</h3></div>
-            <p>OTLP signals hit <code>doctor-ingest</code> (<code>:4317/:4318</code>), pass secret redaction and HMAC-SHA256 tokenization before WAL <code>fsync</code>, and land in HRW-sharded Parquet+Bluge chunks. <code>doctor-query</code> (<code>:18080</code>) serves PromQL, LogQL, TraceQL, and federated SQL.</p>
-            <pre tabindex="0"><code><span class="tok-key">export</span> OTEL_EXPORTER_OTLP_ENDPOINT=http://doctor:4317
-<span class="tok-key">export</span> OTEL_SERVICE_NAME=api-server
+          <div class="flow-panel" id="flow-panel-capacity" role="tabpanel" aria-labelledby="flow-tab-capacity" hidden>
+            <div class="flow-panel-head"><span class="flow-kicker">Stage 04 / Scale</span><h3>Atlas placement plans and FinOps guardrails</h3></div>
+            <p>Atlas evaluates workload capacity and pool supply every 5s. Plans are monotonic-epoch CAS objects; guardrails can freeze scaling, cap spend, and require Guardian health gates before spillover.</p>
+            <pre tabindex="0"><code><span class="tok-cmd">atlasctl</span> pools
+<span class="tok-cmd">atlasctl</span> explain --tenant default --partition checkout --service checkout-api
+<span class="tok-cmd">atlasctl</span> simulate --tenant default --partition checkout --service checkout-api \
+  --fail-pool aws-eu-home
 
-<span class="tok-cmd">curl</span> -s <span class="tok-str">"http://doctor:18080/v1/guardian/health?partition=production"</span>
+<span class="tok-comment"># observe by default; freeze/unfreeze are operator actions</span>
+<span class="tok-cmd">atlasctl</span> freeze --reason <span class="tok-str">"change window"</span>
+<span class="tok-cmd">atlasctl</span> unfreeze</code></pre>
+            <p class="flow-out"><span>Durable artifacts:</span> MonoFS <code>/atlas/v1</code> CAS plans/traces, Doctor <code>/v1/atlas/events</code> timeline, and Doctor <code>/v1/cost/*</code> forecasts.</p>
+          </div>
 
-<span class="tok-comment"># two-phase federated SQL via sqlagregator (fail-closed policy)</span>
-<span class="tok-cmd">curl</span> -s -X POST http://doctor:18080/v1/sql/query \
-  -H <span class="tok-str">"content-type: application/json"</span> \
-  -d <span class="tok-str">'{"tenant":"default","query":"SELECT service, count(*) FROM logs GROUP BY 1"}'</span></code></pre>
-            <p class="flow-out"><span>Durable artifacts:</span> tokenized Parquet+Bluge chunks, rollout correlation tags, and <code>X-Doctor-Partial</code> provenance headers.</p>
+          <div class="flow-panel" id="flow-panel-recover" role="tabpanel" aria-labelledby="flow-tab-recover" hidden>
+            <div class="flow-panel-head"><span class="flow-kicker">Stage 05 / Recover</span><h3>Verify manifests, restore in dependency order, drill RTO</h3></div>
+            <p><code>monofs-backup</code> builds content-addressed manifests, chains hashes, and verifies every object. Restore re-verifies, restores in dependency order, re-hashes files, and refuses non-empty targets unless forced.</p>
+            <pre tabindex="0"><code><span class="tok-cmd">monofs-backup</span> worker --once --manifest /backups/manifest.json
+<span class="tok-cmd">monofs-backup</span> verify --manifest /backups/manifest.json
+<span class="tok-cmd">monofs-backup</span> restore --manifest /backups/manifest.json \
+  --dir /restore/checkout --target /var/lib/strata
+
+<span class="tok-comment"># weekly signed drill measures RTO; quarterly game day uses a throw-away target</span>
+<span class="tok-cmd">monofs-backup</span> drill --latest --sign-secret-env STRATA_BACKUP_DRILL_SECRET</code></pre>
+            <p class="flow-out"><span>Durable artifacts:</span> manifest + SHA-256 chain, restore report, signed drill record, and optional S3 Object Lock object.</p>
           </div>
 
           <div class="flow-panel" id="flow-panel-ask" role="tabpanel" aria-labelledby="flow-tab-ask" hidden>
-            <div class="flow-panel-head"><span class="flow-kicker">Stage 05 / Ask</span><h3>Run read-only diagnosis tools and gate mutations on <code>confirm=true</code></h3></div>
-            <p>Otto queries live Doctor metrics/traces, Guardian drift, MonoFS search, and LB-Edge services across up to 5 tool rounds before streaming a response. Mutating calls block without <code>confirm=true</code>; Steve stages code changes strictly inside the MonoFS overlay.</p>
-            <pre tabindex="0"><code><span class="tok-cmd">cd</span> agent &amp;&amp; <span class="tok-cmd">docker</span> compose up -d
-<span class="tok-comment"># React UI :3000 · FastAPI :8090 · Otto + Steve personas</span>
+            <div class="flow-panel-head"><span class="flow-kicker">Stage 06 / Ask</span><h3>Approval-gated assistant with shadow-mode Nightwatch</h3></div>
+            <p>Otto queries Guardian, Doctor, MonoFS, and Atlas evidence with scoped tools; any mutation requires <code>confirm=true</code> bound to the session. Nightwatch investigates alerts in shadow mode only, writing a hash-chained ledger.</p>
+            <pre tabindex="0"><code><span class="tok-comment"># Agent API and Nightwatch shadow worker</span>
+<span class="tok-cmd">curl</span> -s http://agent.strata.local/api/health
+<span class="tok-cmd">curl</span> -s http://agent.strata.local:8091/healthz
 
-<span class="tok-cmd">curl</span> -s http://localhost:8090/api/chat \
-  -H <span class="tok-str">"content-type: application/json"</span> \
-  -d <span class="tok-str">'{"message":"why did production p99 spike after r-8841?"}'</span>
-
-<span class="tok-comment"># telemetry claims require tool output; infra writes require confirm=true</span></code></pre>
-            <p class="flow-out"><span>Durable artifacts:</span> SQLite session log, OTLP self-telemetry tagged by partition, and explicit approval records.</p>
-          </div>
-
-          <div class="flow-panel" id="flow-panel-watch" role="tabpanel" aria-labelledby="flow-tab-watch" hidden>
-            <div class="flow-panel-head"><span class="flow-kicker">Stage 06 / Watch</span><h3>Poll Sentinel alerts in shadow mode and append to a hash-chained ledger</h3></div>
-            <p>Opt in a partition with one label (<code>nightwatch.strata.io/enabled: "true"</code>). Every 30s, Nightwatch polls Sentinel, collects read-only Guardian and Doctor evidence into a hash-chained SQLite ledger, and escalates low-confidence or cross-partition causes.</p>
-            <pre tabindex="0"><code><span class="tok-key">metadata:</span>
-  <span class="tok-key">labels:</span>
-    nightwatch.strata.io/enabled: <span class="tok-str">"true"</span>
-
-<span class="tok-comment"># read-only shadow ledger · zero infra mutations · zero shell tools</span>
-<span class="tok-cmd">curl</span> -s http://agent:8091/v1/incidents?status=open</code></pre>
-            <p class="flow-out"><span>Durable artifacts:</span> hash-chained SQLite incident ledger, query SHA-256 digests, and Steve overlay diff proposals.</p>
+<span class="tok-comment"># read-only Atlas tools exposed to Agent</span>
+<span class="tok-comment"># atlas_explain · atlas_simulate</span></code></pre>
+            <p class="flow-out"><span>Durable artifacts:</span> SQLite sessions, approval proposals, and hash-chained Nightwatch evidence ledger.</p>
           </div>
           <div class="flow-progress" aria-hidden="true"><span id="flowProgress"></span></div>
         </div>
@@ -974,236 +971,90 @@
     </div>
   </section>
 
-  <!-- NIGHTWATCH -->
-  <section class="section nightwatch" id="nightwatch">
-    <div class="wrap nightwatch-grid">
-      <div class="nightwatch-copy">
-        <p class="eyebrow">Nightwatch · inside Agent</p>
-        <h2>Read-only alert triage backed by a hash-chained ledger</h2>
-        <p class="section-lead">Nightwatch is a shadow-mode SRE loop inside Agent — not a sixth engine, and never provisioned with write credentials. It polls Sentinel every 30 seconds, treats incoming telemetry as untrusted input, and records every query digest to an append-only ledger.</p>
-        <ul class="nightwatch-points">
-          <li><b>No write keys, no shell access.</b> Cannot mutate Guardian, Doctor, or Sentinel state; the model only summarizes collected tool outputs.</li>
-          <li><b>Hash-chained query digests.</b> Each evidence row stores the exact query, time window, upstream source, and SHA-256 result hash.</li>
-          <li><b>Explicit escalation floor.</b> Confidence below <code>0.5</code> (<code>NIGHTWATCH_ESCALATION_CONFIDENCE</code>) or cross-partition edges escalate immediately to on-call.</li>
-          <li><b>Workspace-only code proposals.</b> Suggested fixes open a reviewable diff inside Steve's MonoFS overlay and are never auto-applied.</li>
-        </ul>
-        <div class="section-actions">
-          <a class="btn btn-primary" href="/security/#audit">Nightwatch &amp; audit contract <span class="btn-arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="https://github.com/radryc/agent" target="_blank" rel="noopener">Agent repository <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-
-      <figure class="incident" aria-label="Sample Nightwatch ledger entry">
-        <div class="incident-top">
-          <span class="incident-id">GET /v1/incidents/NW-0412</span>
-          <span class="incident-sev">shadow · read-only</span>
-          <span class="incident-time">03:17:04Z</span>
-        </div>
-        <div class="incident-alert">
-          <span class="incident-dot" aria-hidden="true"></span>
-          <div><b>PusherHeartbeatStale</b><small>partition=production · intent=payments · poll=30s</small></div>
-          <span class="incident-live">handoff</span>
-        </div>
-        <div class="incident-body">
-          <p class="incident-label">Collected evidence chain (prev_hash: 4a91e0…c82b)</p>
-          <ul class="evidence-list">
-            <li><span class="ev-src">guardian</span><span>release r-8841 applied</span><span class="ev-meta">t-4m · sha256:71b4…</span></li>
-            <li><span class="ev-src">doctor</span><span>trace 9f3c… (7 spans)</span><span class="ev-meta">p99 +38% · sha256:e08a…</span></li>
-            <li><span class="ev-src">promql</span><span>up{service="payments"}</span><span class="ev-meta">0 / 3 · sha256:19d2…</span></li>
-            <li><span class="ev-src">topology</span><span>orders → payments</span><span class="ev-meta">cross-partition edge</span></li>
-          </ul>
-          <div class="confidence">
-            <div class="confidence-head"><span>Candidate root cause: <code>payments</code> (floor ≥ 0.50)</span><b>0.82</b></div>
-            <div class="confidence-bar"><i style="--w:82"></i></div>
-          </div>
-          <div class="incident-rec">
-            <span class="rec-label">Triage summary · no action executed</span>
-            <p>Correlated with release <code>r-8841</code> on <code>payments</code>; cross-partition dependency from <code>orders</code> detected. Queued read-only handoff for <code>payments-oncall</code> with staged Steve overlay diff.</p>
-          </div>
-        </div>
-        <figcaption>Sample record from Nightwatch SQLite ledger (<code>:8091/v1/incidents</code>) · zero mutating tools registered</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- CHANGELOG -->
-  <section class="section section-tinted changelog" id="changelog">
-    <div class="wrap">
-      <div class="section-head split">
-        <div>
-          <p class="eyebrow">Engineering log</p>
-          <h2>Recent systems work across the 17 repositories</h2>
-        </div>
-        <p class="section-lead">Milestones landed in November–December 2026 across collaboration, on-call delivery, resilience, supply-chain hardening, storage, and federated SQL.</p>
-      </div>
-
-      <ol class="changelog-list">
-        <li class="change">
-          <div class="change-date"><time datetime="2026-12-14">14 Dec 2026</time><span>Kestrel · UI</span></div>
-          <div class="change-body">
-            <h3>Kestrel becomes the human decision layer with a redesigned workspace UI</h3>
-            <p>Shipped the issue tracker and unified review board for code, deploy, incident, and design decisions with typed evidence links into MonoFS, Guardian, and Doctor. The new workspace UI adds sidebar navigation, a readiness-first review layout, inbox triage, inline property editing, unified activity timelines, modal creation flows, and a <code>⌘K</code> command palette; list endpoints now include review votes and checks for instant readiness cards.</p>
-          </div>
-        </li>
-        <li class="change">
-          <div class="change-date"><time datetime="2026-12-14">14 Dec 2026</time><span>FCB · Doctor On-Call</span></div>
-          <div class="change-body">
-            <h3>Modern on-call console for pages, schedules, overrides, and OOO</h3>
-            <p>Rebuilt the <code>fcm-bridge</code> console around an overview dashboard with live shift progress, filterable page/acknowledgement timeline, per-partition rotation summaries, collapsible device and target forms, shift/device overrides, and OOO calendar views. Kept every existing webhook, ack/nack escalation, and REST API contract intact.</p>
-          </div>
-        </li>
-        <li class="change">
-          <div class="change-date"><time datetime="2026-12-13">10–13 Dec 2026</time><span>MonoFS · Guardian · Doctor · tlsx · KVS</span></div>
-          <div class="change-body">
-            <h3>Resilience, supply-chain, and transport hardening</h3>
-            <p>MonoFS added chained backup manifests, metadata checkpoints, isolated restore drills, scheduled verified backups, and Object Lock uploads. Guardian added KMS supply-chain policy, signed runbook scripts, signed production approvals, and Kubernetes Job chaos plans; Doctor added OTLP profiles with flame-graph diffing, rejected-series views, cost anomalies, and RUM INP. <code>tlsx</code> added post-quantum key-exchange policy, KVS added <code>pqtls</code> hybrid TLS, and builds move to multi-arch Go 1.26.12 images.</p>
-          </div>
-        </li>
-        <li class="change">
-          <div class="change-date"><time datetime="2026-11-29">29 Nov 2026</time><span>prefetcher · Doctor</span></div>
-          <div class="change-body">
-            <h3>Two-stage predictive query cache for metric and SQL workloads</h3>
-            <p>Split prediction into a zero-token Go habit engine (time-of-day, Markov next-click, exponential recency decay) and a closed-menu Python Event LLM constrained to observed template IDs. Added a drift state machine (<code>HEALTHY → DRIFT_THROTTLED → SHADOW_RECOVERY → PAUSED_BACKPRESSURE</code>), byte-bounded LRU L1, and Valkey RESP2 L2.</p>
-          </div>
-        </li>
-        <li class="change">
-          <div class="change-date"><time datetime="2026-11-21">21 Nov 2026</time><span>sqlagregator · MonoFS</span></div>
-          <div class="change-body">
-            <h3>Two-phase federated SQL coordinator across five query engines</h3>
-            <p>Added dialect emitters and drivers for MonoFS DuckDB, ClickHouse (<code>attributes['...']</code>), BigQuery REST, CloudWatch Omni, and CloudWatch Logs Insights, enforced fail-closed via <code>--sql-require-policy</code> and explicit <code>coverage_gap</code> reporting.</p>
-          </div>
-        </li>
-        <li class="change">
-          <div class="change-date"><time datetime="2026-11-20">20 Nov 2026</time><span>Doctor · Guardian</span></div>
-          <div class="change-body">
-            <h3>50k-pusher / 150k-target multi-account federation under chaos budgets</h3>
-            <p>Shipped <code>doctor-federation-controller</code> with 90s MonoFS leader leases, 500-target SHA-256 catalog shards, <code>atomic.Pointer</code> hot-swaps, 256 AES-256-GCM encrypted token shards, singleflight 401 retries, and gated <code>DOCTOR_LOADTEST=1</code> suites.</p>
-          </div>
-        </li>
-        <li class="change">
-          <div class="change-date"><time datetime="2026-11-19">19–21 Nov</time><span>tlsx · kvs · cfg · RBAC</span></div>
-          <div class="change-body">
-            <h3>SPIFFE mTLS hot-reload, KVS/cfg key checks, and audit chain guards</h3>
-            <p>Added <code>tlsx</code> mtime-reloading <code>STRATA_TLS_*</code> mTLS across Go planes and Agent Python; enforced non-loopback TLS on AWS/GCP pushers; rejected weak <code>cfg</code> archive keys; halted audit writer chains on unacknowledged inserts.</p>
-          </div>
-        </li>
-        <li class="change">
-          <div class="change-date"><time datetime="2026-11-12">12 Nov 2026</time><span>Perf Lab</span></div>
-          <div class="change-body">
-            <h3>Cluster benchmark matrix: 56.3k meta/s, 43.8k OTLP rec/s, 2.18M soak ops</h3>
-            <p>Measured <code>15,123 ops/s</code> 4 KiB reads (<code>c=128</code>), <code>0.27–0.72 ms</code> KVS <code>list_dir</code> p95, <code>14,270 ops/s</code> through LB-Edge at <code>11.46 ms</code> p99, and <code>1,888 ops/s</code> on Doctor query singleflight.</p>
-          </div>
-        </li>
-        <li class="change">
-          <div class="change-date"><time datetime="2026-11-08">08 Nov 2026</time><span>Guardian</span></div>
-          <div class="change-body">
-            <h3>GCP OpenTofu pusher alongside AWS CDK and on-prem Kubernetes</h3>
-            <p>Unified partitions, intents, asset DAGs, and read-only observed APIs across GCP (<code>:19091</code>, Cloud Asset Inventory + Cloud Monitoring/Logging/Trace), AWS (<code>:19090</code>, CDK + CloudWatch/X-Ray), Kubernetes, Docker, and local servers.</p>
-          </div>
-        </li>
-      </ol>
-      <p class="changelog-foot">Full commit history and per-module test coverage live in <a href="/systems/">the 17-repository directory</a> and on <a href="https://github.com/radryc" target="_blank" rel="noopener">github.com/radryc</a>.</p>
-    </div>
-  </section>
-
-  <!-- CODE -->
+  <!-- CODE EXAMPLES -->
   <section class="section code-section" id="code">
     <div class="wrap code-grid">
       <div class="code-copy">
-        <p class="eyebrow">Wire interfaces</p>
-        <h2>Standard CLIs, YAML manifests, OTLP endpoints, and Go packages</h2>
-        <p class="section-lead">No proprietary agent protocols or locked-in query formats. Every surface speaks standard OTLP, OCI v2, PromQL/SQL, Kubernetes annotations, or small Go libraries.</p>
+        <p class="eyebrow">Reproducible interfaces</p>
+        <h2>Standard CLIs, manifests, OTLP endpoints, and Go packages</h2>
+        <p class="section-lead">No locked-in query formats or hidden control-plane database. Every surface speaks standard OTLP, OCI v2, PromQL/SQL, Kubernetes annotations, or small Go libraries.</p>
         <ul class="check-list">
           <li>OTLP gRPC/HTTP ingest plus PromQL, LogQL, TraceQL, and DuckDB SQL</li>
-          <li>Predictive cache warming from audit logs with no external LLM required</li>
-          <li>Headless MonoFS session socket for unprivileged containers</li>
+          <li>RUM browser SDK, SQLite/prefix backup units, and Atlas capacity plans as inspectable files</li>
           <li>Single <code>STRATA_TLS_*</code> SPIFFE mTLS contract across Go and Python</li>
+          <li>Guardian supply-chain policy and Atlas gateway keys enforced in code paths, not docs</li>
         </ul>
-        <p class="code-note">Excerpts taken directly from repository CLIs, manifests, and Go packages.</p>
+        <p class="code-note">Excerpts correspond to repository CLIs, manifests, and packages at the 2026-12-17 snapshot.</p>
       </div>
 
       <div class="code-panel">
         <div class="code-tabs">
           <div class="code-tablist" role="tablist" aria-label="Primitive examples">
-            <button class="code-tab is-active" id="tab-monofs" role="tab" aria-selected="true" aria-controls="panel-monofs" data-tab="monofs" type="button">MonoFS</button>
+            <button class="code-tab is-active" id="tab-doctor" role="tab" aria-selected="true" aria-controls="panel-doctor" data-tab="doctor" type="button">Doctor · RUM</button>
+            <button class="code-tab" id="tab-backup" role="tab" aria-selected="false" aria-controls="panel-backup" data-tab="backup" type="button">Backup</button>
+            <button class="code-tab" id="tab-atlas" role="tab" aria-selected="false" aria-controls="panel-atlas" data-tab="atlas" type="button">Atlas</button>
             <button class="code-tab" id="tab-guardian" role="tab" aria-selected="false" aria-controls="panel-guardian" data-tab="guardian" type="button">Guardian</button>
-            <button class="code-tab" id="tab-doctor" role="tab" aria-selected="false" aria-controls="panel-doctor" data-tab="doctor" type="button">Doctor / SQL</button>
-            <button class="code-tab" id="tab-lb" role="tab" aria-selected="false" aria-controls="panel-lb" data-tab="lb" type="button">LB-Edge</button>
-            <button class="code-tab" id="tab-agent" role="tab" aria-selected="false" aria-controls="panel-agent" data-tab="agent" type="button">Agent</button>
             <button class="code-tab" id="tab-tlsx" role="tab" aria-selected="false" aria-controls="panel-tlsx" data-tab="tlsx" type="button">tlsx mTLS</button>
           </div>
           <button class="copy-btn" id="copyBtn" type="button" aria-label="Copy code">Copy</button>
         </div>
 
         <div class="code-body">
-          <div class="code-panel-inner is-active" id="panel-monofs" role="tabpanel" aria-labelledby="tab-monofs">
-            <div class="code-file"><span class="lang">sh</span> headless workspace overlay (no /dev/fuse or SYS_ADMIN)</div>
-<pre tabindex="0"><code><span class="tok-cmd">monofs-client</span> --headless --router localhost:9090 \
-  --overlay /var/lib/monofs/overlay --virtual-monorepo --writable
+          <div class="code-panel-inner is-active" id="panel-doctor" role="tabpanel" aria-labelledby="tab-doctor">
+            <div class="code-file"><span class="lang">html</span> dependency-free RUM SDK + query</div>
+<pre tabindex="0"><code><span class="tok-comment">&lt;!-- configure tenant and optional endpoint, then load /rum.js --&gt;</span>
+&lt;script&gt;window.STRATA_RUM = { tenant: <span class="tok-str">"default"</span> };&lt;/script&gt;
+&lt;script src=<span class="tok-str">"/rum.js"</span> defer&gt;&lt;/script&gt;
 
-<span class="tok-comment"># read-your-writes across local NutsDB overlay + HRW cluster storage</span>
-<span class="tok-cmd">monofs-session</span> list github.com/radryc/strata
-<span class="tok-cmd">monofs-session</span> diff
-<span class="tok-cmd">monofs-session</span> commit -m <span class="tok-str">"fix: update shared client"</span>
-<span class="tok-cmd">monofs-session</span> push</code></pre>
+<span class="tok-comment"># Doctor query gateway (:18080) — PromQL, LogQL, TraceQL, SQL, RUM summary</span>
+<span class="tok-cmd">curl</span> -s <span class="tok-str">"http://doctor.strata.local/v1/rum/summary?from=2026-12-17T00:00:00Z&amp;to=2026-12-18T00:00:00Z"</span>
+<span class="tok-cmd">curl</span> -s http://doctor.strata.local/v1/backup/catalog</code></pre>
+          </div>
+
+          <div class="code-panel-inner" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" hidden>
+            <div class="code-file"><span class="lang">sh</span> monofs-backup: verify, restore, drill</div>
+<pre tabindex="0"><code><span class="tok-comment"># targets: checkpoint, prefix, sqlite VACUUM INTO, content manifest</span>
+<span class="tok-cmd">monofs-backup</span> worker --once --manifest /backups/latest.json
+<span class="tok-cmd">monofs-backup</span> verify --manifest /backups/latest.json
+<span class="tok-cmd">monofs-backup</span> restore --manifest /backups/latest.json \
+  --dir /restore/target --target /var/lib/strata
+
+<span class="tok-comment"># encryption: age | kms | pq-mlkem; weekly drill signs RTO result</span>
+<span class="tok-cmd">monofs-backup</span> drill --latest</code></pre>
+          </div>
+
+          <div class="code-panel-inner" id="panel-atlas" role="tabpanel" aria-labelledby="tab-atlas" hidden>
+            <div class="code-file"><span class="lang">sh</span> Atlas capacity brokerage CLI</div>
+<pre tabindex="0"><code><span class="tok-comment"># inspect pools, sets, workloads, and explain placement decisions</span>
+<span class="tok-cmd">atlasctl</span> pools
+<span class="tok-cmd">atlasctl</span> plan --tenant default --partition checkout --service checkout-api
+<span class="tok-cmd">atlasctl</span> explain --tenant default --partition checkout --service checkout-api
+<span class="tok-cmd">atlasctl</span> simulate --tenant default --partition checkout --service checkout-api \
+  --fail-pool aws-eu-home --replicas 8
+
+<span class="tok-comment"># guardrails: freeze/unfreeze, drain, restore, gateway virtual keys</span>
+<span class="tok-cmd">atlasctl</span> drain aws-eu-home --reason <span class="tok-str">"maintenance"</span> --ttl 1h</code></pre>
           </div>
 
           <div class="code-panel-inner" id="panel-guardian" role="tabpanel" aria-labelledby="tab-guardian" hidden>
-            <div class="code-file"><span class="lang">yaml</span> partitions/production.yaml</div>
+            <div class="code-file"><span class="lang">yaml</span> partition with Atlas pool set + rollout</div>
 <pre tabindex="0"><code><span class="tok-key">apiVersion:</span> guardian/v1alpha1
 <span class="tok-key">kind:</span> Partition
 <span class="tok-key">metadata:</span>
-  <span class="tok-key">name:</span> production
+  <span class="tok-key">name:</span> checkout
 <span class="tok-key">spec:</span>
+  <span class="tok-key">defaults:</span>
+    <span class="tok-key">capacity:</span>
+      <span class="tok-key">poolSet:</span> prod-eu
   <span class="tok-key">intents:</span>
-    - <span class="tok-key">name:</span> database
-      <span class="tok-key">targetPusher:</span> k8s-prod
     - <span class="tok-key">name:</span> api-server
-      <span class="tok-key">targetPusher:</span> gcp-prod
-      <span class="tok-key">joins:</span> [database]
+      <span class="tok-key">assets:</span>
+        - <span class="tok-key">name:</span> checkout-api
+          <span class="tok-key">type:</span> Compute
+          <span class="tok-key">rollout:</span>
+            <span class="tok-key">strategy:</span> canary
 
-<span class="tok-comment"># writes bundle with CAS; pushers claim 5m leases and run DIFF-&gt;CHECK-&gt;APPLY</span>
-<span class="tok-cmd">guardianctl</span> partition push --partition production
-<span class="tok-cmd">guardianctl</span> partition reconcile --partition production</code></pre>
-          </div>
-
-          <div class="code-panel-inner" id="panel-doctor" role="tabpanel" aria-labelledby="tab-doctor" hidden>
-            <div class="code-file"><span class="lang">sh</span> OTLP ingest + two-phase federated SQL</div>
-<pre tabindex="0"><code><span class="tok-key">export</span> OTEL_EXPORTER_OTLP_ENDPOINT=http://doctor:4317
-<span class="tok-key">export</span> OTEL_SERVICE_NAME=api-server
-
-<span class="tok-comment"># explain two-phase pushdown across Omni, BigQuery &amp; ClickHouse</span>
-<span class="tok-cmd">sqlag</span> explain -config examples/catalog-multi.yaml \
-  -q <span class="tok-str">"SELECT service, count(*) AS n FROM logs WHERE level = 'ERROR' GROUP BY service LIMIT 5"</span> \
-  -from 2026-11-01 -to 2026-11-22
-
-<span class="tok-comment"># query Doctor unified SQL surface (:18080)</span>
-<span class="tok-cmd">curl</span> -s -X POST http://doctor:18080/v1/sql/query \
-  -H <span class="tok-str">"content-type: application/json"</span> \
-  -d <span class="tok-str">'{"tenant":"default","query":"SELECT service, count(*) FROM traces GROUP BY 1"}'</span></code></pre>
-          </div>
-
-          <div class="code-panel-inner" id="panel-lb" role="tabpanel" aria-labelledby="tab-lb" hidden>
-            <div class="code-file"><span class="lang">yaml</span> Endpoints intent &amp; passive circuit-breaker check</div>
-<pre tabindex="0"><code><span class="tok-key">metadata:</span>
-  <span class="tok-key">annotations:</span>
-    guardian.intent/expose: <span class="tok-str">"true"</span>
-    guardian.intent/service-name: <span class="tok-str">"api-server"</span>
-    guardian.intent/external-port: <span class="tok-str">"8090"</span>
-
-<span class="tok-comment"># multi-port Services match external-port cleanly; 2s sync; zero-conn drain</span>
-<span class="tok-cmd">curl</span> -s http://lb-edge:18081/services
-<span class="tok-cmd">curl</span> -s http://lb-edge:19090/metrics | grep lb_proxy_</code></pre>
-          </div>
-
-          <div class="code-panel-inner" id="panel-agent" role="tabpanel" aria-labelledby="tab-agent" hidden>
-            <div class="code-file"><span class="lang">sh</span> Agent dual-persona API and Nightwatch shadow reconciler</div>
-<pre tabindex="0"><code><span class="tok-comment"># check Agent API (:8090) and Nightwatch shadow reconciler (:8091)</span>
-<span class="tok-cmd">curl</span> -s http://agent:8090/api/health
-<span class="tok-cmd">curl</span> -s http://nightwatch:8091/healthz
-
-<span class="tok-comment"># Otto routes 53 live cluster tools behind confirm=true; Steve stays workspace-only</span>
-<span class="tok-comment"># Nightwatch polls Doctor Sentinel every 30s and logs to a hash-chained SQLite ledger</span></code></pre>
+<span class="tok-cmd">guardianctl</span> partition reconcile --partition checkout</code></pre>
           </div>
 
           <div class="code-panel-inner" id="panel-tlsx" role="tabpanel" aria-labelledby="tab-tlsx" hidden>
@@ -1224,79 +1075,18 @@ srv := grpc.NewServer(grpc.Creds(creds))
     </div>
   </section>
 
-  <!-- WHY -->
-  <section class="section section-tinted why" id="why">
-    <div class="wrap">
-      <div class="section-head split">
-        <div>
-          <p class="eyebrow">Architectural trade-offs</p>
-          <h2>What Strata consolidates — and what you take on</h2>
-        </div>
-        <p class="section-lead">Dropping glue scripts removes places where deployment intent and telemetry drift apart during an incident, in exchange for operating a pre-1.0 stack yourself.</p>
-      </div>
-
-      <div class="compare" role="table" aria-label="Typical stack compared with Strata">
-        <div class="compare-row compare-head" role="row">
-          <span role="columnheader">Concern</span>
-          <span role="columnheader">Typical stitched tooling</span>
-          <span role="columnheader">Strata</span>
-        </div>
-        <div class="compare-row" role="row">
-          <span role="cell">Source &amp; Blobs</span>
-          <span role="cell">Full Git clones + separate S3 buckets + separate OCI registry + standalone Zoekt</span>
-          <span role="cell"><strong>MonoFS</strong> — client HRW reads, NutsDB overlay, <code>packager</code> ChaCha20 S3/GCS archives, OCI v2 &amp; Zoekt on one fabric</span>
-        </div>
-        <div class="compare-row" role="row">
-          <span role="cell">Deploy</span>
-          <span role="cell">Helm + Argo + Postgres DB + inbound cluster webhooks + glue scripts</span>
-          <span role="cell"><strong>Guardian</strong> — zero-DB filesystem control plane, typed intent DAGs, 5m CAS leases, native GCP/AWS/K8s/Docker/local pushers</span>
-        </div>
-        <div class="compare-row" role="row">
-          <span role="cell">Traffic</span>
-          <span role="cell">Static HAProxy/Nginx configs reloading out of sync with pod endpoints</span>
-          <span role="cell"><strong>LB-Edge</strong> — stateless L4 registry syncing Kubernetes Endpoints every 2s with passive 3-strike breakers &amp; clean draining</span>
-        </div>
-        <div class="compare-row" role="row">
-          <span role="cell">Telemetry</span>
-          <span role="cell">Separate Prometheus + Loki + Tempo clusters, raw PII on disk, fragile federation</span>
-          <span role="cell"><strong>Doctor</strong> — pre-WAL HMAC/PCI scrubbing, Parquet+Bluge chunks, <code>sqlagregator</code> SQL, <code>prefetcher</code> cache, 150k-target federation</span>
-        </div>
-        <div class="compare-row" role="row">
-          <span role="cell">Assistance</span>
-          <span role="cell">Pasting scrubbed dashboard screenshots into an external chat tab</span>
-          <span role="cell"><strong>Agent</strong> — 53 live tools, <code>confirm=true</code> mutation gates, workspace-confined Steve diffs, read-only Nightwatch ledger</span>
-        </div>
-        <div class="compare-row" role="row">
-          <span role="cell">Identity &amp; ACLs</span>
-          <span role="cell">Five separate RBAC models audited by hand during an outage</span>
-          <span role="cell"><strong>Strata</strong> — one compiled <code>access</code> policy, shared <code>tlsx</code> SPIFFE mTLS, and correlated release provenance</span>
-        </div>
-      </div>
-
-      <div class="callout-honest" data-tone="amber">
-        <span class="callout-kicker">Known limitations &amp; operator responsibilities</span>
-        <h3>What Strata deliberately does not hide</h3>
-        <ul>
-          <li><strong>Pre-1.0, single-maintainer project:</strong> Built and maintained by <code>@radryc</code>; wire interfaces can still change and you own upgrades, capacity planning, and on-call.</li>
-          <li><strong>FUSE covers a practical POSIX subset:</strong> File locking and <code>mmap</code> semantics are restricted; use <code>--headless</code> session-socket verbs in unprivileged containers. The experimental C kernel module is not supported for production.</li>
-          <li><strong>No automatic rollback on failed apply:</strong> Failed applies record <code>rollbackTo</code> and <code>rollbackReason</code> while preserving the pushed manifest; reverting to a prior archived tag is an explicit operator command.</li>
-          <li><strong>Scoped federation by design:</strong> Unscoped queries across 150k targets return HTTP <code>422</code> rather than triggering cross-account fan-out, and metrics remain platform-visible without per-partition metric ACLs.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- QUICKSTART -->
-  <section class="section quickstart" id="quickstart">
+  <section class="section section-tinted quickstart" id="quickstart">
     <div class="wrap quickstart-grid">
       <div class="quickstart-copy">
-        <p class="eyebrow">Local bootstrap</p>
+        <p class="eyebrow">60-second quickstart</p>
         <h2>Run the full stack locally on kind</h2>
-        <p class="section-lead">Clones the sibling repositories, compiles MonoFS, Guardian, and Doctor from source, deploys Authentik SSO, and reconciles the platform and sample application partitions.</p>
+        <p class="section-lead">Builds the portable <code>strata</code> CLI, creates a local kind (or k3d) cluster, installs ingress and the Helm chart (Atlas observe mode by default), deploys Authentik SSO, and waits for the platform and sample application partitions.</p>
         <dl class="quickstart-reqs">
-          <div><dt>Host tools</dt><dd>Docker + BuildKit · kind · kubectl · Go 1.26+ · OpenSSL</dd></div>
-          <div><dt>Existing K8s</dt><dd><code>./scripts/bootstrap.sh k8s --build --push</code></dd></div>
-          <div><dt>AWS / GCP</dt><dd><code>./scripts/bootstrap.sh aws --with-pusher -y</code> or attach <code>guardian-pusher-gcp</code></dd></div>
+          <div><dt>Host tools</dt><dd>Docker · kind (or k3d) · kubectl · Helm 3.12+ · Go 1.26.12+ for local sibling builds</dd></div>
+          <div><dt>Existing K8s</dt><dd><code>./bin/strata up --cluster existing --kubeconfig ~/.kube/cluster.yaml</code></dd></div>
+          <div><dt>Preflight</dt><dd><code>./bin/strata up --dry-run --cluster kind --skip-build</code></dd></div>
+          <div><dt>Safe defaults</dt><dd>RUM off (<code>DOCTOR_RUM_ENABLED=true</code>) · Helm backup off · Atlas observe mode</dd></div>
         </dl>
         <div class="quickstart-actions">
           <a class="btn btn-primary" href="https://github.com/radryc/strata" target="_blank" rel="noopener">Umbrella repository <span class="btn-arrow" aria-hidden="true">↗</span></a>
@@ -1311,140 +1101,181 @@ srv := grpc.NewServer(grpc.Creds(creds))
         </div>
 <pre tabindex="0"><code><span class="tok-cmd">git</span> clone https://github.com/radryc/strata.git
 <span class="tok-cmd">cd</span> strata
-<span class="tok-cmd">./scripts/bootstrap.sh</span> up
+<span class="tok-cmd">make</span> strata
+<span class="tok-cmd">./bin/strata</span> up
 
-<span class="tok-comment"># local endpoints once reconciled:</span>
-<span class="tok-comment"># Guardian  http://localhost:28090</span>
-<span class="tok-comment"># Doctor    http://localhost:28080</span>
-<span class="tok-comment"># MonoFS    http://localhost:28081</span>
-<span class="tok-comment"># Authentik http://localhost:29020</span></code></pre>
+<span class="tok-comment"># add *.strata.local hostnames to /etc/hosts, then open:</span>
+<span class="tok-comment"># Doctor    http://doctor.strata.local</span>
+<span class="tok-comment"># Guardian  http://guardian.strata.local</span>
+<span class="tok-comment"># MonoFS    http://monofs.strata.local</span>
+<span class="tok-comment"># Agent     http://agent.strata.local</span>
+<span class="tok-comment"># LB-Edge   http://lb.strata.local</span>
+<span class="tok-comment"># Atlas     http://atlas.strata.local</span>
+<span class="tok-comment"># Kestrel   http://kestrel.strata.local</span>
+<span class="tok-comment"># FCB       http://fcb.strata.local</span>
+<span class="tok-comment"># Grafana   http://grafana.strata.local</span>
+<span class="tok-comment"># Authentik http://authentik.strata.local</span></code></pre>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section section-tinted faq" id="faq" aria-labelledby="faq-title">
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="section-head split">
         <div>
           <p class="eyebrow">Technical FAQ</p>
-          <h2 id="faq-title">Questions on state, scale boundaries, and operations</h2>
+          <h2 id="faq-title">Boundaries, defaults, and honest limits</h2>
         </div>
-        <p class="section-lead">Direct answers on what Strata replaces, how data is isolated, and where the current design draws hard lines.</p>
+        <p class="section-lead">Direct answers on new capabilities, deployment defaults, and what the project does not claim.</p>
       </div>
 
       <div class="faq-grid">
         <article class="faq-item">
           <h3>What problem does Strata solve?</h3>
-          <p>Strata solves state fragmentation across infrastructure workflows. Instead of splitting source, deployment state, traffic policy, telemetry, and incident tooling across disconnected systems, it keeps them on one shared fabric so diagnosis and rollout decisions use the same ground truth.</p>
+          <p>State fragmentation across infrastructure workflows. Source, deployment intent, traffic policy, telemetry, capacity, and recovery state live on one versioned storage and control fabric so diagnosis and rollout decisions share the same ground truth.</p>
         </article>
         <article class="faq-item">
-          <h3>How is Strata different from a typical stitched stack?</h3>
-          <p>Typical stacks stitch separate tools with glue scripts and eventually drift between systems of record. Strata keeps deploy intent, runtime traffic state, telemetry evidence, and assistant context on one fabric, reducing handoff loss and making incident response traceable end-to-end.</p>
+          <h3>Is RUM on by default?</h3>
+          <p>No. <code>DOCTOR_RUM_ENABLED=true</code> opts in. RUM respects Do Not Track, uses a random session id, strips URL query strings and fragments, caps fields, and stores daily JSON batches in MonoFS. Summary queries currently scan day batches, so caching/rollups are required before high-rate dashboards.</p>
         </article>
         <article class="faq-item">
-          <h3>Why does Strata use five engines instead of one monolith?</h3>
-          <p>Each engine owns one hard boundary: storage (<strong>MonoFS</strong>), deployment intent (<strong>Guardian</strong>), telemetry (<strong>Doctor</strong>), traffic routing (<strong>LB-Edge</strong>), and assistance (<strong>Agent</strong>). They share contracts and state, so teams get isolation between concerns without paying the integration tax of unrelated products.</p>
+          <h3>Are backups enabled and are RPO/RTO guaranteed?</h3>
+          <p>Helm <code>backup.enabled=false</code> by default. When enabled, <code>monofs-backup</code> verifies SHA-256 manifests, restores in dependency order, refuses non-empty targets without <code>--force</code>, and supports signed drills. The published RPO/RTO catalog values are design targets from synthetic/lab drills, not production SLAs.</p>
         </article>
         <article class="faq-item">
-          <h3>Does Strata replace Prometheus, Grafana, and cloud tooling?</h3>
-          <p>Strata replaces the glue layer and fragmented state, not familiar interfaces. Doctor still exposes Prometheus, Loki, Tempo, and SQL query surfaces, while Guardian integrates native GCP, AWS, Kubernetes, Docker, and local workflows.</p>
+          <h3>Does Atlas scale infrastructure automatically out of the box?</h3>
+          <p>No. Atlas is dark-shipped in Helm (<code>atlas.enabled=false</code>); <code>strata up</code> opts into observe mode. Active scaling and Tier-1 spillover are opt-in, Envoy Gateway is optional, and LB-Edge remains the default stateless L4 plane.</p>
         </article>
         <article class="faq-item">
-          <h3>Why a zero-DB deployment control plane?</h3>
-          <p>Guardian stores partition state, intents, leases, and deployment archives as versioned CAS files backed by MonoFS and Raft KVS. That removes a separate SQL dependency, avoids hidden control-plane drift, and keeps rollout evidence in the same durability model as source and assets.</p>
+          <h3>What is Keg?</h3>
+          <p><strong>Keg</strong> is the human-friendly VCS CLI for MonoFS mounts: SSO login, per-user mounts, git-familiar status/diff/add/commit/log, lightweight delta branches, shelves, undo, push/pull/clone, and merge-conflict resolution. It is not a bit-for-bit git replacement (no hooks, submodules, refspecs, or libgit2 <code>.git</code> compatibility); <code>monofs-session</code> remains for low-level session tools.</p>
         </article>
         <article class="faq-item">
-          <h3>How does Strata control observability blast radius at multi-cloud scale?</h3>
-          <p>Doctor uses scoped federation catalogs and rejects unscoped broad queries with explicit HTTP 422 responses. Catalog sharding, atomic pointer swaps, and token partitioning are designed to keep large fleets queryable without turning one request into an accidental cross-account fan-out.</p>
+          <h3>What are Kestrel and FCB?</h3>
+          <p><strong>Kestrel</strong> tracks issues, conversations, and unified reviews for code, deploy, incident, and design work with typed evidence links into MonoFS, Guardian, and Doctor. <strong>FCB</strong> (<code>fcm-bridge</code>) is Doctor's Android push delivery backend and on-call console at <code>http://fcb.strata.local</code>, handling signed <code>doctor.android/v1</code> pages, routing, ack/nack callbacks, escalation, schedules, and overrides.</p>
         </article>
         <article class="faq-item">
-          <h3>How is <code>sqlagregator</code> different from a simple SQL proxy?</h3>
-          <p><code>sqlagregator</code> performs two-phase AST planning so aggregates and filters can be pushed down to remote engines and merged globally. It is designed for federated correctness with tenant RBAC and OAuth context preserved end-to-end, not just forwarding SQL strings.</p>
+          <h3>Is the security work pen-tested or certified?</h3>
+          <p>No. The security page summarizes code-derived reviews, remediation test suites, and fail-closed defaults. It does not claim a third-party penetration-test certificate or zero vulnerabilities.</p>
         </article>
         <article class="faq-item">
-          <h3>How does Strata keep telemetry private?</h3>
-          <p>Doctor runs a one-way privacy funnel before records touch the write-ahead log or storage. Secret keys, bearer tokens, and JWTs are redacted; identity, PII, and Luhn-validated PCI fields are replaced with per-tenant deterministic HMAC-SHA256 tokens.</p>
+          <h3>Are benchmark numbers production SLAs?</h3>
+          <p>No. Every number is tagged <span class="prov-badge prov-badge-lab">Synthetic lab benchmark</span> with a date and commit reference, measured on local kind clusters or synthetic local CLI workloads. Reproduce them with the commands on the <a href="/benchmarks/#methodology">benchmarks page</a>.</p>
         </article>
         <article class="faq-item">
-          <h3>Will Strata lock us into one cloud or runtime?</h3>
-          <p>No. Guardian ships native pushers for GCP (OpenTofu + Cloud Asset Inventory), AWS (TypeScript CDK + CloudFormation/CloudWatch), on-prem Kubernetes, Docker, and a local server using the same partition and intent model.</p>
-        </article>
-        <article class="faq-item">
-          <h3>What is Nightwatch?</h3>
-          <p>Nightwatch is a shadow-mode SRE capability inside Agent. It polls Sentinel alerts every 30 seconds, gathers read-only Doctor and Guardian evidence into a hash-chained SQLite ledger, and escalates low-confidence or cross-partition causes without mutating infrastructure.</p>
-        </article>
-        <article class="faq-item">
-          <h3>How can I see Strata in action?</h3>
-          <p>For a local demo, clone <a href="https://github.com/radryc/strata" target="_blank" rel="noopener">github.com/radryc/strata</a> and run <code>./scripts/bootstrap.sh up</code> with Docker BuildKit, kind, kubectl, Go 1.26+, and OpenSSL installed. This bootstraps a full local stack for exploration and validation.</p>
-        </article>
-        <article class="faq-item">
-          <h3>How do I run Strata in production?</h3>
-          <p>Use the platform-specific rollout paths (Kubernetes, AWS, or GCP) with Guardian as the deployment control plane, not the one-command local bootstrap path. Follow the production guide: <a href="https://github.com/radryc/hub/blob/main/PRODUCTION.md" target="_blank" rel="noopener">PRODUCTION.md</a>.</p>
+          <h3>How do I see Strata in action?</h3>
+          <p>Use the <a href="/demo/">in-browser console demo</a> (real frontends with mock data) or clone <a href="https://github.com/radryc/strata" target="_blank" rel="noopener">github.com/radryc/strata</a>, run <code>make strata</code> then <code>./bin/strata up</code>, and open <code>http://doctor.strata.local</code> and other <code>*.strata.local</code> endpoints.</p>
         </article>
         <article class="faq-item">
           <h3>Is Strata free and self-hosted?</h3>
-          <p>Yes. Strata is licensed under Apache-2.0 with no hosted tier, seat pricing, or usage meter. Every component runs in your own kind cluster, Kubernetes environment, or cloud account.</p>
-        </article>
-        <article class="faq-item">
-          <h3>How does prefetcher avoid wasting work on bad predictions?</h3>
-          <p><code>prefetcher</code> runs a closed loop instead of prefetching blindly. A zero-token Go habit engine ranks likely queries from time-of-day, recency, and next-click patterns; a Python Event LLM can only choose from observed template IDs; and a drift watcher compares rolling precision against saved versus wasted latency to throttle, recover, or pause prefetching under backend backpressure. Every tier fails open, so a cache miss or Valkey outage simply falls back to a normal query.</p>
-        </article>
-        <article class="faq-item">
-          <h3>What are the honest boundaries today?</h3>
-          <p>Strata is pre-1.0 and maintained by one developer (<a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>). FUSE is a practical POSIX subset, LB-Edge is L4 TCP only, failed applies record rollback metadata rather than reversing automatically, and you own upgrades and on-call.</p>
+          <p>Yes. All components are licensed under Apache-2.0 with no hosted tier, seat pricing, or usage meter. It is built and maintained independently by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>.</p>
         </article>
       </div>
-      <p class="faq-foot">Further detail: <a href="/architecture/">Architecture</a> · <a href="/systems/">14 Systems &amp; Coverage</a> · <a href="/capabilities/">Capabilities</a> · <a href="/benchmarks/">Benchmarks</a> · <a href="/security/">Security</a></p>
+      <p class="faq-foot">Further detail: <a href="/architecture/">Architecture</a> · <a href="/capabilities/">Capabilities</a> · <a href="/benchmarks/">Benchmarks</a> · <a href="/security/">Security</a> · <a href="/systems/">Systems &amp; Coverage</a> · <a href="/about/">About</a></p>
     </div>
   </section>
 
-  <!-- MAINTAINER & CONTACT -->
+  <!-- PROJECT NOTES / COLOPHON -->
+  <section class="section section-tinted author-band" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head statement-head author-head">
+        <p class="eyebrow">Project notes · @radryc</p>
+        <h2 id="about-title">A personal project shaped by 20+ years in systems.</h2>
+        <div class="statement-row">
+          <p class="section-lead">Strata is a personal Apache-2.0 project by <a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>, built from 20+ years of designing, building, and operating distributed storage, bare-metal infrastructure, deployments, observability, and reliability systems. It puts source, desired state, traffic, telemetry, capacity, and recovery onto one coherent self-hosted fabric — built independently, purely for the engineering.</p>
+          <a class="text-action" href="https://github.com/radryc" target="_blank" rel="noopener">github.com/radryc <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="author-band-grid">
+        <div class="author-principles">
+          <p class="author-kicker">Design choices</p>
+          <div class="principles-grid">
+            <div class="principle-item">
+              <span class="principle-idx">01</span>
+              <h3>Own the primitives</h3>
+              <p>Build MonoFS, Guardian CAS queues, Doctor's redaction funnel, Atlas brokerage, Raft KVS, <code>packager</code>, and <code>tlsx</code> instead of wrapping opaque services.</p>
+            </div>
+            <div class="principle-item">
+              <span class="principle-idx">02</span>
+              <h3>Deterministic &amp; fail-closed</h3>
+              <p>Explicit state machines, monotonic epochs, optimistic concurrency, bounded queues and budgets, default-deny policy, and approval-gated writes.</p>
+            </div>
+            <div class="principle-item">
+              <span class="principle-idx">03</span>
+              <h3>Real storage &amp; telemetry paths</h3>
+              <p>OTLP ingest, SLO burn alerts, RUM, profiles, decision timelines, capacity signals, and load/chaos runs exercised on the actual data path.</p>
+            </div>
+            <div class="principle-item">
+              <span class="principle-idx">04</span>
+              <h3>Scoped automation</h3>
+              <p>Agent tool loops inspect live state with session-bound confirmations; Nightwatch investigates in shadow mode without mutating infrastructure.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="author-colophon" aria-label="Project scope and status">
+          <div class="colophon-head">
+            <p class="author-kicker">Scope &amp; status</p>
+            <span class="colophon-tag">pre-1.0 · solo</span>
+          </div>
+          <dl class="colophon-list">
+            <div class="colophon-row">
+              <dt>Maintainer</dt>
+              <dd>@radryc · Apache-2.0, independent</dd>
+            </div>
+            <div class="colophon-row">
+              <dt>Stability</dt>
+              <dd>Pre-1.0; interfaces and schemas can move between commits</dd>
+            </div>
+            <div class="colophon-row">
+              <dt>Operations</dt>
+              <dd>Self-hosted only; you own upgrades, tuning, and on-call</dd>
+            </div>
+            <div class="colophon-row">
+              <dt>Verification</dt>
+              <dd>8,459 tests (92.5% Tier A, 2026-12-14), synthetic-lab runs, code-derived security reviews</dd>
+            </div>
+          </dl>
+          <div class="colophon-links">
+            <a href="/about/">More notes <span aria-hidden="true">→</span></a>
+            <a href="/security/">Security <span aria-hidden="true">→</span></a>
+            <a href="/benchmarks/">Benchmarks <span aria-hidden="true">→</span></a>
+            <a href="/systems/">Systems <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
   <section class="section cta" id="contact">
     <div class="wrap contact-grid">
-      <div class="cta-inner" id="about" aria-labelledby="about-title">
-        <p class="eyebrow">Maintainer · Radosław Ryckowski (@radryc)</p>
-        <h2 id="about-title">Why I built Strata</h2>
+      <div class="cta-inner">
+        <p class="eyebrow">Open-source collaboration · Technical feedback</p>
+        <h2>Questions, reviews, or speaking discussions</h2>
         <div class="author-bio">
-          <p>Across two decades of running multi-petabyte Linux and SAN environments, building distributed storage, and operating cloud deployment and monitoring pipelines, the same failure mode kept coming back: source code, deployment DAGs, load-balancer state, and telemetry all lived in separate tools with separate databases.</p>
-          <p><strong>Strata</strong> is my open-source attempt to put source, desired state, L4 routing, and observability onto a single storage and identity substrate — published in the open under Apache-2.0.</p>
-          <div class="author-actions">
-            <a class="btn btn-primary btn-sm" href="https://github.com/radryc/strata" target="_blank" rel="noopener">GitHub: radryc/strata <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/radek-ryckowski/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-quiet btn-sm" href="mailto:radryc@sretoolhub.com">radryc@sretoolhub.com</a>
-          </div>
+          <p>Architecture notes, bug reports, reproducibility feedback, open-source collaboration, or speaking/discussion requests are welcome. This is a personal open-source project — there are no sales or enterprise support channels.</p>
+          <p>Public contact: <a href="mailto:radryc@sretoolhub.com">radryc@sretoolhub.com</a>. Personal contact configuration stays server-side.</p>
         </div>
       </div>
 
       <form class="contact-card" id="contactForm" data-contact-email="radryc@sretoolhub.com">
         <div class="contact-card-head">
-          <h3>Direct message</h3>
+          <h3>Send a technical note</h3>
           <button class="copy-btn" type="button" data-copy-email="radryc@sretoolhub.com">Copy radryc@sretoolhub.com</button>
         </div>
         <div class="contact-row">
-          <label class="contact-field">
-            <span>Name</span>
-            <input type="text" name="name" placeholder="Alex Novak" autocomplete="name" required>
-          </label>
-          <label class="contact-field">
-            <span>Email</span>
-            <input type="email" name="email" placeholder="alex@example.org" autocomplete="email" required>
-          </label>
+          <label class="contact-field"><span>Name</span><input type="text" name="name" placeholder="Alex Novak" autocomplete="name" required></label>
+          <label class="contact-field"><span>Email</span><input type="email" name="email" placeholder="alex@example.org" autocomplete="email" required></label>
         </div>
-        <label class="contact-field">
-          <span>Subject</span>
-          <input type="text" name="subject" placeholder="Question on MonoFS HRW / Guardian pushers" required>
-        </label>
-        <label class="contact-field">
-          <span>Message</span>
-          <textarea name="message" rows="4" placeholder="Architecture notes, bug reports, or collaboration..." required></textarea>
-        </label>
-        <div class="contact-hp" aria-hidden="true">
-          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-        </div>
+        <label class="contact-field"><span>Subject</span><input type="text" name="subject" placeholder="Architecture review / benchmark reproduction / collaboration" required></label>
+        <label class="contact-field"><span>Message</span><textarea name="message" rows="4" placeholder="Technical feedback, bug reports, or open-source collaboration..." required></textarea></label>
+        <div class="contact-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="contact-foot">
           <button class="btn btn-primary btn-sm" type="submit">Send message <span class="btn-arrow" aria-hidden="true">→</span></button>
-          <span class="contact-note" id="contactStatus" aria-live="polite">Routed directly to radryc@sretoolhub.com.</span>
+          <span class="contact-note" id="contactStatus" aria-live="polite">Routed to radryc@sretoolhub.com.</span>
         </div>
       </form>
     </div>
@@ -1455,14 +1286,11 @@ srv := grpc.NewServer(grpc.Creds(creds))
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="/" aria-label="Strata home">
-        <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6Z"/>
-          <path d="m3.6 7 8.4 4.7L20.4 7M12 11.7v9.7"/>
-        </svg>
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6Z"/><path d="m3.6 7 8.4 4.7L20.4 7M12 11.7v9.7"/></svg>
         <span class="brand-word">STRATA</span>
         <span class="brand-sub">apache-2.0</span>
       </a>
-      <p>Open-source (Apache-2.0) systems infrastructure built and maintained by <a href="https://www.linkedin.com/in/radek-ryckowski/" target="_blank" rel="noopener">Radosław Ryckowski</a> (<a href="https://github.com/radryc" target="_blank" rel="noopener">@radryc</a>). 17 public repositories · 5 connected planes · 8,459 tests.</p>
+      <p>Open-source (Apache-2.0) SRE platform architected independently by <a href="https://github.com/radryc" target="_blank" rel="noopener">Radek Ryckowski (@radryc)</a>. 17 public repositories · 6 connected planes · 8,459 tests.</p>
     </div>
     <nav class="footer-links" aria-label="Footer">
       <div>
@@ -1470,11 +1298,12 @@ srv := grpc.NewServer(grpc.Creds(creds))
         <a href="/">Overview</a>
         <a href="/demo/">Console Demo</a>
         <a href="/architecture/">Architecture</a>
-        <a href="/systems/">Systems &amp; Coverage</a>
         <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
-        <a href="/security/">Security &amp; Privacy</a>
-        <a href="#quickstart">Local Bootstrap</a>
+        <a href="/security/">Security &amp; Hardening</a>
+        <a href="/systems/">Systems &amp; Coverage</a>
+        <a href="/about/">About @radryc</a>
+        <a href="#quickstart">Local Quickstart</a>
       </div>
       <div>
         <span class="footer-head">Core Planes</span>
@@ -1484,26 +1313,30 @@ srv := grpc.NewServer(grpc.Creds(creds))
         <a href="https://github.com/radryc/doctor" target="_blank" rel="noopener">doctor</a>
         <a href="https://github.com/radryc/lb" target="_blank" rel="noopener">lb (LB-Edge)</a>
         <a href="https://github.com/radryc/agent" target="_blank" rel="noopener">agent</a>
+        <a href="https://github.com/radryc/atlas" target="_blank" rel="noopener">atlas</a>
       </div>
       <div>
-        <span class="footer-head">Primitives</span>
+        <span class="footer-head">Capabilities &amp; Primitives</span>
+        <a href="/capabilities/#keg">Keg VCS (MonoFS)</a>
+        <a href="/capabilities/#rum">RUM (Doctor)</a>
+        <a href="/capabilities/#backup">Backup &amp; Recovery</a>
+        <a href="/capabilities/#capacity">Capacity Management</a>
+        <a href="/capabilities/#collab">Kestrel &amp; FCB on-call</a>
         <a href="https://github.com/radryc/sqlagregator" target="_blank" rel="noopener">sqlagregator</a>
-        <a href="https://github.com/radryc/cfg" target="_blank" rel="noopener">cfg</a>
         <a href="https://github.com/radryc/kvs" target="_blank" rel="noopener">kvs</a>
         <a href="https://github.com/radryc/packager" target="_blank" rel="noopener">packager</a>
         <a href="https://github.com/radryc/prefetcher" target="_blank" rel="noopener">prefetcher</a>
         <a href="https://github.com/radryc/tlsx" target="_blank" rel="noopener">tlsx</a>
-        <a href="https://github.com/radryc/kestrel" target="_blank" rel="noopener">kestrel (decisions)</a>
         <a href="https://github.com/radryc?tab=repositories" target="_blank" rel="noopener">all 17 repos ↗</a>
       </div>
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · Apache-2.0 · <time datetime="2026-12-14">updated 14 Dec 2026</time></span>
+    <span>© <span id="year">2026</span> Strata · Apache-2.0 · <time datetime="2026-12-17">updated 17 Dec 2026</time></span>
     <span class="footer-status"><i></i> github.com/radryc/strata</span>
   </div>
 </footer>
 
-<script src="/assets/app.js?v=2026-12-14a" defer></script>
+<script src="/assets/app.js?v=2026-12-17d" defer></script>
 </body>
 </html>

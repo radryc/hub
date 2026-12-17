@@ -175,15 +175,21 @@ justifies it.
 
 ## Editing the site
 
-- The `/demo/` page is a static shell around two generated app bundles. After
-  changing Doctor or Guardian, rebuild them from the sibling checkouts:
+- The `/demo/` page is a static shell around generated app bundles and exported
+  product surfaces. After changing Doctor or Guardian, rebuild them from the
+  sibling checkouts:
 
   ```bash
   ./scripts/build-demo-apps.sh
+  ./scripts/build-demo-agent.sh
+  ./scripts/build-demo-kestrel.sh
+  ./scripts/build-demo-fcb.sh
   ```
 
-  The script builds with the `/demo/doctor/` and `/demo/guardian/` base paths,
-  injects the mock API, and keeps the fixtures in `landing/demo/mock/`.
+  The scripts inject the mock APIs and keep the fixtures in
+  `landing/demo/mock/` (Doctor, Guardian, Agent, Kestrel, FCB, and LB-Edge).
+  FCB's demo is generated from the embedded Go console UI in
+  `notfify/fcm-bridge/ui.go`; the Kestrel demo is built from `kestrel/web`.
 - The demo embeds those builds as same-origin iframes, so `landing/_headers`
   uses `frame-ancestors 'self'` and `X-Frame-Options: SAMEORIGIN`. External
   framing is still blocked; do not restore `DENY` while `/demo/` exists.

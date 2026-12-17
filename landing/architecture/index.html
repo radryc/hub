@@ -8,24 +8,24 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="author" content="radryc">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6fa">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf1f7">
 <link rel="canonical" href="https://stratasre.com/architecture/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Strata">
 <meta property="og:url" content="https://stratasre.com/architecture/">
 <meta property="og:title" content="Architecture — Strata Infrastructure Stack">
 <meta property="og:description" content="How MonoFS, Guardian, Doctor, LB-Edge, Agent, and Atlas compose into a single storage-backed control plane with zero external deployment databases.">
-<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-17a">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Architecture — Strata Infrastructure Stack">
 <meta name="twitter:description" content="Topology, state ownership, wire ports, and failure-mode playbooks across Strata's six planes.">
-<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-14a">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-17a">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/theme.js?v=2026-12-14a"></script>
-<link rel="stylesheet" href="/assets/style.css?v=2026-12-14a">
+<script src="/assets/theme.js?v=2026-12-17b"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2026-12-17l">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
@@ -34,7 +34,7 @@
   "headline": "Strata System Architecture — Six Planes on One Storage Fabric",
   "description": "System topology, Atlas capacity brokerage, core architectural bets, state ownership matrix, wire surfaces, and failure recovery playbooks for Strata.",
   "url": "https://stratasre.com/architecture/",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-17",
   "author": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" },
   "publisher": { "@type": "Person", "name": "radryc", "url": "https://github.com/radryc" }
 }
@@ -65,7 +65,7 @@
       <a href="/capabilities/">Capabilities</a>
       <a href="/benchmarks/">Benchmarks</a>
       <a href="/security/">Security</a>
-      <a href="/#about">About</a>
+      <a href="/about/">About</a>
       <a href="/#contact">Contact</a>
     </nav>
 
@@ -124,6 +124,8 @@
       <nav class="subnav" aria-label="Architecture sections">
         <a href="#topology" class="is-active">Topology Diagram</a>
         <a href="#atlas">Atlas Capacity</a>
+        <a href="#data-flows">RUM · Backup · Capacity Flows</a>
+        <a href="#dev-oncall-flows">Keg · Kestrel · FCB</a>
         <a href="#bets">7 Core Bets</a>
         <a href="#state">State Ownership</a>
         <a href="#ports">Wire Surfaces</a>
@@ -206,7 +208,7 @@
           <text x="274" y="418" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Bazel cache · sqlagregator</text>
 
           <!-- Guardian Plane -->
-          <rect x="522" y="68" width="276" height="170" rx="14" fill="var(--panel)" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.5"/>
+          <rect x="522" y="68" width="276" height="170" rx="14" fill="var(--panel)" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.5"/>
           <text x="540" y="94" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="1.4">04 · GUARDIAN CONTROL PLANE</text>
           <text x="540" y="120" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600">guardiand</text>
           <text x="540" y="142" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10.5">Intent + Asset DAG Compiler</text>
@@ -367,7 +369,7 @@
           <text x="48" y="297" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">break-glass / OIDC session</text>
 
           <!-- Guardian interop -->
-          <rect x="34" y="334" width="210" height="120" rx="10" fill="var(--panel)" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="1.4"/>
+          <rect x="34" y="334" width="210" height="120" rx="10" fill="var(--panel)" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4"/>
           <text x="48" y="356" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.1">DEPLOY INTEROP</text>
           <text x="48" y="378" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="600">Guardian</text>
           <text x="48" y="397" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="9.5">defaults.capacity.poolSet</text>
@@ -462,7 +464,7 @@
           <path d="M244 250 L260 250 L260 210 L274 210" stroke="var(--amber)" stroke-width="1.4" fill="none" marker-end="url(#arr-atlas-amber)" marker-start="url(#arr-atlas-amber)"/>
           <text x="214" y="330" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">timeline / proxy / cost</text>
 
-          <path d="M244 392 L258 392 L258 300 L274 300" stroke="#22d3ee" stroke-width="1.4" fill="none" marker-end="url(#arr-atlas-accent)" marker-start="url(#arr-atlas-accent)"/>
+          <path d="M244 392 L258 392 L258 300 L274 300" stroke="var(--accent)" stroke-width="1.4" fill="none" marker-end="url(#arr-atlas-accent)" marker-start="url(#arr-atlas-accent)"/>
           <text x="252" y="286" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="8.5">poolSet</text>
 
           <path d="M456 328 L456 358" stroke="var(--green)" stroke-width="1.6" fill="none" marker-end="url(#arr-atlas-green)" marker-start="url(#arr-atlas-green)"/>
@@ -565,6 +567,581 @@
         <h3>LB-Edge, optional Tier-1 Envoy, and atlas-gateway are not substitutes</h3>
         <p><strong>LB-Edge</strong> remains the default stateless L4 traffic plane: Kubernetes Endpoint annotation discovery, TCP proxy, passive breaker, drain/restore and Guardian LB inventory. <strong>Envoy Gateway</strong> is optional and only used for Atlas Tier-1 weighted HTTP spillover with SPIFFE mTLS and hop-header loop prevention when <code>ATLAS_GATEWAY_NAME</code> is configured. <strong>atlas-gateway</strong> is the L7 API/LLM provider proxy with virtual keys, budgets, SSE accounting and provider failover. Atlas does not require Envoy Gateway or LB-Edge to produce plans, scale Deployments, stay fail-static or run <code>atlasctl</code>/UI flows.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- INTEGRATION FLOW DIAGRAMS -->
+  <section class="section" id="data-flows">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">Integration diagrams</p>
+          <h2 class="reveal">RUM, backup, and capacity<br><span class="dim">signal loops.</span></h2>
+        </div>
+        <p class="section-lead reveal">These capability sets attach to the existing planes through explicit endpoints, storage prefixes, and queue contracts — no side databases. Each diagram shows the data path, authority boundary, and failure/default notes.</p>
+      </div>
+
+      <figure class="flow-diagram-card reveal">
+        <div class="flow-diagram-head">
+          <h3>RUM ingestion, storage, and query path</h3>
+          <p>Browser SDK → <code>doctor-query</code> controlled intake → daily MonoFS batches → Doctor UI and grouped JS error issues.</p>
+        </div>
+        <div class="flow-diagram-scroll">
+          <svg class="flow-diagram-svg" viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RUM ingestion diagram: browser SDK sends batches of up to 50 events to doctor-query, which rate-limits and stores daily JSON batches in MonoFS under /doctor/v1/rum/ for Doctor /rum summary queries and grouped error issues.">
+            <title>RUM ingest and query flow</title>
+            <desc>Browser SDK posts to /v1/rum/ingest on doctor-query with origin allowlist and tenant limits; batches land in MonoFS daily JSON directories; the authenticated summary endpoint powers Doctor /rum.</desc>
+            <defs>
+              <marker id="rumArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--amber)"/>
+              </marker>
+              <marker id="rumArrowSoft" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="1120" height="340" fill="none"/>
+
+            <!-- Column 1: Browser SDK -->
+            <rect x="24" y="26" width="236" height="256" rx="12" fill="var(--bg)" stroke="var(--amber)" stroke-opacity=".55"/>
+            <text x="40" y="50" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">BROWSER · SDK</text>
+            <text x="40" y="76" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="600">RUM SDK</text>
+            <text x="40" y="96" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">/rum.js · dependency-free</text>
+            <rect x="40" y="112" width="204" height="34" rx="7" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="127" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">window.STRATA_RUM =</text>
+            <text x="50" y="140" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="12">{ tenant, partition?, endpoint? }</text>
+            <text x="40" y="172" fill="var(--muted)" font-size="12">• page views · LCP · CLS</text>
+            <text x="40" y="190" fill="var(--muted)" font-size="12">• FCP · TTFB · INP</text>
+            <text x="40" y="208" fill="var(--muted)" font-size="12">• JS errors (error / rejection)</text>
+            <text x="40" y="226" fill="var(--muted)" font-size="12">• Resource Timing counts</text>
+            <line x1="40" y1="242" x2="244" y2="242" stroke="var(--line)"/>
+            <text x="40" y="260" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">DNT · session id only</text>
+            <text x="40" y="274" fill="var(--faint)" font-size="12">query + fragment stripped</text>
+
+            <!-- Arrow 1 -->
+            <path d="M 260 156 L 306 156" stroke="var(--amber)" stroke-width="1.8" fill="none" marker-end="url(#rumArrow)"/>
+            <text x="283" y="128" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">batch ≤ 50</text>
+            <text x="283" y="141" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">sendBeacon /</text>
+            <text x="283" y="152" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">keepalive</text>
+
+            <!-- Column 2: doctor-query -->
+            <rect x="310" y="26" width="258" height="256" rx="12" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="326" y="50" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">DOCTOR-QUERY · :18080</text>
+            <text x="326" y="76" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Controlled intake</text>
+            <text x="326" y="98" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">POST /v1/rum/ingest</text>
+            <text x="326" y="113" fill="var(--faint)" font-size="12">auth-exempt browser path</text>
+            <line x1="326" y1="124" x2="552" y2="124" stroke="var(--line)"/>
+            <text x="326" y="143" fill="var(--muted)" font-size="12">• origin allowlist (optional)</text>
+            <text x="326" y="161" fill="var(--muted)" font-size="12">• 600/min per-tenant limit</text>
+            <text x="326" y="179" fill="var(--muted)" font-size="12">• 1 MiB / 200 event cap</text>
+            <text x="326" y="197" fill="var(--muted)" font-size="12">• sanitized fields &amp; batch</text>
+            <line x1="326" y1="212" x2="552" y2="212" stroke="var(--line)"/>
+            <text x="326" y="232" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12">GET /v1/rum/summary</text>
+            <text x="326" y="247" fill="var(--faint)" font-size="12">authenticated · partition-scoped</text>
+            <text x="326" y="268" fill="var(--muted)" font-size="12">separate from OTLP pipeline</text>
+
+            <!-- Arrow 2 -->
+            <path d="M 568 156 L 614 156" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#rumArrow)"/>
+            <text x="591" y="128" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">sanitize</text>
+            <text x="591" y="141" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">rate-limit</text>
+            <text x="591" y="152" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">write batch</text>
+
+            <!-- Column 3: MonoFS -->
+            <rect x="618" y="26" width="230" height="256" rx="12" fill="var(--bg)" stroke="var(--green)" stroke-opacity=".55"/>
+            <text x="634" y="50" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">MONOFS · STORAGE</text>
+            <text x="634" y="76" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Daily RUM batches</text>
+            <rect x="634" y="90" width="198" height="54" rx="7" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="644" y="108" fill="var(--ink)" font-family="JetBrains Mono, monospace" font-size="12">/doctor/v1/rum/</text>
+            <text x="644" y="122" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">&lt;tenant&gt;/&lt;YYYY-MM-DD&gt;/</text>
+            <text x="644" y="136" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">&lt;batch-id&gt;.json</text>
+            <text x="634" y="168" fill="var(--muted)" font-size="12">• daily JSON batches</text>
+            <text x="634" y="186" fill="var(--muted)" font-size="12">• retention prune 30d</text>
+            <text x="634" y="204" fill="var(--muted)" font-size="12">• at most hourly</text>
+            <text x="634" y="222" fill="var(--muted)" font-size="12">• sanitized tenant dirs</text>
+            <text x="634" y="252" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">no side database</text>
+            <text x="634" y="268" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">no separate RUM service</text>
+
+            <!-- Arrow 3 -->
+            <path d="M 848 156 L 894 156" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#rumArrowSoft)"/>
+            <text x="871" y="128" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12">summary</text>
+            <text x="871" y="141" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">scans day</text>
+            <text x="871" y="152" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">batches</text>
+
+            <!-- Column 4: Doctor UI -->
+            <rect x="898" y="26" width="198" height="256" rx="12" fill="var(--bg)" stroke="var(--amber)" stroke-opacity=".45"/>
+            <text x="914" y="50" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">DOCTOR UI</text>
+            <text x="914" y="76" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">/rum + errors</text>
+            <text x="914" y="104" fill="var(--muted)" font-size="12">p50 / p75 / p95</text>
+            <text x="914" y="122" fill="var(--muted)" font-size="12">page views</text>
+            <text x="914" y="140" fill="var(--muted)" font-size="12">JS error rate</text>
+            <text x="914" y="158" fill="var(--muted)" font-size="12">top pages</text>
+            <line x1="914" y1="176" x2="1080" y2="176" stroke="var(--line)"/>
+            <text x="914" y="196" fill="var(--faint)" font-size="12">Browser errors also</text>
+            <text x="914" y="211" fill="var(--muted)" font-size="12">feed grouped error</text>
+            <text x="914" y="226" fill="var(--muted)" font-size="12">issues</text>
+            <rect x="914" y="242" width="166" height="28" rx="6" fill="color-mix(in oklab, var(--amber) 9%, transparent)" stroke="color-mix(in oklab, var(--amber) 32%, var(--line))"/>
+            <text x="922" y="260" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">2 RPS p95 712 ms caveat</text>
+
+            <!-- Footer strip -->
+            <rect x="24" y="300" width="1072" height="26" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="38" y="317" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">OPT-IN  DOCTOR_RUM_ENABLED=true   ·   traceparent captured (not trace-linked)   ·   no DOM text / no session replay   ·   summary rollups pending</text>
+          </svg>
+        </div>
+        <div class="flow-diagram-foot">
+          <span class="diagram-chip is-amber">Off by default — opt-in</span>
+          <span class="diagram-chip is-accent">Separate auth-exempt intake</span>
+          <span class="diagram-chip">Rollups needed before high-rate summaries</span>
+          <span class="diagram-chip">Trace link not implemented</span>
+        </div>
+      </figure>
+
+      <figure class="flow-diagram-card reveal">
+        <div class="flow-diagram-head">
+          <h3>Backup, verification, restore, and drill path</h3>
+          <p>Snapshot units flow into chained manifests, through verification, into dependency-ordered restore or isolated drills.</p>
+        </div>
+        <div class="flow-diagram-scroll">
+          <svg class="flow-diagram-svg" viewBox="0 0 1120 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Backup and restore flow diagram: monofs-backup worker snapshots MonoFS metadata and content, Guardian prefixes, Kestrel SQLite, and configured units into a chained SHA-256 manifest, then verifies and restores in order object-store, metadata, logengine, guardian-state, app-stores, with signed drills and production restore gates.">
+            <title>Backup, verify, restore, and drill flow</title>
+            <desc>monofs-backup builds chained manifests from MonoFS, Guardian, Kestrel and configured units; verify and restore enforce dependency order, path safety and key checks; weekly signed drills, quarterly game days, Doctor catalog and Sentinel alerts complete the loop.</desc>
+            <defs>
+              <marker id="bakArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green)"/>
+              </marker>
+              <marker id="bakArrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--violet)"/>
+              </marker>
+            </defs>
+
+            <!-- Sources -->
+            <rect x="24" y="24" width="248" height="276" rx="12" fill="var(--bg)" stroke="var(--green)" stroke-opacity=".55"/>
+            <text x="40" y="48" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">SOURCES · UNITS</text>
+            <text x="40" y="72" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">What is captured</text>
+            <rect x="40" y="86" width="216" height="30" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="105" fill="var(--muted)" font-size="12">MonoFS metadata checkpoint</text>
+            <rect x="40" y="122" width="216" height="30" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="141" fill="var(--muted)" font-size="12">MonoFS content manifest</text>
+            <rect x="40" y="158" width="216" height="30" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="177" fill="var(--muted)" font-size="12">Guardian prefix snapshots</text>
+            <rect x="40" y="194" width="216" height="30" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="213" fill="var(--muted)" font-size="12">Kestrel SQLite VACUUM INTO</text>
+            <rect x="40" y="230" width="216" height="30" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="50" y="249" fill="var(--muted)" font-size="12">configured --unit name=path</text>
+            <text x="40" y="278" fill="var(--faint)" font-size="12">Agent emptyDir: no durable unit</text>
+            <text x="40" y="291" fill="var(--faint)" font-size="12">Telemetry: retention-only</text>
+
+            <!-- Arrow 1 -->
+            <path d="M 276 162 L 314 162" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#bakArrow)"/>
+            <text x="295" y="146" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">--once</text>
+            <text x="295" y="180" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">units</text>
+
+            <!-- Worker / manifest -->
+            <rect x="320" y="24" width="240" height="276" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-opacity=".55"/>
+            <text x="336" y="48" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">WORKER · MANIFEST</text>
+            <text x="336" y="72" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">monofs-backup</text>
+            <text x="336" y="94" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">Helm CronJobs / --once</text>
+            <line x1="336" y1="106" x2="544" y2="106" stroke="var(--line)"/>
+            <text x="336" y="127" fill="var(--muted)" font-size="12">• content-addressed manifest</text>
+            <text x="336" y="146" fill="var(--muted)" font-size="12">• per-object SHA-256</text>
+            <text x="336" y="165" fill="var(--muted)" font-size="12">• previousId / previousHash</text>
+            <text x="336" y="184" fill="var(--muted)" font-size="12">• unit method / count / revision</text>
+            <line x1="336" y1="198" x2="544" y2="198" stroke="var(--line)"/>
+            <text x="336" y="218" fill="var(--muted)" font-size="12">Encryption: age · KMS · pq-mlkem</text>
+            <text x="336" y="237" fill="var(--muted)" font-size="12">Target: backup PVC or S3 Object Lock</text>
+            <text x="336" y="262" fill="var(--faint)" font-size="12">scheduler keep=10 · never deletes</text>
+            <text x="336" y="275" fill="var(--faint)" font-size="12">newest verified manifest</text>
+            <text x="336" y="291" fill="var(--faint)" font-size="12">keys never stored with backup</text>
+
+            <!-- Arrow 2 -->
+            <path d="M 564 162 L 602 162" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#bakArrow)"/>
+            <text x="583" y="146" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">verify</text>
+            <text x="583" y="180" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">restore</text>
+
+            <!-- Verify & Restore -->
+            <rect x="608" y="24" width="254" height="276" rx="12" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="624" y="48" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">VERIFY · RESTORE</text>
+            <text x="624" y="72" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Dependency-ordered restore</text>
+            <text x="624" y="94" fill="var(--muted)" font-size="12">1 · verify: re-hash every object</text>
+            <text x="624" y="113" fill="var(--muted)" font-size="12">2 · restore in order:</text>
+            <rect x="632" y="122" width="206" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="642" y="137" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">object-store → metadata → logengine</text>
+            <rect x="632" y="148" width="206" height="22" rx="5" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="642" y="163" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">→ guardian-state → app-stores</text>
+            <text x="624" y="190" fill="var(--muted)" font-size="12">3 · re-hash files + write report</text>
+            <line x1="624" y1="204" x2="846" y2="204" stroke="var(--line)"/>
+            <text x="624" y="224" fill="var(--amber)" font-size="12">Refuses traversal and non-empty targets</text>
+            <text x="624" y="238" fill="var(--amber)" font-size="12">without --force</text>
+            <text x="624" y="257" fill="var(--muted)" font-size="12">Missing key → fails closed</text>
+            <text x="624" y="275" fill="var(--faint)" font-size="12">restore report persisted as artifact</text>
+            <text x="624" y="290" fill="var(--faint)" font-size="12">manifest validation + safe paths</text>
+
+            <!-- Arrow 3 -->
+            <path d="M 864 162 L 902 162" stroke="var(--violet)" stroke-width="1.8" fill="none" marker-end="url(#bakArrowViolet)"/>
+            <text x="883" y="146" text-anchor="middle" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12">drill</text>
+            <text x="883" y="180" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">report</text>
+
+            <!-- Operations & proofs -->
+            <rect x="908" y="24" width="188" height="276" rx="12" fill="var(--bg)" stroke="var(--violet)" stroke-opacity=".5"/>
+            <text x="924" y="48" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">PROOFS · SURFACES</text>
+            <text x="924" y="72" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15.5" font-weight="600">Drills &amp; catalog</text>
+            <text x="924" y="96" fill="var(--muted)" font-size="12">Weekly signed drill</text>
+            <text x="924" y="110" fill="var(--muted)" font-size="12">measures RTO</text>
+            <text x="924" y="130" fill="var(--muted)" font-size="12">Quarterly game day</text>
+            <text x="924" y="144" fill="var(--faint)" font-size="12">throw-away target</text>
+            <line x1="924" y1="158" x2="1080" y2="158" stroke="var(--line)"/>
+            <text x="924" y="176" fill="var(--amber)" font-size="12">Production restore gate</text>
+            <text x="924" y="191" fill="var(--muted)" font-size="12">scope + approval</text>
+            <text x="924" y="205" fill="var(--muted)" font-size="12">--force-production</text>
+            <text x="924" y="219" fill="var(--muted)" font-size="12">signed expiring approval</text>
+            <line x1="924" y1="232" x2="1080" y2="232" stroke="var(--line)"/>
+            <text x="924" y="251" fill="var(--muted)" font-size="12">Doctor /backups catalog</text>
+            <text x="924" y="266" fill="var(--muted)" font-size="12">/v1/backup/catalog</text>
+            <text x="924" y="284" fill="var(--red)" font-family="JetBrains Mono, monospace" font-size="12">BackupFailed alert</text>
+
+            <!-- Schedule & policy strip -->
+            <rect x="24" y="318" width="1072" height="44" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="40" y="337" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">HELM DEFAULTS · backup.enabled=false (off)</text>
+            <text x="40" y="352" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">backup 0 2 * * *   ·   drill 0 3 * * 0   ·   game-day 0 4 1 */3 *</text>
+            <text x="540" y="337" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">RETENTION &amp; SCOPE</text>
+            <text x="540" y="352" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">daily 7 / weekly 4 / monthly 6 · same-region v1 · RPO/RTO are design targets</text>
+            <text x="24" y="386" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">LAB 2026-12-17 · 9,001 files / 33.7 MB → worker avg 254.9 ms (~132 MB/s) · verify 105.7 ms · restore 381.3 ms · signed drill RTO 81.3 ms · local CLI only</text>
+            <text x="24" y="410" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">NOT MEASURED HERE: cloud object-store upload throughput · payload encryption-at-rest throughput · cross-region replication</text>
+          </svg>
+        </div>
+        <div class="flow-diagram-foot">
+          <span class="diagram-chip is-green">Chained SHA-256 manifests</span>
+          <span class="diagram-chip is-amber">Helm backup defaults off</span>
+          <span class="diagram-chip">Production restore needs signed approval</span>
+          <span class="diagram-chip">RPO/RTO catalog = design targets</span>
+        </div>
+      </figure>
+
+      <figure class="flow-diagram-card reveal">
+        <div class="flow-diagram-head">
+          <h3>Capacity signal loop: Atlas, Guardian, Doctor, Agent</h3>
+          <p>Supply snapshots and operator constraints produce monotonic placement plans; FinOps and SLO signals feed back into guardrails and change proposals.</p>
+        </div>
+        <div class="flow-diagram-scroll">
+          <svg class="flow-diagram-svg" viewBox="0 0 1120 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atlas capacity signal loop: per-cluster atlas-agent supply snapshots feed atlasd optimizer on a 5 second tick, plans persist to MonoFS /atlas/v1 CAS, atlas-agent applies plans to Deployments and optional Tier-1 routes, Doctor exposes timeline and FinOps forecasts, Agent explains or simulates, and Guardian binds pool sets and health joins.">
+            <title>Atlas capacity signal loop</title>
+            <desc>Supply and pressure signals flow from atlas-agent to atlasd; persisted plans under MonoFS /atlas/v1 drive agent execution, optional gateway routing, Doctor timeline and FinOps proposals, and Agent read-only tools; Guardian pool sets and health joins close the loop.</desc>
+            <defs>
+              <marker id="capArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--violet)"/>
+              </marker>
+              <marker id="capArrowAccent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
+              </marker>
+              <marker id="capArrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green)"/>
+              </marker>
+            </defs>
+
+            <!-- Row 1: Supply -> Optimizer -> MonoFS -->
+            <rect x="24" y="22" width="248" height="154" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-opacity=".55"/>
+            <text x="40" y="46" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">SUPPLY · PER CLUSTER</text>
+            <text x="40" y="68" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">atlas-agent snapshots</text>
+            <text x="40" y="92" fill="var(--muted)" font-size="12">• Nodes / Pods / Pending / Metrics</text>
+            <text x="40" y="110" fill="var(--muted)" font-size="12">• Karpenter NodeClaim / CA events</text>
+            <text x="40" y="128" fill="var(--muted)" font-size="12">• spot termination notices</text>
+            <text x="40" y="146" fill="var(--muted)" font-size="12">• measured RTT · workload pressure</text>
+            <text x="40" y="164" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">gRPC SupplySnapshot stream</text>
+
+            <path d="M 276 98 L 314 98" stroke="var(--violet)" stroke-width="1.8" fill="none" marker-end="url(#capArrow)"/>
+            <text x="295" y="88" text-anchor="middle" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12">gRPC</text>
+
+            <rect x="320" y="22" width="318" height="154" rx="12" fill="var(--bg)" stroke="var(--violet)" stroke-opacity=".75"/>
+            <text x="336" y="46" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">OPTIMIZER · atlasd · 5s TICK</text>
+            <text x="336" y="68" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Locality-First + Cost Waterfall</text>
+            <text x="336" y="92" fill="var(--muted)" font-size="12">• reserved → on-prem → spot → on-demand → api</text>
+            <text x="336" y="110" fill="var(--muted)" font-size="12">• proactive pre-scale at utilizationWatermark 0.70</text>
+            <text x="336" y="128" fill="var(--muted)" font-size="12">• hysteresis 15% / 15m · drain-back watermark −0.15</text>
+            <text x="336" y="146" fill="var(--muted)" font-size="12">• stockout / preemption bypass · cooldown 2m→5m→15m</text>
+            <text x="336" y="164" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">guardrails: maxHourlySpendUsd · maxScaleStepPerMin · freeze · 5xx breaker</text>
+
+            <path d="M 642 98 L 680 98" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#capArrowGreen)"/>
+            <text x="661" y="88" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">CAS</text>
+
+            <rect x="686" y="22" width="410" height="154" rx="12" fill="var(--bg)" stroke="var(--green)" stroke-opacity=".65"/>
+            <text x="702" y="46" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">STATE · MONOFS /atlas/v1 CAS</text>
+            <text x="702" y="68" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Monotonic plans, keys, traces</text>
+            <text x="702" y="92" fill="var(--muted)" font-size="12">• pools · poolsets · rates · commitments · workloads</text>
+            <text x="702" y="110" fill="var(--muted)" font-size="12">• plans/ · decisions/ · keys/ · drains/ · freeze.yaml</text>
+            <text x="702" y="128" fill="var(--muted)" font-size="12">• optimistic CAS versions + MutationContext audit</text>
+            <text x="702" y="146" fill="var(--muted)" font-size="12">• single-writer atlasd lease · one-way region mirror</text>
+            <text x="702" y="164" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">fail-static local plan cache + peer gossip fallback during outage</text>
+
+            <!-- Row 2: Outputs -->
+            <rect x="24" y="226" width="326" height="164" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-opacity=".55"/>
+            <text x="40" y="250" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">EXECUTION · atlas-agent</text>
+            <text x="40" y="272" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Apply plans within epoch</text>
+            <text x="40" y="296" fill="var(--muted)" font-size="12">• Deployments (monotonic epoch fence)</text>
+            <text x="40" y="314" fill="var(--muted)" font-size="12">• optional Tier-1 Envoy Gateway:</text>
+            <text x="54" y="330" fill="var(--muted)" font-size="12">HTTPRoute · Backend · BackendTLSPolicy</text>
+            <text x="54" y="346" fill="var(--muted)" font-size="12">SPIFFE mTLS · X-Strata-Atlas-Hop: 1</text>
+            <text x="40" y="368" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">optional atlas-gateway: virtual keys · RPM/TPM/USD budgets · SSE failover</text>
+
+            <rect x="374" y="226" width="348" height="164" rx="12" fill="var(--bg)" stroke="var(--amber)" stroke-opacity=".55"/>
+            <text x="390" y="250" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">SURFACE · DOCTOR + FINOPS</text>
+            <text x="390" y="272" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Timeline, forecasts, proposals</text>
+            <text x="390" y="296" fill="var(--muted)" font-size="12">• /atlas UI + /v1/atlas/* proxy · decision timeline</text>
+            <text x="390" y="314" fill="var(--muted)" font-size="12">• /v1/cost/rates · doctor-cost amortized rates (&lt;48h fresh)</text>
+            <text x="390" y="332" fill="var(--muted)" font-size="12">• EWMA(alpha=0.4) × weekday 30/90d forecast ±1.96σ</text>
+            <text x="390" y="350" fill="var(--muted)" font-size="12">• p95 rightsizing + 1.2× headroom → manual Guardian ChangeProposal</text>
+            <text x="390" y="368" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">budget alerts 50/80/100% · cost batch ingestion</text>
+
+            <rect x="746" y="226" width="350" height="164" rx="12" fill="var(--bg)" stroke="var(--line-strong)"/>
+            <text x="762" y="250" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">CONTROL · GUARDIAN + AGENT</text>
+            <text x="762" y="272" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Slow loop and read-only tools</text>
+            <text x="762" y="296" fill="var(--muted)" font-size="12">• Guardian defaults.capacity.poolSet (gated)</text>
+            <text x="762" y="314" fill="var(--muted)" font-size="12">• fans manifests · marks unreachable pools OUT_OF_SYNC</text>
+            <text x="762" y="332" fill="var(--muted)" font-size="12">• skips replicas diff for atlas-managed workloads</text>
+            <text x="762" y="350" fill="var(--muted)" font-size="12">• joins downstream-health gate · SLO/error health</text>
+            <text x="762" y="368" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">Agent: read-only atlas_explain · atlas_simulate</text>
+
+            <!-- Connectors from state to outputs -->
+            <path d="M 706 178 L 706 198 L 188 198 L 188 222" stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#capArrowAccent)"/>
+            <path d="M 790 178 L 790 204 L 548 204 L 548 222" stroke="var(--violet)" stroke-width="1.5" fill="none" marker-end="url(#capArrow)"/>
+            <path d="M 900 178 L 900 222" stroke="var(--line-strong)" stroke-width="1.5" fill="none" marker-end="url(#capArrow)"/>
+
+            <!-- Feedback connectors -->
+            <path d="M 40 226 L 40 190 L 300 190 L 300 140 L 340 140" stroke="var(--green)" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#capArrowGreen)"/>
+            <text x="60" y="207" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">pressure signals ← applied state</text>
+            <path d="M 700 390 L 700 416 L 480 416 L 480 178" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#capArrow)"/>
+            <text x="540" y="409" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">amortized rates + forecast signals → optimizer</text>
+            <path d="M 920 390 L 920 416 L 610 416 L 610 178" stroke="var(--line-strong)" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
+            <text x="930" y="408" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">SLO / error health joins gate</text>
+
+            <!-- Footer strip -->
+            <rect x="24" y="438" width="1072" height="44" rx="9" fill="var(--panel)" stroke="var(--line)"/>
+            <text x="40" y="456" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12">DEFAULTS · Helm atlas.enabled=false · atlas.gatewayEnabled=false · strata up opts into observe mode</text>
+            <text x="40" y="472" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">active scaling + Tier-1 spillover opt-in   ·   LB-Edge remains default L4   ·   Envoy Gateway optional   ·   ATLAS_COST_BLEND / ATLAS_JOINS_GATE default false</text>
+          </svg>
+        </div>
+        <div class="flow-diagram-foot">
+          <span class="diagram-chip is-violet">5s fast loop vs audited slow loop</span>
+          <span class="diagram-chip is-accent">Plans persisted in MonoFS /atlas/v1</span>
+          <span class="diagram-chip is-amber">Observe default · active opt-in</span>
+          <span class="diagram-chip">No production-scale SLA claim</span>
+        </div>
+      </figure>
+
+      <div class="feature-grid">
+        <article class="feature-card" data-accent="amber">
+          <div class="feature-head"><span class="cap-kicker">RUM boundaries</span><span class="arch-role">Doctor + MonoFS</span></div>
+          <h3>Opt-in, private, and honest about summaries</h3>
+          <ul class="cap-list">
+            <li><strong>Off by default:</strong> <code>DOCTOR_RUM_ENABLED=true</code> required; intake is separate from the OTLP pipeline and rate-limited per tenant.</li>
+            <li><strong>Privacy:</strong> DNT respected, session id only, query/fragment stripped, field caps, no request bodies or DOM text.</li>
+            <li><strong>Known scaling gap:</strong> summary scans day JSON batches per request (2 RPS p95 712 ms); caching/daily rollups needed before high-rate dashboards.</li>
+          </ul>
+        </article>
+        <article class="feature-card" data-accent="green">
+          <div class="feature-head"><span class="cap-kicker">Backup boundaries</span><span class="arch-role">monofs-backup</span></div>
+          <h3>Verified locally, not a cloud throughput claim</h3>
+          <ul class="cap-list">
+            <li><strong>Defaults off:</strong> Helm <code>backup.enabled=false</code>; same-region v1 with optional S3 Object Lock; no cross-region backup.</li>
+            <li><strong>Safety:</strong> re-hash verify, ordered restore, path traversal rejection, refuse non-empty target without <code>--force</code>, fail-closed key handling; production restore needs signed approval + scope + <code>--force-production</code>.</li>
+            <li><strong>Scope:</strong> Agent emptyDir has no durable unit; telemetry is retention-only; RPO/RTO catalog values are design targets.</li>
+          </ul>
+        </article>
+        <article class="feature-card" data-accent="violet">
+          <div class="feature-head"><span class="cap-kicker">Capacity boundaries</span><span class="arch-role">Atlas + Doctor</span></div>
+          <h3>Observe by default; active placement is opt-in</h3>
+          <ul class="cap-list">
+            <li><strong>Rollout:</strong> Helm dark-ships Atlas; <code>strata up</code> opts into observe mode; active scaling and Tier-1 spillover are explicit opt-ins; LB-Edge remains default L4.</li>
+            <li><strong>Resilience:</strong> Atlas state lives in MonoFS CAS with lease, fail-static cache, peer gossip fallback, and one-way region mirror — not multi-writer consensus.</li>
+            <li><strong>FinOps:</strong> rightsizing is a manual-approval Guardian ChangeProposal, never auto-applied; stale Doctor rates are marked and fall back cleanly.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVELOPER & ON-CALL FLOWS -->
+  <section class="section" id="dev-oncall-flows">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow reveal">Developer &amp; on-call flows</p>
+          <h2 class="reveal">Keg VCS, Kestrel decisions,<br><span class="dim">and FCB paging.</span></h2>
+        </div>
+        <p class="section-lead reveal">These two flows sit beside the six runtime planes: Keg is the human VCS over MonoFS writable mounts, while Kestrel and FCB turn alerts into traceable decisions and timely mobile pages. Standalone SVG design files live under <code>/assets/diagrams/</code>.</p>
+      </div>
+
+      <figure class="flow-diagram-card reveal">
+        <div class="flow-diagram-head">
+          <h3>Keg VCS over MonoFS</h3>
+          <p>SSO login → per-user writable mount → git-familiar local workflow with branches, shelves, and undo → MonoFS workspace sync.</p>
+        </div>
+        <div class="flow-diagram-scroll">
+          <svg class="flow-diagram-svg" viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Keg VCS flow: developer runs keg login and keg init, keg commands operate on a per-user MonoFS overlay session socket, local commits and snapshots stay content-addressed, and keg push/pull syncs with MonoFS upstream forge integration; legacy monofs-session remains for low-level tools.">
+  <title>Keg VCS workflow</title>
+  <desc>Keg gives a git-familiar workflow over a per-user writable MonoFS mount with SSO, lightweight branches, shelves, undo, and push/pull through the session socket.</desc>
+  <defs>
+    <marker id="kegArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green)"/></marker>
+    <marker id="kegArrowAccent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/></marker>
+  </defs>
+  <rect x="24" y="26" width="236" height="252" rx="12" fill="var(--bg)" stroke="var(--green)" stroke-opacity=".55"/>
+  <text x="40" y="50" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">DEVELOPER · WORKSPACE</text>
+  <text x="40" y="76" fill="var(--ink)" font-size="17" font-weight="600">Keg VCS</text>
+  <text x="40" y="98" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">keg login --issuer idp.example</text>
+  <text x="40" y="116" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">keg init ~/strata-workspace</text>
+  <text x="40" y="134" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">device flow / PKCE loopback</text>
+  <text x="40" y="148" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">refreshable creds · 0600</text>
+  <line x1="40" y1="162" x2="244" y2="162" stroke="var(--line)"/>
+  <text x="40" y="182" fill="var(--muted)" font-size="12">• git-familiar commands</text>
+  <text x="40" y="200" fill="var(--muted)" font-size="12">• scoped to cwd/repo</text>
+  <text x="40" y="218" fill="var(--muted)" font-size="12">• lightweight delta branches</text>
+  <text x="40" y="236" fill="var(--muted)" font-size="12">• shelves · undo · op log</text>
+  <text x="40" y="262" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">not a bit-for-bit git replacement</text>
+
+  <path d="M 262 150 L 308 150" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#kegArrow)"/>
+  <text x="285" y="134" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">commands</text>
+  <text x="285" y="168" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">overlay</text>
+
+  <rect x="312" y="26" width="244" height="252" rx="12" fill="var(--bg)" stroke="var(--line-strong)"/>
+  <text x="328" y="50" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">CLI · OPERATIONS</text>
+  <text x="328" y="76" fill="var(--ink)" font-size="16" font-weight="600">Keg + monofs-session</text>
+  <text x="328" y="100" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">status · diff · add · commit</text>
+  <text x="328" y="118" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">log · show · branch · switch</text>
+  <text x="328" y="136" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">shelve / unshelve · undo · gc</text>
+  <text x="328" y="154" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12">pull · push · clone · resolve</text>
+  <line x1="328" y1="168" x2="540" y2="168" stroke="var(--line)"/>
+  <text x="328" y="188" fill="var(--muted)" font-size="12">commit auto-stages in scope</text>
+  <text x="328" y="206" fill="var(--muted)" font-size="12">--amend · --no-stage · paths</text>
+  <text x="328" y="224" fill="var(--muted)" font-size="12">legacy monofs-session:</text>
+  <text x="328" y="240" fill="var(--faint)" font-size="12">low-level socket + MonoFS extras</text>
+  <text x="328" y="262" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">same mount · shared overlay</text>
+
+  <path d="M 558 150 L 604 150" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#kegArrowAccent)"/>
+  <text x="581" y="134" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12">session</text>
+  <text x="581" y="168" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">socket</text>
+
+  <rect x="608" y="26" width="236" height="252" rx="12" fill="var(--bg)" stroke="var(--accent)" stroke-opacity=".5"/>
+  <text x="624" y="50" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">LOCAL · OVERLAY</text>
+  <text x="624" y="76" fill="var(--ink)" font-size="16" font-weight="600">Per-user mount</text>
+  <text x="624" y="100" fill="var(--muted)" font-size="12">• $XDG_STATE_HOME/keg/mounts</text>
+  <text x="624" y="118" fill="var(--muted)" font-size="12">• NutsDB write overlay</text>
+  <text x="624" y="136" fill="var(--muted)" font-size="12">• local virtual commits</text>
+  <text x="624" y="154" fill="var(--muted)" font-size="12">• content-addressed snapshots</text>
+  <text x="624" y="172" fill="var(--muted)" font-size="12">• branch/shelf records in undo</text>
+  <line x1="624" y1="186" x2="828" y2="186" stroke="var(--line)"/>
+  <text x="624" y="206" fill="var(--faint)" font-size="12">conflicts recorded on branch</text>
+  <text x="624" y="222" fill="var(--faint)" font-size="12">base-drift detection on switch</text>
+  <text x="624" y="238" fill="var(--faint)" font-size="12">gc removes unreferenced blobs</text>
+  <text x="624" y="262" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">isolated per user · 0600 creds</text>
+
+  <path d="M 846 150 L 892 150" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#kegArrow)"/>
+  <text x="869" y="134" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">push /</text>
+  <text x="869" y="146" text-anchor="middle" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12">pull</text>
+
+  <rect x="896" y="26" width="200" height="252" rx="12" fill="var(--bg)" stroke="var(--green)" stroke-opacity=".55"/>
+  <text x="912" y="50" fill="var(--green)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">MONOFS · UPSTREAM</text>
+  <text x="912" y="76" fill="var(--ink)" font-size="16" font-weight="600">Workspace sync</text>
+  <text x="912" y="100" fill="var(--muted)" font-size="12">• router :9090 · shards</text>
+  <text x="912" y="118" fill="var(--muted)" font-size="12">• HRW read path</text>
+  <text x="912" y="136" fill="var(--muted)" font-size="12">• GitHub / GitLab mirror</text>
+  <text x="912" y="154" fill="var(--muted)" font-size="12">• grouped PR / MR pushback</text>
+  <text x="912" y="172" fill="var(--muted)" font-size="12">• search / OCI / Bazel cache</text>
+  <line x1="912" y1="186" x2="1080" y2="186" stroke="var(--line)"/>
+  <text x="912" y="206" fill="var(--faint)" font-size="12">push: squash | preserve</text>
+  <text x="912" y="222" fill="var(--faint)" font-size="12">clone = workspace symlink</text>
+  <text x="912" y="238" fill="var(--faint)" font-size="12">remote -v = synthesized</text>
+  <text x="912" y="262" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">hidden system namespaces</text>
+
+  <rect x="24" y="298" width="1072" height="26" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="38" y="315" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">BOUNDARY v1  ·  no hooks / submodules / refspecs / libgit2 .git compatibility  ·  push/pull are MonoFS workspace sync jobs  ·  make test-keg-e2e</text>
+</svg>
+        </div>
+        <div class="flow-diagram-foot">
+          <span class="diagram-chip is-green">SSO device / PKCE login</span>
+          <span class="diagram-chip is-accent">Per-user isolated mount</span>
+          <span class="diagram-chip">monofs-session remains for low-level tools</span>
+          <span class="diagram-chip is-amber">Not a git replacement</span>
+        </div>
+      </figure>
+
+      <figure class="flow-diagram-card reveal">
+        <div class="flow-diagram-head">
+          <h3>Kestrel decisions and FCB on-call paging</h3>
+          <p>Doctor Sentinel routes non-critical alerts to Kestrel issues and critical alerts to FCB pages, with signed ack/nack callbacks back to Doctor.</p>
+        </div>
+        <div class="flow-diagram-scroll">
+          <svg class="flow-diagram-svg" viewBox="0 0 1120 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kestrel and FCB on-call flow: Doctor Sentinel routes non-critical alerts as Kestrel issues for review and critical pages through FCB fcm-bridge, which routes to devices and targets, escalates on nack or timeout, records ack/nack callbacks back to Doctor, and exposes the fcb.strata.local console with schedules, overrides, and OOO.">
+  <title>Kestrel decisions and FCB on-call flow</title>
+  <desc>Doctor Sentinel splits alerts between Kestrel review items and FCB mobile pages; FCB handles routing, escalation, schedules and acknowledgements, and operators use the Authentik-protected FCB console and Kestrel workspace.</desc>
+  <defs>
+    <marker id="ocArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--amber)"/></marker>
+    <marker id="ocArrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--green)"/></marker>
+    <marker id="ocArrowViolet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--violet)"/></marker>
+    <marker id="ocArrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--red)"/></marker>
+  </defs>
+  <rect x="24" y="26" width="238" height="264" rx="12" fill="var(--bg)" stroke="var(--amber)" stroke-opacity=".55"/>
+  <text x="40" y="50" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">SOURCE · DOCTOR SENTINEL</text>
+  <text x="40" y="76" fill="var(--ink)" font-size="16" font-weight="600">Alert routing</text>
+  <text x="40" y="100" fill="var(--muted)" font-size="12">• normalized + fingerprinted alerts</text>
+  <text x="40" y="118" fill="var(--muted)" font-size="12">• delivery outbox + retries</text>
+  <text x="40" y="136" fill="var(--muted)" font-size="12">• per-partition receivers</text>
+  <line x1="40" y1="150" x2="246" y2="150" stroke="var(--line)"/>
+  <text x="40" y="172" fill="var(--red)" font-family="JetBrains Mono, monospace" font-size="12">critical → FCB page</text>
+  <text x="40" y="190" fill="var(--muted)" font-size="12">signed doctor.android/v1 webhook</text>
+  <text x="40" y="214" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12">non-critical → Kestrel issue</text>
+  <text x="40" y="232" fill="var(--muted)" font-size="12">machine API token · review queue</text>
+  <text x="40" y="262" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">FCB + Kestrel enabled routing policy</text>
+
+  <path d="M 264 112 L 310 112" stroke="var(--amber)" stroke-width="1.8" fill="none" marker-end="url(#ocArrow)"/>
+  <text x="287" y="100" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12">page</text>
+
+  <rect x="314" y="26" width="330" height="264" rx="12" fill="var(--bg)" stroke="var(--amber)" stroke-opacity=".65"/>
+  <text x="330" y="50" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">FCB · fcm-bridge ON-CALL</text>
+  <text x="330" y="76" fill="var(--ink)" font-size="16" font-weight="600">Pages, escalation, coverage</text>
+  <text x="330" y="100" fill="var(--muted)" font-size="12">• receiver → partition / notification target</text>
+  <text x="330" y="118" fill="var(--muted)" font-size="12">• primary / secondary escalation · broadcasts</text>
+  <text x="330" y="136" fill="var(--muted)" font-size="12">• ack / nack → escalate on timeout or nack</text>
+  <text x="330" y="154" fill="var(--muted)" font-size="12">• rotations (fair / round-robin) skip OOO</text>
+  <text x="330" y="172" fill="var(--muted)" font-size="12">• overrides + Google/Outlook/ICS OOO sync</text>
+  <line x1="330" y1="186" x2="628" y2="186" stroke="var(--line)"/>
+  <text x="330" y="206" fill="var(--muted)" font-size="12">Console: <tspan font-family="JetBrains Mono, monospace" font-size="12">http://fcb.strata.local</tspan></text>
+  <text x="330" y="224" fill="var(--muted)" font-size="12">Authentik SSO · page timeline · devices/targets</text>
+  <text x="330" y="242" fill="var(--muted)" font-size="12">receiver config + test alert · live theme</text>
+  <text x="330" y="268" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">Helm fcb.enabled · port 8082 · state PVC · FCM HTTP v1</text>
+
+  <path d="M 646 112 L 692 112" stroke="var(--red)" stroke-width="1.8" fill="none" marker-end="url(#ocArrowRed)"/>
+  <text x="669" y="100" text-anchor="middle" fill="var(--red)" font-family="JetBrains Mono, monospace" font-size="12">push</text>
+
+  <rect x="696" y="26" width="200" height="132" rx="12" fill="var(--bg)" stroke="var(--red)" stroke-opacity=".5"/>
+  <text x="712" y="50" fill="var(--red)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">DEVICES</text>
+  <text x="712" y="76" fill="var(--ink)" font-size="15" font-weight="600">On-call phone</text>
+  <text x="712" y="98" fill="var(--muted)" font-size="12">FCM HTTP v1 delivery</text>
+  <text x="712" y="116" fill="var(--muted)" font-size="12">ack / nack action</text>
+  <text x="712" y="140" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">signed ack callback</text>
+
+  <!-- Non-critical issue path routed around FCB -->
+  <path d="M 264 236 L 286 236 L 286 306 L 678 306 L 678 234 L 692 234" stroke="var(--violet)" stroke-width="1.6" fill="none" marker-end="url(#ocArrowViolet)"/>
+  <text x="277" y="226" text-anchor="middle" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12">issue</text>
+
+  <!-- Device ack callback back to Doctor Sentinel -->
+  <path d="M 796 158 L 796 320 L 280 320 L 280 118 L 264 118" stroke="var(--red)" stroke-width="1.2" stroke-dasharray="4 3" fill="none" marker-end="url(#ocArrowRed)"/>
+  <text x="600" y="314" text-anchor="middle" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">doctor.android.ack/v1 → Doctor ack state</text>
+
+  <rect x="696" y="178" width="400" height="112" rx="12" fill="var(--bg)" stroke="var(--violet)" stroke-opacity=".55"/>
+  <text x="712" y="202" fill="var(--violet)" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" letter-spacing=".7">KESTREL · HUMAN DECISION LAYER</text>
+  <text x="712" y="226" fill="var(--ink)" font-size="15.5" font-weight="600">Issues, conversations, unified reviews</text>
+  <text x="712" y="248" fill="var(--muted)" font-size="12">• code · deploy · incident · design review model</text>
+  <text x="712" y="264" fill="var(--muted)" font-size="12">• votes · checks · risk · decision history · inbox</text>
+  <text x="712" y="280" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">typed evidence links · SQLite + optional NDJSON ledger · ⌘K workspace</text>
+
+  <rect x="24" y="336" width="1072" height="42" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="40" y="354" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">BOUNDARY  ·  FCB console is an admin surface behind SSO/token  ·  FCM service-account JSON stays server-side</text>
+  <text x="40" y="369" fill="var(--faint)" font-family="JetBrains Mono, monospace" font-size="12">Kestrel records decisions, does not host code or run CI  ·  evidence links never grant permissions</text>
+</svg>
+        </div>
+        <div class="flow-diagram-foot">
+          <span class="diagram-chip is-violet">Kestrel evidence + unified review</span>
+          <span class="diagram-chip is-amber">FCB on-call console · fcb.strata.local</span>
+          <span class="diagram-chip">Signed doctor.android/v1 + ack callbacks</span>
+          <span class="diagram-chip">Admin surface behind SSO</span>
+        </div>
+      </figure>
     </div>
   </section>
 
@@ -729,6 +1306,18 @@
               <td>Keys durable in MonoFS; limiter/cooldown state in memory; failed usage batches requeued to <code>atlasd</code></td>
             </tr>
             <tr>
+              <td><strong>RUM daily JSON batches</strong></td>
+              <td>MonoFS <code>/doctor/v1/rum/&lt;tenant&gt;/&lt;YYYY-MM-DD&gt;/</code></td>
+              <td>Batched JSON (&le;50 events/request, 1 MiB / 200 event cap)</td>
+              <td>Day-directory retention prune (default 30d, at most hourly); session id only, query/fragment stripped</td>
+            </tr>
+            <tr>
+              <td><strong>Backup manifests &amp; checkpoints</strong></td>
+              <td>Backup PVC / S3 Object Lock + MonoFS metadata checkpoints</td>
+              <td>Content-addressed manifest + per-object SHA-256 + <code>previousId</code>/<code>previousHash</code> chain</td>
+              <td>Verify re-hashes every object; ordered restore; never prunes newest verified manifest; optional age/KMS/pq-mlkem encryption</td>
+            </tr>
+            <tr>
               <td><strong>Traces, logs &amp; metrics</strong></td>
               <td>MonoFS logengine</td>
               <td>Parquet chunks + Bluge index + manifest</td>
@@ -812,6 +1401,18 @@
               <td>OTLP, Prom/Loki/Tempo/SQL, Alerts, Atlas UI proxy/timeline</td>
               <td>OTLP gRPC/HTTP · query API · alerts · <code>/v1/atlas/*</code>, <code>/v1/cost/rates</code></td>
               <td>OTLP gRPC (256 MB cap) + HTTP; OIDC + partition access enforcement; server-side Atlas bearer proxy</td>
+            </tr>
+            <tr>
+              <td><strong>Doctor RUM &amp; Backups surfaces</strong></td>
+              <td>Browser SDK, RUM summary, backup catalog</td>
+              <td><code>/rum.js</code> · <code>POST /v1/rum/ingest</code> · <code>GET /v1/rum/summary</code> · <code>GET /v1/backup/catalog</code></td>
+              <td>RUM intake auth-exempt with origin allowlist + per-tenant rate limit + 1 MiB/200 event cap; summary and catalog inherit Doctor OIDC/partition access</td>
+            </tr>
+            <tr>
+              <td><strong>MonoFS Backup Worker</strong></td>
+              <td>Snapshot, verify, restore, drill</td>
+              <td><code>monofs-backup</code> CLI · Helm backup CronJobs</td>
+              <td>Schedule + leases; path traversal rejection; signed drill secret; production restore approval scope + <code>--force-production</code></td>
             </tr>
             <tr>
               <td><strong>Atlas Control Plane</strong></td>
@@ -991,8 +1592,9 @@
         <a href="/systems/">Systems &amp; Coverage</a>
         <a href="/capabilities/">Capabilities</a>
         <a href="/benchmarks/">Benchmark Lab</a>
-        <a href="/security/">Security &amp; Privacy</a>
-        <a href="/#quickstart">Local Bootstrap</a>
+        <a href="/security/">Security &amp; Hardening</a>
+        <a href="/about/">About @radryc</a>
+        <a href="/#quickstart">Local Quickstart</a>
       </div>
       <div>
         <span class="footer-head">Core Planes</span>
@@ -1002,6 +1604,7 @@
         <a href="https://github.com/radryc/doctor" target="_blank" rel="noopener">Doctor</a>
         <a href="https://github.com/radryc/lb" target="_blank" rel="noopener">LB-Edge</a>
         <a href="https://github.com/radryc/agent" target="_blank" rel="noopener">Agent</a>
+        <a href="https://github.com/radryc/atlas" target="_blank" rel="noopener">Atlas</a>
       </div>
       <div>
         <span class="footer-head">Primitives &amp; Tools</span>
@@ -1016,11 +1619,11 @@
     </nav>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-15">last updated 15 Dec 2026</time></span>
+    <span>© <span id="year">2026</span> Strata · open source · Apache-2.0 · <time datetime="2026-12-17">last updated 17 Dec 2026</time></span>
     <span class="footer-status"><i></i> Built in public · 6 planes · @radryc</span>
   </div>
 </footer>
 
-<script src="/assets/app.js?v=2026-12-14a" defer></script>
+<script src="/assets/app.js?v=2026-12-17d" defer></script>
 </body>
 </html>

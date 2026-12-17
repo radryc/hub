@@ -151,7 +151,7 @@
         { label: "Image", value: "ghcr.io/acme/" + name + ":1.14.2" },
         { label: "Replicas", value: "3/3" },
       ],
-      outputs: { service: name, endpoint: name + ".internal" },
+      outputs: { service: name, endpoint: name + ".acme.example" },
       ...extra,
     });
 
@@ -555,9 +555,9 @@
       topology: buildTopology(base, intents),
       recentEvents: [
         { seq: 4, at: iso(2), kind: "reconcile", actor: "guardian", message: `${base.name} reconciled to revision 1842.` },
-        { seq: 3, at: iso(38), kind: "deploy", actor: "radek", message: "Applied checkout-api revision 1842." },
+        { seq: 3, at: iso(38), kind: "deploy", actor: "operator", message: "Applied checkout-api revision 1842." },
         { seq: 2, at: iso(61), kind: "drift", actor: "guardian", message: "payments-worker image drift detected." },
-        { seq: 1, at: iso(142), kind: "deploy", actor: "radek", message: "Applied payments-api revision 1837." },
+        { seq: 1, at: iso(142), kind: "deploy", actor: "operator", message: "Applied payments-api revision 1837." },
       ],
       assignments: {
         repos: [
@@ -783,6 +783,47 @@
   };
 
   const histories = new Map([...details].map(([name, detail]) => [name, historyFor(detail)]));
+
+  const supplyChainPolicy = {
+    version: 7,
+    mode: "enforce",
+    require: { sbom: true, signature: true, provenance: true },
+    vulnerabilities: {
+      maxSeverity: "high",
+      ignoreUnfixed: false,
+      allow: [
+        { cve: "CVE-2026-4821", reason: "Not reachable in the checkout runtime path", expires: "2027-01-31", approvedBy: "operator" },
+      ],
+    },
+    secrets: { blockOnFind: true },
+  };
+  const supplyChainAttestation = {
+    version: 1,
+    tenant: "default",
+    repo: "ghcr.io/acme/checkout-api",
+    digest: "sha256:4a7c2e19f0d4b8c3a6e1d2f7b9c0e4a8d6f1b2c3",
+    sbom: { digest: "sha256:91ce", format: "spdx-json" },
+    scan: {
+      imageDigest: "sha256:4a7c2e19f0d4b8c3a6e1d2f7b9c0e4a8d6f1b2c3",
+      vulnerabilities: [
+        { id: "CVE-2026-4821", severity: "medium", package: "libcurl", installedVersion: "8.10.1", fixedVersion: "8.11.0" },
+        { id: "CVE-2026-1190", severity: "low", package: "zlib", installedVersion: "1.3.1", fixedVersion: "1.3.2" },
+      ],
+    },
+    signature: "cosign://sha256:2f7a19",
+    provenance: "slsa-v1",
+    decision: { mode: "enforce", result: "pass", reasons: ["signature verified", "SBOM digest match"], blocked: [], waived: ["CVE-2026-4821"] },
+    createdAt: iso(12),
+  };
+  const featureFlags = [
+    { key: "checkout_new_payment_flow", description: "Route checkout requests through the new payment authorization path.", defaultVariant: "off", variants: { off: false, on: true }, version: 4, rollout: { variant: "on", percentage: 25, stickiness: { attribute: "session_id", salt: "checkout-v4" } }, onError: "off", targeting: [{ attribute: "partition", operator: "in", values: ["checkout"], variant: "on" }] },
+    { key: "catalog_incremental_index", description: "Stream catalog updates into the search index incrementally.", defaultVariant: "on", variants: { off: "disabled", on: "enabled" }, version: 2 },
+    { key: "edge_canary_routes", description: "Enable canary upstream weight on Edge routes.", defaultVariant: "off", variants: { off: false, on: true }, version: 1, killSwitch: false },
+  ];
+  const guardianRollouts = [
+    { deploymentRevision: "r-4a7c2e19", intent: "checkout-api", createdAt: iso(180), appliedAt: iso(174), target: "aws-pusher · eu-west-1", healthStatus: "healthy", healthText: "Healthy", summary: "Canary 25% → 100% completed with SLO gate green.", assets: [{ name: "checkout-api", type: "Compute", version: "1.14.2", change: "updated" }, { name: "checkout-db", type: "SQLDatabase", version: "r-4a7c2e19", change: "unchanged" }] },
+    { deploymentRevision: "r-8841bb02", intent: "checkout-worker", createdAt: iso(302), appliedAt: iso(298), target: "gcp-pusher · europe-west1", healthStatus: "healthy", healthText: "Healthy", summary: "Rolling update completed.", assets: [{ name: "checkout-worker", type: "Compute", version: "1.14.2", change: "updated" }] },
+  ];
   const rolloutsByPartition = new Map([...details].map(([name, detail]) => [name, rolloutsFor(detail)]));
 
   const routes = new Map([
@@ -802,8 +843,14 @@
         { type: "Probe", title: "Probe", description: "A synthetic or shallow check", category: "Operations", icon: "◎", template: { type: "http", interval: "30s" }, fields: [] },
       ],
     })],
-    ["/api/pushers", () => ({ pushers: [{ name: "aws-pusher", kind: "aws", healthy: true, lastHeartbeat: iso(0) }, { name: "gcp-pusher", kind: "gcp", healthy: true, lastHeartbeat: iso(1) }, { name: "k8s-pusher", kind: "k8s", healthy: true, lastHeartbeat: iso(0) }] })],
-    ["/api/repos", () => ({ repos: [{ name: "acme-platform", source: "https://github.com/acme/platform", branch: "main", commit: "4a7c2e1", lastSyncedAt: iso(4), managed: true }] })],
+    ["/api/pushers", () => ({ pushers: [
+      { name: "aws-pusher", kind: "aws", healthy: true, lastHeartbeat: iso(0), observedApiUrl: "http://aws-pusher:9191", account: "123456789012", region: "eu-west-1", description: "Production AWS pusher" },
+      { name: "gcp-pusher", kind: "gcp", healthy: true, lastHeartbeat: iso(1), observedApiUrl: "http://gcp-pusher:9191", account: "acme-prod", region: "europe-west1", description: "Production GCP pusher" },
+      { name: "k8s-pusher", kind: "k8s", healthy: true, lastHeartbeat: iso(0), observedApiUrl: "http://k8s-pusher:9191", account: "kind-strata", region: "local", description: "Local kind pusher" },
+    ] })],
+    ["/api/repos", () => ({ repos: [
+      { name: "acme-platform", source: "https://github.com/acme/platform", sourceType: "git", branch: "main", commit: "4a7c2e1", lastSyncedAt: iso(4), managed: true, pusher: "aws-pusher", bindings: [{ partition: "checkout", path: "/partitions/checkout/payloads/aws" }, { partition: "payments", path: "/partitions/payments/payloads/aws" }] },
+    ] })],
     ["/api/sets", () => ({
       ungrouped: 0,
       sets: [
@@ -858,6 +905,10 @@
       ],
     })],
     ["/api/scans", () => ({ scans: [] })],
+    ["/api/supplychain/policy", () => supplyChainPolicy],
+    ["/api/flags", () => ({ enabled: true, tenant: "default", partition: new URL(location.href).searchParams.get("partition") || "checkout", version: 7, generatedAt: iso(0), flags: featureFlags })],
+    ["/api/rollouts", () => ({ generatedAt: iso(0), rollouts: guardianRollouts })],
+    ["/api/traffic/loadbalancers", () => ({ loadbalancers: [] })],
     ["/api/display-profiles", () => ({ profiles: [{ id: "canonical", name: "Canonical labels" }] })],
     ["/api/display-profiles/effective", () => ({ profile: "canonical" })],
     ["/api/aws/unmanaged", () => ({ stacks: [] })],
@@ -899,6 +950,12 @@
       if (suffix === "bundle" && method === "POST") return json({ status: "ok", revision: "1843" });
       return json({ status: "ok" });
     }
+
+    if (path === "/api/supplychain/attestations" && method === "GET") return json(supplyChainAttestation);
+    if (path === "/api/supplychain/waivers" && method === "POST") return json({ status: "ok", policy: supplyChainPolicy });
+    if (path === "/api/traffic/actions" && method === "POST") return json({ status: "queued" });
+    if (path === "/api/flags" && method === "GET") return json({ enabled: true, tenant: "default", partition: url.searchParams.get("partition") || "checkout", version: 7, generatedAt: iso(0), flags: featureFlags });
+    if (path === "/api/rollouts" && method === "GET") return json({ generatedAt: iso(0), rollouts: guardianRollouts });
 
     const route = routes.get(path);
     if (route) return json(route());

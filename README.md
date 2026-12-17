@@ -14,12 +14,13 @@ The static site in [`landing/`](landing/) is the **single source of truth**:
 
 - `/` (`landing/index.html`) — Overview, measured proof bar, 5 planes, interactive flow, Nightwatch, engineering log, primitives, and FAQ
 - `/architecture/` (`landing/architecture/index.html`) — System topology SVG, Atlas capacity-plane topology and placement pipeline, seven core bets, durability & state ownership, wire ports, failure playbook, and candid boundaries
-- `/systems/` (`landing/systems/index.html`) — Filterable 14-repository directory, language distribution, and subsystem deep dives (including the `prefetcher` predictive query cache)
-- `/capabilities/` (`landing/capabilities/index.html`) — Feature-level inventory of the five core planes: MonoFS monorepo/tracing/CI, Guardian image builds/intents, Doctor SLOs/probers/delivery, LB-Edge L4 routing, and Agent's two modes
+- `/systems/` (`landing/systems/index.html`) — Filterable 17-repository directory, language distribution, and subsystem deep dives (including the `prefetcher` predictive query cache)
+- `/capabilities/` (`landing/capabilities/index.html`) — Feature-level inventory of six planes plus RUM, Backup & Recovery, and Capacity Management (Atlas + Doctor FinOps)
 - `/benchmarks/` (`landing/benchmarks/index.html`) — Measured throughput & latency matrix, `kind-strata` soak/failover results, 150k-target chaos budgets, and reproducible in-process Go micro-benchmarks with verified scale budgets
-- `/security/` (`landing/security/index.html`) — **Post-quantum encryption (ML-KEM-768/1024 TLS, ML-KEM DEK wrapping, ML-DSA-65 signatures, `pq-mlkem` backups)**, pre-WAL privacy funnel, `tlsx` SPIFFE mTLS, ChaCha20/AES-256-GCM encryption, compiled RBAC, SSRF `netguard`, and hash-chained ledgers
+- `/security/` (`landing/security/index.html`) — security review & hardening summary (code-derived reviews, remediation tests, fail-closed defaults, provenance note), post-quantum encryption, pre-WAL privacy funnel, `tlsx` SPIFFE mTLS, ChaCha20/AES-256-GCM, compiled RBAC, SSRF `netguard`, and hash-chained ledgers
+- `/about/` (`landing/about/index.html`) — independent maintainer profile for Radek Ryckowski (@radryc), Senior / Tech Lead SRE (20+ years), engineering philosophy, AI-agentic workflow, and candid boundaries
 - `/systems/#coverage` (`landing/systems/index.html`) — the repository directory plus the coverage proof: core-path coverage per module, test counts, per-PR diff coverage, and the exclusion policy
-- `/demo/` (`landing/demo/index.html`) — interactive console demo: the real Doctor and Guardian frontends with an in-browser mock API, plus simulated MonoFS, LB-Edge, and Agent surfaces. No backend, no sign-in, no cost. Rebuild the exact app bundles with `scripts/build-demo-apps.sh`.
+- `/demo/` (`landing/demo/index.html`) — interactive sandbox demo: real Doctor, Guardian, Kestrel, FCB (fcm-bridge), LB-Edge, and Agent surfaces with in-browser mock API fixtures (including RUM, backups, Atlas, FSM/on-call, rollouts, supply chain, Kestrel issues/reviews, FCB pages/rotations/overrides), plus simulated MonoFS and Grafana surfaces. No backend, no sign-in, no cost. Rebuild the exact app bundles with `scripts/build-demo-apps.sh`, `scripts/build-demo-agent.sh`, `scripts/build-demo-kestrel.sh`, and `scripts/build-demo-fcb.sh`.
 
 The contact form posts to a Pages Function (`functions/api/contact.js`) that
 proxies to the private `stratasre-contact` Worker and sends through Cloudflare
