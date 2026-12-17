@@ -7,7 +7,6 @@
 /tools/*    /  301
 /tags/*     /  301
 /categories/* / 301
-/about/*    /  301
 
 # Keep the simulated Ask Strata panel reachable without a trailing slash.
 /demo/agent-embed/embed/ask    /demo/agent-embed/embed/ask/   301
