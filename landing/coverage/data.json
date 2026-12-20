@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T03:27:48Z",
-  "commit": "8912d8892f0c",
+  "generated_at": "2026-12-20T03:32:30Z",
+  "commit": "6d698e482f1c",
   "source": "github-actions/nightly",
   "policy": {
     "tier_a_target": 90,
@@ -12,22 +12,22 @@
   "totals": {
     "tier_a": {
       "statements": 79548,
-      "covered": 72463,
+      "covered": 72462,
       "pct": 91.1
     },
     "tier_b": {
       "statements": 37656,
-      "covered": 24926,
+      "covered": 24920,
       "pct": 66.2
     },
     "logic": {
       "statements": 117204,
-      "covered": 97389,
+      "covered": 97382,
       "pct": 83.1
     },
     "raw": {
       "statements": 182656,
-      "covered": 121602,
+      "covered": 121596,
       "pct": 66.6
     },
     "tests": {
@@ -75,9 +75,9 @@
           "package": "github.com/radryc/monofs/internal/router/pipeline",
           "tier": "A",
           "statements": 1275,
-          "covered": 1119,
-          "pct": 87.8,
-          "missed": 156,
+          "covered": 1118,
+          "pct": 87.7,
+          "missed": 157,
           "status": "below-target"
         },
         {
@@ -264,9 +264,9 @@
           "package": "github.com/radryc/monofs/internal/sequencer",
           "tier": "B",
           "statements": 566,
-          "covered": 437,
-          "pct": 77.2,
-          "missed": 129,
+          "covered": 435,
+          "pct": 76.9,
+          "missed": 131,
           "status": "below-target"
         },
         {
@@ -300,9 +300,9 @@
           "package": "github.com/radryc/monofs/internal/packer",
           "tier": "B",
           "statements": 318,
-          "covered": 243,
-          "pct": 76.4,
-          "missed": 75,
+          "covered": 239,
+          "pct": 75.2,
+          "missed": 79,
           "status": "below-target"
         },
         {
@@ -560,22 +560,22 @@
       ],
       "tier_a": {
         "statements": 16327,
-        "covered": 14821,
+        "covered": 14820,
         "pct": 90.8
       },
       "tier_b": {
         "statements": 12671,
-        "covered": 6971,
+        "covered": 6965,
         "pct": 55.0
       },
       "logic": {
         "statements": 28998,
-        "covered": 21792,
-        "pct": 75.2
+        "covered": 21785,
+        "pct": 75.1
       },
       "raw": {
         "statements": 56397,
-        "covered": 30111,
+        "covered": 30104,
         "pct": 53.4
       },
       "excluded": {
@@ -1505,7 +1505,7 @@
       },
       "raw": {
         "statements": 56913,
-        "covered": 33677,
+        "covered": 33678,
         "pct": 59.2
       },
       "excluded": {
@@ -1538,9 +1538,9 @@
           "package": "github.com/radryc/doctor/internal/alerting",
           "tier": "A",
           "statements": 5159,
-          "covered": 4611,
+          "covered": 4610,
           "pct": 89.4,
-          "missed": 548,
+          "missed": 549,
           "status": "below-target"
         },
         {
@@ -1583,9 +1583,9 @@
           "package": "github.com/radryc/doctor/internal/access",
           "tier": "A",
           "statements": 686,
-          "covered": 603,
-          "pct": 87.9,
-          "missed": 83,
+          "covered": 604,
+          "pct": 88.0,
+          "missed": 82,
           "status": "below-target"
         },
         {
@@ -2344,9 +2344,9 @@
           "package": "github.com/radryc/compressor/stream",
           "tier": "A",
           "statements": 780,
-          "covered": 758,
-          "pct": 97.2,
-          "missed": 22,
+          "covered": 756,
+          "pct": 96.9,
+          "missed": 24,
           "status": "pass"
         },
         {
@@ -2388,8 +2388,8 @@
       ],
       "tier_a": {
         "statements": 2053,
-        "covered": 1936,
-        "pct": 94.3
+        "covered": 1934,
+        "pct": 94.2
       },
       "tier_b": {
         "statements": 0,
@@ -2398,13 +2398,13 @@
       },
       "logic": {
         "statements": 2053,
-        "covered": 1936,
-        "pct": 94.3
+        "covered": 1934,
+        "pct": 94.2
       },
       "raw": {
         "statements": 2053,
-        "covered": 1936,
-        "pct": 94.3
+        "covered": 1934,
+        "pct": 94.2
       },
       "excluded": {
         "statements": 0,
@@ -2486,16 +2486,16 @@
           "package": "github.com/radryc/prefetcher",
           "tier": "A",
           "statements": 837,
-          "covered": 826,
-          "pct": 98.7,
-          "missed": 11,
+          "covered": 828,
+          "pct": 98.9,
+          "missed": 9,
           "status": "pass"
         }
       ],
       "tier_a": {
         "statements": 837,
-        "covered": 826,
-        "pct": 98.7
+        "covered": 828,
+        "pct": 98.9
       },
       "tier_b": {
         "statements": 0,
@@ -2504,13 +2504,13 @@
       },
       "logic": {
         "statements": 837,
-        "covered": 826,
-        "pct": 98.7
+        "covered": 828,
+        "pct": 98.9
       },
       "raw": {
         "statements": 837,
-        "covered": 826,
-        "pct": 98.7
+        "covered": 828,
+        "pct": 98.9
       },
       "excluded": {
         "statements": 0,
