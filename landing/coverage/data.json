@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T03:29:41Z",
-  "commit": "1b77079e3dba",
+  "generated_at": "2026-12-24T03:32:20Z",
+  "commit": "b86cefaf6ecf",
   "source": "github-actions/nightly",
   "policy": {
     "tier_a_target": 90,
@@ -12,22 +12,22 @@
   "totals": {
     "tier_a": {
       "statements": 79572,
-      "covered": 72485,
+      "covered": 72488,
       "pct": 91.1
     },
     "tier_b": {
       "statements": 37656,
-      "covered": 24923,
+      "covered": 24919,
       "pct": 66.2
     },
     "logic": {
       "statements": 117228,
-      "covered": 97408,
+      "covered": 97407,
       "pct": 83.1
     },
     "raw": {
       "statements": 182689,
-      "covered": 121624,
+      "covered": 121623,
       "pct": 66.6
     },
     "tests": {
@@ -75,9 +75,9 @@
           "package": "github.com/radryc/monofs/internal/router/pipeline",
           "tier": "A",
           "statements": 1275,
-          "covered": 1119,
-          "pct": 87.8,
-          "missed": 156,
+          "covered": 1118,
+          "pct": 87.7,
+          "missed": 157,
           "status": "below-target"
         },
         {
@@ -300,9 +300,9 @@
           "package": "github.com/radryc/monofs/internal/packer",
           "tier": "B",
           "statements": 318,
-          "covered": 243,
-          "pct": 76.4,
-          "missed": 75,
+          "covered": 239,
+          "pct": 75.2,
+          "missed": 79,
           "status": "below-target"
         },
         {
@@ -560,22 +560,22 @@
       ],
       "tier_a": {
         "statements": 16327,
-        "covered": 14822,
+        "covered": 14821,
         "pct": 90.8
       },
       "tier_b": {
         "statements": 12671,
-        "covered": 6969,
+        "covered": 6965,
         "pct": 55.0
       },
       "logic": {
         "statements": 28998,
-        "covered": 21791,
+        "covered": 21786,
         "pct": 75.1
       },
       "raw": {
         "statements": 56397,
-        "covered": 30110,
+        "covered": 30105,
         "pct": 53.4
       },
       "excluded": {
@@ -1993,9 +1993,9 @@
           "package": "github.com/radryc/kvs/pkg/raftstore",
           "tier": "A",
           "statements": 476,
-          "covered": 448,
-          "pct": 94.1,
-          "missed": 28,
+          "covered": 449,
+          "pct": 94.3,
+          "missed": 27,
           "status": "pass"
         },
         {
@@ -2055,7 +2055,7 @@
       ],
       "tier_a": {
         "statements": 1642,
-        "covered": 1548,
+        "covered": 1549,
         "pct": 94.3
       },
       "tier_b": {
@@ -2065,13 +2065,13 @@
       },
       "logic": {
         "statements": 1683,
-        "covered": 1588,
+        "covered": 1589,
         "pct": 94.4
       },
       "raw": {
         "statements": 2439,
-        "covered": 2049,
-        "pct": 84.0
+        "covered": 2050,
+        "pct": 84.1
       },
       "excluded": {
         "statements": 756,
@@ -2344,9 +2344,9 @@
           "package": "github.com/radryc/compressor/stream",
           "tier": "A",
           "statements": 780,
-          "covered": 756,
-          "pct": 96.9,
-          "missed": 24,
+          "covered": 758,
+          "pct": 97.2,
+          "missed": 22,
           "status": "pass"
         },
         {
@@ -2362,9 +2362,9 @@
           "package": "github.com/radryc/compressor/model",
           "tier": "A",
           "statements": 121,
-          "covered": 109,
-          "pct": 90.1,
-          "missed": 12,
+          "covered": 110,
+          "pct": 90.9,
+          "missed": 11,
           "status": "pass"
         },
         {
@@ -2388,8 +2388,8 @@
       ],
       "tier_a": {
         "statements": 2053,
-        "covered": 1934,
-        "pct": 94.2
+        "covered": 1937,
+        "pct": 94.3
       },
       "tier_b": {
         "statements": 0,
@@ -2398,13 +2398,13 @@
       },
       "logic": {
         "statements": 2053,
-        "covered": 1934,
-        "pct": 94.2
+        "covered": 1937,
+        "pct": 94.3
       },
       "raw": {
         "statements": 2053,
-        "covered": 1934,
-        "pct": 94.2
+        "covered": 1937,
+        "pct": 94.3
       },
       "excluded": {
         "statements": 0,
