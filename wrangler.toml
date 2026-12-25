@@ -1,5 +1,5 @@
 name = "stratasre"
-pages_build_output_dir = "landing"
+pages_build_output_dir = "stratasre"
 compatibility_date = "2026-10-28"
 
 # Contact form mailer (contact-worker/). Pages Functions cannot bind Email

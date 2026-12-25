@@ -1,0 +1,33 @@
+# Legacy technical routes on stratasre.com redirect to sretoolhub.com
+# so existing bookmarks and external links continue working seamlessly.
+
+/architecture      https://sretoolhub.com/architecture/ 301
+/architecture/     https://sretoolhub.com/architecture/ 301
+/architecture/*    https://sretoolhub.com/architecture/:splat 301
+
+/systems           https://sretoolhub.com/systems/ 301
+/systems/          https://sretoolhub.com/systems/ 301
+/systems/*         https://sretoolhub.com/systems/:splat 301
+
+/capabilities      https://sretoolhub.com/capabilities/ 301
+/capabilities/     https://sretoolhub.com/capabilities/ 301
+/capabilities/*    https://sretoolhub.com/capabilities/:splat 301
+
+/benchmarks        https://sretoolhub.com/benchmarks/ 301
+/benchmarks/       https://sretoolhub.com/benchmarks/ 301
+/benchmarks/*      https://sretoolhub.com/benchmarks/:splat 301
+
+/security          https://sretoolhub.com/security/ 301
+/security/         https://sretoolhub.com/security/ 301
+/security/*        https://sretoolhub.com/security/:splat 301
+
+/demo              https://sretoolhub.com/demo/ 301
+/demo/             https://sretoolhub.com/demo/ 301
+/demo/*            https://sretoolhub.com/demo/:splat 301
+
+/about             https://sretoolhub.com/about/ 301
+/about/            https://sretoolhub.com/about/ 301
+/about/*           https://sretoolhub.com/about/:splat 301
+
+/coverage          https://sretoolhub.com/systems/#coverage 301
+/coverage/         https://sretoolhub.com/systems/#coverage 301

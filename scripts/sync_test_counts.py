@@ -22,7 +22,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "landing" / "coverage" / "data.json"
 LANDING = ROOT / "landing"
-HTML_FILES = sorted(LANDING.glob("*.html")) + sorted(LANDING.glob("*/index.html"))
+STRATASRE = ROOT / "stratasre"
+HTML_FILES = (
+    sorted(LANDING.glob("*.html"))
+    + sorted(LANDING.glob("*/index.html"))
+    + (sorted(STRATASRE.glob("*.html")) + sorted(STRATASRE.glob("*/index.html")) if STRATASRE.exists() else [])
+)
 
 # Module name in data.json -> labels used as anchors in the HTML.
 MODULE_LABELS = {

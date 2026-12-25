@@ -53,16 +53,32 @@ committing and the `strata-build` workflow runs before `hugo` so a published
 page never shows a stale count. Run it locally with
 `python3 scripts/sync_test_counts.py` (or `--check` to fail on drift).
 
-## Quick Start
+## Dual-site structure
 
-Preview the static site directly from `landing/` so root-relative `/assets/*` and subpage routes resolve cleanly:
+The repository now powers two separate static websites:
+
+- **`stratasre/` (`stratasre.com`)** — Business & executive site for non-technical TPMs, CEOs, CFOs, and technology buyers (Daylight default theme, plain-English outcomes, interactive stack consolidation estimator, real-world scenarios, and evaluation/governance guide).
+- **`landing/` (`sretoolhub.com`)** — Technical & engineering hub (current Midnight technical form: architecture, 17-repo directory, capabilities, benchmarks, security hardening, maintainer profile, and live interactive console sandbox).
+
+Sync shared assets between `landing/assets/` and `stratasre/assets/` with:
 
 ```bash
-cd landing
-python3 -m http.server 8000
+python3 scripts/sync_shared_assets.py
 ```
 
-Or build the Hugo wrapper and preview that:
+## Quick Start
+
+Preview both sites locally side-by-side:
+
+```bash
+# Technical hub (sretoolhub.com)
+python3 -m http.server 8001 --bind 127.0.0.1 --directory landing
+
+# Business / executive site (stratasre.com)
+python3 -m http.server 8002 --bind 127.0.0.1 --directory stratasre
+```
+
+Or build the Hugo wrapper (for `sretoolhub.com`) and preview that:
 
 ```bash
 hugo server -D
@@ -85,13 +101,12 @@ the pages carry SHA-256 CSP hashes for their inline JSON-LD blocks.
 
 ## Deploy
 
-Both domains serve the same static site:
+Each domain deploys as its own independent Cloudflare Pages project:
 
-- `stratasre.com` — canonical host
-- `sretoolhub.com` — same site; canonical remains `stratasre.com`
+- `stratasre.com` → project `stratasre` (`stratasre/` via `wrangler.toml`)
+- `sretoolhub.com` → project `sretoolhub` (`landing/` via `wrangler.sretoolhub.toml`)
 
-For Cloudflare Pages, see [`LANDING.md`](LANDING.md). The project is
-`stratasre` and the output directory is `landing/`.
+See [`LANDING.md`](LANDING.md) for deployment and contact-form setup.
 
 ## License
 

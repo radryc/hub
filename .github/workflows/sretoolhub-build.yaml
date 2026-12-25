@@ -8,9 +8,6 @@ on:
     branches:
       - main
 
-env:
-  HUGO_VERSION: '0.161.0'
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,26 +15,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: ${{ env.HUGO_VERSION }}
-          extended: true
-
-      - name: Sync published test counts
-        run: python3 scripts/sync_test_counts.py
-
-      - name: Build
-        run: hugo --minify
-
-      - name: Verify landing output
+      - name: Check generated test counts and shared assets
         run: |
-          test -f public/index.html
-          test -f public/assets/style.css
-          grep -q "Infrastructure" public/index.html
-          grep -q "sretoolhub.com" public/CNAME
+          python3 scripts/sync_test_counts.py --check
+          python3 scripts/sync_shared_assets.py --check
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
+      - name: Verify static sites
+        run: |
+          # Executive site -> stratasre.com
+          test -f stratasre/index.html
+          test -f stratasre/benefits/index.html
+          test -f stratasre/use-cases/index.html
+          test -f stratasre/evaluation/index.html
+          test -f stratasre/assets/style.css
+          grep -q 'https://stratasre.com/' stratasre/index.html
+          grep -qE '^name = "stratasre"$' wrangler.toml
+          grep -qE '^pages_build_output_dir = "stratasre"$' wrangler.toml
+
+          # Technical hub -> sretoolhub.com
+          test -f landing/index.html
+          test -f landing/about/index.html
+          test -f landing/architecture/index.html
+          test -f landing/systems/index.html
+          test -f landing/assets/style.css
+          grep -q 'https://sretoolhub.com/' landing/index.html
+          grep -qE '^name = "sretoolhub"$' wrangler.sretoolhub.toml
+          grep -qE '^pages_build_output_dir = "landing"$' wrangler.sretoolhub.toml
