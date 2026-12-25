@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T03:33:41Z",
-  "commit": "3e69b582e130",
+  "generated_at": "2026-12-25T03:29:18Z",
+  "commit": "e7367605f73d",
   "source": "github-actions/nightly",
   "policy": {
     "tier_a_target": 90,
@@ -11,27 +11,27 @@
   },
   "totals": {
     "tier_a": {
-      "statements": 79548,
-      "covered": 72464,
+      "statements": 79572,
+      "covered": 72485,
       "pct": 91.1
     },
     "tier_b": {
       "statements": 37656,
-      "covered": 24930,
+      "covered": 24920,
       "pct": 66.2
     },
     "logic": {
-      "statements": 117204,
-      "covered": 97394,
+      "statements": 117228,
+      "covered": 97405,
       "pct": 83.1
     },
     "raw": {
-      "statements": 182656,
-      "covered": 121608,
+      "statements": 182689,
+      "covered": 121621,
       "pct": 66.6
     },
     "tests": {
-      "count": 8878,
+      "count": 8881,
       "modules": 15
     }
   },
@@ -192,9 +192,9 @@
           "package": "github.com/radryc/monofs/internal/client",
           "tier": "B",
           "statements": 1591,
-          "covered": 308,
-          "pct": 19.4,
-          "missed": 1283,
+          "covered": 302,
+          "pct": 19.0,
+          "missed": 1289,
           "status": "below-target"
         },
         {
@@ -300,9 +300,9 @@
           "package": "github.com/radryc/monofs/internal/packer",
           "tier": "B",
           "statements": 318,
-          "covered": 243,
-          "pct": 76.4,
-          "missed": 75,
+          "covered": 239,
+          "pct": 75.2,
+          "missed": 79,
           "status": "below-target"
         },
         {
@@ -565,17 +565,17 @@
       },
       "tier_b": {
         "statements": 12671,
-        "covered": 6975,
+        "covered": 6965,
         "pct": 55.0
       },
       "logic": {
         "statements": 28998,
-        "covered": 21797,
-        "pct": 75.2
+        "covered": 21787,
+        "pct": 75.1
       },
       "raw": {
         "statements": 56397,
-        "covered": 30116,
+        "covered": 30106,
         "pct": 53.4
       },
       "excluded": {
@@ -1538,9 +1538,9 @@
           "package": "github.com/radryc/doctor/internal/alerting",
           "tier": "A",
           "statements": 5159,
-          "covered": 4611,
+          "covered": 4610,
           "pct": 89.4,
-          "missed": 548,
+          "missed": 549,
           "status": "below-target"
         },
         {
@@ -1834,7 +1834,7 @@
       ],
       "tier_a": {
         "statements": 28635,
-        "covered": 25738,
+        "covered": 25737,
         "pct": 89.9
       },
       "tier_b": {
@@ -1844,13 +1844,13 @@
       },
       "logic": {
         "statements": 32722,
-        "covered": 29020,
+        "covered": 29019,
         "pct": 88.7
       },
       "raw": {
         "statements": 37630,
-        "covered": 30575,
-        "pct": 81.3
+        "covered": 30574,
+        "pct": 81.2
       },
       "excluded": {
         "statements": 4908,
@@ -1867,16 +1867,16 @@
       "title": "LB-Edge",
       "repo": "https://github.com/radryc/lb",
       "language": "Go",
-      "tests": 178,
+      "tests": 181,
       "available": true,
       "packages": [
         {
           "package": "github.com/rydzu/ainfra/lb/pkg/registry",
           "tier": "A",
-          "statements": 537,
-          "covered": 449,
-          "pct": 83.6,
-          "missed": 88,
+          "statements": 561,
+          "covered": 471,
+          "pct": 84.0,
+          "missed": 90,
           "status": "below-target"
         },
         {
@@ -1944,9 +1944,9 @@
         }
       ],
       "tier_a": {
-        "statements": 1282,
-        "covered": 1128,
-        "pct": 88.0
+        "statements": 1306,
+        "covered": 1150,
+        "pct": 88.1
       },
       "tier_b": {
         "statements": 385,
@@ -1954,19 +1954,19 @@
         "pct": 81.0
       },
       "logic": {
-        "statements": 1667,
-        "covered": 1440,
-        "pct": 86.4
+        "statements": 1691,
+        "covered": 1462,
+        "pct": 86.5
       },
       "raw": {
-        "statements": 2538,
-        "covered": 1657,
-        "pct": 65.3
+        "statements": 2571,
+        "covered": 1681,
+        "pct": 65.4
       },
       "excluded": {
-        "statements": 871,
+        "statements": 880,
         "reasons": {
-          "cmd": 650,
+          "cmd": 659,
           "generated": 221
         }
       },
