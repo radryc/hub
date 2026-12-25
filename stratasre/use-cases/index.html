@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" data-theme="daylight" data-default-theme="daylight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Use Cases — Strata</title>
+<meta name="description" content="Plain-English scenarios showing how TPMs, executives, CFOs, and operations leaders use Strata to prevent war rooms, contain outages, cap cloud/AI bills, and pass recovery reviews.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Radek Ryckowski (@radryc)">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf1f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
+<link rel="canonical" href="https://stratasre.com/use-cases/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Strata">
+<meta property="og:url" content="https://stratasre.com/use-cases/">
+<meta property="og:title" content="Business Use Cases — Strata">
+<meta property="og:description" content="Four real-world leadership scenarios: launching major releases, handling 2 AM outages, stopping cloud/AI surprises, and verifying backups.">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-21a">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Business Use Cases — Strata">
+<meta name="twitter:description" content="How non-technical leaders and TPMs benefit from one connected self-hosted platform.">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-21a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/theme.js?v=2026-12-21a"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2026-12-21a">
+<link rel="stylesheet" href="/assets/business.css?v=2026-12-21a">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://stratasre.com/use-cases/",
+  "name": "Business Use Cases — Strata",
+  "description": "Four executive scenarios illustrating how Strata simplifies releases, incident response, budget control, and disaster recovery.",
+  "dateModified": "2026-12-21"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Strata Executive home">
+      <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6Z"/>
+        <path d="m3.6 7 8.4 4.7L20.4 7M12 11.7v9.7"/>
+      </svg>
+      <span class="brand-word">STRATA</span>
+      <span class="brand-sub">executive</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/">Overview</a>
+      <a href="/benefits/">Business Value</a>
+      <a href="/use-cases/" aria-current="page">Use Cases</a>
+      <a href="/evaluation/">Evaluation</a>
+      <a href="/#contact">Contact</a>
+      <a class="nav-external-link" href="https://sretoolhub.com/" target="_blank" rel="noopener">Technical Hub <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+        <svg class="theme-icon theme-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-icon theme-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm nav-github" href="https://sretoolhub.com/demo/" target="_blank" rel="noopener">Live Sandbox <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="subhero" id="top">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Overview</a><span aria-hidden="true">/</span><span>Use Cases</span>
+      </nav>
+      <p class="eyebrow">Plain-English scenarios</p>
+      <h1>How Strata helps in the moments<br><span class="grad">that actually matter.</span></h1>
+      <p class="subhero-lead">Four everyday business situations—told from the perspective of TPMs, executives, finance teams, and operations leaders instead of server diagrams.</p>
+    </div>
+  </section>
+
+  <div class="subnav-wrap">
+    <div class="wrap">
+      <nav class="subnav" aria-label="Scenarios">
+        <a href="#launch">Major Launch</a>
+        <a href="#outage">2 AM Outage</a>
+        <a href="#spend">Cloud &amp; AI Bills</a>
+        <a href="#recovery">Privacy &amp; Recovery</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <!-- SCENARIO 1 -->
+      <article class="story-card" id="launch">
+        <div class="story-head">
+          <div>
+            <span class="benefit-tag">TPM &amp; Product Delivery</span>
+            <h2>1. Launching a major release without a war room</h2>
+          </div>
+          <span class="prov-badge prov-badge-soft">Kestrel + Guardian + Doctor</span>
+        </div>
+
+        <div class="story-compare">
+          <div class="story-box">
+            <span class="story-box-label">The usual pain</span>
+            <p>Launch sign-offs live in spreadsheets, deployment scripts vary by team, and nobody notices a customer slowdown until support tickets arrive hours later. Rolling back takes another tense meeting.</p>
+          </div>
+          <div class="story-box is-after">
+            <span class="story-box-label">The business outcome</span>
+            <p>The TPM tracks readiness, approvals, live health, and rollout progress in one place—releasing gradually to real customers and pausing immediately if quality dips.</p>
+          </div>
+        </div>
+
+        <div class="story-steps">
+          <div class="story-step">
+            <span class="story-step-num">Step 01</span>
+            <h4>Evidence-linked review</h4>
+            <p>Leads approve the release inside Kestrel with automated security checks and readiness status attached.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 02</span>
+            <h4>Gradual rollout</h4>
+            <p>Guardian ships the change to a small slice of users first instead of flipping the entire customer base at once.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 03</span>
+            <h4>Customer health watch</h4>
+            <p>Doctor monitors response times, errors, and page speed while teams watch a single shared launch view.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 04</span>
+            <h4>Instant safety net</h4>
+            <p>If a metric breaches its target, teams pause or disable the feature switch cleanly—no emergency fire drill.</p>
+          </div>
+        </div>
+
+        <div class="story-foot">
+          <span><strong>Who benefits most:</strong> TPMs, Product Managers, Engineering Managers</span>
+          <a href="https://sretoolhub.com/demo/#kestrel" target="_blank" rel="noopener">Preview Kestrel &amp; Guardian sandbox ↗</a>
+        </div>
+      </article>
+
+      <!-- SCENARIO 2 -->
+      <article class="story-card" id="outage">
+        <div class="story-head">
+          <div>
+            <span class="benefit-tag">VP Eng &amp; Executive Response</span>
+            <h2>2. Containing a 2 AM customer-facing outage</h2>
+          </div>
+          <span class="prov-badge prov-badge-soft">Doctor + FCB + Nightwatch</span>
+        </div>
+
+        <div class="story-compare">
+          <div class="story-box">
+            <span class="story-box-label">The usual pain</span>
+            <p>A critical service degrades overnight. Alerts bounce to someone who is out of office, responders spend 30 minutes collecting context across four vendors, and morning leadership updates are guesswork.</p>
+          </div>
+          <div class="story-box is-after">
+            <span class="story-box-label">The business outcome</span>
+            <p>The right responder is paged immediately, arrives to a pre-assembled investigation timeline, restores service safely, and leaves a clean factual record for leadership review.</p>
+          </div>
+        </div>
+
+        <div class="story-steps">
+          <div class="story-step">
+            <span class="story-step-num">Step 01</span>
+            <h4>Smart escalation</h4>
+            <p>FCB skips anyone marked out of office and routes critical pages straight to the active primary or backup responder.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 02</span>
+            <h4>Shadow investigation</h4>
+            <p>Nightwatch automatically pulls related errors, recent releases, and system signals in read-only mode—never modifying live servers.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 03</span>
+            <h4>Human-approved action</h4>
+            <p>The on-call engineer reviews the evidence summary and approves the exact fix or rollback before anything executes.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 04</span>
+            <h4>Clean post-incident trail</h4>
+            <p>Non-critical follow-up tasks land in Kestrel automatically with timestamps and evidence intact.</p>
+          </div>
+        </div>
+
+        <div class="story-foot">
+          <span><strong>Who benefits most:</strong> VPs of Engineering, On-Call Teams, Customer Support</span>
+          <a href="https://sretoolhub.com/demo/#agent" target="_blank" rel="noopener">Preview Nightwatch &amp; FCB sandbox ↗</a>
+        </div>
+      </article>
+
+      <!-- SCENARIO 3 -->
+      <article class="story-card" id="spend">
+        <div class="story-head">
+          <div>
+            <span class="benefit-tag">CFO &amp; FinOps</span>
+            <h2>3. Stopping cloud &amp; AI API bill surprises</h2>
+          </div>
+          <span class="prov-badge prov-badge-soft">Atlas + Doctor FinOps</span>
+        </div>
+
+        <div class="story-compare">
+          <div class="story-box">
+            <span class="story-box-label">The usual pain</span>
+            <p>A new product feature uses more cloud capacity and AI tokens than expected. Finance finds out 30 days later when the invoice arrives, with no clear breakdown of which team drove the overrun.</p>
+          </div>
+          <div class="story-box is-after">
+            <span class="story-box-label">The business outcome</span>
+            <p>Finance and engineering see live forecasts, receive alerts long before budgets break, and enforce hard spending limits per team or AI model—with automatic failover to keep apps running.</p>
+          </div>
+        </div>
+
+        <div class="story-steps">
+          <div class="story-step">
+            <span class="story-step-num">Step 01</span>
+            <h4>Observe before acting</h4>
+            <p>Atlas starts in observe-only mode, highlighting wasted capacity and cheaper placement tiers without changing live systems.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 02</span>
+            <h4>Forecast &amp; alert early</h4>
+            <p>Spend projections trigger budget notifications at 50%, 80%, and 100% thresholds so leaders act before month-end.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 03</span>
+            <h4>Hard AI budget caps</h4>
+            <p>Virtual keys limit requests and monthly dollar spend per team while automatically failing over if a provider throttles.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 04</span>
+            <h4>Approved rightsizing</h4>
+            <p>Over-provisioned services generate clear savings proposals routed for human approval before downsizing.</p>
+          </div>
+        </div>
+
+        <div class="story-foot">
+          <span><strong>Who benefits most:</strong> CFOs, FinOps Leads, Heads of Platform</span>
+          <a href="https://sretoolhub.com/demo/doctor/#/atlas" target="_blank" rel="noopener">Preview Atlas Capacity view ↗</a>
+        </div>
+      </article>
+
+      <!-- SCENARIO 4 -->
+      <article class="story-card" id="recovery">
+        <div class="story-head">
+          <div>
+            <span class="benefit-tag">CEO, Risk &amp; Continuity</span>
+            <h2>4. Preparing for a privacy &amp; disaster recovery review</h2>
+          </div>
+          <span class="prov-badge prov-badge-soft">Doctor Privacy + Backups</span>
+        </div>
+
+        <div class="story-compare">
+          <div class="story-box">
+            <span class="story-box-label">The usual pain</span>
+            <p>Customer data accidentally leaks into third-party log vendors, and nobody can prove when the last full backup was actually restored and tested—creating uncomfortable board or customer questions.</p>
+          </div>
+          <div class="story-box is-after">
+            <span class="story-box-label">The business outcome</span>
+            <p>Private data stays inside your own cloud with sensitive details masked automatically, and scheduled recovery drills produce verifiable proof that restores succeed in the right order.</p>
+          </div>
+        </div>
+
+        <div class="story-steps">
+          <div class="story-step">
+            <span class="story-step-num">Step 01</span>
+            <h4>Pre-storage scrubbing</h4>
+            <p>Secrets and personal identifiers are masked automatically before records are saved—even in browser performance reports.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 02</span>
+            <h4>No third-party egress</h4>
+            <p>Operational logs and backup archives remain inside your own infrastructure under your encryption keys.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 03</span>
+            <h4>Scheduled integrity drills</h4>
+            <p>Automated checks verify backup checksums and run weekly drills and quarterly test restores into isolated targets.</p>
+          </div>
+          <div class="story-step">
+            <span class="story-step-num">Step 04</span>
+            <h4>Guarded live restores</h4>
+            <p>Any production restore requires explicit signed approval so accidental overwrites are blocked by design.</p>
+          </div>
+        </div>
+
+        <div class="story-foot">
+          <span><strong>Who benefits most:</strong> CEOs, Risk &amp; Privacy Leads, Operations Directors</span>
+          <a href="https://sretoolhub.com/demo/doctor/#/backups" target="_blank" rel="noopener">Preview Backups &amp; Recovery view ↗</a>
+        </div>
+      </article>
+
+      <div class="cta-actions" style="margin-top:28px; justify-content:flex-start;">
+        <a class="btn btn-primary" href="/evaluation/">Read Evaluation &amp; Governance Guide <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/#contact">Ask an evaluation question</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Strata Executive home">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6Z"/><path d="m3.6 7 8.4 4.7L20.4 7M12 11.7v9.7"/></svg>
+        <span class="brand-word">STRATA</span>
+        <span class="brand-sub">executive</span>
+      </a>
+      <p>Business &amp; executive overview of the open-source (Apache-2.0) Strata platform, independently built by <a href="https://github.com/radryc" target="_blank" rel="noopener">Radek Ryckowski (@radryc)</a>.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <div>
+        <span class="footer-head">Executive Guide</span>
+        <a href="/">Overview</a>
+        <a href="/benefits/">Business Value</a>
+        <a href="/use-cases/" aria-current="page">Use Cases</a>
+        <a href="/evaluation/">Evaluation &amp; Governance</a>
+        <a href="/#contact">Contact</a>
+      </div>
+      <div>
+        <span class="footer-head">For Technical Teams</span>
+        <a href="https://sretoolhub.com/" target="_blank" rel="noopener">sretoolhub.com Overview ↗</a>
+        <a href="https://sretoolhub.com/demo/" target="_blank" rel="noopener">Interactive Sandbox ↗</a>
+        <a href="https://sretoolhub.com/architecture/" target="_blank" rel="noopener">Architecture ↗</a>
+        <a href="https://sretoolhub.com/capabilities/" target="_blank" rel="noopener">Capabilities ↗</a>
+        <a href="https://sretoolhub.com/security/" target="_blank" rel="noopener">Security &amp; Privacy ↗</a>
+        <a href="https://sretoolhub.com/benchmarks/" target="_blank" rel="noopener">Benchmark Lab ↗</a>
+      </div>
+      <div>
+        <span class="footer-head">Project</span>
+        <a href="https://github.com/radryc/strata" target="_blank" rel="noopener">GitHub Repository ↗</a>
+        <a href="https://sretoolhub.com/about/" target="_blank" rel="noopener">About @radryc ↗</a>
+        <a href="https://www.linkedin.com/in/radek-ryckowski/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache-2.0 License ↗</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> Strata · Apache-2.0 · <time datetime="2026-12-21">updated 21 Dec 2026</time></span>
+    <span class="footer-status"><i></i> stratasre.com · Use Cases</span>
+  </div>
+</footer>
+
+<script src="/assets/app.js?v=2026-12-21a" defer></script>
+<script src="/assets/business.js?v=2026-12-21a" defer></script>
+</body>
+</html>

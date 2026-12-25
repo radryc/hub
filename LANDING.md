@@ -1,13 +1,22 @@
-# Strata engineering hub — `stratasre.com` and `sretoolhub.com`
+# Strata Dual-Site Hub — `stratasre.com` (Executive) & `sretoolhub.com` (Technical)
 
-The static Strata engineering hub lives in [`landing/`](landing/). It is a
-multi-page static site with no build step, no framework, and no runtime
-dependencies. Upload or connect the folder to Cloudflare Pages and point both
-`stratasre.com` and `sretoolhub.com` at it.
+This repository publishes **two separate static websites** with no build step,
+no framework, and no runtime dependencies:
 
-`stratasre.com` is the canonical host. `sretoolhub.com` serves the same pages and
-inherits the canonical URLs from the HTML, so search engines consolidate the two
-domains instead of treating them as duplicate sites.
+- **`stratasre/` → `stratasre.com`** — Business & executive overview tailored
+  for non-technical TPMs, CEOs, CFOs, and technology buyers. Defaults to the
+  Daylight light theme while keeping the shared 5-theme picker. Includes an
+  interactive stack consolidation estimator (`/benefits/`), plain-English
+  business scenarios (`/use-cases/`), and an evaluation & governance guide
+  (`/evaluation/`). Legacy technical paths redirect cleanly to `sretoolhub.com`.
+- **`landing/` → `sretoolhub.com`** — Technical & engineering hub in its full
+  current form (architecture, 17-repo directory, capabilities, lab benchmarks,
+  security hardening, maintainer profile, and live interactive console sandbox).
+
+Each domain is canonical for itself and runs as its own Cloudflare Pages project
+(`stratasre` via `wrangler.toml` and `sretoolhub` via `wrangler.sretoolhub.toml`).
+Shared fonts, icons, tokens, and screenshots are copied from `landing/assets/`
+into `stratasre/assets/` via `python3 scripts/sync_shared_assets.py`.
 
 The hub presents Strata as an open-source, self-hosted project developed in
 the open — not as a company or a hosted product. The project is licensed under

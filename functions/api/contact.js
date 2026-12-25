@@ -32,8 +32,10 @@ export async function onRequest({ request, env }) {
   }
 
   const cf = request.cf || {};
+  const host = new URL(request.url).hostname;
   const headers = {
     "content-type": "application/json",
+    "x-contact-host": host,
     "x-contact-ip": request.headers.get("cf-connecting-ip") || "",
     "x-contact-country": cf.country || "",
     "x-contact-city": cf.city || "",

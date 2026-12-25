@@ -1,0 +1,25 @@
+/*
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self' 'sha256-N1xK5+hlDJAMD9eDFnAzt8K6SxzA05ocaMRLly0zcnM=' 'sha256-spqEqNYXiYtoLJ/hIKEu7+cMe5mVUKWoeQTmbbICR4Q=' 'sha256-ZHokrQG/tM96FV2nQ3Uv4oDpaJGoFdzS4WJ1bvWRUmA=' 'sha256-zfGVM0lGsIKU+jTW0mfzsezmhnQwfL+pbWq8o7m/wVo='; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/benefits/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/use-cases/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/evaluation/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate

@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en" data-theme="daylight" data-default-theme="daylight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata — One Self-Hosted Platform for Reliability, Delivery &amp; Cost Control</title>
+<meta name="description" content="Executive overview of Strata for TPMs, CEOs, CFOs, and technology buyers. Consolidate monitoring, deployments, on-call, recovery, and cloud/AI spend control inside your own infrastructure with zero per-seat fees (Apache-2.0).">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Radek Ryckowski (@radryc)">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf1f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060a14">
+<link rel="canonical" href="https://stratasre.com/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Strata">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://stratasre.com/">
+<meta property="og:title" content="Strata — Business &amp; Executive Overview">
+<meta property="og:description" content="Replace fragmented operational tools with one self-hosted, Apache-2.0 platform. Predictable costs, safer releases, verified recovery, and full data ownership.">
+<meta property="og:image" content="https://stratasre.com/assets/og.png?v=2026-12-21a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strata — One Self-Hosted Platform for Reliability &amp; Cost Control">
+<meta name="twitter:description" content="Zero per-seat SaaS fees. 100% data ownership. Built for leaders evaluating safer releases, calmer on-call, and cloud/AI spend control.">
+<meta name="twitter:image" content="https://stratasre.com/assets/og.png?v=2026-12-21a">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/theme.js?v=2026-12-21a"></script>
+<link rel="stylesheet" href="/assets/style.css?v=2026-12-21a">
+<link rel="stylesheet" href="/assets/business.css?v=2026-12-21a">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://stratasre.com/#website",
+      "url": "https://stratasre.com/",
+      "name": "Strata Executive Overview",
+      "description": "Business and executive guide to Strata, an open-source self-hosted operations and reliability platform.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://stratasre.com/#person" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://stratasre.com/#webpage",
+      "url": "https://stratasre.com/",
+      "name": "Strata — One Self-Hosted Platform for Reliability, Delivery & Cost Control",
+      "description": "Business benefits of Strata for CEOs, TPMs, CFOs, and technology buyers evaluating self-hosted reliability, deployment, recovery, and cloud cost governance.",
+      "isPartOf": { "@id": "https://stratasre.com/#website" },
+      "about": { "@id": "https://stratasre.com/#software" },
+      "dateModified": "2026-12-21",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://stratasre.com/#software",
+      "name": "Strata",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Linux, Kubernetes, AWS, GCP",
+      "description": "Open-source, self-hosted platform unifying software delivery, system monitoring, customer experience visibility, on-call management, cloud and AI spend control, and verified disaster recovery.",
+      "url": "https://stratasre.com/",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://stratasre.com/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://stratasre.com/#person",
+      "name": "Radek Ryckowski",
+      "alternateName": "radryc",
+      "jobTitle": "Site Reliability Engineer",
+      "description": "Independent open-source maintainer with 20+ years in distributed systems, reliability engineering, and infrastructure.",
+      "url": "https://github.com/radryc",
+      "sameAs": [
+        "https://github.com/radryc",
+        "https://www.linkedin.com/in/radek-ryckowski/"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://stratasre.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does Strata cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Strata is free, open-source software under the Apache-2.0 license. There are no per-seat fees, no per-gigabyte telemetry charges, and no vendor lock-in. You only pay for the cloud or on-premises hardware you run it on." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we have to replace all of our existing tools at once?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Teams can explore the browser sandbox with zero installation, run an observe-only pilot alongside existing tools, and adopt individual capabilities one area at a time with safe opt-in defaults." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does our operational and customer data live?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Inside your own AWS, GCP, or on-premises infrastructure. Sensitive fields and personal data are masked automatically before storage, so operational visibility does not require sending private data to third-party SaaS vendors." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI make changes to our live production systems automatically?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Built-in automated investigation (Nightwatch) runs in read-only shadow mode to gather facts and explain root causes. Any proposed infrastructure change requires explicit human approval." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Strata backed by a commercial vendor with SLAs or SOC2 certification?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Strata is an independent pre-1.0 open-source project maintained by Radek Ryckowski (@radryc). It includes automated security checks, fail-closed defaults, and public code reviews, but it does not claim third-party certifications or commercial SLA contracts." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Strata Executive home">
+      <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6Z"/>
+        <path d="m3.6 7 8.4 4.7L20.4 7M12 11.7v9.7"/>
+      </svg>
+      <span class="brand-word">STRATA</span>
+      <span class="brand-sub">executive</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="/" aria-current="page">Overview</a>
+      <a href="/benefits/">Business Value</a>
+      <a href="/use-cases/">Use Cases</a>
+      <a href="/evaluation/">Evaluation</a>
+      <a href="/#contact">Contact</a>
+      <a class="nav-external-link" href="https://sretoolhub.com/" target="_blank" rel="noopener">Technical Hub <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+        <svg class="theme-icon theme-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="theme-icon theme-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm nav-github" href="https://sretoolhub.com/demo/" target="_blank" rel="noopener">Live Sandbox <span aria-hidden="true">↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="exec-hero" id="top">
+    <div class="wrap exec-hero-grid">
+      <div>
+        <div class="prov-badge-row">
+          <span class="prov-badge prov-badge-license">Apache-2.0 · Zero Per-Seat Fees</span>
+          <span class="prov-badge prov-badge-soft">Self-hosted · AWS, GCP &amp; On-Prem</span>
+        </div>
+        <p class="eyebrow" style="margin-top:14px;">For CEOs, TPMs, CFOs &amp; Technology Buyers</p>
+        <h1 class="exec-hero-title">One self-hosted platform for delivery, visibility, and cost control.</h1>
+        <p class="exec-hero-lead">Most growing organizations pay for six to eight disconnected operations tools—and still lose hours when an outage hits. <strong>Strata</strong> brings software releases, system health, customer experience, on-call response, verified backups, and cloud/AI spend guardrails together inside <strong>your own infrastructure</strong>.</p>
+
+        <div class="exec-hero-actions">
+          <a class="btn btn-primary" href="/benefits/">Explore Business Benefits <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="https://sretoolhub.com/demo/" target="_blank" rel="noopener">Try Interactive Sandbox ↗</a>
+          <a class="btn btn-quiet" href="https://sretoolhub.com/" target="_blank" rel="noopener">For Engineers: Technical Hub ↗</a>
+        </div>
+
+        <div class="exec-hero-meta">
+          <span><i></i> No vendor lock-in</span>
+          <span><i></i> Observe-only safe pilot</span>
+          <span><i></i> Human approval on all AI actions</span>
+        </div>
+      </div>
+
+      <aside class="exec-snapshot" aria-label="Executive consolidation snapshot">
+        <div class="exec-snapshot-head">
+          <strong>Platform Consolidation Snapshot</strong>
+          <span>At a glance</span>
+        </div>
+        <div class="exec-kpis">
+          <div class="exec-kpi">
+            <span class="exec-kpi-val">$0</span>
+            <span class="exec-kpi-label">License, seat, or per-GB SaaS fee (Apache-2.0)</span>
+          </div>
+          <div class="exec-kpi">
+            <span class="exec-kpi-val">100%</span>
+            <span class="exec-kpi-label">Operational data stays inside your own cloud</span>
+          </div>
+          <div class="exec-kpi">
+            <span class="exec-kpi-val">6–8 → 1</span>
+            <span class="exec-kpi-label">Disconnected tools replaced by one workspace</span>
+          </div>
+          <div class="exec-kpi">
+            <span class="exec-kpi-val">Observe</span>
+            <span class="exec-kpi-label">Safe default mode before any active automation</span>
+          </div>
+        </div>
+        <div class="exec-pillars">
+          <div class="exec-pillar-row">
+            <span class="exec-pillar-dot"></span>
+            <span class="exec-pillar-title">Safer Releases &amp; Change Control</span>
+            <span class="exec-pillar-note">One rollout workflow</span>
+          </div>
+          <div class="exec-pillar-row">
+            <span class="exec-pillar-dot" data-c="amber"></span>
+            <span class="exec-pillar-title">System Health &amp; Customer Speed</span>
+            <span class="exec-pillar-note">Private by default</span>
+          </div>
+          <div class="exec-pillar-row">
+            <span class="exec-pillar-dot" data-c="violet"></span>
+            <span class="exec-pillar-title">Cloud &amp; AI Budget Guardrails</span>
+            <span class="exec-pillar-note">Caps &amp; forecasts</span>
+          </div>
+          <div class="exec-pillar-row">
+            <span class="exec-pillar-dot" data-c="green"></span>
+            <span class="exec-pillar-title">On-Call, Reviews &amp; Decisions</span>
+            <span class="exec-pillar-note">Evidence attached</span>
+          </div>
+          <div class="exec-pillar-row">
+            <span class="exec-pillar-dot" data-c="green"></span>
+            <span class="exec-pillar-title">Verified Backups &amp; Recovery Drills</span>
+            <span class="exec-pillar-note">Tested regularly</span>
+          </div>
+          <div class="exec-pillar-row">
+            <span class="exec-pillar-dot" data-c="violet"></span>
+            <span class="exec-pillar-title">Supervised AI Incident Assistant</span>
+            <span class="exec-pillar-note">Human-approved only</span>
+          </div>
+        </div>
+        <div class="exec-snapshot-foot">
+          <span>Want to validate the architecture?</span>
+          <a href="https://sretoolhub.com/" target="_blank" rel="noopener">Share Technical Hub ↗</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PAIN STRIP -->
+  <section class="pain-section" aria-labelledby="pain-title">
+    <div class="wrap">
+      <div class="pain-head">
+        <div>
+          <p class="eyebrow">The hidden cost of tool sprawl</p>
+          <h2 id="pain-title">Why operational tooling quietly drains budget and focus.</h2>
+        </div>
+        <p>Every new SaaS monitoring, deployment, or incident tool adds another contract, another login, and another blind spot when teams need clarity most.</p>
+      </div>
+
+      <div class="pain-grid">
+        <article class="pain-card" data-c="red">
+          <span class="pain-idx">01 · Unpredictable spend</span>
+          <h3>Per-GB &amp; per-seat bill creep</h3>
+          <p>As customer traffic grows, monitoring and logging bills surge automatically—forcing teams to drop useful visibility just to stay on budget.</p>
+        </article>
+        <article class="pain-card" data-c="amber">
+          <span class="pain-idx">02 · Slow resolution</span>
+          <h3>Multi-tool incident war rooms</h3>
+          <p>When something breaks, engineers jump across five dashboards and chat threads to connect a release, a customer complaint, and an alert.</p>
+        </article>
+        <article class="pain-card" data-c="violet">
+          <span class="pain-idx">03 · Unchecked waste</span>
+          <h3>Cloud &amp; AI API overruns</h3>
+          <p>Idle servers and unmonitored AI provider usage silently inflate monthly infrastructure invoices without team-level caps or early warnings.</p>
+        </article>
+        <article class="pain-card">
+          <span class="pain-idx">04 · Exposure &amp; downtime</span>
+          <h3>Data risk &amp; untested backups</h3>
+          <p>Sending logs to third-party vendors widens compliance risk, while unverified backups turn a rare failure into a prolonged business outage.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 BUSINESS BENEFITS -->
+  <section class="section" id="outcomes" aria-labelledby="outcomes-title">
+    <div class="wrap">
+      <div class="section-head editorial-head">
+        <p class="eyebrow">Core business outcomes · 01</p>
+        <h2 id="outcomes-title">What your organization gains with Strata.</h2>
+        <p class="section-lead">Built as one connected foundation instead of a patchwork of point vendors—giving leadership clearer visibility, tighter budget control, and calmer operations.</p>
+      </div>
+
+      <div class="benefit-grid">
+        <article class="benefit-card" data-c="green">
+          <div class="benefit-top">
+            <span class="benefit-tag">Predictable Budget</span>
+            <span class="benefit-audience">CEO · CFO</span>
+          </div>
+          <div class="benefit-body">
+            <h3>Eliminate SaaS renewal taxes</h3>
+            <p>Strata is licensed under Apache-2.0 with no per-user seats, no per-gigabyte telemetry metering, and no forced annual price jumps. Growing your engineering team or traffic never triggers a licensing penalty.</p>
+          </div>
+          <p class="benefit-outcome"><strong>Outcome:</strong> Fixed, transparent infrastructure costs you control.</p>
+        </article>
+
+        <article class="benefit-card" data-c="violet">
+          <div class="benefit-top">
+            <span class="benefit-tag">Spend Governance</span>
+            <span class="benefit-audience">CFO · VP Eng</span>
+          </div>
+          <div class="benefit-body">
+            <h3>Prevent cloud &amp; AI bill shocks</h3>
+            <p>Forecast upcoming spend, catch oversized resources before renewals, and set hard dollar and usage caps on external AI providers—with automatic failover when one provider hits limits or slows down.</p>
+          </div>
+          <p class="benefit-outcome"><strong>Outcome:</strong> Early alerts at 50%, 80%, and 100% of budget.</p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-top">
+            <span class="benefit-tag">Delivery Speed</span>
+            <span class="benefit-audience">TPM · Product</span>
+          </div>
+          <div class="benefit-body">
+            <h3>Ship faster without risky launches</h3>
+            <p>Roll out new features gradually to small groups first, monitor health automatically, and pause or reverse releases instantly if quality dips. Release approvals live right beside live status evidence.</p>
+          </div>
+          <p class="benefit-outcome"><strong>Outcome:</strong> Fewer failed launches and clearer program tracking.</p>
+        </article>
+
+        <article class="benefit-card" data-c="amber">
+          <div class="benefit-top">
+            <span class="benefit-tag">Data Sovereignty</span>
+            <span class="benefit-audience">CEO · Legal · Risk</span>
+          </div>
+          <div class="benefit-body">
+            <h3>Keep private data in your own walls</h3>
+            <p>Every log, metric, user performance signal, and release record stays inside your own cloud or data center. Secrets and personal identifiers are automatically scrubbed before anything is saved.</p>
+          </div>
+          <p class="benefit-outcome"><strong>Outcome:</strong> Smaller vendor footprint and easier privacy reviews.</p>
+        </article>
+
+        <article class="benefit-card" data-c="green">
+          <div class="benefit-top">
+            <span class="benefit-tag">Continuity</span>
+            <span class="benefit-audience">CEO · Operations</span>
+          </div>
+          <div class="benefit-body">
+            <h3>Know backups work before you need them</h3>
+            <p>Instead of discovering a broken backup during a crisis, Strata checks data integrity automatically, supports scheduled recovery rehearsals, and requires formal approval before restoring production data.</p>
+          </div>
+          <p class="benefit-outcome"><strong>Outcome:</strong> Rehearsed recovery plans with documented evidence.</p>
+        </article>
+
+        <article class="benefit-card">
+          <div class="benefit-top">
+            <span class="benefit-tag">Customer Trust</span>
+            <span class="benefit-audience">TPM · Support</span>
+          </div>
+          <div class="benefit-body">
+            <h3>See customer issues before tickets pile up</h3>
+            <p>Combine real browser speed and error tracking with reliable on-call paging and structured incident timelines. When an alert fires, teams share one source of truth instead of trading screenshots.</p>
+          </div>
+          <p class="benefit-outcome"><strong>Outcome:</strong> Faster clarity and shorter customer disruptions.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ROLE SWITCHER -->
+  <section class="section section-tinted" id="roles" aria-labelledby="roles-title">
+    <div class="wrap">
+      <div class="section-head editorial-head">
+        <p class="eyebrow">Tailored value by role · 02</p>
+        <h2 id="roles-title">Why different leaders care about the same platform.</h2>
+        <p class="section-lead">Select your role to see the business outcomes, governance controls, and day-to-day relief Strata provides without translating engineering jargon.</p>
+      </div>
+
+      <div class="role-shell">
+        <div class="role-tabs" role="tablist" aria-label="Select leadership role">
+          <button class="role-tab is-active" id="role-tab-ceo" role="tab" aria-selected="true" tabindex="0" aria-controls="role-panel-ceo" data-role-tab="ceo" type="button">CEO &amp; Leadership</button>
+          <button class="role-tab" id="role-tab-tpm" role="tab" aria-selected="false" tabindex="-1" aria-controls="role-panel-tpm" data-role-tab="tpm" type="button">TPM &amp; Program Delivery</button>
+          <button class="role-tab" id="role-tab-buyer" role="tab" aria-selected="false" tabindex="-1" aria-controls="role-panel-buyer" data-role-tab="buyer" type="button">CTO &amp; Technical Buyer</button>
+          <button class="role-tab" id="role-tab-cfo" role="tab" aria-selected="false" tabindex="-1" aria-controls="role-panel-cfo" data-role-tab="cfo" type="button">CFO &amp; FinOps</button>
+        </div>
+
+        <div class="role-panel is-active" id="role-panel-ceo" role="tabpanel" aria-labelledby="role-tab-ceo" data-role-panel="ceo">
+          <div class="role-panel-grid">
+            <div>
+              <p class="role-kicker">Strategic control &amp; resilience</p>
+              <h3>Lower operational risk without locking into expensive vendors.</h3>
+              <p class="role-summary">Strata gives leadership complete ownership over the systems that run your product—while reducing vendor sprawl, protecting sensitive customer data, and ensuring business continuity is rehearsed rather than assumed.</p>
+              <ul class="role-outcomes">
+                <li><strong>True independence:</strong> Open-source Apache-2.0 software running on your own cloud or on-premises hardware—zero hostage renewals.</li>
+                <li><strong>Built-in safety rails:</strong> Automated incident assistants investigate in read-only mode; humans stay in charge of every production change.</li>
+                <li><strong>Continuity confidence:</strong> Automated backup verification and scheduled recovery drills turn disaster readiness into a measurable habit.</li>
+                <li><strong>Transparent evaluation:</strong> No hidden sales decks—every capability, test result, and honest boundary is published in the open.</li>
+              </ul>
+            </div>
+            <div class="role-metric-box">
+              <div class="role-metric-item">
+                <strong>Zero Lock-In</strong>
+                <span>Run on AWS, GCP, or your own data center without proprietary fees.</span>
+              </div>
+              <div class="role-metric-item">
+                <strong>100% Owned Data</strong>
+                <span>Customer &amp; operational records stay inside your perimeter.</span>
+              </div>
+              <div class="role-metric-item">
+                <strong>Human-Gated AI</strong>
+                <span>No unattended automation altering live customer systems.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-panel" id="role-panel-tpm" role="tabpanel" aria-labelledby="role-tab-tpm" data-role-panel="tpm" hidden>
+          <div class="role-panel-grid">
+            <div>
+              <p class="role-kicker">Predictable execution &amp; clear status</p>
+              <h3>Keep launches on schedule and end cross-team status chasing.</h3>
+              <p class="role-summary">Instead of piecing together updates from chat messages, spreadsheets, and five disconnected tools, TPMs get one coherent trail linking plans, reviews, rollout health, incidents, and follow-up actions.</p>
+              <ul class="role-outcomes">
+                <li><strong>Single decision trail:</strong> Kestrel links code, release, incident, and design reviews directly to live operational evidence.</li>
+                <li><strong>Safer launch milestones:</strong> Gradual rollouts and instant kill switches reduce last-minute "all hands" freeze windows.</li>
+                <li><strong>Clear on-call ownership:</strong> Built-in schedules, out-of-office sync, and escalation paths ensure critical pages reach the right person fast.</li>
+                <li><strong>Actionable incident history:</strong> Non-critical issues flow into structured tracking automatically, keeping executive reviews calm and factual.</li>
+              </ul>
+            </div>
+            <div class="role-metric-box">
+              <div class="role-metric-item">
+                <strong>1 Review Hub</strong>
+                <span>Releases, incidents, and sign-offs stay linked to real evidence.</span>
+              </div>
+              <div class="role-metric-item">
+                <strong>Gradual Rollouts</strong>
+                <span>Protect key customer segments during high-stakes launches.</span>
+              </div>
+              <div class="role-metric-item">
+                <strong>Calm Escalations</strong>
+                <span>Clear handoffs, fair rotations, and automatic OOO coverage.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-panel" id="role-panel-buyer" role="tabpanel" aria-labelledby="role-tab-buyer" data-role-panel="buyer" hidden>
+          <div class="role-panel-grid">
+            <div>
+              <p class="role-kicker">De-risked evaluation &amp; ownership</p>
+              <h3>Audit everything before committing a single production workload.</h3>
+              <p class="role-summary">Technology buyers rarely get full visibility before signing a contract. Strata lets your team test real interfaces in the browser, review public source code and security practices, and pilot safely in observe-only mode.</p>
+              <ul class="role-outcomes">
+                <li><strong>No rip-and-replace mandate:</strong> Works across AWS, GCP, and Kubernetes; opt into monitoring, backups, or capacity controls independently.</li>
+                <li><strong>Standard, open contracts:</strong> Integrates with standard industry telemetry and deployment workflows rather than trapping teams in custom formats.</li>
+                <li><strong>Engineering-ready proof:</strong> Over 8,800 automated checks, synthetic lab benchmarks, and documented security reviews available for technical due diligence.</li>
+                <li><strong>Candid boundaries:</strong> Clearly states pre-1.0 status and self-hosted responsibilities upfront—no surprise limitations after purchase.</li>
+              </ul>
+            </div>
+            <div class="role-metric-box">
+              <div class="role-metric-item">
+                <strong>8,878 Tests</strong>
+                <span>Automated quality snapshot across public platform repositories.</span>
+              </div>
+              <div class="role-metric-item">
+                <strong>Multi-Cloud Ready</strong>
+                <span>Supports AWS, GCP, and on-premises Kubernetes side by side.</span>
+              </div>
+              <div class="role-metric-item">
+                <strong>Open Source</strong>
+                <span>17 public Apache-2.0 repos your team can inspect or fork.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="role-panel" id="role-panel-cfo" role="tabpanel" aria-labelledby="role-tab-cfo" data-role-panel="cfo" hidden>
+          <div class="role-panel-grid">
+            <div>
+              <p class="role-kicker">Tool consolidation &amp; cloud discipline</p>
+              <h3>Stop paying escalating SaaS fees and runaway AI/cloud bills.</h3>
+              <p class="role-summary">Strata tackles both sides of operational spend: it eliminates recurring third-party observability and workflow licenses, and actively governs how workloads and AI APIs consume cloud budgets.</p>
+              <ul class="role-outcomes">
+                <li><strong>Zero seat or volume tax:</strong> Keep full operational history without paying extra every time headcount or log volume rises.</li>
+                <li><strong>Smarter cloud placement:</strong> Prioritizes existing reserved commitments and lower-cost capacity tiers before bursting to expensive on-demand resources.</li>
+                <li><strong>AI &amp; LLM spend guardrails:</strong> Assigns virtual budgets and rate caps per team or model so experiments never create surprise end-of-month invoices.</li>
+                <li><strong>Human-approved rightsizing:</strong> Flags over-provisioned services with clear cost forecasts and routes savings proposals for manual review.</li>
+              </ul>
+            </div>
+            <div class="role-metric-box">
+              <div class="role-metric-item">
+                <strong>50 / 80 / 100%</strong>
+                <span>Automated budget alert thresholds before spend overruns hit.</span>
+              </div>
+              <div class="role-metric-item">
+                <strong>Cost Waterfall</strong>
+                <span>Uses paid commitments &amp; efficient pools before on-demand.</span>
+              </div>
+              <div class="role-metric-item">
+                <strong>AI Caps</strong>
+                <span>Enforces USD and usage limits across external AI providers.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE VS AFTER MATRIX -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="section-head editorial-head">
+        <p class="eyebrow">Operational simplification · 03</p>
+        <h2 id="compare-title">Fragmented point tools vs. one connected platform.</h2>
+        <p class="section-lead">How daily business operations change when delivery, visibility, cost control, and recovery share a single foundation.</p>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Business Capability</th>
+              <th>Typical Multi-Vendor Setup</th>
+              <th class="col-strata">With Strata (Self-Hosted)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-area">Monitoring &amp; Logs</td>
+              <td><span class="compare-dash">–</span>Separate SaaS bill rising with every gigabyte of data</td>
+              <td class="col-strata"><span class="compare-check">✓</span>Included inside your cloud with zero volume licensing fees</td>
+            </tr>
+            <tr>
+              <td class="col-area">Customer Experience</td>
+              <td><span class="compare-dash">–</span>Additional browser tracking vendor &amp; privacy review</td>
+              <td class="col-strata"><span class="compare-check">✓</span>Opt-in page-speed &amp; error tracking that respects privacy</td>
+            </tr>
+            <tr>
+              <td class="col-area">Software Releases</td>
+              <td><span class="compare-dash">–</span>Custom scripts &amp; disconnected approval checklists</td>
+              <td class="col-strata"><span class="compare-check">✓</span>Gradual rollouts, kill switches &amp; audited change history</td>
+            </tr>
+            <tr>
+              <td class="col-area">On-Call Paging</td>
+              <td><span class="compare-dash">–</span>Per-seat monthly paging licenses across teams</td>
+              <td class="col-strata"><span class="compare-check">✓</span>Built-in mobile paging, fair rotations &amp; OOO overrides</td>
+            </tr>
+            <tr>
+              <td class="col-area">Decision Reviews</td>
+              <td><span class="compare-dash">–</span>Screenshots pasted across tickets, docs &amp; chat</td>
+              <td class="col-strata"><span class="compare-check">✓</span>Unified review board with live system evidence attached</td>
+            </tr>
+            <tr>
+              <td class="col-area">Cloud &amp; AI Spend</td>
+              <td><span class="compare-dash">–</span>Discovered weeks later on monthly provider invoices</td>
+              <td class="col-strata"><span class="compare-check">✓</span>Forecasts, rightsizing proposals &amp; hard AI budget caps</td>
+            </tr>
+            <tr>
+              <td class="col-area">Disaster Recovery</td>
+              <td><span class="compare-dash">–</span>Backups assumed healthy until an outage proves otherwise</td>
+              <td class="col-strata"><span class="compare-check">✓</span>Integrity checks, ordered restores &amp; scheduled drills</td>
+            </tr>
+            <tr>
+              <td class="col-area">AI Assistance</td>
+              <td><span class="compare-dash">–</span>Unclear data sharing or risky autonomous scripts</td>
+              <td class="col-strata"><span class="compare-check">✓</span>Read-only shadow triage; human sign-off before changes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXECUTIVE PRODUCT TOUR -->
+  <section class="section section-tinted" id="tour" aria-labelledby="tour-title">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">See it for yourself · 04</p>
+          <h2 id="tour-title">Real workspaces. Zero installation required.</h2>
+        </div>
+        <p class="section-lead">Click any preview to explore the interactive browser sandbox hosted on <code>sretoolhub.com/demo/</code>. All data is simulated for safe evaluation.</p>
+      </div>
+
+      <div class="tour-grid">
+        <article class="tour-card">
+          <div class="tour-media">
+            <img src="/assets/screens/doctor.webp?v=2026-12-21a" width="1440" height="666" alt="Strata Doctor console showing customer experience, system health, and cost overview" loading="lazy">
+            <span class="prov-badge prov-badge-sandbox">Sandbox / mock data</span>
+          </div>
+          <div class="tour-body">
+            <span class="cap-kicker">Visibility &amp; Cost · Doctor</span>
+            <h3>One health &amp; spend view for every team</h3>
+            <p>Track service reliability, customer page performance, backup readiness, and cloud cost forecasts from one clear console—without third-party data sharing.</p>
+            <a class="tour-link" href="https://sretoolhub.com/demo/#doctor" target="_blank" rel="noopener">Open Doctor sandbox ↗</a>
+          </div>
+        </article>
+
+        <article class="tour-card">
+          <div class="tour-media">
+            <img src="/assets/screens/kestrel.webp?v=2026-12-21a" width="1440" height="900" alt="Strata Kestrel workspace showing release reviews and decision readiness" loading="lazy">
+            <span class="prov-badge prov-badge-sandbox">Sandbox / mock data</span>
+          </div>
+          <div class="tour-body">
+            <span class="cap-kicker">Decisions &amp; Reviews · Kestrel</span>
+            <h3>Keep approvals tied to real evidence</h3>
+            <p>Give TPMs and leads one place to review upcoming changes, track open issues, and confirm launch readiness with live health links attached.</p>
+            <a class="tour-link" href="https://sretoolhub.com/demo/#kestrel" target="_blank" rel="noopener">Open Kestrel sandbox ↗</a>
+          </div>
+        </article>
+
+        <article class="tour-card">
+          <div class="tour-media">
+            <img src="/assets/screens/guardian.webp?v=2026-12-21a" width="1440" height="668" alt="Strata Guardian console showing controlled deployments and rollout status" loading="lazy">
+            <span class="prov-badge prov-badge-sandbox">Sandbox / mock data</span>
+          </div>
+          <div class="tour-body">
+            <span class="cap-kicker">Safer Launches · Guardian</span>
+            <h3>Controlled rollouts across every cloud</h3>
+            <p>Coordinate deployments across AWS, GCP, and private clusters with staged releases, clear audit trails, and instant rollback controls.</p>
+            <a class="tour-link" href="https://sretoolhub.com/demo/#guardian" target="_blank" rel="noopener">Open Guardian sandbox ↗</a>
+          </div>
+        </article>
+
+        <article class="tour-card">
+          <div class="tour-media">
+            <img src="/assets/screens/agent.webp?v=2026-12-21a" width="1440" height="666" alt="Strata Agent Nightwatch showing supervised incident investigation" loading="lazy">
+            <span class="prov-badge prov-badge-sandbox">Sandbox / mock data</span>
+          </div>
+          <div class="tour-body">
+            <span class="cap-kicker">Supervised AI · Nightwatch</span>
+            <h3>Faster answers with humans in control</h3>
+            <p>Automated triage gathers facts during alerts and explains likely causes in plain language—while strictly preventing unapproved production changes.</p>
+            <a class="tour-link" href="https://sretoolhub.com/demo/#agent" target="_blank" rel="noopener">Open Agent sandbox ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOW-RISK ADOPTION -->
+  <section class="section" id="adoption" aria-labelledby="adoption-title">
+    <div class="wrap">
+      <div class="section-head editorial-head">
+        <p class="eyebrow">Low-risk adoption · 05</p>
+        <h2 id="adoption-title">Start small, prove value, expand on your terms.</h2>
+        <p class="section-lead">You never need a risky "big bang" migration. Strata ships with conservative defaults so teams can validate benefits before turning on active controls.</p>
+      </div>
+
+      <div class="phase-grid">
+        <article class="phase-card">
+          <div class="phase-head">
+            <span class="phase-num">Phase 01 · Day 1</span>
+            <span class="phase-risk">Zero risk</span>
+          </div>
+          <h3>Explore &amp; align stakeholders</h3>
+          <p>Walk TPMs, leadership, and engineers through the live browser sandbox using mock data—no infrastructure changes or sign-offs needed.</p>
+          <ul class="phase-list">
+            <li>Validate workflows for releases, on-call &amp; cost views</li>
+            <li>Estimate tool consolidation on the <a href="/benefits/" style="color:var(--accent-light);font-weight:600;">Benefits page</a></li>
+            <li>Share the <a href="https://sretoolhub.com/" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:600;">Technical Hub</a> with engineering leads</li>
+          </ul>
+        </article>
+
+        <article class="phase-card">
+          <div class="phase-head">
+            <span class="phase-num">Phase 02 · Observe</span>
+            <span class="phase-risk">Read-only</span>
+          </div>
+          <h3>Pilot alongside existing tools</h3>
+          <p>Deploy on a single non-critical environment with safe defaults: capacity optimization runs in observe-only mode, and browser tracking and automated backups stay opt-in until enabled.</p>
+          <ul class="phase-list">
+            <li>Review real recommendations without auto-changing systems</li>
+            <li>Test shadow-mode incident investigations</li>
+            <li>Verify privacy masking and access controls</li>
+          </ul>
+        </article>
+
+        <article class="phase-card">
+          <div class="phase-head">
+            <span class="phase-num">Phase 03 · Expand</span>
+            <span class="phase-risk">Controlled</span>
+          </div>
+          <h3>Consolidate one team or tool at a time</h3>
+          <p>Gradually shift high-cost SaaS functions onto Strata as trust grows—keeping full ownership, rollback paths, and documented recovery drills at every step.</p>
+          <ul class="phase-list">
+            <li>Enable scheduled backup integrity drills</li>
+            <li>Activate budget alerts and optional rollout controls</li>
+            <li>Retire redundant vendor contracts at renewal time</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSPARENCY & ENGINEERING BRIDGE -->
+  <section class="section section-tinted" id="transparency" aria-labelledby="transparency-title">
+    <div class="wrap">
+      <div class="bridge-grid">
+        <article class="bridge-card">
+          <p class="eyebrow">Honest expectations</p>
+          <h3 id="transparency-title">What to know before evaluating Strata.</h3>
+          <p>Trust starts with straight answers. Strata is built for serious operational problems, and we state its current boundaries plainly upfront.</p>
+          <ul class="bridge-list">
+            <li><strong>Open-source &amp; independent:</strong> Created and maintained under Apache-2.0 by Radek Ryckowski (<code>@radryc</code>), a senior reliability engineer with 20+ years running distributed systems.</li>
+            <li><strong>Self-hosted responsibility:</strong> Because there is no vendor SaaS tier, your team runs upgrades, infrastructure, and operations—gaining full control and zero licensing bills in return.</li>
+            <li><strong>Pre-1.0 &amp; honest proof:</strong> Backed by 8,878 automated tests and reproducible lab benchmarks—not third-party certifications, commercial SLAs, or marketing guarantees.</li>
+            <li><strong>Conservative defaults:</strong> Real-user tracking, automated backups, and active cloud scaling are intentionally off or observe-only until you choose to enable them.</li>
+          </ul>
+        </article>
+
+        <article class="bridge-card">
+          <p class="eyebrow">For your technical team</p>
+          <h3>Ready for engineering due diligence?</h3>
+          <p>Send <strong>sretoolhub.com</strong> to your CTO, Principal SRE, or Security Lead. It contains the full technical blueprint, architecture details, public source code, and lab benchmark evidence.</p>
+          <div class="bridge-links">
+            <a class="bridge-link" href="https://sretoolhub.com/architecture/" target="_blank" rel="noopener"><span>Architecture &amp; Design</span><span>↗</span></a>
+            <a class="bridge-link" href="https://sretoolhub.com/capabilities/" target="_blank" rel="noopener"><span>Full Capabilities</span><span>↗</span></a>
+            <a class="bridge-link" href="https://sretoolhub.com/security/" target="_blank" rel="noopener"><span>Security &amp; Privacy</span><span>↗</span></a>
+            <a class="bridge-link" href="https://sretoolhub.com/benchmarks/" target="_blank" rel="noopener"><span>Lab Benchmarks</span><span>↗</span></a>
+            <a class="bridge-link" href="https://sretoolhub.com/systems/" target="_blank" rel="noopener"><span>17 Public Repos &amp; Tests</span><span>↗</span></a>
+            <a class="bridge-link" href="https://sretoolhub.com/demo/" target="_blank" rel="noopener"><span>Interactive Sandbox</span><span>↗</span></a>
+          </div>
+          <p class="fine-print" style="margin-top:16px;">Looking for our structured buyer checklist? Open the <a href="/evaluation/" style="color:var(--accent-light);font-weight:600;">Evaluation &amp; Governance Guide →</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXECUTIVE FAQ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">Executive FAQ</p>
+          <h2 id="faq-title">Straight answers for leaders and buyers</h2>
+        </div>
+        <p class="section-lead">Clear, jargon-free answers to the most common questions from TPMs, executives, and evaluation teams.</p>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq-item">
+          <h3>How much does Strata cost?</h3>
+          <p>Strata is free, open-source software under the Apache-2.0 license. There are no per-seat fees, no per-gigabyte telemetry charges, and no vendor lock-in. Your only cost is the cloud or server capacity you already control.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Do we have to replace everything at once?</h3>
+          <p>No. You can test the browser sandbox on day one, run an observe-only pilot alongside existing tools, and adopt individual capabilities—like backup verification, cost tracking, or release control—gradually.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Does Strata work with AWS, GCP, and on-premises?</h3>
+          <p>Yes. Strata supports workloads across AWS, Google Cloud (GCP), and private Kubernetes infrastructure, allowing growing organizations to avoid locking into a single cloud provider.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Where does our sensitive data go?</h3>
+          <p>Nowhere outside your environment. Strata runs inside your own cloud or data center and automatically masks secrets and personal identifiers before data is stored.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can AI accidentally break our live systems?</h3>
+          <p>No. The automated investigation assistant (Nightwatch) runs in read-only shadow mode to collect facts and explain incidents. Any proposed change requires explicit human approval.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How do we know backups will actually recover?</h3>
+          <p>Strata verifies file integrity automatically and supports scheduled recovery drills with signed reports, helping teams prove readiness instead of discovering gaps during an outage.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is this a commercial vendor with SLAs?</h3>
+          <p>No. Strata is an independent open-source project maintained by Radek Ryckowski (<code>@radryc</code>). There are no sales funnels, paid support SLAs, or third-party certification claims—only public code, documentation, and test evidence.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Where can our engineers inspect technical proof?</h3>
+          <p>Share <a href="https://sretoolhub.com/" target="_blank" rel="noopener" style="color:var(--accent-light);font-weight:600;">sretoolhub.com</a> for full architecture specifications, security reviews, benchmark methodology, and all 17 public Apache-2.0 repositories.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section-tinted cta" id="contact">
+    <div class="wrap contact-grid">
+      <div class="cta-inner">
+        <p class="eyebrow">Start a conversation</p>
+        <h2>Evaluation questions, briefings, or collaboration</h2>
+        <div class="author-bio">
+          <p>If you are evaluating Strata for your organization, exploring an architecture walkthrough, or interested in speaking and open-source collaboration, send a note below. There are no aggressive sales sequences—Strata is an independent Apache-2.0 project maintained directly by <strong>Radek Ryckowski (@radryc)</strong>.</p>
+          <p>Public contact: <a href="mailto:radryc@sretoolhub.com">radryc@sretoolhub.com</a> · <a href="https://www.linkedin.com/in/radek-ryckowski/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+        </div>
+      </div>
+
+      <form class="contact-card" id="contactForm" data-contact-email="radryc@sretoolhub.com">
+        <div class="contact-card-head">
+          <h3>Send a message</h3>
+          <button class="copy-btn" type="button" data-copy-email="radryc@sretoolhub.com">Copy email</button>
+        </div>
+        <div class="contact-row">
+          <label class="contact-field"><span>Name</span><input type="text" name="name" placeholder="Alex Novak" autocomplete="name" required></label>
+          <label class="contact-field"><span>Work or personal email</span><input type="email" name="email" placeholder="alex@example.org" autocomplete="email" required></label>
+        </div>
+        <label class="contact-field"><span>Topic</span><input type="text" name="subject" placeholder="Executive overview / evaluation question / collaboration" required></label>
+        <label class="contact-field"><span>Message</span><textarea name="message" rows="4" placeholder="Tell us about your role, priorities, or questions about adopting Strata..." required></textarea></label>
+        <div class="contact-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="contact-foot">
+          <button class="btn btn-primary btn-sm" type="submit">Send message <span class="btn-arrow" aria-hidden="true">→</span></button>
+          <span class="contact-note" id="contactStatus" aria-live="polite">Routed to radryc@sretoolhub.com.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Strata Executive home">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 20.4 7v10L12 21.4 3.6 17V7L12 2.6Z"/><path d="m3.6 7 8.4 4.7L20.4 7M12 11.7v9.7"/></svg>
+        <span class="brand-word">STRATA</span>
+        <span class="brand-sub">executive</span>
+      </a>
+      <p>Business &amp; executive overview of the open-source (Apache-2.0) Strata platform, independently built by <a href="https://github.com/radryc" target="_blank" rel="noopener">Radek Ryckowski (@radryc)</a>.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <div>
+        <span class="footer-head">Executive Guide</span>
+        <a href="/">Overview</a>
+        <a href="/benefits/">Business Value</a>
+        <a href="/use-cases/">Use Cases</a>
+        <a href="/evaluation/">Evaluation &amp; Governance</a>
+        <a href="/#contact">Contact</a>
+      </div>
+      <div>
+        <span class="footer-head">For Technical Teams</span>
+        <a href="https://sretoolhub.com/" target="_blank" rel="noopener">sretoolhub.com Overview ↗</a>
+        <a href="https://sretoolhub.com/demo/" target="_blank" rel="noopener">Interactive Sandbox ↗</a>
+        <a href="https://sretoolhub.com/architecture/" target="_blank" rel="noopener">Architecture ↗</a>
+        <a href="https://sretoolhub.com/capabilities/" target="_blank" rel="noopener">Capabilities ↗</a>
+        <a href="https://sretoolhub.com/security/" target="_blank" rel="noopener">Security &amp; Privacy ↗</a>
+        <a href="https://sretoolhub.com/benchmarks/" target="_blank" rel="noopener">Benchmark Lab ↗</a>
+      </div>
+      <div>
+        <span class="footer-head">Project</span>
+        <a href="https://github.com/radryc/strata" target="_blank" rel="noopener">GitHub Repository ↗</a>
+        <a href="https://sretoolhub.com/about/" target="_blank" rel="noopener">About @radryc ↗</a>
+        <a href="https://www.linkedin.com/in/radek-ryckowski/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache-2.0 License ↗</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© <span id="year">2026</span> Strata · Apache-2.0 · <time datetime="2026-12-21">updated 21 Dec 2026</time></span>
+    <span class="footer-status"><i></i> stratasre.com · Business Overview</span>
+  </div>
+</footer>
+
+<script src="/assets/app.js?v=2026-12-21a" defer></script>
+<script src="/assets/business.js?v=2026-12-21a" defer></script>
+</body>
+</html>

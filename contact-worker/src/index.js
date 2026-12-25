@@ -72,12 +72,14 @@ function validate(payload) {
 
 function buildMessage({ name, email, subject, message }, env, request) {
   const headers = request.headers;
+  const host = headers.get("x-contact-host") || "";
   const country = headers.get("x-contact-country") || (request.cf && request.cf.country) || "";
   const city = headers.get("x-contact-city") || (request.cf && request.cf.city) || "";
   const ip = headers.get("x-contact-ip") || headers.get("cf-connecting-ip") || "unknown";
   const agent = headers.get("x-contact-ua") || headers.get("user-agent") || "unknown";
 
   const meta = [
+    host ? `Site:     ${headerSafe(host).slice(0, 120)}` : null,
     `From:     ${name} <${email}>`,
     `IP:       ${ip}`,
     country ? `Country:  ${country}${city ? ` (${city})` : ""}` : null,
