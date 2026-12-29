@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T03:33:23Z",
-  "commit": "6c88912bba4b",
+  "generated_at": "2026-12-29T03:36:05Z",
+  "commit": "4e64ad02996a",
   "source": "github-actions/nightly",
   "policy": {
     "tier_a_target": 90,
@@ -12,22 +12,22 @@
   "totals": {
     "tier_a": {
       "statements": 79572,
-      "covered": 72484,
+      "covered": 72486,
       "pct": 91.1
     },
     "tier_b": {
       "statements": 37656,
-      "covered": 24922,
+      "covered": 24926,
       "pct": 66.2
     },
     "logic": {
       "statements": 117228,
-      "covered": 97406,
+      "covered": 97412,
       "pct": 83.1
     },
     "raw": {
       "statements": 182689,
-      "covered": 121623,
+      "covered": 121628,
       "pct": 66.6
     },
     "tests": {
@@ -48,9 +48,9 @@
           "package": "github.com/radryc/monofs/internal/storage/logengine",
           "tier": "A",
           "statements": 4448,
-          "covered": 4024,
-          "pct": 90.5,
-          "missed": 424,
+          "covered": 4023,
+          "pct": 90.4,
+          "missed": 425,
           "status": "pass"
         },
         {
@@ -75,9 +75,9 @@
           "package": "github.com/radryc/monofs/internal/router/pipeline",
           "tier": "A",
           "statements": 1275,
-          "covered": 1118,
-          "pct": 87.7,
-          "missed": 157,
+          "covered": 1119,
+          "pct": 87.8,
+          "missed": 156,
           "status": "below-target"
         },
         {
@@ -300,9 +300,9 @@
           "package": "github.com/radryc/monofs/internal/packer",
           "tier": "B",
           "statements": 318,
-          "covered": 239,
-          "pct": 75.2,
-          "missed": 79,
+          "covered": 243,
+          "pct": 76.4,
+          "missed": 75,
           "status": "below-target"
         },
         {
@@ -565,17 +565,17 @@
       },
       "tier_b": {
         "statements": 12671,
-        "covered": 6967,
+        "covered": 6971,
         "pct": 55.0
       },
       "logic": {
         "statements": 28998,
-        "covered": 21788,
-        "pct": 75.1
+        "covered": 21792,
+        "pct": 75.2
       },
       "raw": {
         "statements": 56397,
-        "covered": 30108,
+        "covered": 30111,
         "pct": 53.4
       },
       "excluded": {
@@ -2486,16 +2486,16 @@
           "package": "github.com/radryc/prefetcher",
           "tier": "A",
           "statements": 837,
-          "covered": 826,
-          "pct": 98.7,
-          "missed": 11,
+          "covered": 828,
+          "pct": 98.9,
+          "missed": 9,
           "status": "pass"
         }
       ],
       "tier_a": {
         "statements": 837,
-        "covered": 826,
-        "pct": 98.7
+        "covered": 828,
+        "pct": 98.9
       },
       "tier_b": {
         "statements": 0,
@@ -2504,13 +2504,13 @@
       },
       "logic": {
         "statements": 837,
-        "covered": 826,
-        "pct": 98.7
+        "covered": 828,
+        "pct": 98.9
       },
       "raw": {
         "statements": 837,
-        "covered": 826,
-        "pct": 98.7
+        "covered": 828,
+        "pct": 98.9
       },
       "excluded": {
         "statements": 0,
